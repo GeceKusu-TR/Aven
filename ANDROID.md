@@ -11,7 +11,7 @@ Termux'u resmi F-Droid kaynağından kurduktan sonra:
 ```sh
 pkg update
 pkg upgrade
-pkg install python python-pip git
+pkg install python python-pip git libexpat
 ```
 
 GitHub deposunu telefona indir:

@@ -5,8 +5,8 @@ PROJECT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 cd "$PROJECT_DIR"
 
 pkg update -y
-pkg install -y python python-pip git
+pkg install -y python python-pip git libexpat
 
 # Termux Python may be built without ensurepip, so avoid python -m venv here.
-python -m pip install -r requirements.txt
+python -m pip install --progress-bar off -r requirements.txt
 exec python -m aven
