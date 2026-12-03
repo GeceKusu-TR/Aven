@@ -1,0 +1,91 @@
+"""Explicit terminal command parsing for Aven."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .sources import normalize_text
+
+
+@dataclass(frozen=True)
+class Command:
+    name: str
+    args: str
+    raw: str
+
+
+ALIASES = {
+    "ara": "research",
+    "arastir": "research",
+    "research": "research",
+    "karşılaştır": "compare",
+    "karsilastir": "compare",
+    "compare": "compare",
+    "yenile": "refresh",
+    "refresh": "refresh",
+    "kaynak": "sources",
+    "kaynaklar": "sources",
+    "sources": "sources",
+    "ac": "open",
+    "aç": "open",
+    "open": "open",
+    "gecmis": "history",
+    "geçmiş": "history",
+    "history": "history",
+    "aktar": "export",
+    "export": "export",
+    "hafiza": "memory",
+    "hafıza": "memory",
+    "memory": "memory",
+    "not": "note",
+    "note": "note",
+    "notlar": "notes",
+    "notes": "notes",
+    "not-sil": "delete_note",
+    "notsil": "delete_note",
+    "note-delete": "delete_note",
+    "görev": "task",
+    "gorev": "task",
+    "task": "task",
+    "onayla": "approve",
+    "approve": "approve",
+    "reddet": "reject",
+    "reject": "reject",
+    "unut": "forget",
+    "forget": "forget",
+    "temizle": "clear",
+    "clear": "clear",
+    "durum": "status",
+    "status": "status",
+    "yardim": "help",
+    "yardım": "help",
+    "help": "help",
+    "cik": "exit",
+    "çık": "exit",
+    "exit": "exit",
+    "quit": "exit",
+    "yeni": "new",
+    "new": "new",
+    "profil": "profile",
+    "profile": "profile",
+    "ad": "set_name",
+    "name": "set_name",
+    "tepki": "set_reply",
+    "reply": "set_reply",
+    "tepkiler": "list_replies",
+    "replies": "list_replies",
+}
+
+
+def parse_command(text: str) -> Command:
+    raw = (text or "").strip()
+    if not raw.startswith("/"):
+        return Command(name="", args=raw, raw=raw)
+
+    parts = raw[1:].split(maxsplit=1)
+    key = normalize_text(parts[0]) if parts else ""
+    return Command(
+        name=ALIASES.get(key, "unknown"),
+        args=parts[1].strip() if len(parts) == 2 else "",
+        raw=raw,
+    )

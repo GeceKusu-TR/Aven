@@ -1,0 +1,428 @@
+"""Terminal application for the first Aven release."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable
+import webbrowser
+
+from .answer import compose_research_answer, compose_research_comparison
+from .commands import Command, parse_command
+from .dialogue import DialogueEngine
+from .memory import MemoryStore
+from .profile import (
+    PersonalResponseEngine,
+    ProfileStore,
+    UserProfile,
+    normalize_trigger,
+)
+from .router import RouteKind, route_message
+from .session import SessionState
+from .sources import NetworkError, WebSearchSource, normalize_text
+from .tasks import TaskRunner
+
+
+class AvenApp:
+    def __init__(
+        self,
+        *,
+        source: Any | None = None,
+        memory: MemoryStore | None = None,
+        memory_path: Path | None = None,
+        profile: UserProfile | None = None,
+        profile_path: Path | None = None,
+        session: SessionState | None = None,
+        open_url: Callable[[str], object] | None = None,
+        task_runner: TaskRunner | None = None,
+        cache_age_seconds: int = 24 * 60 * 60,
+    ) -> None:
+        self.source = source or WebSearchSource()
+        self.memory = memory or MemoryStore(
+            memory_path or Path.home() / ".aven" / "memory.db"
+        )
+        self.profile_store = ProfileStore(
+            profile_path or Path.home() / ".aven" / "profile.json"
+        )
+        self.profile = profile or self.profile_store.load()
+        self.personal = PersonalResponseEngine(self.profile)
+        self.dialogue = DialogueEngine(self.personal)
+        self.session = session or SessionState()
+        self.open_url = open_url or webbrowser.open
+        self.task_runner = task_runner or TaskRunner()
+        self.cache_age_seconds = cache_age_seconds
+        self.should_exit = False
+        self._greeting_index = 0
+
+    def _wellbeing_reply(self) -> str:
+        reply = self.personal.wellbeing(self._greeting_index)
+        self._greeting_index += 1
+        return reply
+
+    def _greeting_reply(self) -> str:
+        reply = self.personal.greeting(self._greeting_index)
+        self._greeting_index += 1
+        return reply
+
+    @staticmethod
+    def _help_reply() -> str:
+        return (
+            "Şunları yapabilirim:\n"
+            "- İnternetten bir konu araştırıp kaynak gösterebilirim.\n"
+            "- Sonuçları yerel hafızada saklayabilirim.\n"
+            "- 'naber', 'saat kaç?' ve 'çık' gibi temel komutlara cevap verebilirim.\n\n"
+            "Kişiselleştirme için komut ezberlemene gerek yok:\n"
+            "- 'Benim adım Deniz' diyerek adını söyleyebilirsin.\n"
+            "- 'Naber deyince İyiyim {ad} de' diyerek bana tepki öğretebilirsin.\n\n"
+            "Terminal komutları:\n"
+            "/ara <konu>  /karşılaştır <konu>  /yenile <konu>\n"
+            "/kaynaklar  /aç <no>  /not <metin>  /notlar  /not-sil <id>\n"
+            "/görev sistem durumu  /görev klasör aç <yol>  /onayla  /reddet\n"
+            "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
+            "/temizle  /durum\n"
+            "/yardım  /çık"
+        )
+
+    def _profile_reply(self) -> str:
+        name = self.personal.display_name
+        custom_count = len(self.profile.custom_replies)
+        return f"Profil: {name}\nÖzel tepkiler: {custom_count}\nTon: {self.profile.tone}"
+
+    def _set_name(self, name: str) -> str:
+        clean_name = name.strip()
+        if not clean_name:
+            return "Kullanacağım adı yazmalısın. Örnek: /ad Deniz"
+        self.profile.name = clean_name[:80]
+        self.profile_store.save(self.profile)
+        return f"Tamam, sana bundan sonra {self.profile.name} diye hitap edeceğim."
+
+    def _set_reply(self, args: str) -> str:
+        if "=>" not in args:
+            return (
+                "Özel tepki biçimi: /tepki <tetikleyici> => <cevap>\n"
+                "Örnek: /tepki naber => İyiyim {ad}, sen nasılsın?"
+            )
+        trigger, reply = (part.strip() for part in args.split("=>", 1))
+        key = normalize_trigger(trigger)
+        if not key or not reply:
+            return "Tetikleyici ve cevap boş bırakılamaz."
+        self.profile.custom_replies[key] = reply[:500]
+        self.profile_store.save(self.profile)
+        return f"'{key}' için sana özel tepki kaydedildi."
+
+    def _replies_reply(self) -> str:
+        if not self.profile.custom_replies:
+            return "Henüz özel tepki kaydetmedin."
+        lines = ["Sana özel tepkiler:"]
+        for trigger, reply in sorted(self.profile.custom_replies.items()):
+            lines.append(f"- {trigger} => {reply}")
+        return "\n".join(lines)
+
+    def _note_reply(self, text: str) -> str:
+        if not text.strip():
+            return "Not kaydetmek için metin yazmalısın. Örnek: /not Ankara hakkında araştır."
+        try:
+            note_id = self.memory.save_note(text)
+        except ValueError:
+            return "Not boş olamaz."
+        return f"Not kaydedildi. Kimlik: {note_id}"
+
+    def _notes_reply(self) -> str:
+        notes = self.memory.list_notes()
+        if not notes:
+            return "Henüz yerel not yok."
+        lines = ["Yerel notlar:"]
+        lines.extend(f"{note.id}. {note.text}" for note in notes)
+        return "\n".join(lines)
+
+    def _delete_note_reply(self, args: str) -> str:
+        try:
+            note_id = int(args.strip())
+        except ValueError:
+            return "Silinecek not ID'sini yazmalısın. Örnek: /not-sil 3"
+        if self.memory.delete_note(note_id):
+            return f"Not silindi: {note_id}"
+        return "Bu kimlikte bir not bulunamadı."
+
+    def _contextual_query(self, message: str) -> str:
+        if not self.session.last_topic:
+            return message
+        normalized = normalize_text(message)
+        bare_follow_up = normalized.rstrip("?!.,:;") in {
+            "nerede",
+            "neden",
+            "nasıl",
+            "kim",
+            "ne",
+            "hangi",
+        }
+        follow_up = (
+            bare_follow_up
+            or normalized.startswith("peki ")
+            or normalized.startswith("bunun ")
+            or normalized.startswith("bu konu ")
+            or normalized.startswith("orada ")
+            or normalized.startswith("hangi ")
+        )
+        if follow_up:
+            return f"{self.session.last_topic} {message}".strip()
+        return message
+
+    def _research(self, query: str, *, bypass_cache: bool = False) -> str:
+        message = query.strip()
+        if not message:
+            return "Araştırılacak konuyu yazmalısın. Örnek: /ara Ankara"
+
+        normalized_message = normalize_text(message).rstrip("?!.,:;")
+        if not self.session.last_topic and normalized_message in {
+            "nerede",
+            "neden",
+            "nasıl",
+            "kim",
+            "ne",
+            "hangi",
+        }:
+            return "Hangi konu için arama yapmamı istersin?"
+
+        effective_query = self._contextual_query(message)
+        if not bypass_cache:
+            cached = self.memory.find_cached(
+                effective_query, self.cache_age_seconds
+            )
+            if cached is not None:
+                return f"{cached.answer}\n\nYerel hafızadan alındı."
+
+        try:
+            documents = self.source.search(effective_query)
+        except NetworkError:
+            return (
+                "İnternete ulaşılamadı. Güvenilir kaynak olmadan "
+                "cevap uydurmayacağım."
+            )
+
+        if not documents:
+            return (
+                "Bu konu için güvenilir bir kaynak bulamadım. "
+                "Cevap uydurmayacağım."
+            )
+
+        try:
+            answer = compose_research_answer(effective_query, documents[0])
+        except ValueError:
+            return (
+                "Kaynakta yeterli bilgi yok. Güvenilir kaynak olmadan "
+                "cevap uydurmayacağım."
+            )
+
+        self.memory.save_research(effective_query, answer.text, documents[0])
+        topic = self.session.last_topic or message
+        self.session.set_research_context(topic, documents)
+        return answer.text
+
+    def _comparison(self, query: str) -> str:
+        message = query.strip()
+        if not message:
+            return "Karşılaştırılacak konuyu yazmalısın. Örnek: /karşılaştır Ankara"
+
+        normalized_message = normalize_text(message).rstrip("?!.,:;")
+        if not self.session.last_topic and normalized_message in {
+            "nerede",
+            "neden",
+            "nasıl",
+            "kim",
+            "ne",
+            "hangi",
+        }:
+            return "Hangi konu için karşılaştırma yapmamı istersin?"
+
+        effective_query = self._contextual_query(message)
+        try:
+            documents = self.source.search(effective_query)
+        except NetworkError:
+            return (
+                "İnternete ulaşılamadı. Güvenilir kaynak olmadan "
+                "karşılaştırma uydurmayacağım."
+            )
+
+        try:
+            report = compose_research_comparison(effective_query, documents)
+        except ValueError:
+            return "Karşılaştırılabilir güvenilir kaynak bulunamadı."
+
+        self.memory.save_research(effective_query, report, documents[0])
+        topic = self.session.last_topic or message
+        self.session.set_research_context(topic, documents)
+        return report
+
+    def _sources_reply(self) -> str:
+        if not self.session.last_sources:
+            return "Bu oturumda henüz kaynak yok."
+        lines = ["Son araştırmanın kaynakları:"]
+        for index, source in enumerate(self.session.last_sources, start=1):
+            lines.append(
+                f"{index}. {source.title} ({source.source})\n   {source.url}"
+            )
+        return "\n".join(lines)
+
+    def _open_source(self, args: str) -> str:
+        if not self.session.last_sources:
+            return "Önce bir araştırma yapmalısın."
+        try:
+            index = int(args.strip()) - 1
+            source = self.session.last_sources[index]
+        except (ValueError, IndexError):
+            return "Kaynak numarası geçersiz. Örnek: /aç 1"
+        self.open_url(source.url)
+        return f"{source.title} kaynağı açılıyor: {source.url}"
+
+    def _history_reply(self) -> str:
+        turns = self.session.recent_turns()
+        if not turns:
+            return "Bu oturumda henüz mesaj yok."
+        lines = []
+        for turn in turns:
+            label = "Kullanıcı" if turn.role == "user" else "Aven"
+            preview = turn.text.replace("\n", " ").strip()
+            lines.append(f"{label}: {preview}")
+        return "\n".join(lines)
+
+    def _export_reply(self, args: str) -> str:
+        destination = (
+            Path(args.strip()).expanduser()
+            if args.strip()
+            else Path.cwd()
+            / f"Aven_Sohbet_{datetime.now():%Y%m%d_%H%M%S}.md"
+        )
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(self.session.to_markdown(), encoding="utf-8")
+        return f"Sohbet dışa aktarıldı: {destination}"
+
+    def _command_reply(self, command: Command) -> str:
+        if command.name == "research":
+            return self._research(command.args)
+        if command.name == "compare":
+            return self._comparison(command.args)
+        if command.name == "refresh":
+            query = command.args or self.session.last_topic or ""
+            return self._research(query, bypass_cache=True)
+        if command.name == "sources":
+            return self._sources_reply()
+        if command.name == "open":
+            return self._open_source(command.args)
+        if command.name == "history":
+            return self._history_reply()
+        if command.name == "export":
+            return self._export_reply(command.args)
+        if command.name == "memory":
+            return f"Aven hafızası: {self.memory.count()} kayıt."
+        if command.name == "note":
+            return self._note_reply(command.args)
+        if command.name == "notes":
+            return self._notes_reply()
+        if command.name == "delete_note":
+            return self._delete_note_reply(command.args)
+        if command.name == "task":
+            return self.task_runner.propose(command.args)
+        if command.name == "approve":
+            return self.task_runner.approve()
+        if command.name == "reject":
+            return self.task_runner.reject()
+        if command.name == "profile":
+            return self._profile_reply()
+        if command.name == "set_name":
+            return self._set_name(command.args)
+        if command.name == "set_reply":
+            return self._set_reply(command.args)
+        if command.name == "list_replies":
+            return self._replies_reply()
+        if command.name == "forget":
+            if not command.args:
+                return "Unutulacak soruyu yazmalısın. Örnek: /unut Ankara"
+            if self.memory.forget(command.args):
+                return f"'{command.args}' hafızadan unutuldu."
+            return "Bu soru hafızada bulunamadı."
+        if command.name in {"clear", "new"}:
+            self.session.clear()
+            return "Bu oturum temizlendi; yeni bir sohbet hazır."
+        if command.name == "status":
+            topic = self.session.last_topic or "yok"
+            return (
+                f"Aven durumu: hazır\n"
+                f"Son konu: {topic}\n"
+                f"Kaynak sayısı: {len(self.session.last_sources)}\n"
+                f"Hafıza kayıtları: {self.memory.count()}\n"
+                f"Profil: {self.personal.display_name}"
+            )
+        if command.name == "help":
+            return self._help_reply()
+        if command.name == "exit":
+            self.should_exit = True
+            return "Görüşürüz."
+        return "Bilinmeyen komut. Komut listesini görmek için /yardım yaz."
+
+    def _natural_reply(self, message: str) -> str:
+        name = self.personal.extract_name(message)
+        if name:
+            self.profile.name = name
+            self.profile_store.save(self.profile)
+            return f"Tanıştığımıza memnun oldum {name}. Bundan sonra sana böyle hitap edeceğim."
+
+        normalized = normalize_text(message).rstrip("?!.,:;")
+        if normalized in {
+            "bana nasıl hitap ediyorsun",
+            "benim adım ne",
+            "adımı biliyor musun",
+        }:
+            return f"Sana {self.personal.display_name} diye hitap ediyorum."
+
+        instruction = self.personal.extract_reaction_instruction(message)
+        if instruction:
+            trigger, reply = instruction
+            self.profile.custom_replies[trigger] = reply
+            self.profile_store.save(self.profile)
+            return f"Tamam. Bundan sonra '{trigger}' deyince sana özel cevap vereceğim."
+
+        custom = self.personal.custom_reply(message)
+        if custom is not None:
+            return custom
+
+        dialogue = self.dialogue.reply(message, self.session)
+        if dialogue is not None:
+            return dialogue
+
+        if normalized in {"çık", "exit", "quit", "kapat"}:
+            self.should_exit = True
+            return "Görüşürüz."
+
+        route = route_message(message)
+        if route.kind is RouteKind.CONVERSATION:
+            if route.intent == "greeting":
+                return self._greeting_reply()
+            return self._wellbeing_reply()
+
+        if route.kind is RouteKind.UTILITY:
+            if route.intent == "time":
+                return f"Şu an saat {datetime.now().strftime('%H:%M')}."
+            if route.intent == "date":
+                return f"Bugünün tarihi {datetime.now().strftime('%d.%m.%Y')}."
+            return self._help_reply()
+
+        if route.kind is RouteKind.UNKNOWN:
+            return self._research(message)
+
+        return self._research(message)
+
+    def handle(self, text: str) -> str:
+        message = (text or "").strip()
+        if not message:
+            return "Bir mesaj veya komut yazmalısın."
+
+        command = parse_command(message)
+        response = (
+            self._command_reply(command)
+            if command.name
+            else self._natural_reply(message)
+        )
+        self.session.add_turn("user", message)
+        self.session.add_turn("assistant", response)
+        return response

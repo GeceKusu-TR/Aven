@@ -1,0 +1,60 @@
+from aven.cli import AvenApp
+
+
+def make_app(tmp_path):
+    return AvenApp(
+        memory_path=tmp_path / "memory.db",
+        profile_path=tmp_path / "profile.json",
+    )
+
+
+def test_profile_name_personalizes_greeting_and_persists(tmp_path):
+    first = make_app(tmp_path)
+    set_name = first.handle("/ad Deniz")
+
+    second = make_app(tmp_path)
+    greeting = second.handle("merhaba")
+    profile = second.handle("/profil")
+
+    assert "Deniz" in set_name
+    assert "Deniz" in greeting
+    assert "Deniz" in profile
+
+
+def test_custom_reaction_is_used_for_future_messages(tmp_path):
+    app = make_app(tmp_path)
+
+    app.handle("/ad Deniz")
+    app.handle("/tepki naber => İyiyim {ad}, bugün de hazırım.")
+    response = app.handle("naber")
+    reactions = app.handle("/tepkiler")
+
+    assert response == "İyiyim Deniz, bugün de hazırım."
+    assert "naber" in reactions
+
+
+def test_natural_language_sets_profile_name(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("Benim adım Deniz")
+
+    assert "Deniz" in response
+    assert "Deniz" in app.handle("Bana nasıl hitap ediyorsun?")
+
+
+def test_natural_language_teaches_a_custom_reaction(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("Naber deyince İyiyim {ad}, bugün hazırım de")
+
+    assert "naber" in response.lower()
+    assert app.handle("naber") == "İyiyim arkadaşım, bugün hazırım"
+
+
+def test_help_teaches_natural_personalization_instead_of_commands(tmp_path):
+    app = make_app(tmp_path)
+
+    help_text = app.handle("yardım")
+
+    assert "Benim adım" in help_text
+    assert "/ad <isim>" not in help_text

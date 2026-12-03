@@ -1,0 +1,15 @@
+from aven.corpus import IntentClassifier, load_corpus
+
+
+def test_turkish_dialogue_corpus_has_1400_examples():
+    examples = load_corpus()
+
+    assert len(examples) == 1400
+    assert all(example.text and example.intent for example in examples)
+
+
+def test_classifier_understands_addressed_greeting_and_empathy():
+    classifier = IntentClassifier(load_corpus())
+
+    assert classifier.classify("merhaba aven") == "greeting"
+    assert classifier.classify("benim moralim çok bozuk") == "empathy"

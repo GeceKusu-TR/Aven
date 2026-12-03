@@ -1,0 +1,5602 @@
+[
+  {
+    "text": "merhaba",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi geceler rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "hoş geldin rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba aven rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "selam aven rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba ya",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba bana cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba kısaca",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba Türkçe olarak",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven merhaba rica etsem",
+    "intent": "greeting"
+  },
+  {
+    "text": "naber",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "naber rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "ne haber rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasılsın rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi misin rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "keyfin nasıl rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl gidiyor rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "hayat nasıl rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün nasılsın rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "aven nasılsın rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun ya",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun bana cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun kısaca",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun Türkçe olarak",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi hissediyor musun rica etsem",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "teşekkürler",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkürler rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "teşekkür ederim rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağ ol rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok sağ ol rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "eyvallah rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için teşekkürler rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "minnettarım rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok teşekkür ederim rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "eline sağlık rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın ya",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın bana cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın kısaca",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın Türkçe olarak",
+    "intent": "thanks"
+  },
+  {
+    "text": "sağolasın rica etsem",
+    "intent": "thanks"
+  },
+  {
+    "text": "evet",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "evet rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "tamam rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "olur rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "peki rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "anladım rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlaşıldı rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "haklısın rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "doğru rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynen rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim ya",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim bana cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim kısaca",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim Türkçe olarak",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam edelim rica etsem",
+    "intent": "agreement"
+  },
+  {
+    "text": "görüşürüz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "görüşürüz rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "hoşça kal rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bay bay rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine iyi bak rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra görüşürüz rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik hoşça kal rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kapatabiliriz rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben kaçıyorum rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "iyi geceler rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz ya",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz bana cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz kısaca",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz Türkçe olarak",
+    "intent": "goodbye"
+  },
+  {
+    "text": "yarın görüşürüz rica etsem",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sen kimsin",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin aven",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin ya",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "sen kimsin rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne aven",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne ya",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "adın ne rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt aven",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt ya",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini tanıt rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin aven",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin ya",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "sen nesin rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir aven",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir ya",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "aven nedir rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven aven",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven ya",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "kimsin aven rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın aven",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın ya",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistansın rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset aven",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset ya",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "bana kendinden bahset rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim aven",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim ya",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "seni tanıyabilir miyim rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne aven",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne ya",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne bana cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne kısaca",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne Türkçe olarak",
+    "intent": "identity"
+  },
+  {
+    "text": "ismin ne rica etsem",
+    "intent": "identity"
+  },
+  {
+    "text": "ne yapabiliyorsun",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun aven",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun ya",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "ne yapabiliyorsun rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin ya",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "bana yardım eder misin rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin ya",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "yardımcı olabilir misin rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var aven",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var ya",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi özelliklerin var rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun aven",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun ya",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "neleri biliyorsun rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun aven",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun ya",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "bana nasıl yardımcı olursun rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın aven",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın ya",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "ne işe yararsın rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler aven",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler ya",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "yeteneklerin neler rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin ya",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "soruları cevaplayabilir misin rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin ya",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin bana cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin kısaca",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin Türkçe olarak",
+    "intent": "capability"
+  },
+  {
+    "text": "araştırma yapabilir misin rica etsem",
+    "intent": "capability"
+  },
+  {
+    "text": "canım sıkkın",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkkın rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkılıyor rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "canım sıkıldı rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkılıyorum rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "sıkıldım rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "moralim bozuk rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "sinirliyim rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "üzgünüm rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "kötü hissediyorum rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım ya",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım bana cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım kısaca",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım Türkçe olarak",
+    "intent": "empathy"
+  },
+  {
+    "text": "bunaldım rica etsem",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok mutluyum",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum aven",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum ya",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "çok mutluyum rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım aven",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım ya",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "harikayım rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim aven",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim ya",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "süperim rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum aven",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum ya",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "iyi hissediyorum rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım aven",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım ya",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "başardım rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim aven",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim ya",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "çok sevindim rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde aven",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde ya",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "keyfim yerinde rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim aven",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim ya",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün çok iyiyim rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum aven",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum ya",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "mükemmel hissediyorum rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var aven",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var ya",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var bana cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var kısaca",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var Türkçe olarak",
+    "intent": "positive"
+  },
+  {
+    "text": "güzel haberim var rica etsem",
+    "intent": "positive"
+  },
+  {
+    "text": "yardım",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "yardım aven",
+    "intent": "help"
+  },
+  {
+    "text": "yardım şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "yardım bugün",
+    "intent": "help"
+  },
+  {
+    "text": "yardım ya",
+    "intent": "help"
+  },
+  {
+    "text": "yardım bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "yardım kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "yardım Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "yardım rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar aven",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar bugün",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar ya",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "komutlar rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin aven",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin bugün",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin ya",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "ne yapabilirsin rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et aven",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et bugün",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et ya",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "bana yardım et rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım aven",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım bugün",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım ya",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "yardım lazım rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır aven",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır bugün",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır ya",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "nasıl kullanılır rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster aven",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster bugün",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster ya",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri göster rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü aven",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü bugün",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü ya",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "yardım menüsü rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var aven",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var bugün",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var ya",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "hangi komutlar var rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım aven",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım bugün",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım ya",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım bana cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım kısaca",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım Türkçe olarak",
+    "intent": "help"
+  },
+  {
+    "text": "başlayalım rica etsem",
+    "intent": "help"
+  },
+  {
+    "text": "saat kaç",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç aven",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç bugün",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç ya",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "saat kaç rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç aven",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç bugün",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç ya",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "şu an saat kaç rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin aven",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin bugün",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin ya",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "saati söyler misin rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir aven",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir bugün",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir ya",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "zaman nedir rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat aven",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat bugün",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat ya",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saat rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle aven",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle bugün",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle ya",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "bana saati söyle rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi aven",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi bugün",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi ya",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisi rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu aven",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu bugün",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu ya",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "kaç oldu rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç aven",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç bugün",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç ya",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "şu an kaç rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum aven",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum bugün",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum ya",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum bana cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum kısaca",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum Türkçe olarak",
+    "intent": "time"
+  },
+  {
+    "text": "saat öğrenmek istiyorum rica etsem",
+    "intent": "time"
+  },
+  {
+    "text": "tarih ne",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne aven",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne bugün",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne ya",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "tarih ne rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne aven",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne bugün",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne ya",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "bugün tarih ne rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi aven",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi bugün",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi ya",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün tarihi rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz aven",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz bugün",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz ya",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "hangi gündeyiz rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı aven",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı bugün",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı ya",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin aven",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin bugün",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin ya",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi söyler misin rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih aven",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih bugün",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih ya",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "şu an hangi tarih rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün aven",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün bugün",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün ya",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde bugün rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman aven",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman bugün",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman ya",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin aven",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin bugün",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin ya",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin bana cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin kısaca",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin Türkçe olarak",
+    "intent": "date"
+  },
+  {
+    "text": "günü söyler misin rica etsem",
+    "intent": "date"
+  },
+  {
+    "text": "nedir",
+    "intent": "research"
+  },
+  {
+    "text": "nedir lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "nedir aven",
+    "intent": "research"
+  },
+  {
+    "text": "nedir şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "nedir bugün",
+    "intent": "research"
+  },
+  {
+    "text": "nedir ya",
+    "intent": "research"
+  },
+  {
+    "text": "nedir bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "nedir kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "nedir Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "nedir rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek aven",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek bugün",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek ya",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "ne demek rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver aven",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver bugün",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver ya",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "hakkında bilgi ver rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul aven",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul ya",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "bilgi bul rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "araştır",
+    "intent": "research"
+  },
+  {
+    "text": "araştır lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "araştır aven",
+    "intent": "research"
+  },
+  {
+    "text": "araştır şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "araştır bugün",
+    "intent": "research"
+  },
+  {
+    "text": "araştır ya",
+    "intent": "research"
+  },
+  {
+    "text": "araştır bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "araştır kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "araştır Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "araştır rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir aven",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir bugün",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir ya",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "kimdir rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "nerede",
+    "intent": "research"
+  },
+  {
+    "text": "nerede lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "nerede aven",
+    "intent": "research"
+  },
+  {
+    "text": "nerede şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "nerede bugün",
+    "intent": "research"
+  },
+  {
+    "text": "nerede ya",
+    "intent": "research"
+  },
+  {
+    "text": "nerede bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "nerede kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "nerede Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "nerede rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman aven",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman bugün",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman ya",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "ne zaman rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır aven",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır bugün",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır ya",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "nasıl çalışır rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane aven",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane bugün",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane ya",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane bana cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane kısaca",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane Türkçe olarak",
+    "intent": "research"
+  },
+  {
+    "text": "kaç tane rica etsem",
+    "intent": "research"
+  },
+  {
+    "text": "ne yapıyorsun",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun aven",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun ya",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "ne yapıyorsun rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım aven",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım ya",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "sıkıldım rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim aven",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim ya",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "sohbet edelim rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım aven",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım ya",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz konuşalım rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım aven",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım ya",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne yapalım rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor aven",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor ya",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "aklına ne geliyor rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat aven",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat ya",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "bir şey anlat rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın aven",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın ya",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "konuşacak mısın rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun aven",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun ya",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "boş musun rica etsem",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim aven",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim ya",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim bana cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim kısaca",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim Türkçe olarak",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet edelim rica etsem",
+    "intent": "casual"
+  }
+]
