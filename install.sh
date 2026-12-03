@@ -31,7 +31,7 @@ fail() { say "Hata: $*" >&2; exit 1; }
 command -v pkg >/dev/null 2>&1 || fail "Termux pkg komutu bulunamadı."
 
 INTERACTIVE=0
-if [ -r /dev/tty ]; then
+if [ "${AVEN_NONINTERACTIVE:-0}" != "1" ] && [ -r /dev/tty ]; then
     exec 3</dev/tty
     INTERACTIVE=1
 fi
