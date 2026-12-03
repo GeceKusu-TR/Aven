@@ -19,6 +19,7 @@ from .profile import (
 )
 from .router import RouteKind, route_message
 from .session import SessionState
+from .settings import SettingsMenu, UpdateFunction
 from .sources import NetworkError, WebSearchSource, normalize_text
 from .tasks import TaskRunner
 
@@ -35,6 +36,9 @@ class AvenApp:
         session: SessionState | None = None,
         open_url: Callable[[str], object] | None = None,
         task_runner: TaskRunner | None = None,
+        settings_input: Callable[[str], str] | None = None,
+        settings_output: Callable[[str], object] | None = None,
+        update_runner: UpdateFunction | None = None,
         cache_age_seconds: int = 24 * 60 * 60,
     ) -> None:
         self.source = source or WebSearchSource()
@@ -50,6 +54,11 @@ class AvenApp:
         self.session = session or SessionState()
         self.open_url = open_url or webbrowser.open
         self.task_runner = task_runner or TaskRunner()
+        self.settings = SettingsMenu(
+            input_fn=settings_input or input,
+            output_fn=settings_output or print,
+            update_runner=update_runner,
+        )
         self.cache_age_seconds = cache_age_seconds
         self.should_exit = False
         self._greeting_index = 0
@@ -79,7 +88,7 @@ class AvenApp:
             "/kaynaklar  /aç <no>  /not <metin>  /notlar  /not-sil <id>\n"
             "/görev sistem durumu  /görev klasör aç <yol>  /onayla  /reddet\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
-            "/temizle  /durum\n"
+            "/temizle  /durum  /ayarlar  /güncelle\n"
             "/yardım  /çık"
         )
 
@@ -327,6 +336,13 @@ class AvenApp:
             return self.task_runner.approve()
         if command.name == "reject":
             return self.task_runner.reject()
+        if command.name == "settings":
+            result = self.settings.open()
+            if result.exit_app:
+                self.should_exit = True
+            return result.message
+        if command.name == "update":
+            return self.settings.update_runner()
         if command.name == "profile":
             return self._profile_reply()
         if command.name == "set_name":

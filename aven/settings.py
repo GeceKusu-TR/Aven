@@ -1,0 +1,138 @@
+"""Interactive terminal settings for Aven."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import importlib.util
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from typing import Callable
+
+
+InputFunction = Callable[[str], str]
+OutputFunction = Callable[[str], object]
+UpdateFunction = Callable[[], str]
+
+
+@dataclass(frozen=True)
+class SettingsResult:
+    message: str
+    exit_app: bool = False
+
+
+def _default_app_dir() -> Path:
+    configured = os.getenv("AVEN_INSTALL_DIR")
+    if configured:
+        return Path(configured).expanduser()
+    return Path(__file__).resolve().parent.parent
+
+
+def _web_dependencies_available() -> bool:
+    return all(
+        importlib.util.find_spec(module) is not None
+        for module in ("requests", "bs4")
+    )
+
+
+def installation_status(app_dir: Path | None = None) -> str:
+    """Return a compact, terminal-safe summary of optional components."""
+
+    root = app_dir or _default_app_dir()
+    update_ready = bool(shutil.which("git")) and (root / ".git").exists()
+    launcher = os.getenv("AVEN_LAUNCHER") or "PATH üzerinden"
+    return (
+        "Kurulum durumu:\n"
+        f"- Web araştırması: {'açık' if _web_dependencies_available() else 'kapalı'}\n"
+        f"- Güncelleme desteği: {'açık' if update_ready else 'kurulum seçimine bağlı'}\n"
+        f"- Uygulama yolu: {root}\n"
+        f"- Başlatıcı: {launcher}"
+    )
+
+
+def update_application(app_dir: Path | None = None) -> str:
+    """Run the safe installer update action without accepting shell input."""
+
+    root = app_dir or _default_app_dir()
+    installer = root / "install.sh"
+    if os.name != "posix" or not installer.exists():
+        return "Güncelleme yalnızca Termux kurulumundan kullanılabilir."
+    if shutil.which("bash") is None:
+        return "Güncelleme için bash bulunamadı."
+
+    try:
+        result = subprocess.run(
+            ["bash", str(installer), "--update"],
+            cwd=root,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return f"Güncelleme çalıştırılamadı: {exc}"
+
+    output = "\n".join(
+        part.strip() for part in (result.stdout, result.stderr) if part.strip()
+    )
+    if result.returncode != 0:
+        detail = output[-900:] if output else "ayrıntı yok"
+        return f"Güncelleme başarısız oldu.\n{detail}"
+    return (
+        "Güncelleme tamamlandı. Değişiklikleri almak için Aven'i kapatıp "
+        "`aven` komutunu yeniden çalıştır."
+    )
+
+
+class SettingsMenu:
+    """Small injectable menu so it works in Termux and in automated tests."""
+
+    def __init__(
+        self,
+        *,
+        input_fn: InputFunction = input,
+        output_fn: OutputFunction = print,
+        update_runner: UpdateFunction | None = None,
+        app_dir: Path | None = None,
+    ) -> None:
+        self.input_fn = input_fn
+        self.output_fn = output_fn
+        self.update_runner = update_runner or (
+            lambda: update_application(app_dir)
+        )
+        self.app_dir = app_dir
+
+    def _show_menu(self) -> None:
+        self.output_fn(
+            "\nAven Ayarları\n"
+            "─────────────\n"
+            "1. Güncellemeyi denetle\n"
+            "2. Kurulum durumunu göster\n"
+            "3. Aven'den Çıkış\n"
+            "0. Ayarlardan çık"
+        )
+
+    def open(self) -> SettingsResult:
+        self._show_menu()
+        while True:
+            try:
+                choice = self.input_fn("Aven ayarları > ").strip().casefold()
+            except (EOFError, KeyboardInterrupt):
+                return SettingsResult("Ayarlar kapatıldı.")
+
+            if choice in {"0", "geri", "kapat", "back"}:
+                return SettingsResult("Ayarlar kapatıldı.")
+            if choice in {"1", "güncelle", "guncelle", "update"}:
+                self.output_fn(self.update_runner())
+                self._show_menu()
+                continue
+            if choice in {"2", "durum", "status"}:
+                self.output_fn(installation_status(self.app_dir))
+                self._show_menu()
+                continue
+            if choice in {"3", "çık", "cik", "exit", "quit"}:
+                return SettingsResult("Görüşürüz.", exit_app=True)
+
+            self.output_fn("Geçersiz seçim. 1, 2, 3 veya 0 yazmalısın.")
+

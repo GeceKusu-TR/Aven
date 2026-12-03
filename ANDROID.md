@@ -6,35 +6,31 @@ ek bir sunucu ya da ücretli yapay zeka servisi gerektirmez.
 
 ## Kurulum
 
-Termux'u resmi F-Droid kaynağından kurduktan sonra:
+Termux'u resmi F-Droid kaynağından kurduktan sonra tek komutluk sihirbazı çalıştır:
 
 ```sh
-pkg update
-pkg upgrade
-pkg install python python-pip git libexpat
+pkg update -y
+pkg install -y curl
+curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/install.sh | bash
 ```
 
-GitHub deposunu telefona indir:
+Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri seçtirir:
+
+- Temel Python motoru (zorunlu)
+- Web araştırması (`requests` ve `beautifulsoup4`)
+- Güncelleme desteği (`git`)
+- Geliştirici araçları (`pytest`)
+
+Kurulum tamamlanınca Aven'i her yerden şu komutla başlat:
 
 ```sh
-git clone https://github.com/GeceKusu-TR/Aven.git
-cd Aven
-bash termux_setup.sh
+aven
 ```
 
-`KULLANICI_ADIN` bölümünü kendi GitHub kullanıcı adınla değiştir.
-
-Kurulum tamamlandıktan sonra Aven’i yeniden başlatmak için:
-
-```sh
-bash termux_setup.sh
-```
-
-GitHub’a yeni sürüm gönderildiğinde telefonda güncellemek için:
-
-```sh
-bash termux_update.sh
-```
+Aven içinde `/ayarlar` yazınca güncelleme, kurulum durumu ve çıkış menüsü açılır.
+Güncelleme seçeneği, yalnızca ilk kurulumda Git desteği seçildiyse kullanılabilir.
+`termux_setup.sh` ve `termux_update.sh` eski kurulumlar için geriye dönük
+uyumluluk kısayollarıdır.
 
 ## Profil ve hafıza
 

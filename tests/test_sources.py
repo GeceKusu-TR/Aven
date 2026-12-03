@@ -178,3 +178,15 @@ def test_web_search_source_ranks_relevant_results_across_providers():
     )
 
     assert documents[0].title == "Toros Dağları"
+
+
+def test_web_search_can_report_an_uninstalled_optional_web_component(monkeypatch):
+    import aven.sources as sources
+
+    monkeypatch.setattr(sources, "requests", None)
+    monkeypatch.setattr(sources, "BeautifulSoup", None)
+
+    source = sources.WebSearchSource()
+
+    with pytest.raises(NetworkError, match="Web bileşeni"):
+        source.search("Ankara")

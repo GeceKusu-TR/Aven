@@ -8,8 +8,15 @@ from typing import Any, Callable, Mapping
 from urllib.parse import parse_qs, quote, unquote, urlparse
 import re
 
-import requests
-from bs4 import BeautifulSoup
+try:
+    import requests
+except ModuleNotFoundError:  # Optional until web research is selected.
+    requests = None  # type: ignore[assignment]
+
+try:
+    from bs4 import BeautifulSoup
+except ModuleNotFoundError:  # Optional until web research is selected.
+    BeautifulSoup = None  # type: ignore[assignment]
 
 
 JsonFetcher = Callable[[str, Mapping[str, str]], Mapping[str, Any]]
@@ -27,6 +34,10 @@ class SourceDocument:
     text: str
     source: str = "Wikipedia"
     fetched_at: float = field(default_factory=time)
+
+
+def web_dependencies_available() -> bool:
+    return requests is not None and BeautifulSoup is not None
 
 
 def normalize_text(text: str) -> str:
@@ -119,6 +130,8 @@ def rank_documents(query: str, documents: list[SourceDocument]) -> list[SourceDo
 
 
 def _plain_text(value: str) -> str:
+    if BeautifulSoup is None:
+        return " ".join(re.sub(r"<[^>]+>", " ", value).split())
     soup = BeautifulSoup(value, "html.parser")
     for node in soup(["script", "style", "noscript"]):
         node.decompose()
@@ -170,6 +183,10 @@ class WikipediaSource:
         max_results: int = 3,
         max_chars: int = 6000,
     ) -> None:
+        if requests is None:
+            raise NetworkError(
+                "Web bileşeni kurulu değil. Kurulum sihirbazından web araştırmasını seç."
+            )
         self.timeout = timeout
         self.max_results = max(1, max_results)
         self.max_chars = max(1, max_chars)
@@ -279,6 +296,10 @@ class DuckDuckGoSource:
         max_results: int = 5,
         max_chars: int = 4000,
     ) -> None:
+        if requests is None:
+            raise NetworkError(
+                "Web bileşeni kurulu değil. Kurulum sihirbazından web araştırmasını seç."
+            )
         self.timeout = timeout
         self.max_results = max(1, max_results)
         self.max_chars = max(1, max_chars)
@@ -349,9 +370,18 @@ class WebSearchSource:
     """Try several free web providers in order until one returns sources."""
 
     def __init__(self, providers: tuple[Any, ...] | None = None) -> None:
-        self.providers = providers or (DuckDuckGoSource(), WikipediaSource())
+        if providers is not None:
+            self.providers = providers
+        elif web_dependencies_available():
+            self.providers = (DuckDuckGoSource(), WikipediaSource())
+        else:
+            self.providers = ()
 
     def search(self, query: str) -> list[SourceDocument]:
+        if not self.providers:
+            raise NetworkError(
+                "Web bileşeni kurulu değil. Kurulum sihirbazından web araştırmasını seç."
+            )
         errors: list[NetworkError] = []
         documents: list[SourceDocument] = []
         successful = False

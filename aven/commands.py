@@ -74,6 +74,11 @@ ALIASES = {
     "reply": "set_reply",
     "tepkiler": "list_replies",
     "replies": "list_replies",
+    "ayarlar": "settings",
+    "settings": "settings",
+    "güncelle": "update",
+    "guncelle": "update",
+    "update": "update",
 }
 
 

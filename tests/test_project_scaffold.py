@@ -23,8 +23,10 @@ def test_termux_distribution_files_are_present():
     root = Path(__file__).resolve().parents[1]
 
     assert (root / ".gitignore").exists()
+    assert (root / "install.sh").exists()
+    assert (root / "aven_launcher.sh").exists()
     assert (root / "termux_setup.sh").exists()
     assert (root / "termux_update.sh").exists()
-    assert "python -m aven" in (root / "termux_setup.sh").read_text(
+    assert "install.sh" in (root / "termux_setup.sh").read_text(
         encoding="utf-8"
     )
