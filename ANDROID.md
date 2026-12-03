@@ -11,13 +11,13 @@ Termux'u resmi F-Droid kaynağından kurduktan sonra:
 ```sh
 pkg update
 pkg upgrade
-pkg install python git
+pkg install python python-pip git
 ```
 
 GitHub deposunu telefona indir:
 
 ```sh
-git clone https://github.com/KULLANICI_ADIN/Aven.git
+git clone https://github.com/GeceKusu-TR/Aven.git
 cd Aven
 bash termux_setup.sh
 ```

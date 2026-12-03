@@ -5,12 +5,8 @@ PROJECT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 cd "$PROJECT_DIR"
 
 pkg update -y
-pkg install -y python git
+pkg install -y python python-pip git
 
-if [ ! -d .venv ]; then
-    python -m venv .venv
-fi
-
-. .venv/bin/activate
+# Termux Python may be built without ensurepip, so avoid python -m venv here.
 python -m pip install -r requirements.txt
 exec python -m aven
