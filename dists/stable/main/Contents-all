@@ -16,4 +16,5 @@ data/data/com.termux/files/usr/share/aven/aven/sources.py                       
 data/data/com.termux/files/usr/share/aven/aven/system_info.py                    aven
 data/data/com.termux/files/usr/share/aven/aven/tasks.py                          aven
 data/data/com.termux/files/usr/share/aven/pyproject.toml                         aven
+data/data/com.termux/files/usr/share/aven/requirements-dev.txt                   aven
 data/data/com.termux/files/usr/share/aven/requirements.txt                       aven
