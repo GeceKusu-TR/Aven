@@ -6,13 +6,13 @@
     "Maintainer": "NetoApps <netoapps-tr@users.noreply.github.com>",
     "Section": "misc",
     "Priority": "optional",
-    "Depends": ["python", "python-pip"],
+    "Depends": ["python"],
     "Homepage": "https://github.com/GeceKusu-TR/Aven",
     "Description": [
       "Aven Turkish terminal assistant",
       " Local dialogue, web research and persistent memory for Termux.",
       " .",
-      " The web dependencies are installed by the package post-install hook."
+      " Optional web and developer dependencies are selected by the wizard."
     ]
   },
   "installation_prefix": "/data/data/com.termux/files/usr",
@@ -29,6 +29,9 @@
     },
     "share/aven/requirements.txt": {
       "source": "requirements.txt"
+    },
+    "share/aven/requirements-dev.txt": {
+      "source": "requirements-dev.txt"
     },
     "share/aven/pyproject.toml": {
       "source": "pyproject.toml"
