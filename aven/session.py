@@ -31,6 +31,12 @@ class SessionState:
             return list(self._turns)
         return self._turns[-max(0, limit) :]
 
+    def last_user_message(self) -> str | None:
+        for turn in reversed(self._turns):
+            if turn.role == "user":
+                return turn.text
+        return None
+
     def set_research_context(
         self, topic: str, sources: list[SourceDocument]
     ) -> None:

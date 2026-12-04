@@ -1,4 +1,4 @@
-from aven.answer import compose_research_comparison
+from aven.answer import compose_research_answer, compose_research_comparison
 from aven.sources import SourceDocument
 
 
@@ -35,3 +35,15 @@ def test_comparison_answer_rejects_empty_sources():
         assert "kaynak" in str(exc).lower()
     else:
         raise AssertionError("Empty comparisons must fail explicitly")
+
+
+def test_research_answer_starts_with_a_natural_full_sentence():
+    document = SourceDocument(
+        title="Ankara",
+        url="https://example.test/ankara",
+        text="Ankara Türkiye'nin başkentidir.",
+    )
+
+    answer = compose_research_answer("Ankara nedir?", document)
+
+    assert '"Ankara nedir?" sorusunu araştırdım.' in answer.text

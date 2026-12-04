@@ -84,3 +84,26 @@ def test_note_delete_is_limited_to_requested_id(tmp_path):
     assert store.delete_note(note_id) is True
     assert store.list_notes() == []
     assert store.delete_note(note_id) is False
+
+
+def test_conversation_turns_persist_in_order_and_can_be_reloaded(tmp_path):
+    path = tmp_path / "memory.db"
+    store = MemoryStore(path)
+    store.save_conversation_turn("user", "Ben Ankara'da yaşıyorum.")
+    store.save_conversation_turn("assistant", "Anladım, Ankara'yı hatırlayacağım.")
+
+    reopened = MemoryStore(path)
+    turns = reopened.recent_conversation(limit=10)
+
+    assert [(turn.role, turn.text) for turn in turns] == [
+        ("user", "Ben Ankara'da yaşıyorum."),
+        ("assistant", "Anladım, Ankara'yı hatırlayacağım."),
+    ]
+
+
+def test_conversation_memory_ignores_empty_turns(tmp_path):
+    store = MemoryStore(tmp_path / "memory.db")
+
+    store.save_conversation_turn("user", "   ")
+
+    assert store.recent_conversation() == []

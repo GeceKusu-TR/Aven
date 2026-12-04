@@ -14,13 +14,29 @@ class Answer:
     source_url: str
 
 
-def compose_research_answer(question: str, document: SourceDocument) -> Answer:
+def _natural_research_intro(question: str) -> str:
+    clean = question.strip()
+    if clean.endswith("?"):
+        return f'"{clean}" sorusunu araştırdım.'
+    return f'"{clean}" hakkında kaynaklara baktım.'
+
+
+def compose_research_answer(
+    question: str,
+    document: SourceDocument,
+    *,
+    display_question: str | None = None,
+) -> Answer:
     sentences = extract_relevant_sentences(document.text, question, limit=3)
     if not sentences:
         raise ValueError("Kaynak metni cevap oluşturmak için yetersiz.")
 
     summary = " ".join(sentences)[:1800].strip()
-    text = f"{summary}\n\nKaynak: {document.title}\n{document.url}"
+    spoken_question = display_question or question
+    text = (
+        f"{_natural_research_intro(spoken_question)}\n\n"
+        f"{summary}\n\nKaynak: {document.title}\n{document.url}"
+    )
     return Answer(
         text=text,
         source_title=document.title,
@@ -33,6 +49,7 @@ def compose_research_comparison(
     documents: list[SourceDocument],
     *,
     limit: int = 3,
+    display_question: str | None = None,
 ) -> str:
     """Compose a bounded, source-by-source deterministic research report."""
 
@@ -54,8 +71,10 @@ def compose_research_comparison(
     if not sections:
         raise ValueError("Kaynaklarda karşılaştırılabilir bilgi bulunamadı.")
 
+    spoken_question = display_question or question
     report = (
-        f"Karşılaştırmalı araştırma: {question.strip()}\n\n"
+        f'Karşılaştırmalı araştırma: "{spoken_question.strip()}" için '
+        f"farklı kaynakları karşılaştırdım.\n\n"
         + "\n\n".join(sections)
     )
     return report[:5000].rstrip()

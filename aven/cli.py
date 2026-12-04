@@ -54,6 +54,7 @@ class AvenApp:
         self.personal = PersonalResponseEngine(self.profile)
         self.dialogue = DialogueEngine(self.personal)
         self.session = session or SessionState()
+        self._restore_conversation()
         self.open_url = open_url or webbrowser.open
         self.task_runner = task_runner or TaskRunner()
         self.settings = SettingsMenu(
@@ -65,6 +66,12 @@ class AvenApp:
         self.cache_age_seconds = cache_age_seconds
         self.should_exit = False
         self._greeting_index = 0
+
+    def _restore_conversation(self) -> None:
+        if self.session.recent_turns():
+            return
+        for turn in self.memory.recent_conversation(self.session.max_turns):
+            self.session.add_turn(turn.role, turn.text)
 
     def _wellbeing_reply(self) -> str:
         reply = self.personal.wellbeing(self._greeting_index)
@@ -158,8 +165,6 @@ class AvenApp:
         return "Bu kimlikte bir not bulunamadı."
 
     def _contextual_query(self, message: str) -> str:
-        if not self.session.last_topic:
-            return message
         normalized = normalize_text(message)
         bare_follow_up = normalized.rstrip("?!.,:;") in {
             "nerede",
@@ -178,8 +183,18 @@ class AvenApp:
             or normalized.startswith("hangi ")
         )
         if follow_up:
-            return f"{self.session.last_topic} {message}".strip()
+            anchor = self.session.last_user_message() or self.session.last_topic
+            if anchor and anchor.startswith("/"):
+                anchor = self.session.last_topic
+            if anchor:
+                anchor = anchor.strip()
+                if anchor[-1] not in ".!?":
+                    anchor += "."
+                return f"{anchor} {message}".strip()
         return message
+
+    def _has_conversation_context(self) -> bool:
+        return bool(self.session.last_topic or self.session.last_user_message())
 
     def _research(self, query: str, *, bypass_cache: bool = False) -> str:
         message = query.strip()
@@ -187,7 +202,7 @@ class AvenApp:
             return "Araştırılacak konuyu yazmalısın. Örnek: /ara Ankara"
 
         normalized_message = normalize_text(message).rstrip("?!.,:;")
-        if not self.session.last_topic and normalized_message in {
+        if not self._has_conversation_context() and normalized_message in {
             "nerede",
             "neden",
             "nasıl",
@@ -220,7 +235,11 @@ class AvenApp:
             )
 
         try:
-            answer = compose_research_answer(effective_query, documents[0])
+            answer = compose_research_answer(
+                effective_query,
+                documents[0],
+                display_question=message,
+            )
         except ValueError:
             return (
                 "Kaynakta yeterli bilgi yok. Güvenilir kaynak olmadan "
@@ -238,7 +257,7 @@ class AvenApp:
             return "Karşılaştırılacak konuyu yazmalısın. Örnek: /karşılaştır Ankara"
 
         normalized_message = normalize_text(message).rstrip("?!.,:;")
-        if not self.session.last_topic and normalized_message in {
+        if not self._has_conversation_context() and normalized_message in {
             "nerede",
             "neden",
             "nasıl",
@@ -258,7 +277,11 @@ class AvenApp:
             )
 
         try:
-            report = compose_research_comparison(effective_query, documents)
+            report = compose_research_comparison(
+                effective_query,
+                documents,
+                display_question=message,
+            )
         except ValueError:
             return "Karşılaştırılabilir güvenilir kaynak bulunamadı."
 
@@ -336,7 +359,10 @@ class AvenApp:
         if command.name == "export":
             return self._export_reply(command.args)
         if command.name == "memory":
-            return f"Aven hafızası: {self.memory.count()} kayıt."
+            return (
+                f"Aven hafızası: {self.memory.count()} kayıt (araştırma). "
+                f"Konuşma geçmişi: {self.memory.conversation_count()} kayıt."
+            )
         if command.name == "note":
             return self._note_reply(command.args)
         if command.name == "notes":
@@ -376,6 +402,7 @@ class AvenApp:
             return "Bu soru hafızada bulunamadı."
         if command.name in {"clear", "new"}:
             self.session.clear()
+            self.memory.clear_conversation()
             return "Bu oturum temizlendi; yeni bir sohbet hazır."
         if command.name == "status":
             topic = self.session.last_topic or "yok"
@@ -460,6 +487,10 @@ class AvenApp:
             if command.name
             else self._natural_reply(message)
         )
+        if command.name in {"clear", "new"}:
+            return response
         self.session.add_turn("user", message)
         self.session.add_turn("assistant", response)
+        self.memory.save_conversation_turn("user", message)
+        self.memory.save_conversation_turn("assistant", response)
         return response

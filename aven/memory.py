@@ -28,6 +28,14 @@ class Note:
     created_at: float
 
 
+@dataclass(frozen=True)
+class ConversationTurn:
+    id: int
+    role: str
+    text: str
+    created_at: float
+
+
 def question_key(question: str) -> str:
     normalized = normalize_text(question)
     return re.sub(r"[^\wçğıöşü\s]", "", normalized).strip()
@@ -64,6 +72,16 @@ class MemoryStore:
                 """
                 CREATE TABLE IF NOT EXISTS notes (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    text TEXT NOT NULL,
+                    created_at REAL NOT NULL
+                )
+                """
+            )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS conversation_turns (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    role TEXT NOT NULL,
                     text TEXT NOT NULL,
                     created_at REAL NOT NULL
                 )
@@ -140,6 +158,63 @@ class MemoryStore:
                 "SELECT COUNT(*) AS total FROM research_answers"
             ).fetchone()
         return int(row["total"])
+
+    def save_conversation_turn(self, role: str, text: str) -> int:
+        """Persist one user or assistant message for future context."""
+
+        clean_role = role.strip().casefold()
+        clean_text = text.strip()
+        if clean_role not in {"user", "assistant"}:
+            raise ValueError("Konuşma rolü user veya assistant olmalı.")
+        if not clean_text:
+            return 0
+        now = time.time()
+        with self._connect() as connection:
+            cursor = connection.execute(
+                """
+                INSERT INTO conversation_turns (role, text, created_at)
+                VALUES (?, ?, ?)
+                """,
+                (clean_role, clean_text[:8000], now),
+            )
+        return int(cursor.lastrowid)
+
+    def recent_conversation(self, limit: int = 12) -> list[ConversationTurn]:
+        """Load recent conversation turns from oldest to newest."""
+
+        if limit <= 0:
+            return []
+        bounded_limit = min(limit, 100)
+        with self._connect() as connection:
+            rows = connection.execute(
+                """
+                SELECT id, role, text, created_at
+                FROM conversation_turns
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                (bounded_limit,),
+            ).fetchall()
+        return [
+            ConversationTurn(
+                id=int(row["id"]),
+                role=str(row["role"]),
+                text=str(row["text"]),
+                created_at=float(row["created_at"]),
+            )
+            for row in reversed(rows)
+        ]
+
+    def conversation_count(self) -> int:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT COUNT(*) AS total FROM conversation_turns"
+            ).fetchone()
+        return int(row["total"])
+
+    def clear_conversation(self) -> None:
+        with self._connect() as connection:
+            connection.execute("DELETE FROM conversation_turns")
 
     def forget(self, question: str) -> bool:
         with self._connect() as connection:

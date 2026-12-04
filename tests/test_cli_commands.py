@@ -64,6 +64,18 @@ def test_plain_topic_falls_back_to_web_research(tmp_path):
     assert "Kaynak: Ankara" in answer
 
 
+def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):
+    memory_path = tmp_path / "memory.db"
+    first_app = make_app(tmp_path)
+    first_app.handle("Ankara hakkında bilgi ver")
+
+    second_app = make_app(tmp_path)
+    second_app.handle("Peki nüfusu kaç?")
+
+    assert "Ankara hakkında bilgi ver." in second_app.source.calls[-1]
+    assert "Peki nüfusu kaç?" in second_app.source.calls[-1]
+
+
 def test_comparison_command_uses_multiple_sources(tmp_path):
     app = make_app(tmp_path)
 
