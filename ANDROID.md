@@ -15,8 +15,8 @@ curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install
 ```
 
 Bu akış `cd Aven` veya `bash termux_setup.sh` gerektirmez. Sihirbaz güncel
-kurulum dosyasını kendisi indirir, seçenekleri sorar ve Aven'i `aven` komutuna
-bağlar.
+kurulum dosyasını kendisi indirir, tüm bileşen seçimlerini kurulumdan önce
+sorar, seçilen paketleri tek seferde kurar ve Aven'i `aven` komutuna bağlar.
 
 Paket deposu erişilebiliyorsa kurulum gerçek Termux paketi olarak tamamlanır:
 `pkg install aven`. Sonraki güncellemeler `pkg upgrade aven` üzerinden gelir.
@@ -27,10 +27,17 @@ Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri
 
 - Temel Python motoru (zorunlu)
 - Web araştırması (`requests` ve `beautifulsoup4`)
+- Telefon kontrolleri (`termux-api`; Android uygulaması ayrıca gerekir)
 - Güncelleme desteği (`git`)
 - Geliştirici araçları (`pytest`)
 
-Kurulum tamamlanınca Aven'i her yerden şu komutla başlat:
+Kurulum tamamlanınca sihirbaz Termux'u yeniden açıp Aven'i otomatik başlatmayı
+dener. Bunun için `allow-external-apps` ayarını hazırlar. Android cihazda
+"Diğer uygulamaların üzerinde göster" izni kapalıysa yeni terminal oturumu
+açılamaz; bu durumda Aven kurulumun sonunda mevcut oturumda otomatik başlar.
+Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
+
+Aven'i daha sonra her yerden şu komutla başlat:
 
 ```sh
 aven

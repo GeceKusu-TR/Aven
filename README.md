@@ -92,9 +92,16 @@ Klasöre girmeden NetoApps Aven Sihirbazı'nı doğrudan GitHub'dan başlatabili
     pkg update -y && pkg install -y curl
     curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash
 
-Sihirbaz ilk açılışta web araştırması, güncelleme desteği ve geliştirici
-araçlarını ayrı ayrı sorar. Kurulumdan sonra klasöre girmen veya `bash`
-komutu yazman gerekmez; doğrudan `aven` yazman yeterlidir.
+Sihirbaz ilk açılışta web araştırması, telefon kontrolleri ve geliştirici
+araçlarını seçtirir; seçilen paketleri kurulumun başında tamamlar. Kurulumdan
+sonra klasöre girmen veya `bash` komutu yazman gerekmez; Termux yeni bir oturum
+açıp Aven'i başlatır ve doğrudan `aven` yazman yeterlidir. Android'in arka plan
+izni yeni oturumu engellerse Aven mevcut oturumda otomatik açılır; paket kurulumu
+tekrar başlamaz.
+
+Telefon kontrolleri seçeneği `termux-api` komut paketini kurar. Pil ve diğer
+telefon verileri için Termux:API Android uygulamasının da Termux ile aynı
+kaynaktan ayrıca kurulması gerekir.
 
 Paket deposu erişilebiliyorsa kurulum `pkg install aven` olarak tamamlanır ve
 sonraki sürümler `pkg upgrade aven` ile alınır. Depo erişilemezse aynı sihirbaz

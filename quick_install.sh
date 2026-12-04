@@ -37,6 +37,63 @@ command -v pkg >/dev/null 2>&1 || fail "Termux pkg komutu bulunamadı."
 
 say "NetoApps Aven Sihirbazı hazırlanıyor..."
 
+select_components() {
+    web_selected=1
+    dev_selected=0
+    api_selected=1
+
+    say ""
+    say "Aven bileşenleri"
+    say "Bu seçimler kurulum başlamadan alınır; kurulumdan sonra tekrar sorulmaz."
+    if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then
+        web_selected=1
+    else
+        web_selected=0
+    fi
+    if ask_yes_no "Telefon kontrolleri (Termux:API komutları; uygulaması ayrıca gerekir)" "y"; then
+        api_selected=1
+    else
+        api_selected=0
+    fi
+    if ask_yes_no "Geliştirici araçları (pytest)" "n"; then
+        dev_selected=1
+    fi
+}
+
+restart_termux_session() {
+    [ "${AVEN_NO_RESTART:-0}" = "1" ] && return 0
+    prepare_termux_restart || true
+    if command -v am >/dev/null 2>&1 && am startservice --user 0 \
+        -n com.termux/com.termux.app.RunCommandService \
+        -a com.termux.RUN_COMMAND \
+        --es com.termux.RUN_COMMAND_PATH "${PREFIX}/bin/aven" \
+        --es com.termux.RUN_COMMAND_WORKDIR "$HOME" \
+        --ez com.termux.RUN_COMMAND_BACKGROUND false \
+        --es com.termux.RUN_COMMAND_SESSION_ACTION 0 >/dev/null 2>&1; then
+        say "Kurulum tamamlandı. Termux yeni oturumla Aven'i açıyor..."
+        return 0
+    fi
+    if command -v am >/dev/null 2>&1 && am start -n com.termux/.app.TermuxActivity >/dev/null 2>&1; then
+        say "Termux yeniden açıldı. Aven mevcut oturumda başlatılıyor..."
+        return 1
+    fi
+    say "Yeni oturum açılamadı. Aven mevcut oturumda başlatılıyor..."
+    return 1
+}
+
+prepare_termux_restart() {
+    termux_dir="$HOME/.termux"
+    properties_file="$termux_dir/termux.properties"
+    mkdir -p "$termux_dir"
+    if [ -f "$properties_file" ] && grep -Eq '^[[:space:]]*allow-external-apps[[:space:]]*=' "$properties_file"; then
+        sed -i -E 's/^[[:space:]]*allow-external-apps[[:space:]]*=.*/allow-external-apps = true/' "$properties_file"
+    else
+        printf '%s\n' 'allow-external-apps = true' >> "$properties_file"
+    fi
+}
+
+select_components
+
 if ! command -v curl >/dev/null 2>&1; then
     say "Gerekli indirme aracı kuruluyor: curl"
     pkg update -y
@@ -63,23 +120,15 @@ install_from_package_repo() {
 }
 
 install_optional_components() {
-    web_selected=1
-    dev_selected=0
-
-    say ""
-    say "Aven bileşenleri"
-    say "Güncelleme desteği paket yöneticisiyle hazır gelir."
-    if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then
-        web_selected=1
-    else
-        web_selected=0
-    fi
-    if ask_yes_no "Geliştirici araçları (pytest)" "n"; then
-        dev_selected=1
-    fi
-
+    optional_packages=""
     if [ "$web_selected" -eq 1 ] || [ "$dev_selected" -eq 1 ]; then
-        pkg install -y python-pip
+        optional_packages="$optional_packages python-pip"
+    fi
+    if [ "$api_selected" -eq 1 ]; then
+        optional_packages="$optional_packages termux-api"
+    fi
+    if [ -n "$optional_packages" ]; then
+        pkg install -y $optional_packages
     fi
     if [ "$web_selected" -eq 1 ]; then
         python -m pip install --progress-bar off \
@@ -93,8 +142,10 @@ install_optional_components() {
 
 if [ "${AVEN_SKIP_PACKAGE:-0}" != "1" ] && install_from_package_repo; then
     install_optional_components
-    say "Kurulum tamamlandı. Başlatmak için: aven"
-    exit 0
+    if restart_termux_session; then
+        exit 0
+    fi
+    exec "${PREFIX}/bin/aven"
 fi
 
 say "Termux paket deposu kullanılamadı; quick installer kaynak kurulumuna geçiliyor."
@@ -108,4 +159,9 @@ trap cleanup EXIT
 say "Güncel Aven sihirbazı indiriliyor..."
 curl -fsSL "$RAW_INSTALLER_URL" -o "$installer_file"
 chmod +x "$installer_file"
+AVEN_SELECTIONS_PRESET=1 \
+AVEN_WEB_SELECTED="$web_selected" \
+AVEN_GIT_SELECTED=1 \
+AVEN_DEV_SELECTED="$dev_selected" \
+AVEN_API_SELECTED="$api_selected" \
 bash "$installer_file" "$@"

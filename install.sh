@@ -58,6 +58,37 @@ ask_yes_no() {
     esac
 }
 
+prepare_termux_restart() {
+    termux_dir="$HOME/.termux"
+    properties_file="$termux_dir/termux.properties"
+    mkdir -p "$termux_dir"
+    if [ -f "$properties_file" ] && grep -Eq '^[[:space:]]*allow-external-apps[[:space:]]*=' "$properties_file"; then
+        sed -i -E 's/^[[:space:]]*allow-external-apps[[:space:]]*=.*/allow-external-apps = true/' "$properties_file"
+    else
+        printf '%s\n' 'allow-external-apps = true' >> "$properties_file"
+    fi
+}
+
+restart_termux_session() {
+    [ "${AVEN_NO_RESTART:-0}" = "1" ] && return 1
+    prepare_termux_restart || true
+    if command -v am >/dev/null 2>&1 && am startservice --user 0 \
+        -n com.termux/com.termux.app.RunCommandService \
+        -a com.termux.RUN_COMMAND \
+        --es com.termux.RUN_COMMAND_PATH "$LAUNCHER_PATH" \
+        --es com.termux.RUN_COMMAND_WORKDIR "$INSTALL_DIR" \
+        --ez com.termux.RUN_COMMAND_BACKGROUND false \
+        --es com.termux.RUN_COMMAND_SESSION_ACTION 0 >/dev/null 2>&1; then
+        say "Termux yeni oturumla Aven'i açıyor..."
+        return 0
+    fi
+    if command -v am >/dev/null 2>&1 && am start -n com.termux/.app.TermuxActivity >/dev/null 2>&1; then
+        say "Termux yeniden açıldı; Aven mevcut oturumda başlatılıyor..."
+        return 1
+    fi
+    return 1
+}
+
 copy_project() {
     source_dir="$1"
     include_git="$2"
@@ -108,6 +139,7 @@ acquire_project() {
 install_packages() {
     packages="python python-pip curl tar"
     if [ "$GIT_SELECTED" -eq 1 ]; then packages="$packages git"; fi
+    if [ "$API_SELECTED" -eq 1 ]; then packages="$packages termux-api"; fi
     pkg install -y $packages
 }
 
@@ -127,6 +159,7 @@ write_config() {
         printf 'web=%s\n' "$WEB_SELECTED"
         printf 'git=%s\n' "$GIT_SELECTED"
         printf 'dev=%s\n' "$DEV_SELECTED"
+        printf 'api=%s\n' "$API_SELECTED"
         printf 'install_dir=%s\n' "$INSTALL_DIR"
     } > "$CONFIG_FILE"
 }
@@ -142,6 +175,7 @@ if [ "$MODE" = "update" ]; then
     WEB_SELECTED="${web:-1}"
     GIT_SELECTED="${git:-1}"
     DEV_SELECTED="${dev:-0}"
+    API_SELECTED="${api:-1}"
 else
     say ""
     say "NetoApps Aven Sihirbazı"
@@ -149,9 +183,17 @@ else
     say "Aven yerel çalışan, model ve sunucu gerektirmeyen terminal asistanıdır."
     say ""
     say "Temel Python motoru her zaman kurulur."
-    if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then WEB_SELECTED=1; else WEB_SELECTED=0; fi
-    if ask_yes_no "Güncelleme desteği (Git)" "y"; then GIT_SELECTED=1; else GIT_SELECTED=0; fi
-    if ask_yes_no "Geliştirici araçları (pytest)" "n"; then DEV_SELECTED=1; else DEV_SELECTED=0; fi
+    if [ "${AVEN_SELECTIONS_PRESET:-0}" = "1" ]; then
+        WEB_SELECTED="${AVEN_WEB_SELECTED:-1}"
+        GIT_SELECTED="${AVEN_GIT_SELECTED:-1}"
+        DEV_SELECTED="${AVEN_DEV_SELECTED:-0}"
+        API_SELECTED="${AVEN_API_SELECTED:-1}"
+    else
+        if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then WEB_SELECTED=1; else WEB_SELECTED=0; fi
+        if ask_yes_no "Güncelleme desteği (Git)" "y"; then GIT_SELECTED=1; else GIT_SELECTED=0; fi
+        if ask_yes_no "Telefon kontrolleri (Termux:API komutları; uygulaması ayrıca gerekir)" "y"; then API_SELECTED=1; else API_SELECTED=0; fi
+        if ask_yes_no "Geliştirici araçları (pytest)" "n"; then DEV_SELECTED=1; else DEV_SELECTED=0; fi
+    fi
 fi
 
 pkg update -y
@@ -166,5 +208,7 @@ say "Kurulum tamamlandı. Artık yalnızca 'aven' yazman yeterli."
 say "Ayarlar: /ayarlar | Güncelle: /güncelle | Çıkış: /çık"
 
 if [ "$LAUNCH" -eq 1 ] && [ "$MODE" = "install" ]; then
-    exec "$LAUNCHER_PATH"
+    if ! restart_termux_session; then
+        exec "$LAUNCHER_PATH"
+    fi
 fi

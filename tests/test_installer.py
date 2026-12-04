@@ -58,6 +58,69 @@ def test_quick_installer_can_use_the_termux_package_repository():
     assert "quick installer" in bootstrap
 
 
+def test_quick_installer_collects_choices_before_package_installation():
+    bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
+
+    assert "select_components" in bootstrap
+    assert bootstrap.index("select_components") < bootstrap.index("pkg update -y")
+    assert "AVEN_WEB_SELECTED" in bootstrap
+    assert "AVEN_DEV_SELECTED" in bootstrap
+    assert "AVEN_API_SELECTED" in bootstrap
+
+
+def test_quick_installer_passes_choices_to_the_source_fallback():
+    bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
+
+    assert "AVEN_SELECTIONS_PRESET" in bootstrap
+    assert 'bash "$installer_file"' in bootstrap
+    for variable in (
+        "AVEN_WEB_SELECTED",
+        "AVEN_GIT_SELECTED",
+        "AVEN_DEV_SELECTED",
+        "AVEN_API_SELECTED",
+    ):
+        assert variable in bootstrap
+
+
+def test_installers_offer_termux_api_and_guard_the_final_restart():
+    bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
+    installer = (ROOT / "install.sh").read_text(encoding="utf-8")
+
+    assert "Termux:API" in bootstrap
+    assert "termux-api" in bootstrap
+    assert "Termux:API" in installer
+    assert "termux-api" in installer
+    for script in (bootstrap, installer):
+        assert "restart_termux_session" in script
+        assert "com.termux.RUN_COMMAND" in script
+        assert "AVEN_NO_RESTART" in script
+
+
+def test_restart_flow_enables_termux_external_command_property():
+    for name in ("quick_install.sh", "install.sh"):
+        script = (ROOT / name).read_text(encoding="utf-8")
+
+        assert "allow-external-apps" in script
+        assert "termux.properties" in script
+
+
+def test_restart_failure_still_launches_aven_without_reinstalling():
+    bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
+    installer = (ROOT / "install.sh").read_text(encoding="utf-8")
+
+    assert 'exec "${PREFIX}/bin/aven"' in bootstrap
+    assert 'exec "$LAUNCHER_PATH"' in installer
+
+
+def test_fresh_install_restarts_only_after_dependencies_and_launcher_are_ready():
+    installer = (ROOT / "install.sh").read_text(encoding="utf-8")
+    restart_call = installer.index("if ! restart_termux_session")
+
+    assert restart_call > installer.index("install_selected_dependencies")
+    assert restart_call > installer.index("create_launcher")
+    assert 'MODE" = "install"' in installer
+
+
 def test_android_docs_prefer_the_quick_installer():
     android = (ROOT / "ANDROID.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
