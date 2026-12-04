@@ -17,6 +17,13 @@ def test_common_greetings_stay_local():
     assert route.intent == "greeting"
 
 
+def test_calling_aven_stays_local_instead_of_searching_the_web():
+    route = route_message("Aven")
+
+    assert route.kind is RouteKind.CONVERSATION
+    assert route.intent == "greeting"
+
+
 def test_time_and_help_have_local_utility_routes():
     time_route = route_message("Saat kaç?")
     help_route = route_message("yardım")
@@ -25,6 +32,16 @@ def test_time_and_help_have_local_utility_routes():
     assert time_route.intent == "time"
     assert help_route.kind is RouteKind.UTILITY
     assert help_route.intent == "help"
+
+
+def test_common_device_requests_use_local_utility_routes():
+    device_route = route_message("telefon durumu")
+    battery_route = route_message("telefonumun pili kaç")
+
+    assert device_route.kind is RouteKind.UTILITY
+    assert device_route.intent == "device"
+    assert battery_route.kind is RouteKind.UTILITY
+    assert battery_route.intent == "battery"
 
 
 def test_research_phrase_is_routed_to_web():

@@ -79,6 +79,11 @@ ALIASES = {
     "güncelle": "update",
     "guncelle": "update",
     "update": "update",
+    "cihaz": "device",
+    "android": "device",
+    "telefon": "device",
+    "pil": "battery",
+    "batarya": "battery",
 }
 
 

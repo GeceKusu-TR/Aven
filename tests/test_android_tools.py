@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+import json
+from subprocess import CompletedProcess
+
+from aven.android_tools import AndroidTools
+
+
+def test_device_status_reports_rootless_android_details(tmp_path):
+    def runner(args, **kwargs):
+        outputs = {
+            ("getprop", "ro.product.model"): "RMX3890\n",
+            ("getprop", "ro.build.version.release"): "15\n",
+            ("termux-battery-status",): json.dumps(
+                {"percentage": 54, "status": "CHARGING"}
+            ),
+        }
+        return CompletedProcess(args, 0, outputs.get(tuple(args), ""), "")
+
+    tools = AndroidTools(
+        runner=runner,
+        which=lambda name: name == "termux-battery-status",
+        home=tmp_path,
+    )
+
+    report = tools.status()
+
+    assert "Root gerekmez" in report
+    assert "RMX3890" in report
+    assert "Android: 15" in report
+    assert "Pil: %54" in report
+    assert "Termux:API: kısmi" in report
+
+
+def test_wifi_settings_are_opened_with_an_allowlisted_android_intent():
+    calls = []
+
+    def runner(args, **kwargs):
+        calls.append(args)
+        return CompletedProcess(args, 0, "Starting: Intent", "")
+
+    tools = AndroidTools(runner=runner, which=lambda name: True)
+
+    response = tools.open_setting("wifi")
+
+    assert "Wi-Fi" in response
+    assert calls == [["am", "start", "-a", "android.settings.WIFI_SETTINGS"]]
+
+
+def test_optional_termux_api_action_explains_when_the_api_is_missing():
+    tools = AndroidTools(which=lambda name: False)
+
+    response = tools.action("titre")
+
+    assert "Termux:API" in response
+    assert "kurulu değil" in response

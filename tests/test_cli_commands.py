@@ -33,6 +33,17 @@ def make_app(tmp_path, opener=None):
     )
 
 
+class FakeAndroidTools:
+    def status(self):
+        return "Cihaz durumu hazır"
+
+    def open_setting(self, target):
+        return f"Ayar açıldı: {target}"
+
+    def action(self, args):
+        return f"İşlem: {args}"
+
+
 def test_explicit_research_and_follow_up_keep_topic_context(tmp_path):
     app = make_app(tmp_path)
 
@@ -116,6 +127,18 @@ def test_history_memory_status_and_help_are_available(tmp_path):
     assert "1 kayıt" in memory
     assert "Ankara" in status
     assert "/yenile" in help_text
+
+
+def test_device_commands_use_the_rootless_android_layer(tmp_path):
+    app = AvenApp(
+        source=FakeSource(),
+        memory_path=tmp_path / "memory.db",
+        android_tools=FakeAndroidTools(),
+    )
+
+    assert app.handle("/cihaz") == "Cihaz durumu hazır"
+    assert app.handle("/cihaz wifi") == "Ayar açıldı: wifi"
+    assert app.handle("/android titre") == "İşlem: titre"
 
 
 def test_local_note_commands_round_trip_through_sqlite(tmp_path):

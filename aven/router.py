@@ -38,6 +38,7 @@ GREETING_PHRASES = {
     "günaydın",
     "iyi akşamlar",
     "iyi geceler",
+    "aven",
 }
 
 UTILITY_PHRASES = {
@@ -48,6 +49,12 @@ UTILITY_PHRASES = {
     "yardım": "help",
     "komutlar": "help",
     "ne yapabilirsin": "help",
+    "telefon durumu": "device",
+    "cihaz durumu": "device",
+    "pilim kaç": "battery",
+    "pilim kac": "battery",
+    "telefonumun pili kaç": "battery",
+    "telefonumun pili kac": "battery",
 }
 
 RESEARCH_MARKERS = (

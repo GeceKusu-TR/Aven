@@ -8,6 +8,7 @@ from typing import Any, Callable
 import webbrowser
 
 from .answer import compose_research_answer, compose_research_comparison
+from .android_tools import AndroidTools
 from .commands import Command, parse_command
 from .dialogue import DialogueEngine
 from .memory import MemoryStore
@@ -39,6 +40,7 @@ class AvenApp:
         settings_input: Callable[[str], str] | None = None,
         settings_output: Callable[[str], object] | None = None,
         update_runner: UpdateFunction | None = None,
+        android_tools: AndroidTools | None = None,
         cache_age_seconds: int = 24 * 60 * 60,
     ) -> None:
         self.source = source or WebSearchSource()
@@ -59,6 +61,7 @@ class AvenApp:
             output_fn=settings_output or print,
             update_runner=update_runner,
         )
+        self.android_tools = android_tools or AndroidTools()
         self.cache_age_seconds = cache_age_seconds
         self.should_exit = False
         self._greeting_index = 0
@@ -87,6 +90,7 @@ class AvenApp:
             "/ara <konu>  /karşılaştır <konu>  /yenile <konu>\n"
             "/kaynaklar  /aç <no>  /not <metin>  /notlar  /not-sil <id>\n"
             "/görev sistem durumu  /görev klasör aç <yol>  /onayla  /reddet\n"
+            "/cihaz  /pil  /android <bildirim|titre|fener|pano>\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
             "/temizle  /durum  /ayarlar  /güncelle\n"
             "/yardım  /çık"
@@ -295,6 +299,15 @@ class AvenApp:
             lines.append(f"{label}: {preview}")
         return "\n".join(lines)
 
+    def _device_reply(self, args: str) -> str:
+        clean = args.strip()
+        if not clean or normalize_text(clean) in {"durum", "status"}:
+            return self.android_tools.status()
+        first = normalize_text(clean).split(maxsplit=1)[0]
+        if first in {"wifi", "bluetooth", "ses", "ekran", "uygulamalar", "pil"}:
+            return self.android_tools.open_setting(clean)
+        return self.android_tools.action(clean)
+
     def _export_reply(self, args: str) -> str:
         destination = (
             Path(args.strip()).expanduser()
@@ -332,6 +345,10 @@ class AvenApp:
             return self._delete_note_reply(command.args)
         if command.name == "task":
             return self.task_runner.propose(command.args)
+        if command.name == "device":
+            return self._device_reply(command.args)
+        if command.name == "battery":
+            return self.android_tools.battery()
         if command.name == "approve":
             return self.task_runner.approve()
         if command.name == "reject":
@@ -421,6 +438,10 @@ class AvenApp:
                 return f"Şu an saat {datetime.now().strftime('%H:%M')}."
             if route.intent == "date":
                 return f"Bugünün tarihi {datetime.now().strftime('%d.%m.%Y')}."
+            if route.intent == "device":
+                return self._device_reply("")
+            if route.intent == "battery":
+                return self.android_tools.battery()
             return self._help_reply()
 
         if route.kind is RouteKind.UNKNOWN:
