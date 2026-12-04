@@ -1,6 +1,7 @@
 data/data/com.termux/files/usr/bin/aven                                          aven
 data/data/com.termux/files/usr/share/aven/aven/__init__.py                       aven
 data/data/com.termux/files/usr/share/aven/aven/__main__.py                       aven
+data/data/com.termux/files/usr/share/aven/aven/android_tools.py                  aven
 data/data/com.termux/files/usr/share/aven/aven/answer.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/banner.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/cli.py                            aven
