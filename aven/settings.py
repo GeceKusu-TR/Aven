@@ -36,16 +36,25 @@ def _web_dependencies_available() -> bool:
     )
 
 
+def _package_mode() -> bool:
+    return os.getenv("AVEN_PACKAGE_MODE") == "1"
+
+
 def installation_status(app_dir: Path | None = None) -> str:
     """Return a compact, terminal-safe summary of optional components."""
 
     root = app_dir or _default_app_dir()
     update_ready = bool(shutil.which("git")) and (root / ".git").exists()
     launcher = os.getenv("AVEN_LAUNCHER") or "PATH üzerinden"
+    update_text = (
+        "pkg upgrade aven"
+        if _package_mode()
+        else ("açık" if update_ready else "kurulum seçimine bağlı")
+    )
     return (
         "Kurulum durumu:\n"
         f"- Web araştırması: {'açık' if _web_dependencies_available() else 'kapalı'}\n"
-        f"- Güncelleme desteği: {'açık' if update_ready else 'kurulum seçimine bağlı'}\n"
+        f"- Güncelleme desteği: {update_text}\n"
         f"- Uygulama yolu: {root}\n"
         f"- Başlatıcı: {launcher}"
     )
@@ -53,6 +62,30 @@ def installation_status(app_dir: Path | None = None) -> str:
 
 def update_application(app_dir: Path | None = None) -> str:
     """Run the safe installer update action without accepting shell input."""
+
+    if _package_mode():
+        if shutil.which("pkg") is None:
+            return "Paket güncellemesi için Termux pkg komutu bulunamadı."
+        for command in (["pkg", "update", "-y"], ["pkg", "upgrade", "-y", "aven"]):
+            try:
+                result = subprocess.run(
+                    command,
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                    timeout=180,
+                )
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                return f"Paket güncellemesi çalıştırılamadı: {exc}"
+            if result.returncode != 0:
+                output = "\n".join(
+                    part.strip()
+                    for part in (result.stdout, result.stderr)
+                    if part.strip()
+                )
+                detail = output[-900:] if output else "ayrıntı yok"
+                return f"Paket güncellemesi başarısız oldu.\n{detail}"
+        return "Paket güncellemesi tamamlandı. Aven'i yeniden başlat."
 
     root = app_dir or _default_app_dir()
     installer = root / "install.sh"

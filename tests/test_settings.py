@@ -1,4 +1,5 @@
 from aven.cli import AvenApp
+from aven.settings import installation_status, update_application
 
 
 def test_settings_menu_shows_update_install_status_and_exit(tmp_path):
@@ -61,3 +62,32 @@ def test_direct_update_command_uses_the_same_runner(tmp_path):
 
     assert updates == [True]
     assert "tamamlandı" in response.lower()
+
+
+def test_package_installation_status_points_to_pkg_upgrade(monkeypatch):
+    monkeypatch.setenv("AVEN_PACKAGE_MODE", "1")
+
+    status = installation_status()
+
+    assert "pkg upgrade aven" in status
+
+
+def test_package_update_runs_pkg_refresh_and_upgrade(monkeypatch):
+    commands = []
+
+    class Result:
+        returncode = 0
+        stdout = ""
+        stderr = ""
+
+    monkeypatch.setenv("AVEN_PACKAGE_MODE", "1")
+    monkeypatch.setattr("aven.settings.shutil.which", lambda name: "/data/data/com.termux/files/usr/bin/pkg" if name == "pkg" else None)
+    monkeypatch.setattr(
+        "aven.settings.subprocess.run",
+        lambda command, **_kwargs: commands.append(command) or Result(),
+    )
+
+    result = update_application()
+
+    assert commands == [["pkg", "update", "-y"], ["pkg", "upgrade", "-y", "aven"]]
+    assert "tamamlandı" in result.lower()

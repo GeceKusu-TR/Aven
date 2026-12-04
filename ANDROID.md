@@ -6,13 +6,22 @@ ek bir sunucu ya da ücretli yapay zeka servisi gerektirmez.
 
 ## Kurulum
 
-Termux'u resmi F-Droid kaynağından kurduktan sonra tek komutluk sihirbazı çalıştır:
+Termux'u resmi F-Droid kaynağından kurduktan sonra Aven'i klasöre girmeden tek
+komutluk sihirbazla kur:
 
 ```sh
-pkg update -y
-pkg install -y curl
-curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/install.sh | bash
+pkg update -y && pkg install -y curl
+curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash
 ```
+
+Bu akış `cd Aven` veya `bash termux_setup.sh` gerektirmez. Sihirbaz güncel
+kurulum dosyasını kendisi indirir, seçenekleri sorar ve Aven'i `aven` komutuna
+bağlar.
+
+Paket deposu erişilebiliyorsa kurulum gerçek Termux paketi olarak tamamlanır:
+`pkg install aven`. Sonraki güncellemeler `pkg upgrade aven` üzerinden gelir.
+Depo geçici olarak erişilemiyorsa sihirbaz kaynak tabanlı kuruluma otomatik
+olarak geri döner.
 
 Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri seçtirir:
 
@@ -28,9 +37,17 @@ aven
 ```
 
 Aven içinde `/ayarlar` yazınca güncelleme, kurulum durumu ve çıkış menüsü açılır.
-Güncelleme seçeneği, yalnızca ilk kurulumda Git desteği seçildiyse kullanılabilir.
+Paket kurulumunda güncelleme `pkg update` ve `pkg upgrade aven` ile yapılır;
+kaynak kurulumunda mevcut Git/arşiv güncellemesi kullanılır.
 `termux_setup.sh` ve `termux_update.sh` eski kurulumlar için geriye dönük
 uyumluluk kısayollarıdır.
+
+## Magisk notu
+
+Aven, root veya sistem bölümü gerektirmeyen bir Termux uygulamasıdır. Bu yüzden
+gerçek bir Magisk modülü olarak kurulmaz. `quick_install.sh`, Magisk'teki tek
+akışlı kurulum hissini güvenli kullanıcı alanında sağlar; telefon root'lu
+olmasa da çalışır ve Aven'in hafıza/ayar dosyalarını korur.
 
 ## Profil ve hafıza
 

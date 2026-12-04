@@ -85,17 +85,25 @@ Aven'in terminal çekirdeği Windows'a özel değildir. Android'de grafik arayü
 yerine Termux terminaliyle çalışır. Kurulum adımları için [ANDROID.md](ANDROID.md)
 dosyasına bakabilirsin.
 
-Tek komutluk NetoApps Aven Sihirbazı'nı doğrudan GitHub'dan başlatabilirsin:
+Klasöre girmeden NetoApps Aven Sihirbazı'nı doğrudan GitHub'dan başlatabilirsin:
 
     pkg update -y && pkg install -y curl
-    curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/install.sh | bash
+    curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash
 
 Sihirbaz ilk açılışta web araştırması, güncelleme desteği ve geliştirici
 araçlarını ayrı ayrı sorar. Kurulumdan sonra klasöre girmen veya `bash`
-komutu yazman gerekmez; doğrudan:
+komutu yazman gerekmez; doğrudan `aven` yazman yeterlidir.
+
+Paket deposu erişilebiliyorsa kurulum `pkg install aven` olarak tamamlanır ve
+sonraki sürümler `pkg upgrade aven` ile alınır. Depo erişilemezse aynı sihirbaz
+kaynak kurulumuna geri döner.
 
     aven
 
 Aven içinden `/ayarlar` ile güncelleme, kurulum durumu ve çıkış seçeneklerine
 ulaşabilirsin. Eski `termux_setup.sh` ve `termux_update.sh` dosyaları geriye
 dönük uyumluluk için sihirbazı çağıran kısayollardır.
+
+`quick_install.sh`, gerçek bir Magisk modülü değildir ve root istemez. Termux
+içinde aynı kolay kurulum akışını sağlar; Aven'in hafıza ve ayar dosyaları
+`~/.aven` altında korunur.

@@ -24,6 +24,7 @@ def test_termux_distribution_files_are_present():
 
     assert (root / ".gitignore").exists()
     assert (root / "install.sh").exists()
+    assert (root / "quick_install.sh").exists()
     assert (root / "aven_launcher.sh").exists()
     assert (root / "termux_setup.sh").exists()
     assert (root / "termux_update.sh").exists()

@@ -1,0 +1,50 @@
+name: Build Termux package repository
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Aven
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build Aven package repository
+        env:
+          AVEN_PACKAGE_VERSION: 3.0.0-${{ github.run_number }}
+        run: |
+          python -m pip install --disable-pip-version-check \
+            termux-create-package termux-apt-repo
+          bash scripts/build_termux_repo.sh "$RUNNER_TEMP/termux-repo"
+
+      - name: Publish package repository branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" termux-repo >/dev/null 2>&1; then
+            git clone --depth 1 --branch termux-repo "$remote" "$RUNNER_TEMP/termux-publish"
+          else
+            git init "$RUNNER_TEMP/termux-publish"
+            git -C "$RUNNER_TEMP/termux-publish" remote add origin "$remote"
+          fi
+          find "$RUNNER_TEMP/termux-publish" -mindepth 1 -maxdepth 1 \
+            ! -name .git -exec rm -rf -- {} +
+          cp -R "$RUNNER_TEMP/termux-repo/." "$RUNNER_TEMP/termux-publish/"
+          git -C "$RUNNER_TEMP/termux-publish" config user.name "github-actions[bot]"
+          git -C "$RUNNER_TEMP/termux-publish" config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$RUNNER_TEMP/termux-publish" add -A
+          if git -C "$RUNNER_TEMP/termux-publish" diff --cached --quiet; then
+            exit 0
+          fi
+          git -C "$RUNNER_TEMP/termux-publish" commit -m "build: publish Aven Termux package"
+          git -C "$RUNNER_TEMP/termux-publish" push origin HEAD:termux-repo
