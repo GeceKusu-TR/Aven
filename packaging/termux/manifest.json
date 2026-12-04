@@ -35,6 +35,10 @@
     },
     "share/aven/pyproject.toml": {
       "source": "pyproject.toml"
+    },
+    "share/aven/data": {
+      "source": "data",
+      "source_recurse": true
     }
   }
 }

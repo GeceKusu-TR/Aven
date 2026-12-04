@@ -79,6 +79,8 @@ def test_termux_package_build_and_publish_workflow_are_present():
 
     assert manifest["control"]["Package"] == "aven"
     assert "share/aven/requirements-dev.txt" in manifest["data_files"]
+    assert "share/aven/data" in manifest["data_files"]
+    assert 'cp -R "$ROOT/data" "$FILES_DIR/data"' in builder
     assert "stable main" in builder
     assert "termux-repo" in workflow
     assert "contents: write" in workflow
