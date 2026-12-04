@@ -12,6 +12,7 @@ TERMUX_APT_REPO_BIN="${TERMUX_APT_REPO_BIN:-}"
 WORK="$(mktemp -d)"
 FILES_DIR="$WORK/files"
 DEB_DIR="$WORK/debs"
+MANIFEST="$WORK/manifest.json"
 
 cleanup() {
     rm -rf "$WORK"
@@ -46,12 +47,12 @@ fi
     exit 1
 }
 
-"$PYTHON_BIN" "$TERMUX_CREATE_PACKAGE_BIN" \
-    --files-dir "$FILES_DIR" \
-    --control-files-dir "$ROOT/packaging/termux/control" \
-    --deb-dir "$DEB_DIR" \
-    --pkg-version "$PACKAGE_VERSION" \
-    "$ROOT/packaging/termux/manifest.json"
+sed \
+    -e "s/\"Version\": \"3.0.0-1\"/\"Version\": \"$PACKAGE_VERSION\"/" \
+    -e "s|  \"installation_prefix\"|  \"files_dir\": \"$FILES_DIR\",\n  \"control_files_dir\": \"$ROOT/packaging/termux/control\",\n  \"deb_dir\": \"$DEB_DIR\",\n  \"installation_prefix\"|" \
+    "$ROOT/packaging/termux/manifest.json" > "$MANIFEST"
+
+"$PYTHON_BIN" "$TERMUX_CREATE_PACKAGE_BIN" "$MANIFEST"
 
 rm -rf "$OUTPUT"
 mkdir -p "$OUTPUT"
