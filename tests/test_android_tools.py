@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from subprocess import CompletedProcess
+from subprocess import TimeoutExpired
 
 from aven.android_tools import AndroidTools
 
@@ -54,3 +55,20 @@ def test_optional_termux_api_action_explains_when_the_api_is_missing():
 
     assert "Termux:API" in response
     assert "kurulu değil" in response
+
+
+def test_device_status_does_not_claim_api_ready_when_probe_times_out(tmp_path):
+    def runner(args, **kwargs):
+        if list(args) == ["termux-battery-status"]:
+            raise TimeoutExpired(args, 1)
+        return CompletedProcess(args, 0, "", "")
+
+    tools = AndroidTools(
+        runner=runner,
+        which=lambda name: True,
+        home=tmp_path,
+    )
+
+    report = tools.status()
+
+    assert "yanıt vermiyor" in report

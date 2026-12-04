@@ -22,7 +22,7 @@ def _run_command(args: Sequence[str], **kwargs) -> subprocess.CompletedProcess[s
         list(args),
         text=True,
         capture_output=True,
-        timeout=5,
+        timeout=3,
         check=False,
         **kwargs,
     )
@@ -72,6 +72,7 @@ class AndroidTools:
         self._runner = runner or _run_command
         self._which = which or shutil.which
         self._home = Path(home or Path.home())
+        self._api_probe_ok: bool | None = None
 
     def _run(self, args: Sequence[str]) -> subprocess.CompletedProcess[str] | None:
         try:
@@ -93,7 +94,10 @@ class AndroidTools:
 
     def _battery(self) -> str:
         if self._has("termux-battery-status"):
-            raw = self._text(["termux-battery-status"])
+            result = self._run(["termux-battery-status"])
+            raw = ""
+            if result is not None and result.returncode == 0:
+                raw = (result.stdout or "").strip()
             try:
                 payload = json.loads(raw)
             except json.JSONDecodeError:
@@ -107,7 +111,11 @@ class AndroidTools:
                         "discharging": "kullanılıyor",
                         "full": "dolu",
                     }.get(state, state or "durum bilinmiyor")
+                    self._api_probe_ok = True
                     return f"%{percentage} ({label})"
+            self._api_probe_ok = False
+        else:
+            self._api_probe_ok = False
 
         capacity_path = Path("/sys/class/power_supply/battery/capacity")
         status_path = Path("/sys/class/power_supply/battery/status")
@@ -126,6 +134,8 @@ class AndroidTools:
         total = len(self.TERMUX_API_COMMANDS)
         if available == 0:
             return "kurulu değil"
+        if self._api_probe_ok is False:
+            return "yanıt vermiyor"
         if available == total:
             return "hazır"
         return f"kısmi ({available}/{total})"
