@@ -44,6 +44,54 @@ def compose_research_answer(
     )
 
 
+def compose_research_paragraph(
+    question: str,
+    documents: list[SourceDocument],
+    *,
+    display_question: str | None = None,
+    limit: int = 6,
+) -> Answer:
+    """Merge relevant sentences from several sources without printing URLs."""
+
+    if not documents:
+        raise ValueError("Paragraf oluşturmak için kaynak bulunamadı.")
+    if limit <= 0:
+        raise ValueError("Paragraf sınırı pozitif olmalı.")
+
+    sentences: list[str] = []
+    seen: set[str] = set()
+    for document in documents:
+        for sentence in extract_relevant_sentences(
+            document.text,
+            question,
+            limit=2,
+        ):
+            key = sentence.casefold().strip()
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            sentences.append(sentence)
+            if len(sentences) >= limit:
+                break
+        if len(sentences) >= limit:
+            break
+
+    if not sentences:
+        raise ValueError("Kaynaklardan birleştirilecek metin bulunamadı.")
+
+    spoken_question = display_question or question
+    text = (
+        f"{_natural_research_intro(spoken_question)}\n\n"
+        f"{' '.join(sentences)[:1800].strip()}"
+    )
+    first = documents[0]
+    return Answer(
+        text=text,
+        source_title=first.title,
+        source_url=first.url,
+    )
+
+
 def compose_research_comparison(
     question: str,
     documents: list[SourceDocument],

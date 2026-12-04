@@ -7,7 +7,11 @@ from pathlib import Path
 from typing import Any, Callable
 import webbrowser
 
-from .answer import compose_research_answer, compose_research_comparison
+from .answer import (
+    compose_research_answer,
+    compose_research_comparison,
+    compose_research_paragraph,
+)
 from .android_tools import AndroidTools
 from .commands import Command, parse_command
 from .dialogue import DialogueEngine
@@ -197,7 +201,34 @@ class AvenApp:
     def _has_conversation_context(self) -> bool:
         return bool(self.session.last_topic or self.session.last_user_message())
 
-    def _research(self, query: str, *, bypass_cache: bool = False) -> str:
+    @staticmethod
+    def _without_source_details(text: str) -> str:
+        lines = []
+        for line in text.splitlines():
+            clean = line.strip().casefold()
+            if clean.startswith("kaynak:"):
+                continue
+            if clean.startswith("http://") or clean.startswith("https://"):
+                continue
+            lines.append(line)
+        return "\n".join(lines).strip()
+
+    def _local_research_fallback(self, message: str) -> str:
+        self.session.last_topic = message
+        self.session.last_sources = []
+        return self.dialogue.paragraph_response(
+            self._contextual_query(message),
+            self.session,
+        )
+
+    def _research(
+        self,
+        query: str,
+        *,
+        bypass_cache: bool = False,
+        include_source_details: bool = True,
+        fallback_to_local: bool = False,
+    ) -> str:
         message = query.strip()
         if not message:
             return "Araştırılacak konuyu yazmalısın. Örnek: /ara Ankara"
@@ -219,29 +250,48 @@ class AvenApp:
                 effective_query, self.cache_age_seconds
             )
             if cached is not None:
-                return f"{cached.answer}\n\nYerel hafızadan alındı."
+                if include_source_details and "Kaynak:" not in cached.answer:
+                    cached = None
+                else:
+                    answer = cached.answer
+                    if not include_source_details:
+                        answer = self._without_source_details(answer)
+                    return f"{answer}\n\nYerel hafızadan alındı."
 
         try:
             documents = self.source.search(effective_query)
         except NetworkError:
+            if fallback_to_local:
+                return self._local_research_fallback(message)
             return (
                 "İnternete ulaşılamadı. Güvenilir kaynak olmadan "
                 "cevap uydurmayacağım."
             )
 
         if not documents:
+            if fallback_to_local:
+                return self._local_research_fallback(message)
             return (
                 "Bu konu için güvenilir bir kaynak bulamadım. "
                 "Cevap uydurmayacağım."
             )
 
         try:
-            answer = compose_research_answer(
-                effective_query,
-                documents[0],
-                display_question=message,
-            )
+            if include_source_details:
+                answer = compose_research_answer(
+                    effective_query,
+                    documents[0],
+                    display_question=message,
+                )
+            else:
+                answer = compose_research_paragraph(
+                    effective_query,
+                    documents,
+                    display_question=message,
+                )
         except ValueError:
+            if fallback_to_local:
+                return self._local_research_fallback(message)
             return (
                 "Kaynakta yeterli bilgi yok. Güvenilir kaynak olmadan "
                 "cevap uydurmayacağım."
@@ -449,7 +499,11 @@ class AvenApp:
 
         route = route_message(message)
         if route.kind is RouteKind.RESEARCH and self.session.last_sources:
-            return self._research(message)
+            return self._research(
+                message,
+                include_source_details=False,
+                fallback_to_local=True,
+            )
 
         if route.kind is RouteKind.RESEARCH and not self._has_conversation_context():
             if route.normalized_text in {
@@ -493,18 +547,13 @@ class AvenApp:
             return self._help_reply()
 
         if route.kind in {RouteKind.UNKNOWN, RouteKind.RESEARCH}:
-            self.session.last_topic = message
-            self.session.last_sources = []
-            return self.dialogue.paragraph_response(
-                self._contextual_query(message),
-                self.session,
+            return self._research(
+                message,
+                include_source_details=False,
+                fallback_to_local=True,
             )
 
-        self.session.last_topic = message
-        return self.dialogue.paragraph_response(
-            self._contextual_query(message),
-            self.session,
-        )
+        return self._local_research_fallback(message)
 
     def handle(self, text: str) -> str:
         message = (text or "").strip()

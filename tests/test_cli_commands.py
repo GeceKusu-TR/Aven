@@ -1,11 +1,12 @@
 from aven.cli import AvenApp
-from aven.sources import SourceDocument, WebSearchSource
+from aven.sources import NetworkError, SourceDocument, WebSearchSource
 from aven.tasks import TaskRunner
 
 
 class FakeSource:
-    def __init__(self):
+    def __init__(self, error=None):
         self.calls = []
+        self.error = error
         self.documents = [
             SourceDocument(
                 title="Ankara",
@@ -22,6 +23,8 @@ class FakeSource:
 
     def search(self, query):
         self.calls.append(query)
+        if self.error:
+            raise self.error
         return self.documents
 
 
@@ -52,31 +55,45 @@ def test_explicit_research_and_follow_up_keep_topic_context(tmp_path):
 
     assert len(app.source.calls) == 2
     assert "Ankara" in app.source.calls[1]
-    assert "Kaynak: Ankara" in answer
+    assert "Kaynak:" not in answer
+    assert "http" not in answer.lower()
+    assert "başkentidir" in answer
 
 
-def test_plain_topic_gets_a_local_paragraph_without_links(tmp_path):
+def test_plain_topic_merges_web_sentences_without_links(tmp_path):
     app = make_app(tmp_path)
 
     answer = app.handle("Ankara")
 
-    assert app.source.calls == []
+    assert app.source.calls == ["Ankara"]
     assert "Kaynak:" not in answer
     assert "http" not in answer.lower()
-    assert answer.count(".") >= 3
-    assert "Ankara" in answer
+    assert "başkentidir" in answer
+    assert "müzeler bulunur" in answer
 
 
-def test_normal_question_gets_a_local_paragraph_without_web_search(tmp_path):
+def test_normal_question_merges_web_sentences_without_links(tmp_path):
     app = make_app(tmp_path)
 
-    answer = app.handle("Gelecek için hangi küçük adımı atmalıyım?")
+    answer = app.handle("Ankara nedir?")
 
-    assert app.source.calls == []
+    assert app.source.calls == ["Ankara nedir?"]
+    assert "Kaynak:" not in answer
+    assert "http" not in answer.lower()
+    assert "başkentidir" in answer
+
+
+def test_web_failure_falls_back_to_a_local_paragraph_without_links(tmp_path):
+    app = AvenApp(
+        source=FakeSource(error=NetworkError("bağlantı yok")),
+        memory_path=tmp_path / "memory.db",
+    )
+
+    answer = app.handle("Ankara nedir?")
+
     assert "Kaynak:" not in answer
     assert "http" not in answer.lower()
     assert answer.count(".") >= 3
-    assert "hangi küçük adımı" in answer.lower()
 
 
 def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):
@@ -86,9 +103,10 @@ def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):
     second_app = make_app(tmp_path)
     answer = second_app.handle("Peki nüfusu kaç?")
 
-    assert second_app.source.calls == []
-    assert "Ankara hakkında bilgi ver" in answer
-    assert "Peki nüfusu kaç" in answer
+    assert "Ankara hakkında bilgi ver." in second_app.source.calls[-1]
+    assert "Peki nüfusu kaç?" in second_app.source.calls[-1]
+    assert "Kaynak:" not in answer
+    assert "başkentidir" in answer
 
 
 def test_comparison_command_uses_multiple_sources(tmp_path):

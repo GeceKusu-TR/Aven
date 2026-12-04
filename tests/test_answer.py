@@ -1,4 +1,8 @@
-from aven.answer import compose_research_answer, compose_research_comparison
+from aven.answer import (
+    compose_research_answer,
+    compose_research_comparison,
+    compose_research_paragraph,
+)
 from aven.sources import SourceDocument
 
 
@@ -47,3 +51,30 @@ def test_research_answer_starts_with_a_natural_full_sentence():
     answer = compose_research_answer("Ankara nedir?", document)
 
     assert '"Ankara nedir?" sorusunu araştırdım.' in answer.text
+
+
+def test_research_paragraph_merges_sources_without_printing_links():
+    documents = [
+        SourceDocument(
+            title="Ankara - Wikipedia",
+            url="https://example.test/ankara",
+            text="Ankara Türkiye'nin başkentidir. Şehir İç Anadolu Bölgesi'ndedir.",
+        ),
+        SourceDocument(
+            title="Ankara şehir rehberi",
+            url="https://example.test/rehber",
+            text="Ankara'da müzeler ve parklar bulunur. Kent kültürel etkinlikleriyle bilinir.",
+            source="Web",
+        ),
+    ]
+
+    answer = compose_research_paragraph(
+        "Ankara nedir?",
+        documents,
+        display_question="Ankara nedir?",
+    )
+
+    assert "Ankara Türkiye'nin başkentidir." in answer.text
+    assert "Ankara'da müzeler ve parklar bulunur." in answer.text
+    assert "https://" not in answer.text
+    assert "Kaynak:" not in answer.text
