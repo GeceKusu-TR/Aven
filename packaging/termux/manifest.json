@@ -17,7 +17,7 @@
   },
   "installation_prefix": "/data/data/com.termux/files/usr",
   "maintainer_scripts_shebang": "#!/data/data/com.termux/files/usr/bin/bash",
-  "tar_compression": "gz",
+  "tar_compression": "xz",
   "data_files": {
     "bin/aven": {
       "source": "aven-package-launcher",
