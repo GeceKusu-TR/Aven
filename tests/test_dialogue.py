@@ -75,3 +75,50 @@ def test_direct_say_request_is_answered_without_web_search(tmp_path):
 
     assert response == "NetOps"
     assert app.source.calls == []
+
+
+def test_casual_question_gets_a_local_natural_reply(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("ne yapıyorsun")
+
+    assert "seninle" in response.lower() or "buradayım" in response.lower()
+    assert app.source.calls == []
+
+
+def test_chat_invitation_stays_local(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("sohbet edelim")
+
+    assert "konuş" in response.lower() or "konu" in response.lower()
+    assert app.source.calls == []
+
+
+def test_request_for_a_story_stays_local(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("bir şey anlat")
+
+    assert response
+    assert "kaynak:" not in response.lower()
+    assert app.source.calls == []
+
+
+def test_tired_message_gets_empathy_instead_of_goodbye(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("ben bugün yoruldum")
+
+    assert "görüşürüz" not in response.lower()
+    assert "üzüldüm" in response.lower() or "buradayım" in response.lower()
+    assert app.source.calls == []
+
+
+def test_opinion_question_asks_for_a_topic_without_fabricating(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("senin fikrin ne")
+
+    assert "hangi konu" in response.lower() or "konu" in response.lower()
+    assert app.source.calls == []

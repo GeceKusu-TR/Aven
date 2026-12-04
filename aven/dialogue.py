@@ -35,6 +35,9 @@ class DialogueEngine:
         "canım sıkıldı",
         "sıkılıyorum",
         "sıkıldım",
+        "yoruldum",
+        "yorgunum",
+        "çok yoruldum",
         "moralim bozuk",
         "sinirliyim",
         "üzgünüm",
@@ -47,6 +50,21 @@ class DialogueEngine:
         "süperim",
         "iyi hissediyorum",
         "başardım",
+    )
+    CASUAL_MARKERS = (
+        "ne yapıyorsun",
+        "sohbet edelim",
+        "bir şey anlat",
+        "bir sey anlat",
+        "biraz konuşalım",
+        "biraz konusalim",
+        "muhabbet edelim",
+    )
+    OPINION_MARKERS = (
+        "senin fikrin ne",
+        "ne düşünüyorsun",
+        "ne dusunuyorsun",
+        "sence ne",
     )
 
     def __init__(
@@ -128,6 +146,34 @@ class DialogueEngine:
                 ),
                 session,
             )
+
+        if intent == "casual" or any(
+            marker in normalized for marker in self.CASUAL_MARKERS
+        ):
+            if session.last_topic:
+                return self._pick(
+                    (
+                        "Buradayım {ad}; istersen {topic} üzerinden konuşalım, istersen yeni bir konu açalım.",
+                        "Olur {ad}. {topic} konusunu birlikte açabilir veya başka bir şey anlatabilirim.",
+                    ),
+                    session,
+                ).replace("{topic}", session.last_topic)
+            return self._pick(
+                (
+                    "Buradayım {ad}; seninle konuşuyorum. İstersen bir konu seç, istersen aklına geleni anlat.",
+                    "Olur {ad}, sohbet edelim. Teknoloji, günlük hayat veya aklındaki başka bir konu olabilir.",
+                    "Tabii {ad}. Bir şey anlatmamı istersen konu seçebilirsin; bilgi gerekiyorsa internetten bakarım.",
+                ),
+                session,
+            )
+
+        if any(marker in normalized for marker in self.OPINION_MARKERS):
+            if session.last_topic:
+                return (
+                    f"{session.last_topic} hakkında kişisel bir görüş uydurmayayım. "
+                    "İstersen kaynaklara bakıp artılarını ve eksilerini karşılaştırayım."
+                )
+            return "Hangi konu hakkında fikrimi soruyorsun? Konuyu yaz, kaynaklara bakıp artılarını ve eksilerini değerlendireyim."
 
         if intent == "identity" or normalized in self.IDENTITY:
             return self._pick(

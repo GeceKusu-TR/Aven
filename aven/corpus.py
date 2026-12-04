@@ -20,6 +20,29 @@ def _tokens(text: str) -> set[str]:
     return set(re.findall(r"[0-9a-zçğıöşü]+", normalize_text(text)))
 
 
+# The generated corpus contains many polite/addressing variants. These words
+# should not make an unrelated sentence look like a known intent.
+FILLER_TOKENS = {
+    "aven",
+    "bana",
+    "bugün",
+    "etsem",
+    "kısaca",
+    "lütfen",
+    "rica",
+    "şimdi",
+    "türkçe",
+    "ya",
+    "olarak",
+    "cevap",
+    "ver",
+}
+
+
+def _meaningful_tokens(text: str) -> set[str]:
+    return _tokens(text) - FILLER_TOKENS
+
+
 def load_corpus(path: Path | None = None) -> list[CorpusExample]:
     corpus_path = path or (
         Path(__file__).resolve().parent.parent
@@ -52,7 +75,7 @@ class IntentClassifier:
         self._indexed = tuple((_tokens(example.text), example.intent) for example in examples)
 
     def classify(self, text: str) -> str | None:
-        message_tokens = _tokens(text)
+        message_tokens = _meaningful_tokens(text)
         if not message_tokens:
             return None
 
@@ -60,13 +83,12 @@ class IntentClassifier:
         best_intent: str | None = None
         best_pattern_size = 0
         for pattern_tokens, intent in self._indexed:
+            pattern_tokens = pattern_tokens - FILLER_TOKENS
             if not pattern_tokens:
                 continue
             overlap = message_tokens & pattern_tokens
-            if pattern_tokens.issubset(message_tokens):
-                score = 1.0
-            else:
-                score = len(overlap) / len(pattern_tokens)
+            total_tokens = len(message_tokens) + len(pattern_tokens)
+            score = (2 * len(overlap) / total_tokens) if total_tokens else 0.0
             if score > best_score or (
                 score == best_score and len(pattern_tokens) > best_pattern_size
             ):

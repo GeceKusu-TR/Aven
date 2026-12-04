@@ -13,3 +13,9 @@ def test_classifier_understands_addressed_greeting_and_empathy():
 
     assert classifier.classify("merhaba aven") == "greeting"
     assert classifier.classify("benim moralim çok bozuk") == "empathy"
+
+
+def test_filler_words_do_not_override_an_unrelated_message():
+    classifier = IntentClassifier(load_corpus())
+
+    assert classifier.classify("ben bugün yoruldum") is None

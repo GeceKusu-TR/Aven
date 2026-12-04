@@ -47,8 +47,10 @@ Aven bu bilgileri yerel profil dosyasına kaydeder ve sonraki oturumlarda kullan
 
 ## Doğal sohbet
 
-Aven; teşekkür, onay, vedalaşma, moral ifadeleri, kimlik ve yetenek sorularını
-yerel diyalog katmanında işler. Son araştırma konusu konuşmada tutulur; örneğin
+Aven; teşekkür, onay, vedalaşma, günlük sohbet, moral ifadeleri, kimlik ve yetenek
+sorularını yerel diyalog katmanında işler. 'Ne yapıyorsun?', 'sohbet edelim' ve
+'bir şey anlat' gibi cümleler gereksiz web aramasına gönderilmez. Son araştırma
+konusu konuşmada tutulur; örneğin
 önce bir konu araştırıp sonra `tamam` dediğinde cevap konuya bağlanır. Bu katman
 harici LLM kullanmaz; yanıtları bağlama, niyete ve yerel profile göre çeşitlendirir.
 
