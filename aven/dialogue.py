@@ -95,6 +95,47 @@ class DialogueEngine:
         phrase = match.group(1).strip()
         return phrase[:300] or None
 
+    def is_direct_phrase(self, message: str) -> bool:
+        return self._direct_phrase(message) is not None
+
+    def paragraph_response(
+        self,
+        message: str,
+        session: SessionState,
+        *,
+        opening: str | None = None,
+    ) -> str:
+        """Build a longer local reply without opening a source or URL."""
+
+        phrase = re.sub(r"\s+", " ", message.strip()).strip(".!?")[:240]
+        phrase = phrase or "bu konu"
+        first = opening.strip() if opening else (
+            f'"{phrase}" üzerine düşünürken, önce konuyu sakin biçimde '
+            "anlamlandırmak iyi bir başlangıçtır."
+        )
+        if first[-1:] not in ".!?":
+            first += "."
+
+        topic = session.last_topic or "bu konu"
+        options = (
+            f"{first} Bazen bir soruya hemen cevap bulmak yerine, onu küçük "
+            "parçalara ayırmak daha anlaşılır bir yol açar. Karşılaşılan "
+            "güçlükler ilerlemeyi durdurmak zorunda değildir; her deneyim "
+            "neyin işe yaradığını görmemize yardımcı olur. İstersen "
+            f"{topic} üzerinden devam edip atılabilecek en küçük adımı "
+            "birlikte seçebiliriz.",
+            f"{first} Hayat, her gün yeni bir başlangıç yapabilmek için "
+            "fırsatlar sunar. Bazen küçük bir ilerleme bile düşünceleri "
+            "netleştirir ve insanın kendine güvenini artırır. Önemli olan, "
+            "sabırla ilerlemek ve her deneyimden yeni bir şey öğrenmektir.",
+            f"{first} Zorluklar çoğu zaman yolun bittiğini değil, yaklaşımı "
+            "yeniden gözden geçirme zamanının geldiğini gösterir. Sakin "
+            "düşünüldüğünde seçenekler daha görünür hale gelir ve karar "
+            "vermek kolaylaşır. İstersen bu düşünceyi birlikte daha somut "
+            "bir plana dönüştürebiliriz.",
+        )
+        return options[self._index(session) % len(options)]
+
     def reply(self, message: str, session: SessionState) -> str | None:
         normalized = normalize_text(message).rstrip("?!.,:;")
         if not normalized:

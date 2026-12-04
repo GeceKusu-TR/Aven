@@ -87,7 +87,8 @@ class AvenApp:
     def _help_reply() -> str:
         return (
             "Şunları yapabilirim:\n"
-            "- İnternetten bir konu araştırıp kaynak gösterebilirim.\n"
+            "- Normal cümleleri bağlantısız, akıcı yerel cevaplara dönüştürebilirim.\n"
+            "- Açıkça istersen /ara <konu> ile internetten araştırıp kaynak gösterebilirim.\n"
             "- Sonuçları yerel hafızada saklayabilirim.\n"
             "- 'naber', 'saat kaç?' ve 'çık' gibi temel komutlara cevap verebilirim.\n\n"
             "Kişiselleştirme için komut ezberlemene gerek yok:\n"
@@ -446,15 +447,35 @@ class AvenApp:
         if custom is not None:
             return custom
 
+        route = route_message(message)
+        if route.kind is RouteKind.RESEARCH and self.session.last_sources:
+            return self._research(message)
+
+        if route.kind is RouteKind.RESEARCH and not self._has_conversation_context():
+            if route.normalized_text in {
+                "nerede",
+                "neden",
+                "nasıl",
+                "kim",
+                "ne",
+                "hangi",
+            }:
+                return "Hangi konu için konuşmamı istersin?"
+
         dialogue = self.dialogue.reply(message, self.session)
         if dialogue is not None:
-            return dialogue
+            if self.dialogue.is_direct_phrase(message):
+                return dialogue
+            return self.dialogue.paragraph_response(
+                message,
+                self.session,
+                opening=dialogue,
+            )
 
         if normalized in {"çık", "exit", "quit", "kapat"}:
             self.should_exit = True
             return "Görüşürüz."
 
-        route = route_message(message)
         if route.kind is RouteKind.CONVERSATION:
             if route.intent == "greeting":
                 return self._greeting_reply()
@@ -471,10 +492,19 @@ class AvenApp:
                 return self.android_tools.battery()
             return self._help_reply()
 
-        if route.kind is RouteKind.UNKNOWN:
-            return self._research(message)
+        if route.kind in {RouteKind.UNKNOWN, RouteKind.RESEARCH}:
+            self.session.last_topic = message
+            self.session.last_sources = []
+            return self.dialogue.paragraph_response(
+                self._contextual_query(message),
+                self.session,
+            )
 
-        return self._research(message)
+        self.session.last_topic = message
+        return self.dialogue.paragraph_response(
+            self._contextual_query(message),
+            self.session,
+        )
 
     def handle(self, text: str) -> str:
         message = (text or "").strip()

@@ -37,6 +37,17 @@ def test_thanks_gets_natural_local_replies_without_web_search(tmp_path):
     assert app.source.calls == []
 
 
+def test_greeting_is_expanded_into_a_full_local_paragraph(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("merhaba")
+
+    assert response.count(".") >= 3
+    assert "kaynak:" not in response.lower()
+    assert "http" not in response.lower()
+    assert app.source.calls == []
+
+
 def test_agreement_uses_the_previous_research_topic(tmp_path):
     app = make_app(tmp_path)
     app.handle("Ankara")

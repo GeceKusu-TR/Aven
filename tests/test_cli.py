@@ -70,8 +70,8 @@ def test_research_is_cached_after_first_lookup(tmp_path):
     source = FakeSource([make_source()])
     app = AvenApp(source=source, memory_path=tmp_path / "memory.db")
 
-    first = app.handle("Ankara nedir?")
-    second = app.handle("Ankara nedir?")
+    first = app.handle("/ara Ankara nedir?")
+    second = app.handle("/ara Ankara nedir?")
 
     assert "Kaynak: Ankara" in first
     assert "Yerel hafızadan" in second
@@ -82,7 +82,7 @@ def test_network_failure_is_explained_without_fabrication(tmp_path):
     source = FakeSource(error=NetworkError("bağlantı yok"))
     app = AvenApp(source=source, memory_path=tmp_path / "memory.db")
 
-    response = app.handle("Ankara nedir?")
+    response = app.handle("/ara Ankara nedir?")
 
     assert "ulaşılamadı" in response.lower()
     assert "uydur" in response.lower()

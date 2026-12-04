@@ -55,25 +55,40 @@ def test_explicit_research_and_follow_up_keep_topic_context(tmp_path):
     assert "Kaynak: Ankara" in answer
 
 
-def test_plain_topic_falls_back_to_web_research(tmp_path):
+def test_plain_topic_gets_a_local_paragraph_without_links(tmp_path):
     app = make_app(tmp_path)
 
     answer = app.handle("Ankara")
 
-    assert app.source.calls == ["Ankara"]
-    assert "Kaynak: Ankara" in answer
+    assert app.source.calls == []
+    assert "Kaynak:" not in answer
+    assert "http" not in answer.lower()
+    assert answer.count(".") >= 3
+    assert "Ankara" in answer
+
+
+def test_normal_question_gets_a_local_paragraph_without_web_search(tmp_path):
+    app = make_app(tmp_path)
+
+    answer = app.handle("Gelecek için hangi küçük adımı atmalıyım?")
+
+    assert app.source.calls == []
+    assert "Kaynak:" not in answer
+    assert "http" not in answer.lower()
+    assert answer.count(".") >= 3
+    assert "hangi küçük adımı" in answer.lower()
 
 
 def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):
-    memory_path = tmp_path / "memory.db"
     first_app = make_app(tmp_path)
     first_app.handle("Ankara hakkında bilgi ver")
 
     second_app = make_app(tmp_path)
-    second_app.handle("Peki nüfusu kaç?")
+    answer = second_app.handle("Peki nüfusu kaç?")
 
-    assert "Ankara hakkında bilgi ver." in second_app.source.calls[-1]
-    assert "Peki nüfusu kaç?" in second_app.source.calls[-1]
+    assert second_app.source.calls == []
+    assert "Ankara hakkında bilgi ver" in answer
+    assert "Peki nüfusu kaç" in answer
 
 
 def test_comparison_command_uses_multiple_sources(tmp_path):
