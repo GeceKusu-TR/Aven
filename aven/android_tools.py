@@ -123,7 +123,7 @@ class AndroidTools:
             capacity = capacity_path.read_text(encoding="utf-8").strip()
             status = status_path.read_text(encoding="utf-8").strip().lower()
         except (OSError, UnicodeError):
-            return "bilinmiyor"
+            return "erişim için Termux:API uygulaması gerekli"
         return f"%{capacity} ({status or 'durum bilinmiyor'})"
 
     def battery(self) -> str:
@@ -184,6 +184,7 @@ class AndroidTools:
             "/android fener aç|kapat feneri değiştir\n"
             "/android pano          panodaki metni oku\n"
             "/android panoya <metin> panoya metin yaz\n"
+            "/android api           Termux:API kurulum bilgisini göster\n"
             "Bildirim, titreşim, fener ve pano için Termux:API uygulaması gerekir."
         )
 
@@ -197,6 +198,13 @@ class AndroidTools:
 
         if action in SETTINGS:
             return self.open_setting(action)
+
+        if action in {"api", "termux-api"}:
+            return (
+                "Pil ve telefon kontrolleri için Android'e Termux:API uygulamasını "
+                "Termux ile aynı kaynaktan kur. Sonra Termux'ta `pkg install "
+                "termux-api` çalıştırıp Aven'i yeniden aç."
+            )
 
         if action in {"bildirim", "notification"}:
             if not value:

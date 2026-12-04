@@ -57,6 +57,14 @@ def test_optional_termux_api_action_explains_when_the_api_is_missing():
     assert "kurulu değil" in response
 
 
+def test_battery_explains_the_required_android_companion_when_unavailable():
+    tools = AndroidTools(which=lambda name: False)
+
+    response = tools.battery()
+
+    assert "Termux:API uygulaması gerekli" in response
+
+
 def test_device_status_does_not_claim_api_ready_when_probe_times_out(tmp_path):
     def runner(args, **kwargs):
         if list(args) == ["termux-battery-status"]:
