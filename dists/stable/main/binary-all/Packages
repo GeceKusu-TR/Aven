@@ -1,0 +1,20 @@
+Package: aven
+Version: 3.0.0-3
+Architecture: all
+Maintainer: NetoApps <netoapps-tr@users.noreply.github.com>
+Installed-Size: 84
+Section: misc
+Priority: optional
+Depends: python, python-pip
+Homepage: https://github.com/GeceKusu-TR/Aven
+Description: Aven Turkish terminal assistant
+ Local dialogue, web research and persistent memory for Termux.
+ .
+ The web dependencies are installed by the package post-install hook.
+Filename: dists/stable/main/binary-all/aven_3.0.0-3_all.deb
+Size: 19832
+MD5Sum: 3a95b6afa62185c89e3590b27d7a5852
+SHA1: 95fc48ec7c906cccdbd1dbdddb974c06b345ab63
+SHA256: 7bb2c93e9ff049d0ca063bdb979f282c3215a578270161a64277b297634d38c2
+SHA512: 6b85eaae6853b25f7a7d60b4e3697e47face9d68c55ee60626d5bbdcec46856ee629679d25f2fca9b6bbbd094d6df845546f29b0e76b45a9773921320df9e4e4
+

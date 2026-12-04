@@ -1,0 +1,27 @@
+Codename: termux
+Version: 1
+Architectures: all
+Description: stable repository
+Suite: stable
+Date: Fri, 04 Dec 2026 18:52:05 UTC
+Components: main
+MD5Sum:
+ 4cdb2e5ce8081ee5782dc90ee604d072 788 main/binary-all/Packages
+ 46a1045325a52408d3bb63e1676fecac 644 main/binary-all/Packages.xz
+ 50e079326b38503d435af7516dce44e8 288 main/Contents-all.xz
+ 1e0d52cfd053b9865dbbdf7ddce1ef01 1634 main/Contents-all
+SHA1:
+ b29af12d4b4bafecab9c40b8036c8994c498539a 788 main/binary-all/Packages
+ e70c7a4130ade205343bda49bb4684134edc8036 644 main/binary-all/Packages.xz
+ a31f16313b47d825f666e01309e631e99850dec5 288 main/Contents-all.xz
+ 84cbfc699e9416447d5a2792329522d1592abee6 1634 main/Contents-all
+SHA256:
+ 29d8d956d551cdf6ebe6396902953ae6684eb9a09771b393cc3f40c483a559ed 788 main/binary-all/Packages
+ eb9cac33a1b5d2f294086ea0b86de1496e54042678f5d3591fcd0c715ea144ca 644 main/binary-all/Packages.xz
+ a88f133f1cc51a8b9952a8e99b0621c2b4f3c69b59e1e2f52d7b3210a4a7b11d 288 main/Contents-all.xz
+ 0a43be9cc25677faf1d4b4331c7254ba5d5ea4bf9cabdada1ecadde534216a6f 1634 main/Contents-all
+SHA512:
+ b5a50c6af9045885a19c9f1076ac9fcda83f85f0fcd41387bbdad9334ef437aea945adfd832a17d97e197fb24dda897f60bd512658f86060649493614be3ae2e 788 main/binary-all/Packages
+ 4791444de19f5a2339ae0e3fb3c971ea1dace4a2af4e5a71cc272d9b76ffbe6fc130db33109df8fdbe408419b205a8b46cbb49f76f4c98b26b2a6a25c6043afb 644 main/binary-all/Packages.xz
+ 8383a59fb36e6168d540ebb2a6fa70de0e45839b07554ab29e05b4d5be72ae2b9203472711730c73485a2bbc8063478488ebc8ae748de84e49adb57586c04b76 288 main/Contents-all.xz
+ 11208b0bd4f9a663d2531527fe919a82ba995900135f70e7d0ed85d3980904aed319d1b4ecedc5e5a8e29f97eebe299fb027b10bde3c79b97531f8b53a9f8b03 1634 main/Contents-all
