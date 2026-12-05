@@ -8,8 +8,14 @@ data/data/com.termux/files/usr/share/aven/aven/cli.py                           
 data/data/com.termux/files/usr/share/aven/aven/commands.py                       aven
 data/data/com.termux/files/usr/share/aven/aven/corpus.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/dialogue.py                       aven
+data/data/com.termux/files/usr/share/aven/aven/doctor.py                         aven
+data/data/com.termux/files/usr/share/aven/aven/guardrails.py                     aven
+data/data/com.termux/files/usr/share/aven/aven/local_files.py                    aven
 data/data/com.termux/files/usr/share/aven/aven/memory.py                         aven
+data/data/com.termux/files/usr/share/aven/aven/netops.py                         aven
+data/data/com.termux/files/usr/share/aven/aven/plugins.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/profile.py                        aven
+data/data/com.termux/files/usr/share/aven/aven/reminders.py                      aven
 data/data/com.termux/files/usr/share/aven/aven/router.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/session.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/settings.py                       aven
