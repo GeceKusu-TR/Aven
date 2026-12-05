@@ -399,3 +399,66 @@ class WebSearchSource:
         if errors and not successful:
             raise NetworkError("Ücretsiz web kaynaklarına ulaşılamadı.")
         return []
+
+    def read_url(
+        self,
+        url: str,
+        *,
+        fetch_html: Callable[[str], str] | None = None,
+        max_chars: int = 8000,
+    ) -> SourceDocument:
+        """Read one public HTML page without exposing scripts to the answer layer."""
+
+        parsed = urlparse(url.strip())
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise NetworkError("Yalnızca http:// veya https:// URL'leri okunabilir.")
+        if parsed.username or parsed.password:
+            raise NetworkError("Kullanıcı adı ve parola içeren URL okunamaz.")
+        if max_chars <= 0:
+            raise NetworkError("Sayfa metin sınırı pozitif olmalı.")
+
+        final_url = url.strip()
+        if fetch_html is not None:
+            html = fetch_html(final_url)
+        else:
+            if requests is None:
+                raise NetworkError(
+                    "Web bileşeni kurulu değil. Kurulum sihirbazından web araştırmasını seç."
+                )
+            try:
+                response = requests.get(
+                    final_url,
+                    headers={"User-Agent": "Aven/4.0 (local Turkish research assistant)"},
+                    timeout=8,
+                    allow_redirects=True,
+                )
+                response.raise_for_status()
+                if len(response.history) > 3:
+                    raise NetworkError("Çok fazla yönlendirme olduğu için sayfa durduruldu.")
+                final_url = response.url
+                html = response.text[:1_000_000]
+            except NetworkError:
+                raise
+            except requests.Timeout as exc:
+                raise NetworkError("Sayfa isteği zaman aşımına uğradı.") from exc
+            except requests.RequestException as exc:
+                raise NetworkError("Sayfa okunamadı.") from exc
+
+        if not isinstance(html, str) or not html.strip():
+            raise NetworkError("Sayfa boş veya metin olarak okunamadı.")
+        text = _plain_text(html[:1_000_000])[:max_chars].strip()
+        if not text:
+            raise NetworkError("Sayfada okunabilir metin bulunamadı.")
+
+        title = ""
+        if BeautifulSoup is not None:
+            soup = BeautifulSoup(html[:1_000_000], "html.parser")
+            title_node = soup.find("title")
+            title = title_node.get_text(" ", strip=True) if title_node else ""
+        title = title or parsed.netloc
+        return SourceDocument(
+            title=title[:200],
+            url=final_url,
+            text=text,
+            source="Web",
+        )

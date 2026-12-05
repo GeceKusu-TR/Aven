@@ -107,3 +107,26 @@ def test_conversation_memory_ignores_empty_turns(tmp_path):
     store.save_conversation_turn("user", "   ")
 
     assert store.recent_conversation() == []
+
+
+def test_memory_search_finds_research_and_notes(tmp_path):
+    store = MemoryStore(tmp_path / "memory.db")
+    store.save_research("DNS nedir?", "DNS alan adını çözer.", make_source())
+    store.save_note("NetOps için DNS ve port kontrolü yapılacak.")
+
+    hits = store.search_memory("DNS", limit=10)
+
+    assert len(hits) >= 2
+    assert any("DNS" in hit.text for hit in hits)
+
+
+def test_reminders_persist_due_and_complete(tmp_path):
+    store = MemoryStore(tmp_path / "memory.db")
+    reminder_id = store.save_reminder("Telefonu kontrol et", due_at=100.0)
+
+    due = store.due_reminders(now=101.0)
+    assert due[0].id == reminder_id
+    assert due[0].text == "Telefonu kontrol et"
+
+    assert store.complete_reminder(reminder_id) is True
+    assert store.due_reminders(now=101.0) == []

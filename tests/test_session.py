@@ -14,6 +14,16 @@ def test_command_parser_supports_core_terminal_commands():
     assert exit_command.name == "exit"
 
 
+def test_command_parser_keeps_netops_and_page_reading_explicit():
+    net = parse_command("/net dns example.com")
+    read = parse_command("/oku https://example.com")
+
+    assert net.name == "netops"
+    assert net.args == "dns example.com"
+    assert read.name == "read_url"
+    assert read.args == "https://example.com"
+
+
 def test_session_keeps_bounded_turns_and_research_context():
     state = SessionState(max_turns=2)
     source = SourceDocument(

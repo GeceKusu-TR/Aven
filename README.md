@@ -1,11 +1,10 @@
-# Aven 3.0
+# Aven 4.0
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
-Türkçe web araştırması ve yerel hafıza odaklı bağımsız bir terminal
-asistanıdır. Bilinmeyen sorularda önce ücretsiz DuckDuckGo web sonuçlarına,
-sonra Türkçe Wikipedia'ya bakar. Masaüstü arayüzü yoktur; doğrudan terminalden
-çalışır. Sonuçları iki kaynaktan birleştirip başlık ve metin alakasına göre
-sıralar; düşük alakalı sonuçları cevapta kullanmaz.
+NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
+araçlarını ayrı katmanlarda sunan bağımsız bir terminal asistanıdır. Masaüstü
+arayüzü yoktur; doğrudan terminalden çalışır. NetOps komutları sohbet veya web
+cevabına dönüşmez; ölçüm sonucu ya da açık hata döndürür.
 
 Açılışta Aven logosu terminal için gerçek renkli piksel çizimine dönüştürülür.
 Logo verisi `data/aven_logo.ansi` dosyasında tutulur; kaynak PNG değişirse Windows'ta
@@ -54,10 +53,25 @@ konusu konuşmada tutulur; örneğin
 önce bir konu araştırıp sonra `tamam` dediğinde cevap konuya bağlanır. Bu katman
 harici LLM kullanmaz; yanıtları bağlama, niyete ve yerel profile göre çeşitlendirir.
 
+## 4.0 Gerçek özellikler
+
+- `/net dns`, `/net ping`, `/net port`, `/net http`, `/net durum`: salt-okuma NetOps ölçümleri.
+- `/oku <url>`: script ve stil temizlenmiş tam HTML sayfası okuma.
+- `/hafıza ara <metin>`: SQLite FTS5 veya güvenli LIKE yedeğiyle yerel arama.
+- `/hatırlat 10 dakika sonra <metin>` ve `/hatırlat yarın 09:30 <metin>`: kalıcı hatırlatıcılar.
+- `/dosya indeksle <klasör>`, `/dosya ara <metin>`, `/dosya oku <dosya>`: seçilen klasörde yerel TXT/MD/JSON araması.
+- `/doctor`: Python, web ve hafıza durumunu raporlar.
+- `/cihaz yetkinlik`: Termux:API özelliklerinin gerçekten kurulu olup olmadığını gösterir.
+- `/eklenti`: yalnızca metadata manifestlerini listeler; eklentiler rastgele kod veya shell çalıştıramaz.
+- +18 içerik web'e veya hafızaya gönderilmeden engellenir; küfürlü ifade temizlenerek işlenir.
+
 ## Komutlar
 
     /ara <konu>       Konuyu internetten araştırır
     /karşılaştır <konu>  Birden fazla kaynağı yan yana özetler
+    /oku <url>       Bir web sayfasını temizleyerek okur
+    /net dns <host>  /net ping <host>  /net port <host> <port>
+    /net http <url>  /net durum
     /yenile <konu>    Önbelleği atlayıp yeniden araştırır
     /kaynaklar        Son araştırmanın kaynaklarını listeler
     /aç <no>          Kaynaklardan birini tarayıcıda açar
@@ -71,6 +85,17 @@ harici LLM kullanmaz; yanıtları bağlama, niyete ve yerel profile göre çeşi
     /geçmiş           Bu oturumdaki mesajları gösterir
     /aktar [dosya]    Sohbeti Markdown olarak dışa aktarır
     /hafıza           Yerel hafıza kayıt sayısını gösterir
+    /hafıza ara <metin>  Yerel kayıtlar içinde arama yapar
+    /hatırlat <zaman> <metin>  Hatırlatıcı kaydeder
+    /hatırlat liste  Aktif hatırlatıcıları listeler
+    /hatırlat kontrol  Vadesi geçen hatırlatıcıları gösterir
+    /hatırlat tamam <id>  Hatırlatıcıyı tamamlar
+    /dosya indeksle <klasör>  Yerel dosyaları indeksler
+    /dosya ara <metin>  İndekste arama yapar
+    /dosya oku <dosya>  İndeks kökünde dosya okur
+    /doctor           Kurulum ve erişim tanılaması
+    /cihaz yetkinlik  Android yeteneklerini gösterir
+    /eklenti          Güvenli metadata eklentilerini listeler
     /unut <soru>      Bir araştırma kaydını siler
     /temizle          Mevcut sohbet bağlamını temizler
     /durum            Oturum ve hafıza durumunu gösterir

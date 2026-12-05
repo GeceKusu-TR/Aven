@@ -1,7 +1,7 @@
 {
   "control": {
     "Package": "aven",
-    "Version": "3.0.0-1",
+    "Version": "4.0.0-1",
     "Architecture": "all",
     "Maintainer": "NetoApps <netoapps-tr@users.noreply.github.com>",
     "Section": "misc",

@@ -118,7 +118,7 @@ def _line(label: str, value: str, color: bool) -> str:
 def render_system_info(
     info: SystemInfo,
     *,
-    version: str = "3.0",
+    version: str = "4.0",
     color: bool = True,
 ) -> str:
     """Render the compact startup system-information block."""

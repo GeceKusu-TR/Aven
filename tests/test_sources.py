@@ -190,3 +190,29 @@ def test_web_search_can_report_an_uninstalled_optional_web_component(monkeypatch
 
     with pytest.raises(NetworkError, match="Web bileşeni"):
         source.search("Ankara")
+
+
+def test_web_search_source_reads_a_page_without_scripts_or_styles():
+    source = WebSearchSource(providers=())
+    html = """
+    <html><head><title>NetOps rehberi</title><style>gizli</style></head>
+    <body><h1>NetOps</h1><p>DNS ve port kontrolü yapılır.</p>
+    <script>alert('gizli')</script><p>İkinci bölüm burada.</p></body></html>
+    """
+
+    document = source.read_url(
+        "https://example.test/rehber",
+        fetch_html=lambda url: html,
+    )
+
+    assert document.title == "NetOps rehberi"
+    assert "DNS ve port kontrolü yapılır." in document.text
+    assert "gizli" not in document.text
+    assert document.source == "Web"
+
+
+def test_web_search_source_rejects_non_http_page_urls():
+    source = WebSearchSource(providers=())
+
+    with pytest.raises(NetworkError):
+        source.read_url("file:///etc/passwd", fetch_html=lambda url: "no")

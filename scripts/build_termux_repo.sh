@@ -50,7 +50,7 @@ fi
 }
 
 sed \
-    -e "s/\"Version\": \"3.0.0-1\"/\"Version\": \"$PACKAGE_VERSION\"/" \
+    -e "s/\"Version\": \"[^\"]*\"/\"Version\": \"$PACKAGE_VERSION\"/" \
     -e "s|  \"installation_prefix\"|  \"files_dir\": \"$FILES_DIR\",\n  \"control_files_dir\": \"$ROOT/packaging/termux/control\",\n  \"deb_dir\": \"$DEB_DIR\",\n  \"installation_prefix\"|" \
     "$ROOT/packaging/termux/manifest.json" > "$MANIFEST"
 

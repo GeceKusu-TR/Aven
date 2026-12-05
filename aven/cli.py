@@ -15,13 +15,19 @@ from .answer import (
 from .android_tools import AndroidTools
 from .commands import Command, parse_command
 from .dialogue import DialogueEngine
+from .doctor import Doctor
+from .guardrails import ContentAction, ContentGuard
+from .local_files import LocalFileIndex
 from .memory import MemoryStore
+from .netops import NetOpsEngine
+from .plugins import PluginError, PluginRegistry
 from .profile import (
     PersonalResponseEngine,
     ProfileStore,
     UserProfile,
     normalize_trigger,
 )
+from .reminders import parse_reminder
 from .router import RouteKind, route_message
 from .session import SessionState
 from .settings import SettingsMenu, UpdateFunction
@@ -45,6 +51,11 @@ class AvenApp:
         settings_output: Callable[[str], object] | None = None,
         update_runner: UpdateFunction | None = None,
         android_tools: AndroidTools | None = None,
+        guard: ContentGuard | None = None,
+        netops_engine: NetOpsEngine | None = None,
+        file_index: LocalFileIndex | None = None,
+        doctor: Doctor | None = None,
+        plugin_registry: PluginRegistry | None = None,
         cache_age_seconds: int = 24 * 60 * 60,
     ) -> None:
         self.source = source or WebSearchSource()
@@ -67,6 +78,13 @@ class AvenApp:
             update_runner=update_runner,
         )
         self.android_tools = android_tools or AndroidTools()
+        self.guard = guard or ContentGuard()
+        self.netops_engine = netops_engine or NetOpsEngine()
+        self.file_index = file_index or LocalFileIndex()
+        self.doctor = doctor or Doctor(memory_path=self.memory.path)
+        self.plugin_registry = plugin_registry or PluginRegistry(
+            Path.home() / ".aven" / "plugins"
+        )
         self.cache_age_seconds = cache_age_seconds
         self.should_exit = False
         self._greeting_index = 0
@@ -100,6 +118,11 @@ class AvenApp:
             "- 'Naber deyince İyiyim {ad} de' diyerek bana tepki öğretebilirsin.\n\n"
             "Terminal komutları:\n"
             "/ara <konu>  /karşılaştır <konu>  /yenile <konu>\n"
+            "/oku <url>  /net dns|ping|port|http|durum\n"
+            "/hafıza ara <metin>  /hatırlat <zaman> <metin>|kontrol\n"
+            "/dosya indeksle|ara|oku <yol veya metin>\n"
+            "/doctor  /cihaz yetkinlik\n"
+            "/eklenti  metadata eklentilerini listele\n"
             "/kaynaklar  /aç <no>  /not <metin>  /notlar  /not-sil <id>\n"
             "/görev sistem durumu  /görev klasör aç <yol>  /onayla  /reddet\n"
             "/cihaz  /pil  /android <bildirim|titre|fener|pano>\n"
@@ -158,6 +181,107 @@ class AvenApp:
             return "Henüz yerel not yok."
         lines = ["Yerel notlar:"]
         lines.extend(f"{note.id}. {note.text}" for note in notes)
+        return "\n".join(lines)
+
+    def _memory_search_reply(self, args: str) -> str:
+        query = args.strip()
+        if query.casefold().startswith("ara "):
+            query = query[4:].strip()
+        if not query:
+            return "Hafızada aranacak metni yazmalısın. Örnek: /hafıza ara DNS"
+        hits = self.memory.search_memory(query)
+        if not hits:
+            return "Hafızada eşleşen kayıt bulunamadı."
+        lines = [f"Hafıza araması: {query}"]
+        lines.extend(
+            f"- [{hit.kind} #{hit.record_id}] {hit.text[:300]}" for hit in hits
+        )
+        return "\n".join(lines)
+
+    def _reminder_reply(self, args: str) -> str:
+        clean = args.strip()
+        normalized = normalize_text(clean)
+        if normalized in {"kontrol", "check", "bekleyen"}:
+            reminders = self.memory.due_reminders()
+            if not reminders:
+                return "Vadesi geçen hatırlatıcı yok."
+            lines = ["Vadesi geçen hatırlatıcılar:"]
+            for reminder in reminders:
+                due = datetime.fromtimestamp(reminder.due_at).strftime(
+                    "%d.%m.%Y %H:%M"
+                )
+                lines.append(f"{reminder.id}. {due} - {reminder.text}")
+            return "\n".join(lines)
+        if normalized in {"liste", "list", "durum"}:
+            reminders = self.memory.list_reminders()
+            if not reminders:
+                return "Aktif hatırlatıcı yok."
+            lines = ["Aktif hatırlatıcılar:"]
+            for reminder in reminders:
+                due = datetime.fromtimestamp(reminder.due_at).strftime(
+                    "%d.%m.%Y %H:%M"
+                )
+                lines.append(f"{reminder.id}. {due} - {reminder.text}")
+            return "\n".join(lines)
+        if normalized.startswith("tamam ") or normalized.startswith("complete "):
+            try:
+                reminder_id = int(clean.split(maxsplit=1)[1])
+            except (ValueError, IndexError):
+                return "Tamamlanacak hatırlatıcı ID'sini yazmalısın."
+            if self.memory.complete_reminder(reminder_id):
+                return f"Hatırlatıcı tamamlandı: {reminder_id}"
+            return "Bu ID ile aktif bir hatırlatıcı bulunamadı."
+
+        spec = parse_reminder(clean)
+        if spec is None:
+            return (
+                "Hatırlatıcı biçimi: /hatırlat 10 dakika sonra telefonu kontrol et\n"
+                "veya: /hatırlat yarın 09:30 toplantı"
+            )
+        reminder_id = self.memory.save_reminder(spec.text, spec.due_at)
+        due = spec.due_at.strftime("%d.%m.%Y %H:%M")
+        return f"Hatırlatıcı kaydedildi: {reminder_id} | {due} - {spec.text}"
+
+    def _file_reply(self, args: str) -> str:
+        parts = args.strip().split(maxsplit=1)
+        action = normalize_text(parts[0]) if parts else ""
+        value = parts[1].strip() if len(parts) == 2 else ""
+        if action in {"indeksle", "index"}:
+            if not value:
+                return "İndekslenecek klasör yolunu yazmalısın."
+            try:
+                count = self.file_index.index(Path(value))
+            except ValueError as exc:
+                return str(exc)
+            return f"Yerel dosya indeksi hazır: {count} dosya."
+        if action in {"ara", "search"}:
+            if self.file_index.root is None:
+                return "Önce /dosya indeksle <klasör> çalıştırmalısın."
+            hits = self.file_index.search(value)
+            if not hits:
+                return "Yerel dosyalarda eşleşme bulunamadı."
+            return "\n".join(f"{hit.path}: {hit.excerpt}" for hit in hits)
+        if action in {"oku", "read"}:
+            if not value:
+                return "Okunacak yerel dosya yolunu yazmalısın."
+            try:
+                text = self.file_index.read(Path(value))
+            except ValueError as exc:
+                return str(exc)
+            return f"{Path(value)}\n\n{text[:4000]}"
+        return "Dosya komutları: indeksle <klasör>, ara <metin>, oku <dosya>"
+
+    def _plugin_reply(self) -> str:
+        try:
+            plugins = self.plugin_registry.discover()
+        except PluginError as exc:
+            return f"Eklenti manifesti reddedildi: {exc}"
+        if not plugins:
+            return "Kayıtlı metadata eklentisi yok."
+        lines = ["Metadata eklentileri:"]
+        for plugin in plugins:
+            capabilities = ", ".join(plugin.capabilities) or "izin yok"
+            lines.append(f"- {plugin.name} {plugin.version} [{capabilities}]")
         return "\n".join(lines)
 
     def _delete_note_reply(self, args: str) -> str:
@@ -362,6 +486,24 @@ class AvenApp:
         self.open_url(source.url)
         return f"{source.title} kaynağı açılıyor: {source.url}"
 
+    def _read_url(self, args: str) -> str:
+        url = args.strip()
+        if not url:
+            return "Okunacak URL'yi yazmalısın. Örnek: /oku https://example.com"
+        reader = getattr(self.source, "read_url", None)
+        if reader is None:
+            return "Bu web sağlayıcısı tam sayfa okumayı desteklemiyor."
+        try:
+            document = reader(url)
+        except NetworkError as exc:
+            return f"Sayfa okunamadı: {exc}"
+        self.session.last_topic = document.title
+        self.session.last_sources = [document]
+        return (
+            f"{document.title}\n\n{document.text[:1800].strip()}\n\n"
+            f"Kaynak: {document.url}"
+        )
+
     def _history_reply(self) -> str:
         turns = self.session.recent_turns()
         if not turns:
@@ -405,11 +547,17 @@ class AvenApp:
             return self._sources_reply()
         if command.name == "open":
             return self._open_source(command.args)
+        if command.name == "read_url":
+            return self._read_url(command.args)
+        if command.name == "netops":
+            return self.netops_engine.execute(command.args).text
         if command.name == "history":
             return self._history_reply()
         if command.name == "export":
             return self._export_reply(command.args)
         if command.name == "memory":
+            if command.args.strip():
+                return self._memory_search_reply(command.args)
             return (
                 f"Aven hafızası: {self.memory.count()} kayıt (araştırma). "
                 f"Konuşma geçmişi: {self.memory.conversation_count()} kayıt."
@@ -418,6 +566,14 @@ class AvenApp:
             return self._note_reply(command.args)
         if command.name == "notes":
             return self._notes_reply()
+        if command.name == "reminder":
+            return self._reminder_reply(command.args)
+        if command.name == "files":
+            return self._file_reply(command.args)
+        if command.name == "doctor":
+            return self.doctor.run()
+        if command.name == "plugins":
+            return self._plugin_reply()
         if command.name == "delete_note":
             return self._delete_note_reply(command.args)
         if command.name == "task":
@@ -554,12 +710,24 @@ class AvenApp:
         if not message:
             return "Bir mesaj veya komut yazmalısın."
 
+        decision = self.guard.inspect(message)
+        if decision.action is ContentAction.BLOCK:
+            return decision.message
+        message = decision.sanitized
+
         command = parse_command(message)
         response = (
             self._command_reply(command)
             if command.name
             else self._natural_reply(message)
         )
+        if decision.action is ContentAction.MASK:
+            response = f"{decision.message}\n{response}"
+        output_decision = self.guard.inspect(response)
+        if output_decision.action is ContentAction.BLOCK:
+            response = "Yanıt +18 güvenlik kalkanı tarafından engellendi."
+        elif output_decision.action is ContentAction.MASK:
+            response = self.guard.mask(response)
         if command.name in {"clear", "new"}:
             return response
         self.session.add_turn("user", message)

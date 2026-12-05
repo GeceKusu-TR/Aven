@@ -1,4 +1,7 @@
 from aven.cli import AvenApp
+from aven.local_files import LocalFileIndex
+from aven.netops import NetOpsEngine
+from aven.plugins import PluginRegistry
 from aven.sources import NetworkError, SourceDocument, WebSearchSource
 from aven.tasks import TaskRunner
 
@@ -6,6 +9,7 @@ from aven.tasks import TaskRunner
 class FakeSource:
     def __init__(self, error=None):
         self.calls = []
+        self.read_calls = []
         self.error = error
         self.documents = [
             SourceDocument(
@@ -27,6 +31,15 @@ class FakeSource:
             raise self.error
         return self.documents
 
+    def read_url(self, url):
+        self.read_calls.append(url)
+        return SourceDocument(
+            title="NetOps rehberi",
+            url=url,
+            text="DNS ve port kontrolü yapılır.",
+            source="Web",
+        )
+
 
 def make_app(tmp_path, opener=None):
     return AvenApp(
@@ -34,6 +47,133 @@ def make_app(tmp_path, opener=None):
         memory_path=tmp_path / "memory.db",
         open_url=opener,
     )
+
+
+def test_netops_command_stays_out_of_web_research(tmp_path):
+    app = AvenApp(
+        source=FakeSource(),
+        memory_path=tmp_path / "memory.db",
+        netops_engine=NetOpsEngine(resolver=lambda host: ["93.184.216.34"]),
+    )
+
+    response = app.handle("/net dns example.com")
+
+    assert "93.184.216.34" in response
+    assert app.source.calls == []
+
+
+def test_adult_content_is_blocked_before_memory_or_web(tmp_path):
+    source = FakeSource()
+    app = AvenApp(source=source, memory_path=tmp_path / "memory.db")
+
+    response = app.handle("porno video bul")
+
+    assert "+18" in response
+    assert source.calls == []
+    assert app.memory.conversation_count() == 0
+
+
+def test_profanity_is_removed_before_a_research_query(tmp_path):
+    source = FakeSource()
+    app = AvenApp(source=source, memory_path=tmp_path / "memory.db")
+
+    app.handle("Ankara amk nedir?")
+
+    assert source.calls
+    assert "amk" not in source.calls[0].casefold()
+
+
+def test_page_reading_is_explicit_and_does_not_use_search(tmp_path):
+    source = FakeSource()
+    app = AvenApp(source=source, memory_path=tmp_path / "memory.db")
+
+    response = app.handle("/oku https://example.test/rehber")
+
+    assert "NetOps rehberi" in response
+    assert source.calls == []
+    assert source.read_calls == ["https://example.test/rehber"]
+
+
+def test_reminder_and_memory_search_commands_are_persistent(tmp_path):
+    app = AvenApp(source=FakeSource(), memory_path=tmp_path / "memory.db")
+
+    saved = app.handle("/hatırlat 10 dakika sonra DNS kontrolü")
+    app.handle("/not NetOps DNS kontrolü yarın yapılacak")
+    hits = app.handle("/hafıza ara DNS")
+    listed = app.handle("/hatırlat liste")
+
+    assert "kaydedildi" in saved.lower()
+    assert "DNS" in hits
+    assert "DNS kontrolü" in listed
+
+
+def test_reminder_completion_removes_it_from_active_list(tmp_path):
+    app = AvenApp(source=FakeSource(), memory_path=tmp_path / "memory.db")
+
+    app.handle("/hatırlat 1 saat sonra bakım")
+    completed = app.handle("/hatırlat tamam 1")
+    listed = app.handle("/hatırlat liste")
+
+    assert "tamamlandı" in completed.lower()
+    assert "bakım" not in listed
+
+
+def test_due_reminder_check_is_available_without_mixing_into_web_search(tmp_path):
+    app = AvenApp(source=FakeSource(), memory_path=tmp_path / "memory.db")
+    app.memory.save_reminder("DNS kontrolü", due_at=0)
+
+    due = app.handle("/hatirlat kontrol")
+
+    assert "Vadesi geçen hatırlatıcılar" in due
+    assert "DNS kontrolü" in due
+    assert app.source.calls == []
+
+
+def test_local_file_commands_stay_inside_the_selected_root(tmp_path):
+    note = tmp_path / "notes.md"
+    note.write_text("DNS kontrolü NetOps planında.", encoding="utf-8")
+    app = AvenApp(
+        source=FakeSource(),
+        memory_path=tmp_path / "memory.db",
+        file_index=LocalFileIndex(),
+    )
+
+    indexed = app.handle(f"/dosya indeksle {tmp_path}")
+    searched = app.handle("/dosya ara DNS")
+    read = app.handle("/dosya oku notes.md")
+
+    assert "1" in indexed
+    assert "notes.md" in searched
+    assert "DNS kontrolü" in read
+
+
+def test_doctor_and_android_capability_commands_are_separate(tmp_path):
+    app = AvenApp(source=FakeSource(), memory_path=tmp_path / "memory.db")
+
+    doctor = app.handle("/doctor")
+    capabilities = app.handle("/cihaz yetkinlik")
+
+    assert "Aven tanılama" in doctor
+    assert "Android yetenekleri" in capabilities
+
+
+def test_plugin_command_reports_metadata_only_plugins(tmp_path):
+    plugin_dir = tmp_path / "plugins"
+    plugin_dir.mkdir()
+    (plugin_dir / "dns.json").write_text(
+        '{"name":"dns","version":"1.0","capabilities":["netops"]}',
+        encoding="utf-8",
+    )
+    app = AvenApp(
+        source=FakeSource(),
+        memory_path=tmp_path / "memory.db",
+        plugin_registry=PluginRegistry(plugin_dir),
+    )
+
+    response = app.handle("/eklenti")
+
+    assert "dns 1.0" in response
+    assert "netops" in response
 
 
 class FakeAndroidTools:

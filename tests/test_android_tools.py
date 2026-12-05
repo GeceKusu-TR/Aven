@@ -80,3 +80,15 @@ def test_device_status_does_not_claim_api_ready_when_probe_times_out(tmp_path):
     report = tools.status()
 
     assert "yanıt vermiyor" in report
+
+
+def test_android_capabilities_report_each_optional_action():
+    tools = AndroidTools(
+        which=lambda name: name in {"termux-torch", "termux-clipboard-get"}
+    )
+
+    report = tools.capabilities()
+
+    assert "Fener: hazır" in report
+    assert "Bildirim: eksik" in report
+    assert "Pano: hazır" in report

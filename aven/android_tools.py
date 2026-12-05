@@ -129,6 +129,21 @@ class AndroidTools:
     def battery(self) -> str:
         return f"Pil: {self._battery()}"
 
+    def capabilities(self) -> str:
+        checks = (
+            ("Bildirim", "termux-notification"),
+            ("Titreşim", "termux-vibrate"),
+            ("Fener", "termux-torch"),
+            ("Pano", "termux-clipboard-get"),
+            ("Pil", "termux-battery-status"),
+        )
+        lines = ["Android yetenekleri (root gerekmez):"]
+        lines.extend(
+            f"{label}: {'hazır' if self._has(command) else 'eksik'}"
+            for label, command in checks
+        )
+        return "\n".join(lines)
+
     def _api_status(self) -> str:
         available = sum(1 for command in self.TERMUX_API_COMMANDS if self._has(command))
         total = len(self.TERMUX_API_COMMANDS)
@@ -193,7 +208,9 @@ class AndroidTools:
         action = normalize_text(parts[0]) if parts else ""
         value = parts[1].strip() if len(parts) == 2 else ""
 
-        if action in {"yardım", "help", "durum", "status", ""}:
+        if action in {"yardım", "help", "durum", "status", "yetkinlik", "capabilities", ""}:
+            if action in {"yetkinlik", "capabilities"}:
+                return self.capabilities()
             return self.help_text() if action in {"yardım", "help", ""} else self.status()
 
         if action in SETTINGS:
