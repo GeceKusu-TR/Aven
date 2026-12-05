@@ -3,8 +3,9 @@
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
 araçlarını ayrı katmanlarda sunan bağımsız bir terminal asistanıdır. Masaüstü
-arayüzü yoktur; doğrudan terminalden çalışır. NetOps komutları sohbet veya web
-cevabına dönüşmez; ölçüm sonucu ya da açık hata döndürür.
+native arayüzü yoktur; terminal veya isteğe bağlı localhost web panelinden
+çalışır. NetOps komutları sohbet veya web cevabına dönüşmez; ölçüm sonucu ya da
+açık hata döndürür.
 
 Açılışta Aven logosu terminal için gerçek renkli piksel çizimine dönüştürülür.
 Logo verisi `data/aven_logo.ansi` dosyasında tutulur; kaynak PNG değişirse Windows'ta
@@ -30,6 +31,22 @@ Test ve geliştirme araçları için:
 Alternatif paket girişi:
 
     .\.venv\Scripts\python.exe -m aven
+
+## Localhost Web Arayüzü
+
+Terminal çekirdeği üzerinde mobil öncelikli web panelini açabilirsin:
+
+    .\.venv\Scripts\python.exe -m aven serve
+
+Tarayıcıdan `http://127.0.0.1:8765` adresine git. Panel Android'e özel bir
+ekran değildir; Aven çekirdeğine bağlanan responsive web istemcisidir. NetOps,
+sohbet, web sayfası okuma, tanılama, Android yetenekleri ve metadata modülleri
+aynı localhost API üzerinden çalışır. Varsayılan bağlantı yalnızca aynı
+cihazdadır. Yerel ağ erişimi gerekiyorsa token ile aç:
+
+    .\.venv\Scripts\python.exe -m aven serve --host 0.0.0.0 --token DEGISKEN_TOKEN
+
+Root, sistem dosyası değişikliği ve Magisk enjeksiyonu yapılmaz.
 
 İlk sürüm araştırma sonuçlarını Türkçe Wikipedia'dan alır ve
 `%USERPROFILE%\.aven\memory.db` dosyasında yerel olarak saklar. Sana özel profil

@@ -43,6 +43,16 @@ Aven'i daha sonra her yerden şu komutla başlat:
 aven
 ```
 
+Termux çekirdeğinin localhost web arayüzünü açmak için:
+
+```sh
+aven serve
+```
+
+Telefonda `http://127.0.0.1:8765` adresini aç. Sohbet, NetOps, tanılama,
+Android yetenekleri ve web modül manifestleri bu bağlantıda çalışır; Android
+tarafında ayrıca sistem arayüzü veya root modülü kurulmaz.
+
 Aven içinde `/ayarlar` yazınca güncelleme, kurulum durumu ve çıkış menüsü açılır.
 Paket kurulumunda güncelleme `pkg update` ve `pkg upgrade aven` ile yapılır;
 kaynak kurulumunda mevcut Git/arşiv güncellemesi kullanılır.
@@ -75,5 +85,5 @@ Naber deyince İyiyim {ad}, sen nasılsın de
 
 Aven bu bilgileri komut gerektirmeden yerel profil dosyasına kaydeder.
 
-Native APK ve dokunmatik arayüz bu terminal sürümüne dahil değildir; UI
-istenmediği için sonraki aşamada ayrı bir Android ön yüzü olarak eklenebilir.
+Native APK ve sistem içine yerleşen dokunmatik arayüz bu sürüme dahil değildir;
+dokunmatik kullanım localhost web paneli üzerinden sağlanır.

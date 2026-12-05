@@ -39,6 +39,10 @@
     "share/aven/data": {
       "source": "data",
       "source_recurse": true
+    },
+    "share/aven/web": {
+      "source": "web",
+      "source_recurse": true
     }
   }
 }

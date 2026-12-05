@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f12">
+  <title>Aven localhost</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <div>
+          <strong>Aven</strong>
+          <span>localhost</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span id="version">4.0</span>
+        <span class="separator">|</span>
+        <span id="runtime">Termux</span>
+        <button class="icon-button" id="refresh-status" title="Durumu yenile" aria-label="Durumu yenile">↻</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="connection-card reveal" aria-labelledby="connection-title">
+        <div class="connection-copy">
+          <span class="status-dot" id="connection-dot"></span>
+          <div>
+            <p class="eyebrow">Yerel bağlantı</p>
+            <h1 id="connection-title">127.0.0.1:8765</h1>
+            <p id="connection-state">Aven çekirdeğine bağlı</p>
+          </div>
+        </div>
+        <button class="quiet-button" id="open-console">Terminali aç</button>
+      </section>
+
+      <section class="tool-grid" aria-label="Aven araçları">
+        <button class="tool-card reveal" data-view="netops">
+          <span class="tool-icon cyan" aria-hidden="true">⌘</span>
+          <span class="tool-card-title">NetOps</span>
+          <span class="tool-card-copy">Ağ araçları ve tanılama</span>
+          <span class="tool-card-link">Kontrol et <b>›</b></span>
+        </button>
+        <button class="tool-card reveal" data-view="web">
+          <span class="tool-icon cyan" aria-hidden="true">◎</span>
+          <span class="tool-card-title">Web</span>
+          <span class="tool-card-copy">Yerel web araştırması ve sayfa okuma</span>
+          <span class="tool-card-link">Araştır <b>›</b></span>
+        </button>
+        <button class="tool-card reveal" data-view="memory">
+          <span class="tool-icon cyan" aria-hidden="true">▦</span>
+          <span class="tool-card-title">Hafıza</span>
+          <span class="tool-card-copy">Yerel kayıtlar ve konuşma geçmişi</span>
+          <span class="tool-card-link" id="memory-summary">Durumu yükle <b>›</b></span>
+        </button>
+        <button class="tool-card reveal" data-view="android">
+          <span class="tool-icon cyan" aria-hidden="true">⌁</span>
+          <span class="tool-card-title">Android</span>
+          <span class="tool-card-copy">Root gerektirmeyen cihaz yetenekleri</span>
+          <span class="tool-card-link">Yetenekleri gör <b>›</b></span>
+        </button>
+      </section>
+
+      <section class="workspace" id="workspace" aria-live="polite">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">Aven çalışma alanı</p>
+            <h2 id="workspace-title">Hızlı işlemler</h2>
+          </div>
+          <button class="text-button" id="close-workspace">Kapat</button>
+        </div>
+        <div class="workspace-body">
+          <div class="view-panel" data-panel="home">
+            <div class="quick-grid">
+              <button class="quick-action" data-view="netops"><b>⌁</b><span>NetOps kontrolü</span></button>
+              <button class="quick-action" data-view="chat"><b>›_</b><span>Sohbet aç</span></button>
+              <button class="quick-action" data-view="doctor"><b>+</b><span>Tanılama</span></button>
+              <button class="quick-action" data-view="plugins"><b>□</b><span>Web modülleri</span></button>
+            </div>
+          </div>
+
+          <div class="view-panel hidden" data-panel="netops">
+            <form class="netops-form" id="netops-form">
+              <label for="net-action">İşlem</label>
+              <select id="net-action">
+                <option value="dns">DNS</option>
+                <option value="ping">Ping</option>
+                <option value="port">TCP port</option>
+                <option value="http">HTTP</option>
+                <option value="durum">Yerel durum</option>
+              </select>
+              <label for="net-target">Hedef</label>
+              <input id="net-target" value="example.com" autocomplete="off">
+              <label for="net-port" id="net-port-label" class="hidden">Port</label>
+              <input id="net-port" class="hidden" value="443" inputmode="numeric">
+              <button class="primary-button" type="submit">Kontrolü çalıştır</button>
+            </form>
+            <pre class="result-box" id="net-result">Sonuç burada görünecek.</pre>
+          </div>
+
+          <div class="view-panel hidden" data-panel="chat">
+            <div class="chat-log" id="chat-log">
+              <div class="chat-message assistant"><span>Aven</span><p>Hazırım. Web araması için sorunu yazabilir veya /net komutlarından birini kullanabilirsin.</p></div>
+            </div>
+            <form class="chat-form" id="chat-form">
+              <input id="chat-input" placeholder="Aven'e yaz..." autocomplete="off">
+              <button class="primary-button" type="submit">Gönder</button>
+            </form>
+          </div>
+
+          <div class="view-panel hidden" data-panel="doctor">
+            <pre class="result-box" id="doctor-result">Tanılama bekleniyor.</pre>
+          </div>
+
+          <div class="view-panel hidden" data-panel="android">
+            <pre class="result-box" id="android-result">Android yetenekleri bekleniyor.</pre>
+          </div>
+
+          <div class="view-panel hidden" data-panel="plugins">
+            <div class="panel-note">Bu liste Aven'in çalışan çekirdek modüllerini ve güvenli manifestlerini gösterir. Root, sistem dosyası veya Android servis enjeksiyonu yoktur.</div>
+            <div class="plugin-list" id="plugin-list">Modül manifestleri yükleniyor.</div>
+          </div>
+
+          <div class="view-panel hidden" data-panel="web">
+            <form class="netops-form" id="web-form">
+              <label for="web-url">Okunacak sayfa</label>
+              <input id="web-url" placeholder="https://example.com" inputmode="url">
+              <button class="primary-button" type="submit">Sayfayı oku</button>
+            </form>
+            <pre class="result-box result-large" id="web-result">Sayfa metni burada görünecek.</pre>
+          </div>
+
+          <div class="view-panel hidden" data-panel="memory">
+            <pre class="result-box" id="memory-result">Hafıza durumu yükleniyor.</pre>
+          </div>
+
+          <div class="view-panel hidden" data-panel="settings">
+            <div class="settings-row"><div><b>Çalışma alanı</b><span>Yerel localhost, root gerektirmez.</span></div><strong>127.0.0.1</strong></div>
+            <div class="settings-row"><div><b>Güvenlik</b><span>+18 içerik engeli ve küfür maskesi çekirdekte aktif.</span></div><strong>Aktif</strong></div>
+            <div class="settings-row"><div><b>Android</b><span>Termux:API yetenekleri izin verildiği kadar kullanılır.</span></div><strong>Rootless</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Aven bölümleri">
+      <button class="nav-item active" data-view="home"><span aria-hidden="true">⌂</span><small>Ana sayfa</small></button>
+      <button class="nav-item" data-view="netops"><span aria-hidden="true">⌁</span><small>Araçlar</small></button>
+      <button class="nav-item" data-view="chat"><span aria-hidden="true">›_</span><small>Sohbet</small></button>
+      <button class="nav-item" data-view="settings"><span aria-hidden="true">⚙</span><small>Ayarlar</small></button>
+    </nav>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+"""Small, local-only web bridge for the Aven core."""
+
+from __future__ import annotations
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import mimetypes
+from pathlib import Path
+import platform
+from typing import Any, cast
+from urllib.parse import parse_qs, unquote, urlparse
+
+from . import __version__
+from .cli import AvenApp
+from .guardrails import ContentAction
+from .plugins import PluginError
+
+
+DEFAULT_WEB_ROOT = Path(__file__).resolve().parent.parent / "web"
+MAX_REQUEST_BYTES = 32_000
+BUILTIN_MODULES = (
+    {
+        "name": "NetOps Core",
+        "version": __version__,
+        "capabilities": ["netops"],
+        "description": "DNS, ping, TCP port ve HTTP tanılama araçları.",
+        "source": "built-in",
+        "status": "active",
+    },
+    {
+        "name": "Web Reader",
+        "version": __version__,
+        "capabilities": ["web"],
+        "description": "Web sayfalarını güvenli sınırlarla okuyup metne dönüştürür.",
+        "source": "built-in",
+        "status": "active",
+    },
+    {
+        "name": "Android Tools",
+        "version": __version__,
+        "capabilities": ["android"],
+        "description": "Root gerektirmeden Termux:API yeteneklerini raporlar.",
+        "source": "built-in",
+        "status": "active",
+    },
+    {
+        "name": "Memory",
+        "version": __version__,
+        "capabilities": ["memory"],
+        "description": "Yerel konuşma geçmişi, notlar ve hatırlatıcıları yönetir.",
+        "source": "built-in",
+        "status": "active",
+    },
+)
+
+
+def _is_loopback(host: str) -> bool:
+    return host in {"127.0.0.1", "localhost", "::1"}
+
+
+class AvenWebServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+    def __init__(
+        self,
+        address: tuple[str, int],
+        app: AvenApp,
+        web_root: Path,
+        token: str | None,
+    ) -> None:
+        self.aven_app = app
+        self.web_root = web_root.resolve()
+        self.access_token = token.strip() if token else None
+        super().__init__(address, _RequestHandler)
+
+
+class _RequestHandler(BaseHTTPRequestHandler):
+    server_version = "AvenLocalhost/4.0"
+
+    @property
+    def aven_server(self) -> AvenWebServer:
+        return cast(AvenWebServer, self.server)
+
+    def log_message(self, format: str, *args: Any) -> None:
+        return
+
+    def _authorized(self) -> bool:
+        expected = self.aven_server.access_token
+        if expected is None:
+            return True
+        provided = self.headers.get("X-Aven-Token", "")
+        if provided == expected:
+            return True
+        query_token = parse_qs(urlparse(self.path).query).get("token", [""])[0]
+        return query_token == expected
+
+    def _send_bytes(self, body: bytes, content_type: str, status: int = 200) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _send_json(self, payload: dict[str, Any], status: int = 200) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self._send_bytes(body, "application/json; charset=utf-8", status)
+
+    def _send_error_json(self, message: str, status: int = 400) -> None:
+        self._send_json({"ok": False, "error": message}, status)
+
+    def _serve_static(self, path: str) -> None:
+        relative = unquote(path.lstrip("/")) or "index.html"
+        candidate = (self.aven_server.web_root / relative).resolve()
+        try:
+            candidate.relative_to(self.aven_server.web_root)
+        except ValueError:
+            self._send_error_json("Dosya yolu geçersiz.", 404)
+            return
+        if not candidate.is_file():
+            self._send_error_json("Sayfa bulunamadı.", 404)
+            return
+        try:
+            body = candidate.read_bytes()
+        except OSError:
+            self._send_error_json("Sayfa okunamadı.", 500)
+            return
+        content_type = mimetypes.guess_type(candidate.name)[0] or "application/octet-stream"
+        self._send_bytes(body, f"{content_type}; charset=utf-8")
+
+    def _status_payload(self) -> dict[str, Any]:
+        app = self.aven_server.aven_app
+        return {
+            "ok": True,
+            "version": __version__,
+            "platform": platform.system() or "unknown",
+            "address": f"127.0.0.1:{self.aven_server.server_port}",
+            "memory_records": app.memory.count(),
+            "conversation_turns": app.memory.conversation_count(),
+            "source_count": len(app.session.last_sources),
+            "topic": app.session.last_topic or "",
+        }
+
+    def _netops_payload(self, request: str) -> dict[str, Any]:
+        app = self.aven_server.aven_app
+        decision = app.guard.inspect(request)
+        if decision.action is ContentAction.BLOCK:
+            return {"ok": False, "action": "blocked", "text": decision.message}
+        clean_request = decision.sanitized
+        result = app.netops_engine.execute(clean_request)
+        text = result.text
+        if decision.action is ContentAction.MASK:
+            text = f"{decision.message}\n{text}"
+        return {"ok": result.ok, "action": result.action, "text": text}
+
+    def _plugins_payload(self) -> list[dict[str, Any]]:
+        try:
+            plugins = self.aven_server.aven_app.plugin_registry.discover()
+        except PluginError as exc:
+            raise ValueError(str(exc)) from exc
+        custom = [
+            {
+                "name": plugin.name,
+                "version": plugin.version,
+                "capabilities": list(plugin.capabilities),
+                "description": plugin.description,
+                "source": "manifest",
+                "status": "available",
+            }
+            for plugin in plugins
+        ]
+        return [dict(module) for module in BUILTIN_MODULES] + custom
+
+    def do_GET(self) -> None:
+        if not self._authorized():
+            self._send_error_json("Aven erişim tokenı gerekli.", 401)
+            return
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/health":
+            self._send_json({"ok": True, "version": __version__})
+            return
+        if parsed.path == "/api/status":
+            self._send_json(self._status_payload())
+            return
+        if parsed.path == "/api/doctor":
+            self._send_json({"ok": True, "text": self.aven_server.aven_app.doctor.run()})
+            return
+        if parsed.path == "/api/capabilities":
+            self._send_json(
+                {"ok": True, "text": self.aven_server.aven_app.android_tools.capabilities()}
+            )
+            return
+        if parsed.path == "/api/plugins":
+            try:
+                plugins = self._plugins_payload()
+            except ValueError as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 422)
+                return
+            self._send_json({"ok": True, "plugins": plugins})
+            return
+        if parsed.path == "/api/netops":
+            request = parse_qs(parsed.query).get("request", [""])[0]
+            if not request:
+                self._send_error_json("NetOps isteği eksik.")
+                return
+            self._send_json(self._netops_payload(request))
+            return
+        self._serve_static(parsed.path)
+
+    def do_POST(self) -> None:
+        if not self._authorized():
+            self._send_error_json("Aven erişim tokenı gerekli.", 401)
+            return
+        length_text = self.headers.get("Content-Length", "0")
+        try:
+            length = int(length_text)
+        except ValueError:
+            self._send_error_json("İstek boyutu geçersiz.")
+            return
+        if length <= 0 or length > MAX_REQUEST_BYTES:
+            self._send_error_json("İstek boyutu sınırı aşıldı.", 413)
+            return
+        try:
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._send_error_json("JSON gövdesi okunamadı.")
+            return
+        if not isinstance(payload, dict):
+            self._send_error_json("JSON nesnesi gerekli.")
+            return
+
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/chat":
+            message = payload.get("message")
+            if not isinstance(message, str):
+                self._send_error_json("message metni gerekli.")
+                return
+            reply = self.aven_server.aven_app.handle(message)
+            self._send_json(
+                {
+                    "ok": True,
+                    "reply": reply,
+                    "should_exit": self.aven_server.aven_app.should_exit,
+                }
+            )
+            return
+        if parsed.path == "/api/netops":
+            request = payload.get("request")
+            if not isinstance(request, str) or not request.strip():
+                self._send_error_json("NetOps isteği eksik.")
+                return
+            self._send_json(self._netops_payload(request))
+            return
+        self._send_error_json("API yolu bulunamadı.", 404)
+
+
+def create_server(
+    app: AvenApp,
+    *,
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    web_root: Path | None = None,
+    token: str | None = None,
+) -> AvenWebServer:
+    """Create the localhost web server without changing device system state."""
+
+    if not _is_loopback(host) and not (token and token.strip()):
+        raise ValueError("Yerel ağ erişimi için bir token gerekli.")
+    root = (web_root or DEFAULT_WEB_ROOT).expanduser().resolve()
+    if not root.is_dir():
+        raise ValueError(f"Web arayüzü bulunamadı: {root}")
+    if not 0 <= port <= 65535:
+        raise ValueError("Port 0-65535 arasında olmalı.")
+    return AvenWebServer((host, port), app, root, token)

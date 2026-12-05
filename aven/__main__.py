@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import sys
 import ctypes
 import os
@@ -72,7 +73,53 @@ def build_banner() -> str:
     )
 
 
-def main() -> None:
+def serve_web(argv: list[str] | None = None) -> None:
+    """Run the responsive localhost interface on top of the Aven core."""
+
+    from .web_server import create_server
+
+    parser = argparse.ArgumentParser(prog="aven serve")
+    parser.add_argument(
+        "--host",
+        default=os.getenv("AVEN_WEB_HOST", "127.0.0.1"),
+        help="Bağlanılacak adres; varsayılan yalnızca bu cihazdır.",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=int(os.getenv("AVEN_WEB_PORT", "8765")),
+        help="Web portu (varsayılan: 8765).",
+    )
+    parser.add_argument(
+        "--token",
+        default=os.getenv("AVEN_WEB_TOKEN"),
+        help="Yerel ağ erişimi için erişim tokenı.",
+    )
+    options = parser.parse_args(argv)
+    configure_console()
+    app = AvenApp()
+    server = create_server(
+        app,
+        host=options.host,
+        port=options.port,
+        token=options.token,
+    )
+    display_host = "127.0.0.1" if options.host == "0.0.0.0" else options.host
+    print(build_banner())
+    print(f"\nAven localhost hazır: http://{display_host}:{server.server_port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nAven localhost kapatıldı.")
+    finally:
+        server.server_close()
+
+
+def main(argv: list[str] | None = None) -> None:
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0].casefold() in {"serve", "web"}:
+        serve_web(arguments[1:])
+        return
     configure_console()
     app = AvenApp()
     print(build_banner())

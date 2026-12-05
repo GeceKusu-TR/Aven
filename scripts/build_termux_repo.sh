@@ -26,6 +26,7 @@ cp "$ROOT/requirements.txt" "$FILES_DIR/requirements.txt"
 cp "$ROOT/requirements-dev.txt" "$FILES_DIR/requirements-dev.txt"
 cp "$ROOT/pyproject.toml" "$FILES_DIR/pyproject.toml"
 cp -R "$ROOT/data" "$FILES_DIR/data"
+cp -R "$ROOT/web" "$FILES_DIR/web"
 cp "$ROOT/packaging/termux/aven-package-launcher.sh" "$FILES_DIR/aven-package-launcher"
 
 if [ -z "$TERMUX_CREATE_PACKAGE_BIN" ] || [ -z "$TERMUX_APT_REPO_BIN" ]; then
