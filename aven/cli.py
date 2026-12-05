@@ -518,13 +518,7 @@ class AvenApp:
 
         dialogue = self.dialogue.reply(message, self.session)
         if dialogue is not None:
-            if self.dialogue.is_direct_phrase(message):
-                return dialogue
-            return self.dialogue.paragraph_response(
-                message,
-                self.session,
-                opening=dialogue,
-            )
+            return dialogue
 
         if normalized in {"çık", "exit", "quit", "kapat"}:
             self.should_exit = True

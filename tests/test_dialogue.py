@@ -45,7 +45,30 @@ def test_greeting_is_expanded_into_a_full_local_paragraph(tmp_path):
     assert response.count(".") >= 3
     assert "kaynak:" not in response.lower()
     assert "http" not in response.lower()
+    assert "bazen bir soruya hemen cevap bulmak yerine" not in response.lower()
     assert app.source.calls == []
+
+
+def test_casual_chat_uses_the_previous_topic_without_generic_filler(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Ankara")
+
+    response = app.handle("sohbet edelim")
+
+    assert "ankara" in response.lower()
+    assert "bazen bir soruya hemen cevap bulmak yerine" not in response.lower()
+    assert "?" in response
+
+
+def test_natural_goodbye_renders_the_name_in_the_whole_reply(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("/ad Deniz")
+
+    response = app.handle("görüşürüz")
+
+    assert "Görüşürüz Deniz" in response
+    assert "Ne zaman dönersen" in response
+    assert "{ad}" not in response
 
 
 def test_agreement_uses_the_previous_research_topic(tmp_path):

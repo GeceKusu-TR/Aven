@@ -84,6 +84,20 @@ class DialogueEngine:
         return template.replace("{ad}", self.personal.display_name)
 
     @staticmethod
+    def _context_topic(session: SessionState) -> str | None:
+        if session.last_topic:
+            return session.last_topic
+        previous = session.last_user_message()
+        if not previous:
+            return None
+        normalized = normalize_text(previous).rstrip("?!.,:;")
+        if normalized in DialogueEngine.THANKS | DialogueEngine.AGREEMENTS:
+            return None
+        if normalized in DialogueEngine.GOODBYE:
+            return None
+        return previous.strip()
+
+    @staticmethod
     def _direct_phrase(message: str) -> str | None:
         match = re.match(
             r"^\s*(?:bana|şunu)\s+(.+?)\s+(?:de|söyle)\s*[.!?]?\s*$",
@@ -163,27 +177,36 @@ class DialogueEngine:
         if intent == "thanks" or normalized in self.THANKS:
             return self._pick(
                 (
-                    "Ne demek {ad}.",
-                    "Rica ederim {ad}; birlikte ilerliyoruz.",
-                    "Her zaman {ad}.",
+                    "Ne demek {ad}. Buradayım ve birlikte ilerleyebiliriz. "
+                    "İstersen az önceki konuya devam edelim.",
+                    "Rica ederim {ad}. Söylediklerini aklımda tutuyorum. "
+                    "Şimdi hangi kısmı açalım?",
+                    "Her zaman {ad}. Bir sonraki adımı birlikte netleştirebiliriz. "
+                    "Aklındaki soruyu olduğu gibi yazabilirsin.",
                 ),
                 session,
             )
 
         if intent == "agreement" or normalized in self.AGREEMENTS:
-            if session.last_topic:
+            topic = self._context_topic(session)
+            if topic:
                 return self._pick(
                     (
-                        "Tamam {ad}, {topic} üzerinden devam edebiliriz.",
-                        "Anlaştık {ad}. {topic} konusunu biraz daha açalım.",
-                        "Peki {ad}; {topic} için sıradaki sorunu bekliyorum.",
+                        "Tamam {ad}, {topic} üzerinden devam edelim. "
+                        "Bu başlıkta en çok neyi merak ediyorsun?",
+                        "Anlaştık {ad}. {topic} konusunu biraz daha açalım. "
+                        "İstersen önce en önemli noktayı seçelim.",
+                        "Peki {ad}; {topic} için sıradaki sorunu bekliyorum. "
+                        "Kısa ya da ayrıntılı yazabilirsin.",
                     ),
                     session,
-                ).replace("{topic}", session.last_topic)
+                ).replace("{topic}", topic)
             return self._pick(
                 (
-                    "Tamam {ad}, buradayım. Ne konuşalım?",
-                    "Anlaştık {ad}. Bir konu seçelim mi?",
+                    "Tamam {ad}, buradayım. İstersen bir konu seçelim, "
+                    "istersen aklına geleni yaz. Nereden başlayalım?",
+                    "Anlaştık {ad}. Gününden bir şey anlatabilir veya bir soru "
+                    "sorabilirsin. Ne konuşmak istersin?",
                 ),
                 session,
             )
@@ -191,36 +214,50 @@ class DialogueEngine:
         if intent == "casual" or any(
             marker in normalized for marker in self.CASUAL_MARKERS
         ):
-            if session.last_topic:
+            topic = self._context_topic(session)
+            if topic:
                 return self._pick(
                     (
-                        "Buradayım {ad}; istersen {topic} üzerinden konuşalım, istersen yeni bir konu açalım.",
-                        "Olur {ad}. {topic} konusunu birlikte açabilir veya başka bir şey anlatabilirim.",
+                        "Buradayım {ad}. {topic} üzerinden konuşabilir veya yeni "
+                        "bir konu açabiliriz. Bu başlıkta seni en çok ne meraklandırıyor?",
+                        "Olur {ad}. {topic} konusuna dönelim. İstersen bir ayrıntı "
+                        "seçelim, istersen bambaşka bir şeye geçelim. Hangisi olsun?",
                     ),
                     session,
-                ).replace("{topic}", session.last_topic)
+                ).replace("{topic}", topic)
             return self._pick(
                 (
-                    "Buradayım {ad}; seninle konuşuyorum. İstersen bir konu seç, istersen aklına geleni anlat.",
-                    "Olur {ad}, sohbet edelim. Teknoloji, günlük hayat veya aklındaki başka bir konu olabilir.",
-                    "Tabii {ad}. Bir şey anlatmamı istersen konu seçebilirsin; bilgi gerekiyorsa internetten bakarım.",
+                    "Buradayım {ad}; seninle konuşuyorum. İstersen bir konu seç, "
+                    "istersen aklına geleni anlat. Bugün nasıl gidiyor?",
+                    "Olur {ad}, sohbet edelim. Teknoloji, günlük hayat veya aklındaki "
+                    "başka bir konu olabilir. Nereden başlamak istersin?",
+                    "Tabii {ad}. Bir şey anlatmamı istersen konu seçebilirsin; "
+                    "bilgi gerekiyorsa internetten bakarım. Şu an ne konuşalım?",
                 ),
                 session,
             )
 
         if any(marker in normalized for marker in self.OPINION_MARKERS):
-            if session.last_topic:
+            topic = self._context_topic(session)
+            if topic:
                 return (
-                    f"{session.last_topic} hakkında kişisel bir görüş uydurmayayım. "
-                    "İstersen kaynaklara bakıp artılarını ve eksilerini karşılaştırayım."
+                    f"{topic} hakkında tek cümlelik bir hüküm vermek istemem. "
+                    "Önce hangi ölçüte göre değerlendirdiğimizi netleştirelim. "
+                    "İstersen artılarını ve eksilerini kaynaklara bakarak karşılaştırayım."
                 )
-            return "Hangi konu hakkında fikrimi soruyorsun? Konuyu yaz, kaynaklara bakıp artılarını ve eksilerini değerlendireyim."
+            return (
+                "Hangi konu hakkında fikrimi soruyorsun? Konuyu yaz, önce neyi "
+                "önemsediğini anlayalım. Sonra kaynaklara bakıp artılarını ve "
+                "eksilerini değerlendireyim."
+            )
 
         if intent == "identity" or normalized in self.IDENTITY:
             return self._pick(
                 (
-                    "Ben Aven. Güncel konuları araştırır, kaynakları saklar ve sohbeti bağlamıyla sürdürürüm.",
-                    "Ben Aven; sana özel tepkiler verebilen, internetten kaynaklı araştırma yapan yerel bir asistanım.",
+                    "Ben Aven. Güncel konuları araştırır, kaynakları saklar ve "
+                    "sohbeti bağlamıyla sürdürürüm. İstersen bir konu seçelim.",
+                    "Ben Aven; sana özel tepkiler verebilen, internetten kaynaklı "
+                    "araştırma yapan yerel bir asistanım. Burada neyi birlikte çözelim?",
                 ),
                 session,
             )
@@ -228,8 +265,10 @@ class DialogueEngine:
         if intent == "capability" or normalized in self.CAPABILITY:
             return self._pick(
                 (
-                    "Bir konuyu araştırabilir, kaynak gösterebilir ve önceki konuşmamızın bağlamını koruyabilirim.",
-                    "Sorularını araştırıp Türkçe özetleyebilirim; ayrıca bana doğal cümlelerle yeni tepkiler öğretebilirsin.",
+                    "Bir konuyu araştırabilir, farklı kaynakları birleştirebilir ve "
+                    "önceki konuşmamızın bağlamını koruyabilirim. İstersen şimdi deneyelim.",
+                    "Sorularını araştırıp Türkçe özetleyebilirim; ayrıca bana doğal "
+                    "cümlelerle yeni tepkiler öğretebilirsin. Ne yapmak istersin?",
                 ),
                 session,
             )
@@ -239,9 +278,12 @@ class DialogueEngine:
         ):
             return self._pick(
                 (
-                    "Bunu duyduğuma üzüldüm {ad}. İstersen anlat, birlikte düşünelim.",
-                    "Zor bir gün geçiriyor gibisin {ad}. Buradayım; ne olduğunu anlatabilirsin.",
-                    "Yanındayım {ad}. İstersen önce seni en çok yoran şeyi konuşalım.",
+                    "Bunu duyduğuma üzüldüm {ad}. Her şeyi hemen çözmek zorunda değilsin. "
+                    "İstersen seni en çok yoran şeyi anlat.",
+                    "Zor bir gün geçiriyor gibisin {ad}. Buradayım ve seni dinleyebilirim. "
+                    "Ne olduğunu kendi hızında anlatabilirsin.",
+                    "Yanındayım {ad}. Önce biraz nefes alıp seni en çok zorlayan şeyi "
+                    "ayırabiliriz. İstersen oradan başlayalım.",
                 ),
                 session,
             )
@@ -251,15 +293,19 @@ class DialogueEngine:
         ):
             return self._pick(
                 (
-                    "Buna sevindim {ad}! İstersen bu güzel gelişmeyi biraz daha anlat.",
-                    "Harika {ad}; bunu duymak güzel. Sırada ne var?",
+                    "Buna sevindim {ad}! Böyle anları fark etmek güzel bir motivasyon "
+                    "sağlar. Bu gelişmede seni en çok ne mutlu etti?",
+                    "Harika {ad}; bunu duymak güzel. Emeğinin karşılığını görmüşsün. "
+                    "Sırada ne var?",
                 ),
                 session,
             )
 
         if intent == "goodbye" or normalized in self.GOODBYE:
-            return "Görüşürüz {ad}; ne zaman istersen buradayım.".replace(
-                "{ad}", self.personal.display_name
+            return (
+                f"Görüşürüz {self.personal.display_name}; "
+                "bugün konuştuğumuz şeyleri aklımda tutacağım. "
+                "Ne zaman dönersen kaldığımız yerden devam ederiz."
             )
 
         return None

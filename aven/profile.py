@@ -109,15 +109,21 @@ class PersonalResponseEngine:
 
     def greeting(self, index: int) -> str:
         replies = (
-            "Merhaba {ad}. Hazırım; bir konu araştırabilir veya sohbet edebiliriz.",
-            "Selam {ad}. Bugün neyi birlikte inceleyelim?",
+            "Merhaba {ad}. Hazırım; bir konu araştırabilir veya sohbet edebiliriz. "
+            "Aklındaki şeyi olduğu gibi yaz, birlikte açalım. Nereden başlayalım?",
+            "Selam {ad}. Bugün neyi birlikte inceleyelim? "
+            "İstersen güncel bir konuyu araştırır, istersen sadece sohbet ederiz. "
+            "Şu an aklında ne var?",
         )
         return self._render(replies[index % len(replies)])
 
     def wellbeing(self, index: int) -> str:
         replies = (
-            "İyiyim {ad}, teşekkürler. Bir konu araştırmamı ister misin?",
-            "Gayet iyiyim {ad}. Ne hakkında bilgi arayalım?",
-            "Hazırım {ad}. İnternetten güncel bir konu bulup özetleyebilirim.",
+            "İyiyim {ad}, teşekkürler. Buradayım ve seni dinliyorum. "
+            "Bugün ne hakkında konuşalım?",
+            "Gayet iyiyim {ad}. Sohbet etmeye de araştırmaya da hazırım. "
+            "Aklındaki ilk şeyi yazabilirsin.",
+            "Hazırım {ad}. İstersen güncel bir konuyu internetten inceleyelim, "
+            "istersen gününü anlat. Nereden başlayalım?",
         )
         return self._render(replies[index % len(replies)])
