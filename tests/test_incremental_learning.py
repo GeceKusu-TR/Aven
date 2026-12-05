@@ -37,3 +37,34 @@ def test_local_sentence_engine_observes_each_reply_without_external_model(tmp_pa
     assert runtime["learned_examples"] == 1
     assert runtime["learning_queue"] == 0
 
+
+def test_incremental_learner_retrieves_a_learned_reply_for_similar_words(tmp_path):
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+
+    learner.teach(
+        "merhaba nasılsın",
+        "Merhaba, iyiyim; sen nasılsın?",
+    )
+
+    assert learner.response_for("Merhaba, nasılsın?") == (
+        "Merhaba, iyiyim; sen nasılsın?"
+    )
+
+
+def test_incremental_learner_closes_sqlite_handles_after_observing(tmp_path):
+    database = tmp_path / "memory.db"
+    learner = IncrementalLearner(database, step_budget_ms=5)
+
+    learner.observe("yerel sohbet", "Yerel cevap")
+
+    database.unlink()
+    assert not database.exists()
+
+
+def test_runtime_observation_does_not_create_a_trained_reply_override(tmp_path):
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+
+    learner.observe("teşekkürler", "Rica ederim, buradayım.")
+
+    assert learner.response_for("teşekkürler") is None
+

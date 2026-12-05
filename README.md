@@ -75,6 +75,10 @@ Araştırma başarısız olduğunda `LocalSentenceEngine`, dış model indirmede
 cümleleri CPU üzerinde puanlar; son oturum ve SQLite hafızasından bağlam alır.
 Her yanıtın ardından `IncrementalLearner` yalnızca bir küçük örneği düşük bütçeyle
 işler; yanıt kelime/bigram istatistiklerini aynı cihazdaki SQLite dosyasına yazar.
+Eğitim corpus'unda `text`/`message` ile `response` alanları varsa bunları gerçek
+girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşirse
+öğrenilmiş cevap, sabit diyalog veya web araştırmasından önce kullanılır. Yalnızca
+`intent` içeren eski kayıtlar için yerleşik Türkçe cevap varyasyonları üretilir.
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
@@ -105,9 +109,17 @@ aven train
 Bu komut varsayılan `data/turkish_dialogue_corpus.json` dosyasını tek örnek
 adımlarıyla işler, ilerlemeyi `~/.aven/training_state.json` içine yazar ve
 `Ctrl+C` sonrası aynı yerden devam eder. Hızı azaltmak veya sınır koymak için
-`aven train --delay-ms 250 --budget-ms 2 --limit 100` kullanabilirsin. Bu işlem
-sinir ağı ağırlığı eğitimi değildir; dış model indirmeden yerel kelime/bigram
-profilini geliştirir.
+`aven train --delay-ms 250 --budget-ms 2 --limit 100` kullanabilirsin. Özel bir
+konuşma öğretmek için corpus'a şu biçimde kayıt eklenir:
+
+```json
+{"text": "merhaba nasılsın", "response": "İyiyim, senin günün nasıl gidiyor?"}
+```
+
+Eğitim biçimi değiştiğinde eski checkpoint otomatik geçersiz kalır; istersen
+`aven train --reset` ile baştan da çalıştırabilirsin. Bu işlem sinir ağı ağırlığı
+eğitimi değildir; dış model indirmeden yerel kelime/bigram profili ve cevap çiftleri
+oluşturur.
 
 ## Komutlar
 

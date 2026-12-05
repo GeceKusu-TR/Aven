@@ -12,6 +12,81 @@ from typing import Any
 from .incremental_learning import IncrementalLearner
 
 
+DEFAULT_INTENT_RESPONSES: dict[str, tuple[str, ...]] = {
+    "greeting": (
+        "Merhaba arkadaşım. Hazırım; aklındaki konuyu yazabilirsin.",
+        "Selam arkadaşım. İstersen sohbet edelim, istersen bir konuyu birlikte çözelim.",
+        "Merhaba. Buradayım; nereden başlayalım?",
+    ),
+    "wellbeing": (
+        "İyiyim arkadaşım, teşekkür ederim. Senin günün nasıl gidiyor?",
+        "Gayet iyiyim. Seni dinliyorum; bugün ne hakkında konuşalım?",
+        "Hazırım ve buradayım. Sen nasılsın?",
+    ),
+    "thanks": (
+        "Ne demek arkadaşım. Birlikte devam edebiliriz.",
+        "Rica ederim. Aklındaki soruyu olduğu gibi yazabilirsin.",
+        "Her zaman. Sıradaki adımı birlikte netleştirelim.",
+    ),
+    "agreement": (
+        "Tamam, aynı yerden devam edelim. Sıradaki adımı seçebiliriz.",
+        "Anlaştık. İstersen konuyu biraz daha açalım.",
+        "Peki, hazırım. Şimdi hangi kısmı ele alalım?",
+    ),
+    "goodbye": (
+        "Görüşürüz arkadaşım. Döndüğünde kaldığımız yerden devam ederiz.",
+        "Hoşça kal. Ne zaman istersen yine konuşuruz.",
+        "Kendine iyi bak. Sohbeti burada bırakabiliriz.",
+    ),
+    "identity": (
+        "Ben Aven. Yerel çalışan, NetOps ve sohbet araçlarını bir araya getiren bir asistanım.",
+        "Ben Aven; sorularını yerel hafıza, araçlar ve açıkça istediğin web araştırmasıyla ele alırım.",
+        "Aven benim. Cihazında çalışan, konuşmayı bağlamıyla sürdürmeye odaklanan bir yardımcıyım.",
+    ),
+    "capability": (
+        "Yerel sohbet edebilir, cihaz durumunu inceleyebilir ve açıkça istediğinde web araştırabilirim.",
+        "NetOps kontrolleri, yerel hafıza, dosya işlemleri ve konuşma desteği sunabilirim.",
+        "Soruyu yaz; önce yerel cevap vereyim, gerekiyorsa hangi aracın uygun olduğunu söyleyeyim.",
+    ),
+    "empathy": (
+        "Bunu duyduğuma üzüldüm. İstersen seni en çok zorlayan şeyi anlatabilirsin.",
+        "Zor bir gün geçiriyor gibisin. Buradayım; acele etmeden konuşabiliriz.",
+        "Yanındayım. Önce seni yoran kısmı birlikte ayırabiliriz.",
+    ),
+    "positive": (
+        "Buna sevindim. Emeğinin karşılığını görmek güzel; sırada ne var?",
+        "Harika haber. Bu gelişmede seni en çok mutlu eden ne oldu?",
+        "Çok iyi. İstersen bu ivmeyle sonraki adımı da planlayalım.",
+    ),
+    "help": (
+        "Yardım edebilirim. Sohbet etmek için doğrudan yaz, cihaz için /cihaz, ağ için /net kullan.",
+        "Komutları görmek için /yardım yazabilirsin; normal cümlelerle de konuşabiliriz.",
+        "Bir konu yazman yeterli. Gerekirse yerel araçları veya açık web araştırmasını seçerim.",
+    ),
+    "time": (
+        "Saati öğrenmek için cihaz saatini kontrol edebilirim.",
+        "Şu anki zamanı cihazın yerel saatinden okuyabilirim.",
+        "Saat sorusunu yerel cihaz saatine göre yanıtlarım.",
+    ),
+    "date": (
+        "Tarihi cihazın yerel takviminden okuyabilirim.",
+        "Bugünün tarihini cihaz saatine göre kontrol edebilirim.",
+        "Tarih sorusunu yerel cihaz tarihine göre yanıtlarım.",
+    ),
+    "research": (
+        "Bu konu araştırma gerektiriyor. İstersen /ara komutuyla kaynaklı inceleme başlatabilirsin.",
+        "Konuyu kaynaklarla incelemek için açıkça araştırmamı isteyebilirsin.",
+        "Bu başlıkta kesin cevap için kaynak bakmak daha doğru olur; istersen aramaya başlayalım.",
+    ),
+    "casual": (
+        "Buradayım; günlük bir konudan ya da aklına gelen herhangi bir şeyden konuşabiliriz.",
+        "Olur, sohbet edelim. Bugün aklında en çok ne var?",
+        "Tabii. Konuyu sen seç, ben konuşmayı aynı bağlamda sürdüreyim.",
+    ),
+}
+CHECKPOINT_FORMAT_VERSION = 2
+
+
 @dataclass(frozen=True)
 class TrainingStats:
     processed: int
@@ -51,6 +126,8 @@ class LocalCorpusTrainer:
             payload = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         except (FileNotFoundError, OSError, json.JSONDecodeError):
             return 0
+        if int(payload.get("format_version", -1)) != CHECKPOINT_FORMAT_VERSION:
+            return 0
         if payload.get("source") != str(self.source_path):
             return 0
         if int(payload.get("total", -1)) != len(self.records):
@@ -60,6 +137,7 @@ class LocalCorpusTrainer:
     def _save_checkpoint(self, index: int, completed: bool) -> None:
         self.checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
+            "format_version": CHECKPOINT_FORMAT_VERSION,
             "source": str(self.source_path),
             "total": len(self.records),
             "index": index,
@@ -73,15 +151,18 @@ class LocalCorpusTrainer:
         )
         temporary.replace(self.checkpoint_path)
 
-    @staticmethod
-    def _example_text(record: Any) -> tuple[str, str] | None:
+    def _example_text(self, record: Any, index: int) -> tuple[str, str] | None:
         if isinstance(record, str):
             text = record.strip()
             return (text, text) if text else None
         if not isinstance(record, dict):
             return None
         message = str(record.get("text") or record.get("message") or "").strip()
-        response = str(record.get("response") or message).strip()
+        response = str(record.get("response") or "").strip()
+        if not response:
+            intent = str(record.get("intent") or "").strip().casefold()
+            variants = DEFAULT_INTENT_RESPONSES.get(intent, ())
+            response = variants[index % len(variants)] if variants else message
         return (message, response) if message and response else None
 
     def run(
@@ -98,9 +179,9 @@ class LocalCorpusTrainer:
             if stop_event is not None and stop_event.is_set():
                 break
 
-            example = self._example_text(self.records[self.index])
+            example = self._example_text(self.records[self.index], self.index)
             if example is not None:
-                self.learner.observe(*example)
+                self.learner.teach(*example)
             self.index += 1
             processed += 1
             completed = self.index >= len(self.records)

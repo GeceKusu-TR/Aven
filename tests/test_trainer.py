@@ -62,3 +62,58 @@ def test_local_corpus_trainer_resumes_after_a_limited_run(tmp_path):
     assert second.processed == 1
     assert second.completed is True
 
+
+def test_local_corpus_trainer_builds_a_reply_from_an_intent_record(tmp_path):
+    source = tmp_path / "corpus.json"
+    source.write_text(
+        json.dumps(
+            [{"text": "merhaba", "intent": "greeting"}],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+    trainer = LocalCorpusTrainer(
+        learner,
+        source,
+        checkpoint_path=tmp_path / "training.json",
+        delay_ms=0,
+    )
+
+    trainer.run()
+
+    response = learner.response_for("merhaba")
+    assert response
+    assert response.casefold() != "merhaba"
+
+
+def test_local_corpus_trainer_restarts_an_old_checkpoint_format(tmp_path):
+    source = tmp_path / "corpus.json"
+    source.write_text(
+        json.dumps([{"text": "merhaba", "intent": "greeting"}], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    checkpoint = tmp_path / "training.json"
+    checkpoint.write_text(
+        json.dumps(
+            {
+                "source": str(source.resolve()),
+                "total": 1,
+                "index": 1,
+                "completed": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+
+    stats = LocalCorpusTrainer(
+        learner,
+        source,
+        checkpoint_path=checkpoint,
+        delay_ms=0,
+    ).run()
+
+    assert stats.processed == 1
+    assert learner.response_for("merhaba")
+

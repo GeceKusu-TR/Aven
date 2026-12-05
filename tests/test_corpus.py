@@ -15,6 +15,10 @@ def test_classifier_understands_addressed_greeting_and_empathy():
     assert classifier.classify("benim moralim çok bozuk") == "empathy"
 
 
+def test_corpus_contains_a_combined_greeting_training_phrase():
+    assert any(example.text == "merhaba nasılsın" for example in load_corpus())
+
+
 def test_filler_words_do_not_override_an_unrelated_message():
     classifier = IntentClassifier(load_corpus())
 

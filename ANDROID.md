@@ -52,8 +52,12 @@ aven train
 Eğitim `~/.aven/training_state.json` ile kaldığı yeri korur. `Ctrl+C` ile
 durdurabilir, aynı komutla devam edebilirsin. `--delay-ms` işlem aralığını,
 `--budget-ms` her örneğin CPU bütçesini, `--limit` bu çalışmadaki örnek sayısını
-belirler. Bu, model ağırlığı eğitimi değil, Aven'in yerel kelime ve bigram
-istatistiklerini dış servis olmadan güncelleyen düşük maliyetli profildir.
+belirler. Corpus kaydı `text`/`message` ve `response` alanlarını içeriyorsa Aven
+gerçek cevap çiftlerini öğrenir; sonraki sohbetlerde eşleşen kelimeler için bu
+cevabı web aramasından önce kullanır. Yalnızca `intent` içeren eski kayıtlar için
+yerleşik Türkçe cevaplar üretilir. Eski eğitim checkpoint'i yeni biçimle otomatik
+yeniden işlenir; elle başlatmak için `aven train --reset` kullanılabilir. Bu, model
+ağırlığı eğitimi değil, dış servis olmadan çalışan düşük maliyetli yerel profildir.
 
 Termux çekirdeğinin localhost web arayüzünü açmak için:
 

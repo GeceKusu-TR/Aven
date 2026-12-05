@@ -667,6 +667,12 @@ class AvenApp:
         if custom is not None:
             return custom
 
+        learned_response = getattr(self.local_generator, "learned_response", None)
+        if learned_response is not None:
+            reply = learned_response(message)
+            if reply:
+                return reply
+
         route = route_message(message)
         if route.kind is RouteKind.RESEARCH and self.session.last_sources:
             return self._research(

@@ -83,6 +83,11 @@ def route_message(text: str) -> Route:
     if normalized in GREETING_PHRASES:
         return Route(RouteKind.CONVERSATION, "greeting", normalized)
 
+    has_greeting = any(phrase in normalized for phrase in GREETING_PHRASES)
+    has_wellbeing = any(phrase in normalized for phrase in WELLBEING_PHRASES)
+    if has_greeting and has_wellbeing:
+        return Route(RouteKind.CONVERSATION, "wellbeing", normalized)
+
     if normalized in UTILITY_PHRASES:
         return Route(RouteKind.UTILITY, UTILITY_PHRASES[normalized], normalized)
 

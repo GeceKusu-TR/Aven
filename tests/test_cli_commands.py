@@ -1,4 +1,5 @@
 from aven.cli import AvenApp
+from aven.incremental_learning import IncrementalLearner
 from aven.local_files import LocalFileIndex
 from aven.local_generation import LocalSentenceEngine
 from aven.netops import NetOpsEngine
@@ -248,6 +249,26 @@ def test_each_answer_updates_the_local_learning_profile(tmp_path):
 
     assert app.local_generator.runtime_info()["learned_examples"] == 1
     assert app.local_generator.runtime_info()["learning_queue"] == 0
+
+
+def test_web_chat_uses_a_trained_reply_before_fixed_dialogue_or_web(tmp_path):
+    learner = IncrementalLearner(tmp_path / "trained.db", step_budget_ms=5)
+    learner.teach(
+        "merhaba nasılsın",
+        "Merhaba, iyiyim; sen nasılsın?",
+    )
+    generator = LocalSentenceEngine(cpu_cores=2, learner=learner)
+    source = FakeSource()
+    app = AvenApp(
+        source=source,
+        memory_path=tmp_path / "memory.db",
+        local_generator=generator,
+    )
+
+    response = app.handle("Merhaba, nasılsın?")
+
+    assert response == "Merhaba, iyiyim; sen nasılsın?"
+    assert source.calls == []
 
 
 def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):

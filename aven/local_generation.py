@@ -176,9 +176,15 @@ class LocalSentenceEngine:
             "cpu_cores": self.cpu_cores,
             "candidate_pool": len(self.OPENERS) * len(self.OBSERVATIONS) * len(self.NEXT_STEPS),
             "learned_examples": learning.examples if learning else 0,
+            "learned_reply_examples": learning.reply_examples if learning else 0,
             "learning_queue": learning.pending if learning else 0,
         }
 
     def observe(self, message: str, response: str) -> None:
         if self.learner:
             self.learner.observe(message, response)
+
+    def learned_response(self, message: str) -> str | None:
+        if not self.learner:
+            return None
+        return self.learner.response_for(message)

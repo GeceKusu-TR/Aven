@@ -17,6 +17,13 @@ def test_common_greetings_stay_local():
     assert route.intent == "greeting"
 
 
+def test_combined_greeting_and_wellbeing_stays_local():
+    route = route_message("Merhaba, nasılsın?")
+
+    assert route.kind is RouteKind.CONVERSATION
+    assert route.intent == "wellbeing"
+
+
 def test_calling_aven_stays_local_instead_of_searching_the_web():
     route = route_message("Aven")
 

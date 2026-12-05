@@ -13,7 +13,7 @@ SEEDS = {
     ),
     "wellbeing": (
         "naber", "ne haber", "nasılsın", "iyi misin", "keyfin nasıl",
-        "nasıl gidiyor", "hayat nasıl", "bugün nasılsın", "aven nasılsın", "iyi hissediyor musun",
+        "nasıl gidiyor", "merhaba nasılsın", "bugün nasılsın", "aven nasılsın", "iyi hissediyor musun",
     ),
     "thanks": (
         "teşekkürler", "teşekkür ederim", "sağ ol", "çok sağ ol", "eyvallah",
