@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import argparse
-import sys
 import ctypes
 import os
+from pathlib import Path
+import sys
 
 from . import __version__
 from .banner import ansi_enabled, colorize, render_startup_panel, set_ansi_enabled
 from .cli import AvenApp
+from .incremental_learning import IncrementalLearner
+from .trainer import LocalCorpusTrainer
 
 
 AVEN_BLUE = "\x1b[38;5;45m"
@@ -115,10 +118,52 @@ def serve_web(argv: list[str] | None = None) -> None:
         server.server_close()
 
 
+def train_local(argv: list[str] | None = None) -> None:
+    """Train the bounded local profile from a JSON corpus and resume safely."""
+
+    project_root = Path(__file__).resolve().parent.parent
+    default_source = project_root / "data" / "turkish_dialogue_corpus.json"
+    default_state = Path.home() / ".aven" / "training_state.json"
+    default_memory = Path.home() / ".aven" / "memory.db"
+    parser = argparse.ArgumentParser(prog="aven train")
+    parser.add_argument("--source", type=Path, default=default_source)
+    parser.add_argument("--checkpoint", type=Path, default=default_state)
+    parser.add_argument("--delay-ms", type=int, default=100)
+    parser.add_argument("--budget-ms", type=float, default=4.0)
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--reset", action="store_true")
+    options = parser.parse_args(argv)
+    configure_console()
+    learner = IncrementalLearner(default_memory, step_budget_ms=options.budget_ms)
+    trainer = LocalCorpusTrainer(
+        learner,
+        options.source,
+        checkpoint_path=options.checkpoint,
+        delay_ms=options.delay_ms,
+        reset=options.reset,
+    )
+    print("Aven yerel eğitim başladı.")
+    print(f"Kaynak: {trainer.source_path}")
+    print(f"İlerleme: {trainer.index}/{len(trainer.records)} | CPU bütçesi: {options.budget_ms:g} ms")
+    try:
+        stats = trainer.run(max_examples=options.limit)
+    except KeyboardInterrupt:
+        print(f"\nEğitim durduruldu. Checkpoint: {options.checkpoint}")
+        return
+    print(
+        f"Eğitim ilerlemesi: {stats.index}/{stats.total} | "
+        f"bu çalışmada: {stats.processed} | "
+        f"durum: {'tamamlandı' if stats.completed else 'bekliyor'}"
+    )
+
+
 def main(argv: list[str] | None = None) -> None:
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments and arguments[0].casefold() in {"serve", "web"}:
         serve_web(arguments[1:])
+        return
+    if arguments and arguments[0].casefold() in {"train", "egit", "eğit"}:
+        train_local(arguments[1:])
         return
     configure_console()
     app = AvenApp()

@@ -94,6 +94,21 @@ Yerel paneldeki `Etkinlik günlüğü`, her API işleminde yöntemi, yolu, durum
 kodunu ve süreyi gösterir. Böylece sohbet, NetOps veya tanılama sırasında
 arka planda ne çalıştığı saklanmaz.
 
+## Yerel eğitim modu
+
+Aven'i veri kümesini cihazda yavaşça işlemesi için bırakabilirsin:
+
+```sh
+aven train
+```
+
+Bu komut varsayılan `data/turkish_dialogue_corpus.json` dosyasını tek örnek
+adımlarıyla işler, ilerlemeyi `~/.aven/training_state.json` içine yazar ve
+`Ctrl+C` sonrası aynı yerden devam eder. Hızı azaltmak veya sınır koymak için
+`aven train --delay-ms 250 --budget-ms 2 --limit 100` kullanabilirsin. Bu işlem
+sinir ağı ağırlığı eğitimi değildir; dış model indirmeden yerel kelime/bigram
+profilini geliştirir.
+
 ## Komutlar
 
     /ara <konu>       Konuyu internetten araştırır

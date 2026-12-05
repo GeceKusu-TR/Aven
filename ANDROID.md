@@ -43,6 +43,18 @@ Aven'i daha sonra her yerden şu komutla başlat:
 aven
 ```
 
+Yerel eğitim profilini cihazda yavaşça işlemek için:
+
+```sh
+aven train
+```
+
+Eğitim `~/.aven/training_state.json` ile kaldığı yeri korur. `Ctrl+C` ile
+durdurabilir, aynı komutla devam edebilirsin. `--delay-ms` işlem aralığını,
+`--budget-ms` her örneğin CPU bütçesini, `--limit` bu çalışmadaki örnek sayısını
+belirler. Bu, model ağırlığı eğitimi değil, Aven'in yerel kelime ve bigram
+istatistiklerini dış servis olmadan güncelleyen düşük maliyetli profildir.
+
 Termux çekirdeğinin localhost web arayüzünü açmak için:
 
 ```sh

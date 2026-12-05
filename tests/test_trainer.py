@@ -1,0 +1,64 @@
+import json
+
+from aven.incremental_learning import IncrementalLearner
+from aven.trainer import LocalCorpusTrainer
+
+
+def test_local_corpus_trainer_processes_one_small_example_at_a_time(tmp_path):
+    source = tmp_path / "corpus.json"
+    source.write_text(
+        json.dumps(
+            [
+                {"text": "yerel motoru ölç ve sonucu kaydet", "intent": "tool"},
+                {"text": "cevabı daha kısa ve açık yaz", "intent": "style"},
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+    trainer = LocalCorpusTrainer(
+        learner,
+        source,
+        checkpoint_path=tmp_path / "training.json",
+        delay_ms=0,
+    )
+
+    stats = trainer.run()
+
+    assert stats.processed == 2
+    assert stats.total == 2
+    assert stats.completed is True
+    assert learner.snapshot().examples == 2
+    assert json.loads((tmp_path / "training.json").read_text())['index'] == 2
+
+
+def test_local_corpus_trainer_resumes_after_a_limited_run(tmp_path):
+    source = tmp_path / "corpus.json"
+    source.write_text(
+        json.dumps([{"text": "birinci"}, {"text": "ikinci"}], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    checkpoint = tmp_path / "training.json"
+
+    first_learner = IncrementalLearner(tmp_path / "first.db", step_budget_ms=5)
+    first = LocalCorpusTrainer(
+        first_learner,
+        source,
+        checkpoint_path=checkpoint,
+        delay_ms=0,
+    ).run(max_examples=1)
+
+    second_learner = IncrementalLearner(tmp_path / "second.db", step_budget_ms=5)
+    second = LocalCorpusTrainer(
+        second_learner,
+        source,
+        checkpoint_path=checkpoint,
+        delay_ms=0,
+    ).run()
+
+    assert first.completed is False
+    assert first.processed == 1
+    assert second.processed == 1
+    assert second.completed is True
+
