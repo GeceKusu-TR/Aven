@@ -271,6 +271,22 @@ def test_web_chat_uses_a_trained_reply_before_fixed_dialogue_or_web(tmp_path):
     assert source.calls == []
 
 
+def test_trained_reply_does_not_override_a_live_utility_result(tmp_path):
+    learner = IncrementalLearner(tmp_path / "trained.db", step_budget_ms=5)
+    learner.teach("saat kaç", "Bu, eğitimden gelen sabit saat cevabı.")
+    generator = LocalSentenceEngine(cpu_cores=2, learner=learner)
+    app = AvenApp(
+        source=FakeSource(),
+        memory_path=tmp_path / "memory.db",
+        local_generator=generator,
+    )
+
+    response = app.handle("saat kaç")
+
+    assert response != "Bu, eğitimden gelen sabit saat cevabı."
+    assert ":" in response
+
+
 def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):
     first_app = make_app(tmp_path)
     first_app.handle("Ankara hakkında bilgi ver")
