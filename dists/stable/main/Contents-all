@@ -11,6 +11,7 @@ data/data/com.termux/files/usr/share/aven/aven/corpus.py                        
 data/data/com.termux/files/usr/share/aven/aven/dialogue.py                       aven
 data/data/com.termux/files/usr/share/aven/aven/doctor.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/guardrails.py                     aven
+data/data/com.termux/files/usr/share/aven/aven/incremental_learning.py           aven
 data/data/com.termux/files/usr/share/aven/aven/local_files.py                    aven
 data/data/com.termux/files/usr/share/aven/aven/local_generation.py               aven
 data/data/com.termux/files/usr/share/aven/aven/memory.py                         aven
