@@ -22,8 +22,12 @@ data/data/com.termux/files/usr/share/aven/aven/settings.py                      
 data/data/com.termux/files/usr/share/aven/aven/sources.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/system_info.py                    aven
 data/data/com.termux/files/usr/share/aven/aven/tasks.py                          aven
+data/data/com.termux/files/usr/share/aven/aven/web_server.py                     aven
 data/data/com.termux/files/usr/share/aven/data/aven_logo.ansi                    aven
 data/data/com.termux/files/usr/share/aven/data/turkish_dialogue_corpus.json      aven
 data/data/com.termux/files/usr/share/aven/pyproject.toml                         aven
 data/data/com.termux/files/usr/share/aven/requirements-dev.txt                   aven
 data/data/com.termux/files/usr/share/aven/requirements.txt                       aven
+data/data/com.termux/files/usr/share/aven/web/app.js                             aven
+data/data/com.termux/files/usr/share/aven/web/index.html                         aven
+data/data/com.termux/files/usr/share/aven/web/styles.css                         aven
