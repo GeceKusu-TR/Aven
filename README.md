@@ -41,8 +41,10 @@ Terminal çekirdeği üzerinde mobil öncelikli web panelini açabilirsin:
 Tarayıcıdan `http://127.0.0.1:8765` adresine git. Panel Android'e özel bir
 ekran değildir; Aven çekirdeğine bağlanan responsive web istemcisidir. NetOps,
 sohbet, web sayfası okuma, tanılama, Android yetenekleri ve metadata modülleri
-aynı localhost API üzerinden çalışır. Varsayılan bağlantı yalnızca aynı
-cihazdadır. Yerel ağ erişimi gerekiyorsa token ile aç:
+aynı localhost API üzerinden çalışır. Panel sohbet uygulaması görünümü yerine
+işlem günlüğü, CPU/RAM ölçümleri ve gerçek araç çağrılarını gösteren yerel bir
+operasyon konsoludur. Varsayılan bağlantı yalnızca aynı cihazdadır. Yerel ağ
+erişimi gerekiyorsa token ile aç:
 
     .\.venv\Scripts\python.exe -m aven serve --host 0.0.0.0 --token DEGISKEN_TOKEN
 
@@ -69,6 +71,8 @@ sorularını yerel diyalog katmanında işler. 'Ne yapıyorsun?', 'sohbet edelim
 konusu konuşmada tutulur; örneğin
 önce bir konu araştırıp sonra `tamam` dediğinde cevap konuya bağlanır. Bu katman
 harici LLM kullanmaz; yanıtları bağlama, niyete ve yerel profile göre çeşitlendirir.
+Araştırma başarısız olduğunda `LocalSentenceEngine`, dış model indirmeden aday
+cümleleri CPU üzerinde puanlar; son oturum ve SQLite hafızasından bağlam alır.
 
 ## 4.0 Gerçek özellikler
 
@@ -81,6 +85,10 @@ harici LLM kullanmaz; yanıtları bağlama, niyete ve yerel profile göre çeşi
 - `/cihaz yetkinlik`: Termux:API özelliklerinin gerçekten kurulu olup olmadığını gösterir.
 - `/eklenti`: yalnızca metadata manifestlerini listeler; eklentiler rastgele kod veya shell çalıştıramaz.
 - +18 içerik web'e veya hafızaya gönderilmeden engellenir; küfürlü ifade temizlenerek işlenir.
+
+Yerel paneldeki `Etkinlik günlüğü`, her API işleminde yöntemi, yolu, durum
+kodunu ve süreyi gösterir. Böylece sohbet, NetOps veya tanılama sırasında
+arka planda ne çalıştığı saklanmaz.
 
 ## Komutlar
 

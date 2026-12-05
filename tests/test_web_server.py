@@ -48,9 +48,48 @@ def test_localhost_dashboard_and_health_endpoint(tmp_path):
         with urlopen(base + "/api/health", timeout=2) as response:
             health = json.loads(response.read().decode("utf-8"))
 
-        assert "Aven localhost" in html
+        assert "LOCAL OPERATOR" in html
         assert health["ok"] is True
         assert health["version"].startswith("4.")
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_activity_endpoint_exposes_visible_server_operations(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        with urlopen(base + "/api/status", timeout=2):
+            pass
+        with urlopen(base + "/api/activity?limit=10", timeout=2) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        assert payload["ok"] is True
+        assert payload["events"]
+        event = payload["events"][-1]
+        assert event["path"] == "/api/status"
+        assert event["method"] == "GET"
+        assert event["status"] == 200
+        assert event["duration_ms"] >= 0
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_status_reports_local_cpu_generation_runtime(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        with urlopen(
+            f"http://127.0.0.1:{server.server_port}/api/status", timeout=2
+        ) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        assert payload["resources"]["backend"] == "local-python"
+        assert payload["resources"]["cpu_cores"] >= 1
+        assert payload["resources"]["memory"]
     finally:
         server.shutdown()
         server.server_close()

@@ -7,13 +7,16 @@ import json
 import mimetypes
 from pathlib import Path
 import platform
+from time import perf_counter
 from typing import Any, cast
 from urllib.parse import parse_qs, unquote, urlparse
 
 from . import __version__
+from .activity import ActivityLog
 from .cli import AvenApp
 from .guardrails import ContentAction
 from .plugins import PluginError
+from .system_info import collect_system_info
 
 
 DEFAULT_WEB_ROOT = Path(__file__).resolve().parent.parent / "web"
@@ -72,6 +75,7 @@ class AvenWebServer(ThreadingHTTPServer):
         self.aven_app = app
         self.web_root = web_root.resolve()
         self.access_token = token.strip() if token else None
+        self.activity = ActivityLog()
         super().__init__(address, _RequestHandler)
 
 
@@ -85,6 +89,24 @@ class _RequestHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         return
 
+    def handle_one_request(self) -> None:
+        started = perf_counter()
+        self._response_status = 200
+        self._activity_detail = ""
+        try:
+            super().handle_one_request()
+        finally:
+            request_path = getattr(self, "path", "")
+            parsed = urlparse(request_path)
+            if parsed.path.startswith("/api/") and parsed.path != "/api/activity":
+                self.aven_server.activity.record(
+                    method=getattr(self, "command", "GET"),
+                    path=parsed.path,
+                    status=self._response_status,
+                    duration_ms=(perf_counter() - started) * 1000,
+                    detail=self._activity_detail or parsed.path,
+                )
+
     def _authorized(self) -> bool:
         expected = self.aven_server.access_token
         if expected is None:
@@ -96,6 +118,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
         return query_token == expected
 
     def _send_bytes(self, body: bytes, content_type: str, status: int = 200) -> None:
+        self._response_status = status
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
@@ -131,6 +154,9 @@ class _RequestHandler(BaseHTTPRequestHandler):
 
     def _status_payload(self) -> dict[str, Any]:
         app = self.aven_server.aven_app
+        system = collect_system_info()
+        generation = app.last_local_generation
+        runtime = app.local_generator.runtime_info()
         return {
             "ok": True,
             "version": __version__,
@@ -140,6 +166,12 @@ class _RequestHandler(BaseHTTPRequestHandler):
             "conversation_turns": app.memory.conversation_count(),
             "source_count": len(app.session.last_sources),
             "topic": app.session.last_topic or "",
+            "resources": {
+                **runtime,
+                "cpu": system.cpu,
+                "memory": system.memory,
+                "last_generation": generation.as_dict() if generation else None,
+            },
         }
 
     def _netops_payload(self, request: str) -> dict[str, Any]:
@@ -178,20 +210,41 @@ class _RequestHandler(BaseHTTPRequestHandler):
             return
         parsed = urlparse(self.path)
         if parsed.path == "/api/health":
+            self._activity_detail = "Sağlık kontrolü"
             self._send_json({"ok": True, "version": __version__})
             return
         if parsed.path == "/api/status":
+            self._activity_detail = "Durum ve kaynaklar okundu"
             self._send_json(self._status_payload())
             return
+        if parsed.path == "/api/activity":
+            raw_limit = parse_qs(parsed.query).get("limit", ["40"])[0]
+            try:
+                limit = int(raw_limit)
+            except ValueError:
+                limit = 40
+            self._send_json(
+                {
+                    "ok": True,
+                    "events": [
+                        event.as_dict()
+                        for event in self.aven_server.activity.recent(limit)
+                    ],
+                }
+            )
+            return
         if parsed.path == "/api/doctor":
+            self._activity_detail = "Tanılama çalıştırıldı"
             self._send_json({"ok": True, "text": self.aven_server.aven_app.doctor.run()})
             return
         if parsed.path == "/api/capabilities":
+            self._activity_detail = "Android yetenekleri okundu"
             self._send_json(
                 {"ok": True, "text": self.aven_server.aven_app.android_tools.capabilities()}
             )
             return
         if parsed.path == "/api/plugins":
+            self._activity_detail = "Modül listesi okundu"
             try:
                 plugins = self._plugins_payload()
             except ValueError as exc:
@@ -204,6 +257,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
             if not request:
                 self._send_error_json("NetOps isteği eksik.")
                 return
+            self._activity_detail = "NetOps sorgusu çalıştırıldı"
             self._send_json(self._netops_payload(request))
             return
         self._serve_static(parsed.path)
@@ -236,7 +290,14 @@ class _RequestHandler(BaseHTTPRequestHandler):
             if not isinstance(message, str):
                 self._send_error_json("message metni gerekli.")
                 return
-            reply = self.aven_server.aven_app.handle(message)
+            app = self.aven_server.aven_app
+            previous_generation = app.last_local_generation
+            reply = app.handle(message)
+            self._activity_detail = (
+                "Yerel cümle üretimi çalıştı"
+                if app.last_local_generation is not previous_generation
+                else "Yerel diyalog işlendi"
+            )
             self._send_json(
                 {
                     "ok": True,
@@ -250,6 +311,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
             if not isinstance(request, str) or not request.strip():
                 self._send_error_json("NetOps isteği eksik.")
                 return
+            self._activity_detail = "NetOps sorgusu çalıştırıldı"
             self._send_json(self._netops_payload(request))
             return
         self._send_error_json("API yolu bulunamadı.", 404)

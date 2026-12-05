@@ -3,155 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0f12">
-  <title>Aven localhost</title>
+  <meta name="theme-color" content="#101214">
+  <title>Aven / Local operator</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true">&gt;_</span>
-        <div>
-          <strong>Aven</strong>
-          <span>localhost</span>
-        </div>
+        <span class="brand-word">AVEN</span>
+        <span class="brand-subtitle">LOCAL OPERATOR</span>
       </div>
       <div class="topbar-meta">
-        <span id="version">4.0</span>
-        <span class="separator">|</span>
-        <span id="runtime">Termux</span>
-        <button class="icon-button" id="refresh-status" title="Durumu yenile" aria-label="Durumu yenile">↻</button>
+        <span id="version">4.0.0</span>
+        <span class="meta-divider">/</span>
+        <span id="runtime">Windows</span>
+        <span class="server-state"><i class="status-dot" id="connection-dot"></i><span id="connection-state">Bağlı</span></span>
+        <button class="header-action" id="refresh-status" title="Durumu yenile">Yenile</button>
       </div>
     </header>
 
-    <main>
-      <section class="connection-card reveal" aria-labelledby="connection-title">
-        <div class="connection-copy">
-          <span class="status-dot" id="connection-dot"></span>
-          <div>
-            <p class="eyebrow">Yerel bağlantı</p>
-            <h1 id="connection-title">127.0.0.1:8765</h1>
-            <p id="connection-state">Aven çekirdeğine bağlı</p>
-          </div>
-        </div>
-        <button class="quiet-button" id="open-console">Terminali aç</button>
-      </section>
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Aven bölümleri">
+        <div class="sidebar-label">WORKSPACE</div>
+        <button class="side-nav active" data-view="home"><span class="nav-index">01</span><span>Genel bakış</span></button>
+        <button class="side-nav" data-view="netops"><span class="nav-index">02</span><span>Network</span></button>
+        <button class="side-nav" data-view="chat"><span class="nav-index">03</span><span>Oturum</span></button>
+        <button class="side-nav" data-view="web"><span class="nav-index">04</span><span>Web reader</span></button>
 
-      <section class="tool-grid" aria-label="Aven araçları">
-        <button class="tool-card reveal" data-view="netops">
-          <span class="tool-icon cyan" aria-hidden="true">⌘</span>
-          <span class="tool-card-title">NetOps</span>
-          <span class="tool-card-copy">Ağ araçları ve tanılama</span>
-          <span class="tool-card-link">Kontrol et <b>›</b></span>
-        </button>
-        <button class="tool-card reveal" data-view="web">
-          <span class="tool-icon cyan" aria-hidden="true">◎</span>
-          <span class="tool-card-title">Web</span>
-          <span class="tool-card-copy">Yerel web araştırması ve sayfa okuma</span>
-          <span class="tool-card-link">Araştır <b>›</b></span>
-        </button>
-        <button class="tool-card reveal" data-view="memory">
-          <span class="tool-icon cyan" aria-hidden="true">▦</span>
-          <span class="tool-card-title">Hafıza</span>
-          <span class="tool-card-copy">Yerel kayıtlar ve konuşma geçmişi</span>
-          <span class="tool-card-link" id="memory-summary">Durumu yükle <b>›</b></span>
-        </button>
-        <button class="tool-card reveal" data-view="android">
-          <span class="tool-icon cyan" aria-hidden="true">⌁</span>
-          <span class="tool-card-title">Android</span>
-          <span class="tool-card-copy">Root gerektirmeyen cihaz yetenekleri</span>
-          <span class="tool-card-link">Yetenekleri gör <b>›</b></span>
-        </button>
-      </section>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-label">CORE</div>
+        <button class="side-nav" data-view="plugins"><span class="nav-index">05</span><span>Modules</span></button>
+        <button class="side-nav" data-view="memory"><span class="nav-index">06</span><span>Memory</span></button>
+        <button class="side-nav" data-view="android"><span class="nav-index">07</span><span>Device</span></button>
+        <button class="side-nav" data-view="doctor"><span class="nav-index">08</span><span>Diagnostics</span></button>
+        <button class="side-nav" data-view="settings"><span class="nav-index">09</span><span>Settings</span></button>
 
-      <section class="workspace" id="workspace" aria-live="polite">
-        <div class="workspace-heading">
-          <div>
-            <p class="eyebrow">Aven çalışma alanı</p>
-            <h2 id="workspace-title">Hızlı işlemler</h2>
-          </div>
-          <button class="text-button" id="close-workspace">Kapat</button>
+        <div class="sidebar-footer">
+          <span>LOCAL ONLY</span>
+          <strong id="address">127.0.0.1:8765</strong>
         </div>
-        <div class="workspace-body">
-          <div class="view-panel" data-panel="home">
-            <div class="quick-grid">
-              <button class="quick-action" data-view="netops"><b>⌁</b><span>NetOps kontrolü</span></button>
-              <button class="quick-action" data-view="chat"><b>›_</b><span>Sohbet aç</span></button>
-              <button class="quick-action" data-view="doctor"><b>+</b><span>Tanılama</span></button>
-              <button class="quick-action" data-view="plugins"><b>□</b><span>Web modülleri</span></button>
+      </aside>
+
+      <main class="main-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">AVEN / LOCALHOST</p>
+            <h1 id="page-title">Genel bakış</h1>
+            <p class="page-subtitle">Yerel çekirdek, ağ araçları ve konuşma oturumu tek çalışma alanında.</p>
+          </div>
+          <div class="heading-actions">
+            <span class="read-only">READ-ONLY NETWORK TOOLS</span>
+            <button class="action-button" id="open-console">Yeni sohbet</button>
+          </div>
+        </section>
+
+        <section class="metrics" aria-label="Yerel çalışma ölçümleri">
+          <div class="metric"><span>CPU</span><strong id="metric-cpu">Okunuyor</strong><small>işlemci kapasitesi</small></div>
+          <div class="metric"><span>RAM</span><strong id="metric-memory">Okunuyor</strong><small>cihaz belleği</small></div>
+          <div class="metric"><span>ENGINE</span><strong id="metric-engine">local-python</strong><small id="metric-candidates">yerel cümle üretimi</small></div>
+          <div class="metric"><span>MEMORY</span><strong id="metric-records">0</strong><small>kalıcı kayıt</small></div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel activity-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">EVENT STREAM</p>
+                <h2>Etkinlik günlüğü</h2>
+              </div>
+              <span class="live-label"><i></i> LIVE</span>
+            </div>
+            <div class="activity-toolbar">
+              <span id="activity-count">İşlem bekleniyor</span>
+              <span id="last-event">Sunucu olayları burada görünür.</span>
+            </div>
+            <div class="activity-log" id="activity-log" role="log" aria-live="polite">
+              <div class="empty-state">Henüz işlem kaydı yok. Bir araç çalıştırdığında burada yöntem, yol, durum ve süre görünecek.</div>
+            </div>
+          </article>
+
+          <article class="panel operator-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">COMMANDS</p>
+                <h2>Yerel işlemler</h2>
+              </div>
+            </div>
+            <div class="action-list">
+              <button class="action-row" data-view="netops"><span class="action-number">01</span><span><b>Network</b><small>DNS, ping, port, HTTP</small></span><strong>OPEN</strong></button>
+              <button class="action-row" data-view="chat"><span class="action-number">02</span><span><b>Oturum</b><small>Yerel cümle üretimi</small></span><strong>OPEN</strong></button>
+              <button class="action-row" data-view="plugins"><span class="action-number">03</span><span><b>Modules</b><small>Çekirdek modülleri</small></span><strong>OPEN</strong></button>
+              <button class="action-row" data-view="doctor"><span class="action-number">04</span><span><b>Diagnostics</b><small>Kurulum ve bağımlılıklar</small></span><strong>OPEN</strong></button>
+            </div>
+            <div class="runtime-note">
+              <span>PROCESS MODE</span>
+              <code>local-python / no external model</code>
+              <p>Aven cümleleri bu cihazda, yerel Python kodu ve oturum belleğiyle kurar. Ağ yalnızca açıkça istenen araştırma ve NetOps işlemlerinde kullanılır.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="workspace" id="workspace" aria-live="polite">
+          <div class="workspace-heading">
+            <div>
+              <p class="eyebrow">ACTIVE TOOL</p>
+              <h2 id="workspace-title">Genel bakış</h2>
+            </div>
+            <button class="text-button" id="close-workspace">Kapat</button>
+          </div>
+          <div class="workspace-body">
+            <div class="view-panel" data-panel="home">
+              <div class="overview-grid">
+                <div><span class="eyebrow">CORE STATUS</span><strong>Local runtime hazır</strong><p>Aven dış model indirmeden çalışır. Üretilen cevap, işlem ve bellek ölçümleri bu panelde görünür.</p></div>
+                <div><span class="eyebrow">NEXT STEP</span><strong>Bir araç seç</strong><p>Network, oturum, modül veya tanılama ekranlarından birini aç. Her istek etkinlik günlüğüne düşer.</p></div>
+              </div>
+            </div>
+
+            <div class="view-panel hidden" data-panel="netops">
+              <form class="tool-form" id="netops-form">
+                <label for="net-action">İşlem</label>
+                <select id="net-action"><option value="dns">DNS çözümle</option><option value="ping">Ping</option><option value="port">TCP port</option><option value="http">HTTP başlıkları</option><option value="durum">Yerel durum</option></select>
+                <label for="net-target">Hedef</label>
+                <input id="net-target" value="example.com" autocomplete="off">
+                <label for="net-port" id="net-port-label" class="hidden">Port</label>
+                <input id="net-port" class="hidden" value="443" inputmode="numeric">
+                <button class="primary-button" type="submit">Çalıştır</button>
+              </form>
+              <pre class="result-box" id="net-result">Sonuç bekleniyor.</pre>
+            </div>
+
+            <div class="view-panel hidden" data-panel="chat">
+              <div class="chat-log" id="chat-log"><div class="chat-message assistant"><span>AVEN / LOCAL</span><p>Oturum hazır. Cümleni yaz; ağ araştırması için /ara komutunu açıkça kullan.</p></div></div>
+              <form class="chat-form" id="chat-form"><input id="chat-input" placeholder="Mesaj veya /komut yaz..." autocomplete="off"><button class="primary-button" type="submit">Gönder</button></form>
+            </div>
+
+            <div class="view-panel hidden" data-panel="doctor"><pre class="result-box result-large" id="doctor-result">Tanılama bekleniyor.</pre></div>
+            <div class="view-panel hidden" data-panel="android"><pre class="result-box result-large" id="android-result">Cihaz yetenekleri bekleniyor.</pre></div>
+
+            <div class="view-panel hidden" data-panel="plugins">
+              <div class="panel-note">Aşağıdaki parçalar Aven çekirdeğinin gerçek yerel modülleridir. Bu ekran root, Magisk veya sistem servisi kurmaz.</div>
+              <div class="plugin-list" id="plugin-list">Modüller okunuyor.</div>
+            </div>
+
+            <div class="view-panel hidden" data-panel="web">
+              <form class="tool-form" id="web-form"><label for="web-url">Okunacak sayfa</label><input id="web-url" placeholder="https://example.com" inputmode="url"><button class="primary-button" type="submit">Sayfayı oku</button></form>
+              <pre class="result-box result-large" id="web-result">Sayfa metni bekleniyor.</pre>
+            </div>
+
+            <div class="view-panel hidden" data-panel="memory"><pre class="result-box" id="memory-result">Yerel hafıza okunuyor.</pre></div>
+
+            <div class="view-panel hidden" data-panel="settings">
+              <div class="settings-row"><div><b>Çalışma alanı</b><span>Yalnızca localhost, dışarıya açık değil.</span></div><strong>LOCAL</strong></div>
+              <div class="settings-row"><div><b>Üretim motoru</b><span>Harici model/API yok. Yerel Python cümle kurucusu ve oturum belleği kullanılır.</span></div><strong>CPU</strong></div>
+              <div class="settings-row"><div><b>Güvenlik</b><span>+18 engeli ve küfür maskesi çekirdekte aktif.</span></div><strong>ACTIVE</strong></div>
             </div>
           </div>
+        </section>
+      </main>
+    </div>
 
-          <div class="view-panel hidden" data-panel="netops">
-            <form class="netops-form" id="netops-form">
-              <label for="net-action">İşlem</label>
-              <select id="net-action">
-                <option value="dns">DNS</option>
-                <option value="ping">Ping</option>
-                <option value="port">TCP port</option>
-                <option value="http">HTTP</option>
-                <option value="durum">Yerel durum</option>
-              </select>
-              <label for="net-target">Hedef</label>
-              <input id="net-target" value="example.com" autocomplete="off">
-              <label for="net-port" id="net-port-label" class="hidden">Port</label>
-              <input id="net-port" class="hidden" value="443" inputmode="numeric">
-              <button class="primary-button" type="submit">Kontrolü çalıştır</button>
-            </form>
-            <pre class="result-box" id="net-result">Sonuç burada görünecek.</pre>
-          </div>
-
-          <div class="view-panel hidden" data-panel="chat">
-            <div class="chat-log" id="chat-log">
-              <div class="chat-message assistant"><span>Aven</span><p>Hazırım. Web araması için sorunu yazabilir veya /net komutlarından birini kullanabilirsin.</p></div>
-            </div>
-            <form class="chat-form" id="chat-form">
-              <input id="chat-input" placeholder="Aven'e yaz..." autocomplete="off">
-              <button class="primary-button" type="submit">Gönder</button>
-            </form>
-          </div>
-
-          <div class="view-panel hidden" data-panel="doctor">
-            <pre class="result-box" id="doctor-result">Tanılama bekleniyor.</pre>
-          </div>
-
-          <div class="view-panel hidden" data-panel="android">
-            <pre class="result-box" id="android-result">Android yetenekleri bekleniyor.</pre>
-          </div>
-
-          <div class="view-panel hidden" data-panel="plugins">
-            <div class="panel-note">Bu liste Aven'in çalışan çekirdek modüllerini ve güvenli manifestlerini gösterir. Root, sistem dosyası veya Android servis enjeksiyonu yoktur.</div>
-            <div class="plugin-list" id="plugin-list">Modül manifestleri yükleniyor.</div>
-          </div>
-
-          <div class="view-panel hidden" data-panel="web">
-            <form class="netops-form" id="web-form">
-              <label for="web-url">Okunacak sayfa</label>
-              <input id="web-url" placeholder="https://example.com" inputmode="url">
-              <button class="primary-button" type="submit">Sayfayı oku</button>
-            </form>
-            <pre class="result-box result-large" id="web-result">Sayfa metni burada görünecek.</pre>
-          </div>
-
-          <div class="view-panel hidden" data-panel="memory">
-            <pre class="result-box" id="memory-result">Hafıza durumu yükleniyor.</pre>
-          </div>
-
-          <div class="view-panel hidden" data-panel="settings">
-            <div class="settings-row"><div><b>Çalışma alanı</b><span>Yerel localhost, root gerektirmez.</span></div><strong>127.0.0.1</strong></div>
-            <div class="settings-row"><div><b>Güvenlik</b><span>+18 içerik engeli ve küfür maskesi çekirdekte aktif.</span></div><strong>Aktif</strong></div>
-            <div class="settings-row"><div><b>Android</b><span>Termux:API yetenekleri izin verildiği kadar kullanılır.</span></div><strong>Rootless</strong></div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Aven bölümleri">
-      <button class="nav-item active" data-view="home"><span aria-hidden="true">⌂</span><small>Ana sayfa</small></button>
-      <button class="nav-item" data-view="netops"><span aria-hidden="true">⌁</span><small>Araçlar</small></button>
-      <button class="nav-item" data-view="chat"><span aria-hidden="true">›_</span><small>Sohbet</small></button>
-      <button class="nav-item" data-view="settings"><span aria-hidden="true">⚙</span><small>Ayarlar</small></button>
+    <nav class="mobile-nav" aria-label="Mobil Aven bölümleri">
+      <button class="mobile-nav-item active" data-view="home">Overview</button>
+      <button class="mobile-nav-item" data-view="netops">Network</button>
+      <button class="mobile-nav-item" data-view="chat">Session</button>
+      <button class="mobile-nav-item" data-view="plugins">Modules</button>
     </nav>
   </div>
   <script src="/app.js"></script>

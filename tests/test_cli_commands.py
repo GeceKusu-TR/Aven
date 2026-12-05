@@ -1,5 +1,6 @@
 from aven.cli import AvenApp
 from aven.local_files import LocalFileIndex
+from aven.local_generation import LocalSentenceEngine
 from aven.netops import NetOpsEngine
 from aven.plugins import PluginRegistry
 from aven.sources import NetworkError, SourceDocument, WebSearchSource
@@ -227,6 +228,7 @@ def test_web_failure_falls_back_to_a_local_paragraph_without_links(tmp_path):
     app = AvenApp(
         source=FakeSource(error=NetworkError("bağlantı yok")),
         memory_path=tmp_path / "memory.db",
+        local_generator=LocalSentenceEngine(cpu_cores=3),
     )
 
     answer = app.handle("Ankara nedir?")
@@ -234,6 +236,9 @@ def test_web_failure_falls_back_to_a_local_paragraph_without_links(tmp_path):
     assert "Kaynak:" not in answer
     assert "http" not in answer.lower()
     assert answer.count(".") >= 3
+    assert app.last_local_generation is not None
+    assert app.last_local_generation.backend == "local-python"
+    assert app.last_local_generation.cpu_cores == 3
 
 
 def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):

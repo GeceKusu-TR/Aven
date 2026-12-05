@@ -18,6 +18,7 @@ from .dialogue import DialogueEngine
 from .doctor import Doctor
 from .guardrails import ContentAction, ContentGuard
 from .local_files import LocalFileIndex
+from .local_generation import LocalGenerationResult, LocalSentenceEngine
 from .memory import MemoryStore
 from .netops import NetOpsEngine
 from .plugins import PluginError, PluginRegistry
@@ -56,6 +57,7 @@ class AvenApp:
         file_index: LocalFileIndex | None = None,
         doctor: Doctor | None = None,
         plugin_registry: PluginRegistry | None = None,
+        local_generator: LocalSentenceEngine | None = None,
         cache_age_seconds: int = 24 * 60 * 60,
     ) -> None:
         self.source = source or WebSearchSource()
@@ -85,6 +87,8 @@ class AvenApp:
         self.plugin_registry = plugin_registry or PluginRegistry(
             Path.home() / ".aven" / "plugins"
         )
+        self.local_generator = local_generator or LocalSentenceEngine()
+        self.last_local_generation: LocalGenerationResult | None = None
         self.cache_age_seconds = cache_age_seconds
         self.should_exit = False
         self._greeting_index = 0
@@ -340,10 +344,17 @@ class AvenApp:
     def _local_research_fallback(self, message: str) -> str:
         self.session.last_topic = message
         self.session.last_sources = []
-        return self.dialogue.paragraph_response(
-            self._contextual_query(message),
-            self.session,
+        context = tuple(turn.text for turn in self.session.recent_turns(limit=6))
+        memory = tuple(
+            hit.text
+            for hit in self.memory.search_memory(message, limit=4)
         )
+        self.last_local_generation = self.local_generator.generate(
+            self._contextual_query(message),
+            context=context,
+            memory=memory,
+        )
+        return self.last_local_generation.text
 
     def _research(
         self,

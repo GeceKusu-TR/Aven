@@ -68,7 +68,7 @@ def build_banner() -> str:
     display_version = ".".join(__version__.split(".")[:2])
     return (
         f"{render_startup_panel(version=display_version)}\n\n"
-        "Türkçe web araştırması, yerel hafıza ve diyalog hazır.\n"
+        "Türkçe web araştırması, yerel hafıza ve CPU cümle üretimi hazır.\n"
         "Örnekler: /ara Ankara | Benim adım Deniz | /yardım | /çık"
     )
 
