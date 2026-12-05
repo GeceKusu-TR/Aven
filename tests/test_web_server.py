@@ -49,6 +49,7 @@ def test_localhost_dashboard_and_health_endpoint(tmp_path):
             health = json.loads(response.read().decode("utf-8"))
 
         assert "LOCAL OPERATOR" in html
+        assert 'id="metric-learning"' in html
         assert health["ok"] is True
         assert health["version"].startswith("4.")
     finally:

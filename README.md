@@ -73,6 +73,10 @@ konusu konuşmada tutulur; örneğin
 harici LLM kullanmaz; yanıtları bağlama, niyete ve yerel profile göre çeşitlendirir.
 Araştırma başarısız olduğunda `LocalSentenceEngine`, dış model indirmeden aday
 cümleleri CPU üzerinde puanlar; son oturum ve SQLite hafızasından bağlam alır.
+Her yanıtın ardından `IncrementalLearner` yalnızca bir küçük örneği düşük bütçeyle
+işler; yanıt kelime/bigram istatistiklerini aynı cihazdaki SQLite dosyasına yazar.
+Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
+kademeli yerel kişiselleştirmedir.
 
 ## 4.0 Gerçek özellikler
 

@@ -6,9 +6,12 @@ from dataclasses import dataclass
 import hashlib
 import os
 import re
-from typing import Iterable
+from typing import TYPE_CHECKING, Iterable
 
 from .sources import normalize_text
+
+if TYPE_CHECKING:
+    from .incremental_learning import IncrementalLearner
 
 
 @dataclass(frozen=True)
@@ -86,8 +89,14 @@ class LocalSentenceEngine:
         "Bu yaklaşım dışarıdan model indirmeden, cihazın kendi işlem gücüyle çalışır.",
     )
 
-    def __init__(self, *, cpu_cores: int | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        cpu_cores: int | None = None,
+        learner: "IncrementalLearner | None" = None,
+    ) -> None:
         self.cpu_cores = max(1, int(cpu_cores or os.cpu_count() or 1))
+        self.learner = learner
 
     @classmethod
     def _tokens(cls, text: str) -> list[str]:
@@ -139,7 +148,11 @@ class LocalSentenceEngine:
         ]
         ranked = sorted(
             candidates,
-            key=lambda candidate: (self._score(candidate, message_tokens, context_tokens), candidate),
+            key=lambda candidate: (
+                self._score(candidate, message_tokens, context_tokens),
+                self.learner.score(candidate) if self.learner else 0.0,
+                candidate,
+            ),
             reverse=True,
         )
         shortlist = ranked[: min(16, len(ranked))]
@@ -157,8 +170,15 @@ class LocalSentenceEngine:
         )
 
     def runtime_info(self) -> dict[str, int | str]:
+        learning = self.learner.snapshot() if self.learner else None
         return {
             "backend": "local-python",
             "cpu_cores": self.cpu_cores,
             "candidate_pool": len(self.OPENERS) * len(self.OBSERVATIONS) * len(self.NEXT_STEPS),
+            "learned_examples": learning.examples if learning else 0,
+            "learning_queue": learning.pending if learning else 0,
         }
+
+    def observe(self, message: str, response: str) -> None:
+        if self.learner:
+            self.learner.observe(message, response)

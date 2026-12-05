@@ -241,6 +241,15 @@ def test_web_failure_falls_back_to_a_local_paragraph_without_links(tmp_path):
     assert app.last_local_generation.cpu_cores == 3
 
 
+def test_each_answer_updates_the_local_learning_profile(tmp_path):
+    app = AvenApp(source=FakeSource(), memory_path=tmp_path / "memory.db")
+
+    app.handle("naber")
+
+    assert app.local_generator.runtime_info()["learned_examples"] == 1
+    assert app.local_generator.runtime_info()["learning_queue"] == 0
+
+
 def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):
     first_app = make_app(tmp_path)
     first_app.handle("Ankara hakkında bilgi ver")

@@ -17,6 +17,7 @@ from .commands import Command, parse_command
 from .dialogue import DialogueEngine
 from .doctor import Doctor
 from .guardrails import ContentAction, ContentGuard
+from .incremental_learning import IncrementalLearner
 from .local_files import LocalFileIndex
 from .local_generation import LocalGenerationResult, LocalSentenceEngine
 from .memory import MemoryStore
@@ -87,7 +88,9 @@ class AvenApp:
         self.plugin_registry = plugin_registry or PluginRegistry(
             Path.home() / ".aven" / "plugins"
         )
-        self.local_generator = local_generator or LocalSentenceEngine()
+        self.local_generator = local_generator or LocalSentenceEngine(
+            learner=IncrementalLearner(self.memory.path)
+        )
         self.last_local_generation: LocalGenerationResult | None = None
         self.cache_age_seconds = cache_age_seconds
         self.should_exit = False
@@ -745,4 +748,7 @@ class AvenApp:
         self.session.add_turn("assistant", response)
         self.memory.save_conversation_turn("user", message)
         self.memory.save_conversation_turn("assistant", response)
+        observe = getattr(self.local_generator, "observe", None)
+        if observe is not None:
+            observe(message, response)
         return response

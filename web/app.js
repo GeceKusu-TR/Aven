@@ -123,6 +123,8 @@
       document.getElementById("metric-memory").textContent = resources.memory || "bilinmiyor";
       document.getElementById("metric-engine").textContent = resources.backend || "local-python";
       document.getElementById("metric-records").textContent = String(data.memory_records || 0);
+      document.getElementById("metric-learning").textContent =
+        String(resources.learned_examples || 0) + " öğrenme örneği";
       const pool = resources.last_generation?.candidate_count || resources.candidate_pool || 0;
       document.getElementById("metric-candidates").textContent = pool ? pool + " aday / CPU" : "yerel cümle üretimi";
       const memory = document.getElementById("memory-result");

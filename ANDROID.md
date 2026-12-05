@@ -52,7 +52,9 @@ aven serve
 Telefonda `http://127.0.0.1:8765` adresini aç. Sohbet, NetOps, tanılama,
 Android yetenekleri ve web modül manifestleri bu bağlantıda çalışır. Panel,
 işlem günlüğü ile CPU/RAM durumunu gösterir; sohbet cevapları dış model
-indirmeden cihazdaki yerel Python cümle kurucusuyla hazırlanır. Android
+indirmeden cihazdaki yerel Python cümle kurucusuyla hazırlanır. Her cevap sonrası
+tek sınırlı öğrenme adımı `memory.db` içindeki yerel istatistikleri günceller;
+bu işlem model indirmez ve CPU'yu uzun süre meşgul etmez. Android
 tarafında ayrıca sistem arayüzü veya root modülü kurulmaz.
 
 Aven içinde `/ayarlar` yazınca güncelleme, kurulum durumu ve çıkış menüsü açılır.

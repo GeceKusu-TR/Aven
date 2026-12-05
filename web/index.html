@@ -62,7 +62,7 @@
           <div class="metric"><span>CPU</span><strong id="metric-cpu">Okunuyor</strong><small>işlemci kapasitesi</small></div>
           <div class="metric"><span>RAM</span><strong id="metric-memory">Okunuyor</strong><small>cihaz belleği</small></div>
           <div class="metric"><span>ENGINE</span><strong id="metric-engine">local-python</strong><small id="metric-candidates">yerel cümle üretimi</small></div>
-          <div class="metric"><span>MEMORY</span><strong id="metric-records">0</strong><small>kalıcı kayıt</small></div>
+          <div class="metric"><span>MEMORY</span><strong id="metric-records">0</strong><small id="metric-learning">0 öğrenme örneği</small></div>
         </section>
 
         <section class="dashboard-grid">
@@ -98,8 +98,8 @@
             </div>
             <div class="runtime-note">
               <span>PROCESS MODE</span>
-              <code>local-python / no external model</code>
-              <p>Aven cümleleri bu cihazda, yerel Python kodu ve oturum belleğiyle kurar. Ağ yalnızca açıkça istenen araştırma ve NetOps işlemlerinde kullanılır.</p>
+              <code>local-python / no external model / incremental profile</code>
+              <p>Aven cümleleri bu cihazda kurar; her yanıt sonrası tek küçük öğrenme adımı SQLite profiline yazılır.</p>
             </div>
           </article>
         </section>
@@ -156,6 +156,7 @@
             <div class="view-panel hidden" data-panel="settings">
               <div class="settings-row"><div><b>Çalışma alanı</b><span>Yalnızca localhost, dışarıya açık değil.</span></div><strong>LOCAL</strong></div>
               <div class="settings-row"><div><b>Üretim motoru</b><span>Harici model/API yok. Yerel Python cümle kurucusu ve oturum belleği kullanılır.</span></div><strong>CPU</strong></div>
+              <div class="settings-row"><div><b>Kademeli öğrenme</b><span>Her cevap sonrası tek sınırlı istatistik adımı uygulanır; model dosyası indirilmez.</span></div><strong>ON-DEVICE</strong></div>
               <div class="settings-row"><div><b>Güvenlik</b><span>+18 engeli ve küfür maskesi çekirdekte aktif.</span></div><strong>ACTIVE</strong></div>
             </div>
           </div>

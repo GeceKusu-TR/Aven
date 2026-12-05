@@ -1,0 +1,177 @@
+"""Small, persistent, CPU-friendly learning profile for local replies."""
+
+from __future__ import annotations
+
+from collections import Counter, deque
+from dataclasses import dataclass
+from pathlib import Path
+import re
+import sqlite3
+import threading
+from time import monotonic, time
+
+from .sources import normalize_text
+
+
+@dataclass(frozen=True)
+class LearningSnapshot:
+    examples: int
+    learned_tokens: int
+    learned_bigrams: int
+    pending: int
+
+
+class IncrementalLearner:
+    """Learn one bounded response example at a time without a model download."""
+
+    def __init__(
+        self,
+        path: Path,
+        *,
+        step_budget_ms: float = 4.0,
+        max_queue: int = 256,
+    ) -> None:
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.step_budget_ms = max(1.0, float(step_budget_ms))
+        self.max_queue = max(1, int(max_queue))
+        self._pending: deque[tuple[str, str]] = deque()
+        self._token_counts: Counter[str] = Counter()
+        self._bigram_counts: Counter[tuple[str, str]] = Counter()
+        self._examples = 0
+        self._lock = threading.RLock()
+        self._initialize()
+
+    @staticmethod
+    def _tokens(text: str) -> list[str]:
+        return re.findall(r"[0-9a-zçğıöşü]+", normalize_text(text))
+
+    def _connect(self) -> sqlite3.Connection:
+        return sqlite3.connect(self.path, timeout=2.0)
+
+    def _initialize(self) -> None:
+        with self._connect() as connection:
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS aven_learning_examples (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    message TEXT NOT NULL,
+                    response TEXT NOT NULL,
+                    created_at REAL NOT NULL
+                )
+                """
+            )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS aven_learning_tokens (
+                    token TEXT PRIMARY KEY,
+                    count INTEGER NOT NULL
+                )
+                """
+            )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS aven_learning_bigrams (
+                    first_token TEXT NOT NULL,
+                    second_token TEXT NOT NULL,
+                    count INTEGER NOT NULL,
+                    PRIMARY KEY (first_token, second_token)
+                )
+                """
+            )
+            for token, count in connection.execute(
+                "SELECT token, count FROM aven_learning_tokens"
+            ):
+                self._token_counts[str(token)] = int(count)
+            for first, second, count in connection.execute(
+                "SELECT first_token, second_token, count FROM aven_learning_bigrams"
+            ):
+                self._bigram_counts[(str(first), str(second))] = int(count)
+            row = connection.execute(
+                "SELECT COUNT(*) FROM aven_learning_examples"
+            ).fetchone()
+            self._examples = int(row[0]) if row else 0
+
+    def enqueue(self, message: str, response: str) -> None:
+        clean_message = str(message).strip()
+        clean_response = str(response).strip()
+        if not clean_message or not clean_response:
+            return
+        with self._lock:
+            if len(self._pending) >= self.max_queue:
+                self._pending.popleft()
+            self._pending.append((clean_message[:4000], clean_response[:8000]))
+
+    def step(self) -> bool:
+        """Process at most one example, bounded by a small local time budget."""
+        with self._lock:
+            if not self._pending:
+                return False
+            message, response = self._pending.popleft()
+
+            deadline = monotonic() + self.step_budget_ms / 1000
+            response_tokens = self._tokens(response)
+            if len(response_tokens) > 96:
+                response_tokens = response_tokens[:96]
+            if monotonic() >= deadline and len(response_tokens) > 8:
+                response_tokens = response_tokens[:8]
+
+            token_counts = Counter(response_tokens)
+            bigram_counts = Counter(zip(response_tokens, response_tokens[1:]))
+            with self._connect() as connection:
+                connection.execute(
+                    "INSERT INTO aven_learning_examples(message, response, created_at) VALUES (?, ?, ?)",
+                    (message, response, time()),
+                )
+                connection.executemany(
+                    """
+                    INSERT INTO aven_learning_tokens(token, count) VALUES (?, ?)
+                    ON CONFLICT(token) DO UPDATE SET count = count + excluded.count
+                    """,
+                    token_counts.items(),
+                )
+                connection.executemany(
+                    """
+                    INSERT INTO aven_learning_bigrams(first_token, second_token, count)
+                    VALUES (?, ?, ?)
+                    ON CONFLICT(first_token, second_token)
+                    DO UPDATE SET count = count + excluded.count
+                    """,
+                    ((first, second, count) for (first, second), count in bigram_counts.items()),
+                )
+
+            self._examples += 1
+            self._token_counts.update(token_counts)
+            self._bigram_counts.update(bigram_counts)
+            return True
+
+    def observe(self, message: str, response: str) -> None:
+        self.enqueue(message, response)
+        self.step()
+
+    def pending_count(self) -> int:
+        with self._lock:
+            return len(self._pending)
+
+    def score(self, text: str) -> float:
+        """Return a small learned-style bonus for candidate ranking."""
+        with self._lock:
+            tokens = set(self._tokens(text))
+            if not tokens:
+                return 0.0
+            token_bonus = sum(min(self._token_counts.get(token, 0), 4) for token in tokens)
+            bigram_bonus = sum(
+                min(self._bigram_counts.get(pair, 0), 2)
+                for pair in zip(self._tokens(text), self._tokens(text)[1:])
+            )
+            return min(12.0, token_bonus * 0.15 + bigram_bonus * 0.05)
+
+    def snapshot(self) -> LearningSnapshot:
+        with self._lock:
+            return LearningSnapshot(
+                examples=self._examples,
+                learned_tokens=len(self._token_counts),
+                learned_bigrams=len(self._bigram_counts),
+                pending=len(self._pending),
+            )
+
