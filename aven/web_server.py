@@ -7,6 +7,7 @@ import json
 import mimetypes
 from pathlib import Path
 import platform
+import threading
 from time import perf_counter
 from typing import Any, cast
 from urllib.parse import parse_qs, unquote, urlparse
@@ -298,13 +299,21 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 if app.last_local_generation is not previous_generation
                 else "Yerel diyalog işlendi"
             )
+            should_exit = app.should_exit
             self._send_json(
                 {
                     "ok": True,
                     "reply": reply,
-                    "should_exit": self.aven_server.aven_app.should_exit,
+                    "should_exit": should_exit,
                 }
             )
+            if should_exit:
+                # Let the response finish before stopping serve_forever().
+                threading.Thread(
+                    target=self.aven_server.shutdown,
+                    name="aven-web-shutdown",
+                    daemon=True,
+                ).start()
             return
         if parsed.path == "/api/netops":
             request = payload.get("request")

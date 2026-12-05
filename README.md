@@ -46,6 +46,12 @@ işlem günlüğü, CPU/RAM ölçümleri ve gerçek araç çağrılarını göst
 operasyon konsoludur. Varsayılan bağlantı yalnızca aynı cihazdadır. Yerel ağ
 erişimi gerekiyorsa token ile aç:
 
+Yerel sunucuyu Termux'ta kapatmak için çalışan `aven serve` oturumunda `Ctrl+C`
+kullanabilirsin. Web panelindeki sohbet alanına `/exit`, `/quit`, `/çık` veya
+`kapat` yazıldığında Aven önce yanıtı döndürür, ardından localhost sunucusunu
+güvenli şekilde kapatır. Kapatılan sunucuyu yeniden açmak için Termux'ta yine
+`aven serve` çalıştırılır.
+
     .\.venv\Scripts\python.exe -m aven serve --host 0.0.0.0 --token DEGISKEN_TOKEN
 
 Root, sistem dosyası değişikliği ve Magisk enjeksiyonu yapılmaz.

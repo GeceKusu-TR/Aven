@@ -211,7 +211,19 @@
     const message = input.value.trim();
     if (!message) return;
     addChatMessage("user", message); input.value = "";
-    try { addChatMessage("assistant", (await request("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }) })).reply); }
+    try {
+      const payload = await request("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      addChatMessage("assistant", payload.reply);
+      if (payload.should_exit) {
+        input.disabled = true;
+        document.querySelector("#chat-form button").disabled = true;
+        input.placeholder = "Aven kapatıldı; Termux'ta yeniden başlatabilirsin.";
+      }
+    }
     catch (error) { addChatMessage("assistant", "Bağlantı hatası: " + error.message); }
     loadStatus();
     loadActivity();

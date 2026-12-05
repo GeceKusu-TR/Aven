@@ -157,6 +157,29 @@ def test_chat_api_keeps_adult_content_out_of_search(tmp_path):
         thread.join(timeout=2)
 
 
+def test_exit_chat_command_shuts_down_the_localhost_server(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        body = json.dumps({"message": "/exit"}).encode("utf-8")
+        request = Request(
+            f"http://127.0.0.1:{server.server_port}/api/chat",
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=2) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        thread.join(timeout=2)
+        assert payload["should_exit"] is True
+        assert not thread.is_alive()
+    finally:
+        if thread.is_alive():
+            server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
 def test_network_binding_requires_an_access_token(tmp_path):
     app = AvenApp(memory_path=tmp_path / "memory.db")
 
