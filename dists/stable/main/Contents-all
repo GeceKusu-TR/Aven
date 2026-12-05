@@ -25,6 +25,7 @@ data/data/com.termux/files/usr/share/aven/aven/settings.py                      
 data/data/com.termux/files/usr/share/aven/aven/sources.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/system_info.py                    aven
 data/data/com.termux/files/usr/share/aven/aven/tasks.py                          aven
+data/data/com.termux/files/usr/share/aven/aven/trainer.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/web_server.py                     aven
 data/data/com.termux/files/usr/share/aven/data/aven_logo.ansi                    aven
 data/data/com.termux/files/usr/share/aven/data/turkish_dialogue_corpus.json      aven
