@@ -132,9 +132,15 @@ class LocalSentenceEngine:
         *,
         context: Iterable[str] = (),
         memory: Iterable[str] = (),
+        avoid: Iterable[str] = (),
     ) -> LocalGenerationResult:
         context_values = tuple(context)
         memory_values = tuple(memory)
+        avoid_values = {
+            normalize_text(value).strip()
+            for value in avoid
+            if str(value).strip()
+        }
         topic = self._topic(message, context_values + memory_values)
         message_tokens = set(self._meaningful_tokens(message))
         context_tokens = set(
@@ -155,7 +161,13 @@ class LocalSentenceEngine:
             ),
             reverse=True,
         )
-        shortlist = ranked[: min(16, len(ranked))]
+        shortlist = [
+            candidate
+            for candidate in ranked
+            if normalize_text(candidate).strip() not in avoid_values
+        ][: min(16, len(ranked))]
+        if not shortlist:
+            shortlist = ranked[: min(16, len(ranked))]
         digest = hashlib.blake2b(
             (normalize_text(message) + "|" + "|".join(context_values)).encode("utf-8"),
             digest_size=8,

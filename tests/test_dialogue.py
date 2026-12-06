@@ -205,3 +205,12 @@ def test_health_concern_gets_empathy_without_web_search(tmp_path):
 
     assert "üzüldüm" in response.lower() or "buradayım" in response.lower()
     assert app.source.calls == []
+
+
+def test_dialogue_pick_avoids_a_recent_assistant_reply(tmp_path):
+    app = make_app(tmp_path)
+    app.session.add_turn("assistant", "A")
+
+    response = app.dialogue._pick(("A", "B"), app.session)
+
+    assert response == "B"

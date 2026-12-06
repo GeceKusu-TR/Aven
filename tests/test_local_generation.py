@@ -27,3 +27,16 @@ def test_local_sentence_engine_is_repeatable_for_same_context():
 
     assert first == second
 
+
+def test_local_sentence_engine_avoids_a_recent_reply_when_possible():
+    engine = LocalSentenceEngine(cpu_cores=2)
+    first = engine.generate("yerel plan", context=("yerel plan",))
+
+    second = engine.generate(
+        "yerel plan",
+        context=("yerel plan",),
+        avoid=(first.text,),
+    )
+
+    assert second.text != first.text
+

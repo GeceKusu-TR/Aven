@@ -122,8 +122,18 @@ class DialogueEngine:
         return len(session.recent_turns()) // 2
 
     def _pick(self, options: tuple[str, ...], session: SessionState) -> str:
-        template = options[self._index(session) % len(options)]
-        return template.replace("{ad}", self.personal.display_name)
+        start = self._index(session) % len(options)
+        recent = {
+            turn.text.strip()
+            for turn in session.recent_turns()
+            if turn.role == "assistant"
+        }
+        for offset in range(len(options)):
+            template = options[(start + offset) % len(options)]
+            rendered = template.replace("{ad}", self.personal.display_name)
+            if rendered not in recent:
+                return rendered
+        return options[start].replace("{ad}", self.personal.display_name)
 
     @staticmethod
     def _context_topic(session: SessionState) -> str | None:

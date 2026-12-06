@@ -357,10 +357,16 @@ class AvenApp:
             hit.text
             for hit in self.memory.search_memory(message, limit=4)
         )
+        recent_replies = tuple(
+            turn.text
+            for turn in self.session.recent_turns()
+            if turn.role == "assistant"
+        )
         self.last_local_generation = self.local_generator.generate(
             self._contextual_query(message),
             context=context,
             memory=memory,
+            avoid=recent_replies,
         )
         return self.last_local_generation.text
 
