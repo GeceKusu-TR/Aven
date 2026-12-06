@@ -728,7 +728,16 @@ class AvenApp:
                 return self.android_tools.battery()
             return self._help_reply()
 
-        if route.kind in {RouteKind.UNKNOWN, RouteKind.RESEARCH}:
+        if route.kind is RouteKind.UNKNOWN:
+            if len(route.normalized_text.split()) == 1:
+                return self._research(
+                    message,
+                    include_source_details=False,
+                    fallback_to_local=True,
+                )
+            return self._local_research_fallback(message)
+
+        if route.kind is RouteKind.RESEARCH:
             return self._research(
                 message,
                 include_source_details=False,

@@ -223,6 +223,20 @@ def test_research_emits_web_status_before_fetching_sources(tmp_path):
     assert events[:2] == ["Web'de aranıyor...", "fetch"]
 
 
+def test_unknown_everyday_messages_stay_local_instead_of_searching(tmp_path):
+    source = FakeSource()
+    app = AvenApp(source=source, memory_path=tmp_path / "memory.db")
+
+    responses = [
+        app.handle("seni seviyorum"),
+        app.handle("annem hasta"),
+        app.handle("bir plan yapalım"),
+    ]
+
+    assert source.calls == []
+    assert all("Kaynak:" not in response for response in responses)
+
+
 def test_plain_topic_merges_web_sentences_without_links(tmp_path):
     app = make_app(tmp_path)
 
