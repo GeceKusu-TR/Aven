@@ -99,6 +99,47 @@ SEARCH_STOPWORDS = {
     "ver",
 }
 
+TURKISH_MARKERS = frozenset(
+    {
+        "arasında",
+        "başka",
+        "bilgi",
+        "bir",
+        "bu",
+        "de",
+        "diğer",
+        "için",
+        "ile",
+        "kısa",
+        "konu",
+        "olan",
+        "olarak",
+        "sağlar",
+        "şekilde",
+        "türkiye",
+        "üzerine",
+        "ve",
+    }
+)
+
+
+def _looks_turkish(text: str) -> bool:
+    """Reject obvious non-Turkish snippets from automatic Turkish search."""
+
+    tokens = _terms(text)
+    if not tokens:
+        return False
+    marker_hits = sum(token in TURKISH_MARKERS for token in tokens)
+    special_letters = sum(char in "çğıöşü" for char in normalize_text(text))
+    return marker_hits >= 1 or special_letters >= 2
+
+
+def _is_turkish_document(document: SourceDocument) -> bool:
+    # The Wikipedia provider is explicitly the Turkish Wikipedia endpoint.
+    if normalize_text(document.source) == "wikipedia":
+        return True
+    return _looks_turkish(f"{document.title} {document.text}")
+
 
 def _query_terms(query: str) -> set[str]:
     return {
@@ -392,7 +433,11 @@ class WebSearchSource:
             except NetworkError as exc:
                 errors.append(exc)
                 continue
-            documents.extend(provider_documents)
+            documents.extend(
+                document
+                for document in provider_documents
+                if _is_turkish_document(document)
+            )
         ranked = rank_documents(query, documents)
         if ranked:
             return ranked
@@ -428,7 +473,7 @@ class WebSearchSource:
             try:
                 response = requests.get(
                     final_url,
-                    headers={"User-Agent": "Aven/4.0 (local Turkish research assistant)"},
+                    headers={"User-Agent": "Aven/5.0 (local Turkish research assistant)"},
                     timeout=8,
                     allow_redirects=True,
                 )

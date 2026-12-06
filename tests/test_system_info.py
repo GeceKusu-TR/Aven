@@ -13,8 +13,8 @@ def test_system_snapshot_exposes_portable_runtime_fields():
 
 
 def test_system_snapshot_render_omits_model_label():
-    rendered = render_system_info(collect_system_info(), version="4.0", color=False)
+    rendered = render_system_info(collect_system_info(), version="5.0", color=False)
 
-    assert "Aven 4.0" in rendered
+    assert "Aven 5.0" in rendered
     assert "Web:" in rendered
     assert "Model:" not in rendered

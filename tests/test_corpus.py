@@ -1,10 +1,10 @@
 from aven.corpus import IntentClassifier, load_corpus
 
 
-def test_turkish_dialogue_corpus_has_1400_examples():
+def test_turkish_dialogue_corpus_has_3400_examples():
     examples = load_corpus()
 
-    assert len(examples) == 1400
+    assert len(examples) == 3400
     assert all(example.text and example.intent for example in examples)
 
 

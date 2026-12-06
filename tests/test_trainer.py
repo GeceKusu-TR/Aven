@@ -117,3 +117,42 @@ def test_local_corpus_trainer_restarts_an_old_checkpoint_format(tmp_path):
     assert stats.processed == 1
     assert learner.response_for("merhaba")
 
+
+def test_local_corpus_trainer_continues_after_corpus_is_appended(tmp_path):
+    source = tmp_path / "corpus.json"
+    source.write_text(
+        json.dumps([{"text": "birinci", "response": "İlk cevap."}], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    checkpoint = tmp_path / "training.json"
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+
+    first = LocalCorpusTrainer(
+        learner,
+        source,
+        checkpoint_path=checkpoint,
+        delay_ms=0,
+    ).run()
+
+    source.write_text(
+        json.dumps(
+            [
+                {"text": "birinci", "response": "İlk cevap."},
+                {"text": "ikinci", "response": "İkinci cevap."},
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    second = LocalCorpusTrainer(
+        learner,
+        source,
+        checkpoint_path=checkpoint,
+        delay_ms=0,
+    ).run()
+
+    assert first.processed == 1
+    assert second.processed == 1
+    assert second.index == 2
+    assert learner.snapshot().examples == 2
+

@@ -1,4 +1,4 @@
-# Aven 4.0
+# Aven 5.0
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
@@ -88,7 +88,7 @@ girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşi
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
-## 4.0 Gerçek özellikler
+## 5.0 Gerçek özellikler
 
 - `/net dns`, `/net ping`, `/net port`, `/net http`, `/net durum`: salt-okuma NetOps ölçümleri.
 - `/oku <url>`: script ve stil temizlenmiş tam HTML sayfası okuma.
@@ -106,7 +106,7 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven'i veri kümesini cihazda yavaşça işlemesi için bırakabilirsin:
+Aven 5.0, 3400 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
 
 ```sh
 aven train
@@ -115,7 +115,10 @@ aven train
 Bu komut varsayılan `data/turkish_dialogue_corpus.json` dosyasını tek örnek
 adımlarıyla işler, ilerlemeyi `~/.aven/training_state.json` içine yazar ve
 `Ctrl+C` sonrası aynı yerden devam eder. Hızı azaltmak veya sınır koymak için
-`aven train --delay-ms 250 --budget-ms 2 --limit 100` kullanabilirsin. Özel bir
+`aven train --limit 5000 --delay-ms 250 --budget-ms 2` kullanabilirsin. `--limit`
+yalnızca mevcut kayıtların bu çalışmada kaç tanesinin işleneceğini belirler; yeni
+kayıt üretmez. Korpus büyüdüğünde Aven eski checkpoint'ten devam eder ve eski
+kayıtları baştan kopyalamaz. Özel bir
 konuşma öğretmek için corpus'a şu biçimde kayıt eklenir:
 
 ```json

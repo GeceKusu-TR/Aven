@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
 import json
 from pathlib import Path
 from threading import Event
@@ -84,7 +85,8 @@ DEFAULT_INTENT_RESPONSES: dict[str, tuple[str, ...]] = {
         "Tabii. Konuyu sen seç, ben konuşmayı aynı bağlamda sürdüreyim.",
     ),
 }
-CHECKPOINT_FORMAT_VERSION = 2
+CHECKPOINT_FORMAT_VERSION = 3
+LEGACY_CHECKPOINT_FORMAT_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -121,18 +123,48 @@ class LocalCorpusTrainer:
             raise ValueError("Eğitim kaynağı JSON listesi olmalı.")
         return payload
 
+    @staticmethod
+    def _prefix_digest(records: list[Any], count: int) -> str:
+        digest = hashlib.sha256()
+        for record in records[:count]:
+            encoded = json.dumps(
+                record,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+            digest.update(encoded)
+            digest.update(b"\n")
+        return digest.hexdigest()
+
     def _load_index(self) -> int:
         try:
             payload = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         except (FileNotFoundError, OSError, json.JSONDecodeError):
             return 0
-        if int(payload.get("format_version", -1)) != CHECKPOINT_FORMAT_VERSION:
+        format_version = int(payload.get("format_version", -1))
+        if format_version not in {
+            LEGACY_CHECKPOINT_FORMAT_VERSION,
+            CHECKPOINT_FORMAT_VERSION,
+        }:
             return 0
         if payload.get("source") != str(self.source_path):
             return 0
-        if int(payload.get("total", -1)) != len(self.records):
+        previous_total = int(payload.get("total", -1))
+        if previous_total < 0:
             return 0
-        return max(0, min(int(payload.get("index", 0)), len(self.records)))
+        index = max(0, min(int(payload.get("index", 0)), previous_total))
+        if index > len(self.records):
+            return 0
+
+        if format_version == LEGACY_CHECKPOINT_FORMAT_VERSION:
+            # Version 2 checkpoints have no digest. Keep their completed index
+            # so the first 1400 Android records are not trained twice.
+            return index
+
+        if payload.get("prefix_digest") != self._prefix_digest(self.records, index):
+            return 0
+        return index
 
     def _save_checkpoint(self, index: int, completed: bool) -> None:
         self.checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
@@ -142,6 +174,7 @@ class LocalCorpusTrainer:
             "total": len(self.records),
             "index": index,
             "completed": completed,
+            "prefix_digest": self._prefix_digest(self.records, index),
             "updated_at": time.time(),
         }
         temporary = self.checkpoint_path.with_suffix(self.checkpoint_path.suffix + ".tmp")

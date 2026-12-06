@@ -180,6 +180,35 @@ def test_web_search_source_ranks_relevant_results_across_providers():
     assert documents[0].title == "Toros Dağları"
 
 
+def test_web_search_source_drops_obvious_english_results_for_turkish_search():
+    class EnglishSource:
+        def search(self, query):
+            return [
+                SourceDocument(
+                    title="Computer networking basics",
+                    url="https://example.test/networking",
+                    text="Computer networking allows devices to communicate with each other.",
+                    source="DuckDuckGo",
+                )
+            ]
+
+    class TurkishSource:
+        def search(self, query):
+            return [
+                SourceDocument(
+                    title="Ağ iletişimi",
+                    url="https://example.test/ag-iletisimi",
+                    text="Ağ iletişimi, cihazların veri alışverişi yapmasını sağlar.",
+                    source="Wikipedia",
+                )
+            ]
+
+    documents = WebSearchSource((EnglishSource(), TurkishSource())).search("ağ iletişimi")
+
+    assert documents[0].title == "Ağ iletişimi"
+    assert all("computer networking" not in document.text.casefold() for document in documents)
+
+
 def test_web_search_can_report_an_uninstalled_optional_web_component(monkeypatch):
     import aven.sources as sources
 

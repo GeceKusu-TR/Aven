@@ -5598,5 +5598,8005 @@
   {
     "text": "muhabbet edelim rica etsem",
     "intent": "casual"
+  },
+  {
+    "text": "selamlar, bugün buradasın",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "bugün keyfin nasıl",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "yardımın için sağ ol",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "bu plana katılıyorum",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "şimdilik ayrılalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın aven",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir aven",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle aven",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne aven",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi aven",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun aven",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver aven",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat aven",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın aven",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir aven",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi işleri yapabilirsin",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "hangi işleri yapabilirsin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun aven",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "telefon konusunda yardımcı olur musun anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "ağ sorunlarını inceleyebilir misin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "dosyalarla çalışabilir misin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "sorularımı anlayabilir misin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "bana bir plan hazırlayabilir misin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun aven",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "yerel hafızayı kullanıyor musun anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "internetten kaynak bulabilir misin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "doğal cümlelerle konuşabilir misin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin lütfen",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin aven",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin bugün",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin şimdi",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin Türkçe anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin biraz aç",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin kısa cevap ver",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin doğal biçimde anlat",
+    "intent": "capability"
+  },
+  {
+    "text": "cihaz durumunu kontrol eder misin anlaşılır yaz",
+    "intent": "capability"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün kendimi kötü hissediyorum anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz moral desteğine ihtiyacım var anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok yorucu bir gün oldu anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "içim hiç rahat değil anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "kendimi yalnız hissediyorum anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "bu durum beni üzdü anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "çok stresliyim anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "aklım çok karışık anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "biraz konuşmaya ihtiyacım var anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi lütfen",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi aven",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi bugün",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi şimdi",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi Türkçe anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi biraz aç",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi kısa cevap ver",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi doğal biçimde anlat",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün hiçbir şey yolunda gitmedi anlaşılır yaz",
+    "intent": "empathy"
+  },
+  {
+    "text": "bugün güzel bir haber aldım",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım aven",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün güzel bir haber aldım anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum aven",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "kendimle gurur duyuyorum anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti aven",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "işler beklediğimden iyi gitti anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum aven",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "çok güzel bir gün geçiriyorum anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım aven",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "hedefime biraz daha yaklaştım anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti aven",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "bu gelişme beni mutlu etti anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum aven",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "sonuçtan gerçekten memnunum anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım aven",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "harika bir şey başardım anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu aven",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "bugün içim umut dolu anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım lütfen",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım aven",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım bugün",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım şimdi",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım Türkçe anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım biraz aç",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım kısa cevap ver",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım doğal biçimde anlat",
+    "intent": "positive"
+  },
+  {
+    "text": "çabamın karşılığını aldım anlaşılır yaz",
+    "intent": "positive"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum aven",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum bugün",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "nereden başlayacağımı bilmiyorum anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin aven",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin bugün",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bana yol gösterebilir misin anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var aven",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var bugün",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bu konuda desteğe ihtiyacım var anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın aven",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın bugün",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "kullanım şeklini açıklar mısın anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun aven",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun bugün",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "adım adım yardımcı olur musun anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım aven",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım bugün",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "hangi seçeneği kullanmalıyım anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor aven",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor bugün",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bir sorunu çözmem gerekiyor anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat aven",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat bugün",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "bunu nasıl yapacağımı anlat anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver aven",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver bugün",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "özellikleri hakkında bilgi ver anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin lütfen",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin aven",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin bugün",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin şimdi",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin Türkçe anlat",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin biraz aç",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin kısa cevap ver",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin doğal biçimde anlat",
+    "intent": "help"
+  },
+  {
+    "text": "yardım isteğimi dinler misin anlaşılır yaz",
+    "intent": "help"
+  },
+  {
+    "text": "telefonumda saat kaç",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç aven",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç bugün",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda saat kaç anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim aven",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim bugün",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "şu anki zamanı öğrenebilir miyim anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et aven",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et bugün",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini kontrol et anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu aven",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu bugün",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "geç oldu mu anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin aven",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin bugün",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "zamanı söyler misin anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir aven",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir bugün",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "yerel saat nedir anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster aven",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster bugün",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "şimdiki saati göster anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver aven",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver bugün",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "saat bilgisini ver anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz aven",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz bugün",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "şu an hangi saatteyiz anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu lütfen",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu aven",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu bugün",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu şimdi",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu Türkçe anlat",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu biraz aç",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu kısa cevap ver",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu doğal biçimde anlat",
+    "intent": "time"
+  },
+  {
+    "text": "vakit kaç oldu anlaşılır yaz",
+    "intent": "time"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih aven",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih bugün",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "telefonumda bugün hangi tarih anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin aven",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin bugün",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "tarihi kontrol eder misin anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı aven",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı bugün",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ayın kaçı anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz aven",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz bugün",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "takvimde hangi gündeyiz anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle aven",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle bugün",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "şu anın tarihini söyle anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum aven",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum bugün",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "bugünün gününü öğrenmek istiyorum anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster aven",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster bugün",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "tarih bilgisini göster anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız aven",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız bugün",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "hangi aydayız anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman aven",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman bugün",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "bugün ne zaman anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin lütfen",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin aven",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin bugün",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin şimdi",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin Türkçe anlat",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin biraz aç",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin kısa cevap ver",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin doğal biçimde anlat",
+    "intent": "date"
+  },
+  {
+    "text": "yerel tarihi söyler misin anlaşılır yaz",
+    "intent": "date"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul aven",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu konu hakkında kaynak bul anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir aven",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bana ayrıntılı bilgi getir anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat aven",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat bugün",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "konuyu araştırıp anlat anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın aven",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bunun anlamını açıklar mısın anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz aven",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu olay hakkında ne biliyoruz anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum aven",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum bugün",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "güvenilir bilgi arıyorum anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver aven",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu soruya kaynaklı cevap ver anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele aven",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele bugün",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "konunun geçmişini incele anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla aven",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bana bu başlığı açıkla anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap lütfen",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap aven",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap bugün",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap şimdi",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap Türkçe anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap biraz aç",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap kısa cevap ver",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap doğal biçimde anlat",
+    "intent": "research"
+  },
+  {
+    "text": "bu konuda araştırma yap anlaşılır yaz",
+    "intent": "research"
+  },
+  {
+    "text": "biraz laflayalım mı",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı aven",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "biraz laflayalım mı anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım aven",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "günlük bir şeylerden konuşalım anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum aven",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "aklımdan geçenleri anlatmak istiyorum anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim aven",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "sakin sakin sohbet edelim anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak aven",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "bugün ne konuşsak anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım aven",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "muhabbet için buradayım anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin aven",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "bana eşlik eder misin anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım aven",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "bir konu seçip konuşalım anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum aven",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "kafamı dağıtmak istiyorum anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz lütfen",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz aven",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz bugün",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz şimdi",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz Türkçe anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz biraz aç",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz kısa cevap ver",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz doğal biçimde anlat",
+    "intent": "casual"
+  },
+  {
+    "text": "serbestçe konuşabilir miyiz anlaşılır yaz",
+    "intent": "casual"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "selamlar, bugün buradasın üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "günaydın aven üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "iyi akşamlar aven üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana selam vermek istedim üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "konuşmaya merhaba ile başlayalım üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "aven, müsait misin üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "buraya yeni geldim, selam üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sana iyi günler dilerim üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "sohbete başlamak istiyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım lütfen",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım aven",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım bugün",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım şimdi",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım Türkçe anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım biraz aç",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım kısa cevap ver",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım doğal biçimde anlat",
+    "intent": "greeting"
+  },
+  {
+    "text": "merhaba, beni duyuyor musun üzerine konuşalım anlaşılır yaz",
+    "intent": "greeting"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün keyfin nasıl üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini iyi hissediyor musun üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "günün nasıl geçiyor üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "şu an moralin yerinde mi üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün enerjin nasıl üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "iyi durumda mısın üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "nasıl olduğunu merak ettim üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "sana nasıl gittiğini soruyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "bugün sakin misin üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım lütfen",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım aven",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım bugün",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım şimdi",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım Türkçe anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım biraz aç",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım kısa cevap ver",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım doğal biçimde anlat",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "kendini nasıl buluyorsun üzerine konuşalım anlaşılır yaz",
+    "intent": "wellbeing"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımın için sağ ol üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "desteğin için teşekkür ederim üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok yardımcı oldun üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "emeğine sağlık üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "bunu açıkladığın için sağ ol üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "cevabın için teşekkürler üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "yardımını takdir ediyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "çok makbule geçti üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "sayende anladım üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım lütfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım aven",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım bugün",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım şimdi",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım Türkçe anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım biraz aç",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım kısa cevap ver",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım doğal biçimde anlat",
+    "intent": "thanks"
+  },
+  {
+    "text": "ilgin için teşekkür ederim üzerine konuşalım anlaşılır yaz",
+    "intent": "thanks"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu plana katılıyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "söylediğin mantıklı üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "aynı fikirdeyim üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "öyle yapalım üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "devam etmeye hazırım üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "bu yaklaşımı kabul ediyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "tam olarak bunu istiyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "önerin bana uyuyor üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "kararımız kesin üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım lütfen",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım aven",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım bugün",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım şimdi",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım Türkçe anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım biraz aç",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım kısa cevap ver",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım doğal biçimde anlat",
+    "intent": "agreement"
+  },
+  {
+    "text": "anlattıklarını kabul ettim üzerine konuşalım anlaşılır yaz",
+    "intent": "agreement"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik ayrılalım üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sohbeti burada bitirelim üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "daha sonra konuşuruz üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "ben artık çıkıyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "sonra yeniden görüşelim üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "şimdilik sana veda ediyorum üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "bugünlük bu kadar yeter üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "birazdan dönerim üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendine dikkat et üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım lütfen",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım aven",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım bugün",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım şimdi",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım Türkçe anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım biraz aç",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım kısa cevap ver",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım doğal biçimde anlat",
+    "intent": "goodbye"
+  },
+  {
+    "text": "konuşmayı kapatabiliriz üzerine konuşalım anlaşılır yaz",
+    "intent": "goodbye"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "kendini kısaca anlatır mısın üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin görevin nedir üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi asistan olduğunu söyle üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "Aven adının anlamı ne üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "seni kim geliştirdi üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "hangi amaçla çalışıyorsun üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "senin hakkında bilgi ver üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "nasıl bir yardımcı olduğunu anlat üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "yerel çalışan bir asistan mısın üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım lütfen",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım aven",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım bugün",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım şimdi",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım Türkçe anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım biraz aç",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım kısa cevap ver",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım doğal biçimde anlat",
+    "intent": "identity"
+  },
+  {
+    "text": "sistemdeki rolün nedir üzerine konuşalım anlaşılır yaz",
+    "intent": "identity"
   }
 ]

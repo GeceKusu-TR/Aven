@@ -1,7 +1,7 @@
 def test_aven_exposes_current_version():
     import aven
 
-    assert aven.__version__ == "4.0.0"
+    assert aven.__version__ == "5.0.0"
 
 
 def test_runtime_and_development_requirements_are_separate():
