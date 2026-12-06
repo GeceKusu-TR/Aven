@@ -114,5 +114,5 @@
 - [x] Define target counts and new Turkish seed groups.
 - [x] Add failing corpus-count and intent-coverage tests.
 - [x] Generate the expanded corpus and train it locally.
-- [ ] Run the full suite and Android smoke test last.
-- [ ] Commit `feat: expand Aven conversation corpus`
+- [x] Run the full suite and Android smoke test last.
+- [x] Commit `feat: expand Aven conversation corpus`
