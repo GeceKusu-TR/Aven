@@ -111,8 +111,8 @@
 **Interfaces:**
 - Add examples for the new intents while preserving existing records and append-only training checkpoints.
 
-- [ ] Define target counts and new Turkish seed groups.
-- [ ] Add failing corpus-count and intent-coverage tests.
-- [ ] Generate the expanded corpus and train it locally.
+- [x] Define target counts and new Turkish seed groups.
+- [x] Add failing corpus-count and intent-coverage tests.
+- [x] Generate the expanded corpus and train it locally.
 - [ ] Run the full suite and Android smoke test last.
 - [ ] Commit `feat: expand Aven conversation corpus`

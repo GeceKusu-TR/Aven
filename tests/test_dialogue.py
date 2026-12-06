@@ -214,3 +214,21 @@ def test_dialogue_pick_avoids_a_recent_assistant_reply(tmp_path):
     response = app.dialogue._pick(("A", "B"), app.session)
 
     assert response == "B"
+
+
+def test_new_conversation_intents_get_local_replies(tmp_path):
+    app = make_app(tmp_path)
+
+    messages = (
+        "sana karşı güzel duygular besliyorum",
+        "bugün için bir plan çıkaralım",
+        "bunu daha sade şekilde açıklar mısın",
+        "bu hata beni çıldırtıyor",
+        "kardeşim hastanede, çok endişeliyim",
+    )
+
+    responses = [app.handle(message) for message in messages]
+
+    assert all(response for response in responses)
+    assert all("kaynak:" not in response.lower() for response in responses)
+    assert app.source.calls == []

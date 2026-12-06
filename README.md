@@ -11,7 +11,7 @@ Açılışta Aven logosu terminal için gerçek renkli piksel çizimine dönüş
 Logo verisi `data/aven_logo.ansi` dosyasında tutulur; kaynak PNG değişirse Windows'ta
 `scripts/build_terminal_logo.ps1` ile yeniden üretilebilir.
 
-Yerel diyalog katmanı `data/turkish_dialogue_corpus.json` içindeki 1.400 Türkçe
+Yerel diyalog katmanı `data/turkish_dialogue_corpus.json` içindeki 4.200 Türkçe
 örnekle başlar. Bu bir LLM eğitimi değildir; niyet ve kalıp eşleştirmesini
 genişletir, internetten gelen cevapların yerine geçmez.
 
@@ -106,7 +106,7 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven 5.0, 3400 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
+Aven 5.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
 
 ```sh
 aven train

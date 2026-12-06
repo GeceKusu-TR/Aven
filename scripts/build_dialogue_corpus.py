@@ -1,4 +1,4 @@
-"""Build the 3400-example Turkish intent corpus used by Aven 5.0."""
+"""Build the 4200-example Turkish intent corpus used by Aven 5.0."""
 
 from __future__ import annotations
 
@@ -262,6 +262,82 @@ EXPANSION_SUFFIXES = (
     " anlaşılır yaz",
 )
 
+NEW_DIALOGUE_SEEDS = {
+    "affection": (
+        "sana karşı güzel duygular besliyorum",
+        "seni sevdiğimi söylemek istiyorum",
+        "iyi ki varsın, seninle konuşmak güzel",
+        "seni özlediğimi fark ettim",
+        "seninle konuşmak bana iyi geliyor",
+        "çok tatlı ve anlayışlısın",
+        "burada olmanı takdir ediyorum",
+        "sana içten bir teşekkür ve sevgi göndermek istiyorum",
+    ),
+    "planning": (
+        "bugün için bir plan çıkaralım",
+        "hedefime ulaşmak için plan yapalım",
+        "bu işi adımlara bölerek planlayalım",
+        "önümüzdeki hafta için program hazırlayalım",
+        "nereden başlayacağımı planlamak istiyorum",
+        "bana uygulanabilir bir yol haritası hazırla",
+        "günüme düzen vermek için bir plan lazım",
+        "bu projeyi birlikte planlayabilir miyiz",
+    ),
+    "clarification": (
+        "bunu daha sade şekilde açıklar mısın",
+        "anlatılan kısmı daha basit söyler misin",
+        "bu konuyu anlaşılır biçimde yeniden anlat",
+        "kafam karıştı, adım adım açıkla",
+        "teknik kelimeler olmadan anlatabilir misin",
+        "aynı şeyi daha kolay bir dille söyler misin",
+        "buradaki noktayı biraz daha açar mısın",
+        "cevabını kısa ve net hale getir",
+    ),
+    "frustration": (
+        "bu hata beni çıldırtıyor",
+        "ne denediysem çalışmadı ve çok sinirlendim",
+        "bu sorun yüzünden artık çok yoruldum",
+        "program yine bozuldu, gerçekten bıktım",
+        "hiçbir şey istediğim gibi çalışmıyor",
+        "bu durum karşısında ne yapacağımı şaşırdım",
+        "aynı hatayı görmek beni çok geriyor",
+        "sorunu çözemediğim için moralim bozuldu",
+    ),
+    "concern": (
+        "kardeşim hastanede, çok endişeliyim",
+        "annem için kaygılanıyorum",
+        "babamın durumu beni korkutuyor",
+        "kötü bir haber aldım ve ne yapacağımı bilmiyorum",
+        "yakınım zor bir dönemden geçiyor",
+        "içimde büyük bir endişe var",
+        "birinin sağlığı için çok kaygılıyım",
+        "bu belirsizlik beni huzursuz ediyor",
+    ),
+}
+
+NEW_DIALOGUE_SUFFIXES = (
+    "",
+    " lütfen",
+    " aven",
+    " bugün",
+    " şimdi",
+    " biraz",
+    " açıkça",
+    " sakin biçimde",
+    " mümkünse",
+    " benimle",
+    " birlikte",
+    " adım adım",
+    " tekrar",
+    " kısa biçimde",
+    " doğal bir dille",
+    " Türkçe",
+    " bu konuda",
+    " rica etsem",
+    " hemen",
+    " ayrıntılı olarak",
+)
+
 BONUS_INTENTS = (
     "greeting",
     "wellbeing",
@@ -290,11 +366,13 @@ def build() -> list[dict[str, str]]:
         for intent in BONUS_INTENTS
     }
     bonus_rows = expand(bonus_seeds, EXPANSION_SUFFIXES)
-    rows = base_rows + expansion_rows + bonus_rows
+    new_dialogue_rows = expand(NEW_DIALOGUE_SEEDS, NEW_DIALOGUE_SUFFIXES)
+    rows = base_rows + expansion_rows + bonus_rows + new_dialogue_rows
     assert len(base_rows) == 1400
     assert len(expansion_rows) == 1400
     assert len(bonus_rows) == 600
-    assert len(rows) == 3400
+    assert len(new_dialogue_rows) == 800
+    assert len(rows) == 4200
     return rows
 
 

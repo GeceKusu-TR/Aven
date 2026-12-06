@@ -13598,5 +13598,3205 @@
   {
     "text": "sistemdeki rolün nedir üzerine konuşalım anlaşılır yaz",
     "intent": "identity"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum aven",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "sana karşı güzel duygular besliyorum ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum aven",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "seni sevdiğimi söylemek istiyorum ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel aven",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "iyi ki varsın, seninle konuşmak güzel ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim aven",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "seni özlediğimi fark ettim ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor aven",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "seninle konuşmak bana iyi geliyor ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın aven",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "çok tatlı ve anlayışlısın ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum aven",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "burada olmanı takdir ediyorum ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum lütfen",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum aven",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum bugün",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum şimdi",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum biraz",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum açıkça",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum sakin biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum mümkünse",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum benimle",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum birlikte",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum adım adım",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum tekrar",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum kısa biçimde",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum doğal bir dille",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum Türkçe",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum bu konuda",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum rica etsem",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum hemen",
+    "intent": "affection"
+  },
+  {
+    "text": "sana içten bir teşekkür ve sevgi göndermek istiyorum ayrıntılı olarak",
+    "intent": "affection"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım aven",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "bugün için bir plan çıkaralım ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım aven",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "hedefime ulaşmak için plan yapalım ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım aven",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "bu işi adımlara bölerek planlayalım ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım aven",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "önümüzdeki hafta için program hazırlayalım ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum aven",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "nereden başlayacağımı planlamak istiyorum ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla aven",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "bana uygulanabilir bir yol haritası hazırla ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım aven",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "günüme düzen vermek için bir plan lazım ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz lütfen",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz aven",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz bugün",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz şimdi",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz biraz",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz açıkça",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz sakin biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz mümkünse",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz benimle",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz birlikte",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz adım adım",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz tekrar",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz kısa biçimde",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz doğal bir dille",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz Türkçe",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz bu konuda",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz rica etsem",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz hemen",
+    "intent": "planning"
+  },
+  {
+    "text": "bu projeyi birlikte planlayabilir miyiz ayrıntılı olarak",
+    "intent": "planning"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "bunu daha sade şekilde açıklar mısın ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "anlatılan kısmı daha basit söyler misin ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu konuyu anlaşılır biçimde yeniden anlat ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "kafam karıştı, adım adım açıkla ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "teknik kelimeler olmadan anlatabilir misin ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "aynı şeyi daha kolay bir dille söyler misin ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "buradaki noktayı biraz daha açar mısın ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir lütfen",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir aven",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir bugün",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir şimdi",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir biraz",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir açıkça",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir sakin biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir mümkünse",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir benimle",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir birlikte",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir adım adım",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir tekrar",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir kısa biçimde",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir doğal bir dille",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir Türkçe",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir bu konuda",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir rica etsem",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir hemen",
+    "intent": "clarification"
+  },
+  {
+    "text": "cevabını kısa ve net hale getir ayrıntılı olarak",
+    "intent": "clarification"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu hata beni çıldırtıyor ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "ne denediysem çalışmadı ve çok sinirlendim ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu sorun yüzünden artık çok yoruldum ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "program yine bozuldu, gerçekten bıktım ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "hiçbir şey istediğim gibi çalışmıyor ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "bu durum karşısında ne yapacağımı şaşırdım ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "aynı hatayı görmek beni çok geriyor ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu lütfen",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu aven",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu bugün",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu şimdi",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu biraz",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu açıkça",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu sakin biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu mümkünse",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu benimle",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu birlikte",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu adım adım",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu tekrar",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu kısa biçimde",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu doğal bir dille",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu Türkçe",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu bu konuda",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu rica etsem",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu hemen",
+    "intent": "frustration"
+  },
+  {
+    "text": "sorunu çözemediğim için moralim bozuldu ayrıntılı olarak",
+    "intent": "frustration"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim aven",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "kardeşim hastanede, çok endişeliyim ayrıntılı olarak",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum aven",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "annem için kaygılanıyorum ayrıntılı olarak",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor aven",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "babamın durumu beni korkutuyor ayrıntılı olarak",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum aven",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "kötü bir haber aldım ve ne yapacağımı bilmiyorum ayrıntılı olarak",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor aven",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "yakınım zor bir dönemden geçiyor ayrıntılı olarak",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var aven",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "içimde büyük bir endişe var ayrıntılı olarak",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım aven",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "birinin sağlığı için çok kaygılıyım ayrıntılı olarak",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor lütfen",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor aven",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor bugün",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor şimdi",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor biraz",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor açıkça",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor sakin biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor mümkünse",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor benimle",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor birlikte",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor adım adım",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor tekrar",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor kısa biçimde",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor doğal bir dille",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor Türkçe",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor bu konuda",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor rica etsem",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor hemen",
+    "intent": "concern"
+  },
+  {
+    "text": "bu belirsizlik beni huzursuz ediyor ayrıntılı olarak",
+    "intent": "concern"
   }
 ]

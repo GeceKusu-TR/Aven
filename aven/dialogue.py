@@ -108,6 +108,17 @@ class DialogueEngine:
         "delireceğim",
         "delirecegim",
     )
+    CONCERN_MARKERS = (
+        "endişeliyim",
+        "endiseliyim",
+        "kaygılıyım",
+        "kaygiliyim",
+        "hastanede",
+        "sağlığı için",
+        "sagligi icin",
+        "kötü bir haber",
+        "kotu bir haber",
+    )
 
     def __init__(
         self,
@@ -247,10 +258,66 @@ class DialogueEngine:
                 session,
             )
 
+        intent = self.classifier.classify(message)
+        if intent == "affection":
+            return self._pick(
+                (
+                    "Bunu söylemen çok güzel {ad}. Ben de burada seninle konuşmaktan "
+                    "memnunum; istersen sohbete devam edelim.",
+                    "İçten sözlerin için teşekkür ederim {ad}. Buradayım ve seni "
+                    "dinlemeye hazırım.",
+                ),
+                session,
+            )
+        if intent == "planning":
+            return self._pick(
+                (
+                    "Planı birlikte sadeleştirelim {ad}: önce hedefi, sonra zamanı "
+                    "ve ilk küçük adımı yazalım. Hedefin ne?",
+                    "Olur {ad}. Uygulanabilir bir yol haritası çıkarabiliriz; önce "
+                    "bugün tamamlamak istediğin tek şeyi seçelim.",
+                ),
+                session,
+            )
+        if intent == "clarification":
+            topic = self._context_topic(session) or "bu konuyu"
+            return self._pick(
+                (
+                    f"Tabii {self.personal.display_name}. {topic} başlığını daha "
+                    "sade anlatayım: önce temel fikri, sonra küçük bir örneği ele "
+                    "alalım. Hangi bölüm karıştı?",
+                    f"Haklısın {self.personal.display_name}; teknik ayrıntıyı "
+                    f"azaltalım. {topic} için en önemli noktayı kısa ve net "
+                    "biçimde açıklayabilirim.",
+                ),
+                session,
+            )
+        if intent == "frustration":
+            return self._pick(
+                (
+                    "Bunun yorucu olduğunu anlıyorum {ad}. Önce son hata mesajını "
+                    "ve çalışmayan tek adımı ayıralım; oradan birlikte ilerleriz.",
+                    "Sakin sakin çözelim {ad}. Sorunu küçük bir parçaya bölelim ve "
+                    "her denemeden sonra sonucu kontrol edelim.",
+                ),
+                session,
+            )
+        if intent == "concern":
+            return self._pick(
+                (
+                    "Bunu duyduğuma üzüldüm {ad}. Böyle bir belirsizlikte yalnız "
+                    "kalmak zorunda değilsin; güvendiğin bir yakınınla konuşmak "
+                    "ve gerektiğinde bir uzmandan destek almak iyi olabilir.",
+                    "Endişeni anlıyorum {ad}. Önce elindeki kesin bilgiyi ayıralım; "
+                    "acil bir sağlık durumu varsa beklemeden sağlık hizmetlerine "
+                    "başvurmak en güvenlisi olur.",
+                ),
+                session,
+            )
+
         if route.kind is RouteKind.RESEARCH:
             return None
 
-        intent = self.classifier.classify(message)
         if intent == "greeting":
             return self.personal.greeting(self._index(session))
         if intent == "wellbeing":
@@ -360,8 +427,9 @@ class DialogueEngine:
                 session,
             )
 
-        if intent == "empathy" or any(
-            marker in normalized for marker in self.EMPATHY_MARKERS
+        if intent in {"empathy", "concern"} or any(
+            marker in normalized
+            for marker in self.EMPATHY_MARKERS + self.CONCERN_MARKERS
         ):
             return self._pick(
                 (

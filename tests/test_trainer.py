@@ -87,6 +87,30 @@ def test_local_corpus_trainer_builds_a_reply_from_an_intent_record(tmp_path):
     assert response.casefold() != "merhaba"
 
 
+def test_local_corpus_trainer_builds_a_reply_for_new_conversation_intent(tmp_path):
+    source = tmp_path / "corpus.json"
+    source.write_text(
+        json.dumps(
+            [{"text": "bugün için bir plan çıkaralım", "intent": "planning"}],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+    trainer = LocalCorpusTrainer(
+        learner,
+        source,
+        checkpoint_path=tmp_path / "training.json",
+        delay_ms=0,
+    )
+
+    trainer.run()
+
+    response = learner.response_for("bugün için bir plan çıkaralım")
+    assert response
+    assert response.casefold() != "bugün için bir plan çıkaralım"
+
+
 def test_local_corpus_trainer_restarts_an_old_checkpoint_format(tmp_path):
     source = tmp_path / "corpus.json"
     source.write_text(

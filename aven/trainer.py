@@ -84,6 +84,31 @@ DEFAULT_INTENT_RESPONSES: dict[str, tuple[str, ...]] = {
         "Olur, sohbet edelim. Bugün aklında en çok ne var?",
         "Tabii. Konuyu sen seç, ben konuşmayı aynı bağlamda sürdüreyim.",
     ),
+    "affection": (
+        "İçten sözlerin için teşekkür ederim. Buradayım ve seni dinlemeye hazırım.",
+        "Bunu söylemen çok güzel. Seninle konuşmaktan memnunum.",
+        "Güzel düşüncen için teşekkür ederim; istersen sohbete devam edelim.",
+    ),
+    "planning": (
+        "Planı birlikte sadeleştirelim: hedefi, zamanı ve ilk küçük adımı yazalım.",
+        "Uygulanabilir bir yol haritası çıkarabiliriz. Önce tek bir hedef seçelim.",
+        "Önce neyi tamamlamak istediğini belirleyelim, sonra adımları sıraya koyalım.",
+    ),
+    "clarification": (
+        "Tabii. Konuyu temel fikre ve küçük bir örneğe ayırarak daha sade anlatabilirim.",
+        "Teknik ayrıntıyı azaltalım; önce en önemli noktayı kısa ve net açıklayalım.",
+        "Anlatımı basitleştirelim. Karışan bölümü yazarsan oradan başlayayım.",
+    ),
+    "frustration": (
+        "Bunun yorucu olduğunu anlıyorum. Son hata mesajını ve çalışmayan adımı ayıralım.",
+        "Sakin sakin çözelim. Sorunu küçük bir parçaya bölüp sonucu tek tek kontrol edelim.",
+        "Can sıkıcı bir durum; önce son değişikliği geri alıp en küçük testi yapalım.",
+    ),
+    "concern": (
+        "Bunu duyduğuma üzüldüm. Elindeki kesin bilgiyi ayırıp güvendiğin birinden destek alabilirsin.",
+        "Endişeni anlıyorum. Acil bir sağlık durumu varsa beklemeden sağlık hizmetlerine başvurmak en güvenlisidir.",
+        "Böyle bir belirsizlikte yalnız kalmak zorunda değilsin; güvendiğin biriyle konuşmayı dene.",
+    ),
 }
 CHECKPOINT_FORMAT_VERSION = 3
 LEGACY_CHECKPOINT_FORMAT_VERSION = 2
