@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> None:
         train_local(arguments[1:])
         return
     configure_console()
-    app = AvenApp()
+    app = AvenApp(status_output=print)
     print(build_banner())
     while not app.should_exit:
         try:

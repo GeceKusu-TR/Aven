@@ -41,7 +41,7 @@ def test_comparison_answer_rejects_empty_sources():
         raise AssertionError("Empty comparisons must fail explicitly")
 
 
-def test_research_answer_starts_with_a_natural_full_sentence():
+def test_research_answer_does_not_add_a_research_intro_sentence():
     document = SourceDocument(
         title="Ankara",
         url="https://example.test/ankara",
@@ -50,7 +50,9 @@ def test_research_answer_starts_with_a_natural_full_sentence():
 
     answer = compose_research_answer("Ankara nedir?", document)
 
-    assert '"Ankara nedir?" sorusunu araştırdım.' in answer.text
+    assert answer.text.startswith("Ankara Türkiye'nin başkentidir.")
+    assert "sorusunu araştırdım" not in answer.text
+    assert "hakkında kaynaklara baktım" not in answer.text
 
 
 def test_research_paragraph_merges_sources_without_printing_links():

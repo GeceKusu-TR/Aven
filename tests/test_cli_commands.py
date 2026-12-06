@@ -202,6 +202,27 @@ def test_explicit_research_and_follow_up_keep_topic_context(tmp_path):
     assert "başkentidir" in answer
 
 
+def test_research_emits_web_status_before_fetching_sources(tmp_path):
+    events = []
+    source = FakeSource()
+    original_search = source.search
+
+    def search(query):
+        events.append("fetch")
+        return original_search(query)
+
+    source.search = search
+    app = AvenApp(
+        source=source,
+        memory_path=tmp_path / "memory.db",
+        status_output=events.append,
+    )
+
+    app.handle("/ara Ankara")
+
+    assert events[:2] == ["Web'de aranıyor...", "fetch"]
+
+
 def test_plain_topic_merges_web_sentences_without_links(tmp_path):
     app = make_app(tmp_path)
 

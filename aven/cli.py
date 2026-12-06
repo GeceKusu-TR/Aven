@@ -59,6 +59,7 @@ class AvenApp:
         doctor: Doctor | None = None,
         plugin_registry: PluginRegistry | None = None,
         local_generator: LocalSentenceEngine | None = None,
+        status_output: Callable[[str], object] | None = None,
         cache_age_seconds: int = 24 * 60 * 60,
     ) -> None:
         self.source = source or WebSearchSource()
@@ -92,9 +93,14 @@ class AvenApp:
             learner=IncrementalLearner(self.memory.path)
         )
         self.last_local_generation: LocalGenerationResult | None = None
+        self.status_output = status_output
         self.cache_age_seconds = cache_age_seconds
         self.should_exit = False
         self._greeting_index = 0
+
+    def _emit_web_status(self) -> None:
+        if self.status_output is not None:
+            self.status_output("Web'de aranıyor...")
 
     def _restore_conversation(self) -> None:
         if self.session.recent_turns():
@@ -397,6 +403,7 @@ class AvenApp:
                     return f"{answer}\n\nYerel hafızadan alındı."
 
         try:
+            self._emit_web_status()
             documents = self.source.search(effective_query)
         except NetworkError:
             if fallback_to_local:
@@ -458,6 +465,7 @@ class AvenApp:
 
         effective_query = self._contextual_query(message)
         try:
+            self._emit_web_status()
             documents = self.source.search(effective_query)
         except NetworkError:
             return (
@@ -508,6 +516,7 @@ class AvenApp:
         if reader is None:
             return "Bu web sağlayıcısı tam sayfa okumayı desteklemiyor."
         try:
+            self._emit_web_status()
             document = reader(url)
         except NetworkError as exc:
             return f"Sayfa okunamadı: {exc}"

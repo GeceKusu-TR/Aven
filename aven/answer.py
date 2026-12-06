@@ -14,13 +14,6 @@ class Answer:
     source_url: str
 
 
-def _natural_research_intro(question: str) -> str:
-    clean = question.strip()
-    if clean.endswith("?"):
-        return f'"{clean}" sorusunu araştırdım.'
-    return f'"{clean}" hakkında kaynaklara baktım.'
-
-
 def compose_research_answer(
     question: str,
     document: SourceDocument,
@@ -32,9 +25,7 @@ def compose_research_answer(
         raise ValueError("Kaynak metni cevap oluşturmak için yetersiz.")
 
     summary = " ".join(sentences)[:1800].strip()
-    spoken_question = display_question or question
     text = (
-        f"{_natural_research_intro(spoken_question)}\n\n"
         f"{summary}\n\nKaynak: {document.title}\n{document.url}"
     )
     return Answer(
@@ -79,11 +70,7 @@ def compose_research_paragraph(
     if not sentences:
         raise ValueError("Kaynaklardan birleştirilecek metin bulunamadı.")
 
-    spoken_question = display_question or question
-    text = (
-        f"{_natural_research_intro(spoken_question)}\n\n"
-        f"{' '.join(sentences)[:1800].strip()}"
-    )
+    text = f"{' '.join(sentences)[:1800].strip()}"
     first = documents[0]
     return Answer(
         text=text,
