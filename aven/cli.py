@@ -325,7 +325,7 @@ class AvenApp:
             or normalized.startswith("hangi ")
         )
         if follow_up:
-            anchor = self.session.last_user_message() or self.session.last_topic
+            anchor = self.session.last_topic or self.session.last_user_message()
             if anchor and anchor.startswith("/"):
                 anchor = self.session.last_topic
             if anchor:
@@ -351,7 +351,6 @@ class AvenApp:
         return "\n".join(lines).strip()
 
     def _local_research_fallback(self, message: str) -> str:
-        self.session.last_topic = message
         self.session.last_sources = []
         context = tuple(turn.text for turn in self.session.recent_turns(limit=6))
         memory = tuple(

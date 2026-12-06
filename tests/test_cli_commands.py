@@ -365,6 +365,35 @@ def test_bare_follow_up_question_uses_the_previous_topic(tmp_path):
     assert "Ankara" in app.source.calls[1]
 
 
+def test_local_conversation_does_not_become_a_factual_topic(tmp_path):
+    app = make_app(tmp_path)
+
+    app.handle("seni seviyorum")
+    response = app.handle("sohbet edelim")
+
+    assert "seni seviyorum" not in response.lower()
+    assert app.source.calls == []
+
+
+def test_follow_up_prefers_research_topic_after_casual_turn(tmp_path):
+    app = make_app(tmp_path)
+
+    app.handle("/ara Ankara")
+    app.handle("sohbet edelim")
+    app.handle("peki nüfusu kaç?")
+
+    assert "Ankara" in app.source.calls[-1]
+    assert "sohbet edelim" not in app.source.calls[-1]
+
+
+def test_local_fallback_does_not_set_a_research_topic(tmp_path):
+    app = make_app(tmp_path)
+
+    app.handle("aklıma rastgele bir cümle geldi")
+
+    assert app.session.last_topic is None
+
+
 def test_default_app_uses_the_free_web_search_chain(tmp_path):
     app = AvenApp(memory_path=tmp_path / "memory.db")
 

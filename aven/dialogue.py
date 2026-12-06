@@ -127,17 +127,7 @@ class DialogueEngine:
 
     @staticmethod
     def _context_topic(session: SessionState) -> str | None:
-        if session.last_topic:
-            return session.last_topic
-        previous = session.last_user_message()
-        if not previous:
-            return None
-        normalized = normalize_text(previous).rstrip("?!.,:;")
-        if normalized in DialogueEngine.THANKS | DialogueEngine.AGREEMENTS:
-            return None
-        if normalized in DialogueEngine.GOODBYE:
-            return None
-        return previous.strip()
+        return session.last_topic
 
     @staticmethod
     def _direct_phrase(message: str) -> str | None:
