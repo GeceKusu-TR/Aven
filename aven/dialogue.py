@@ -43,6 +43,9 @@ class DialogueEngine:
         "üzgünüm",
         "kötü hissediyorum",
         "bunaldım",
+        "annem hasta",
+        "babam hasta",
+        "kötü bir haber aldım",
     )
     POSITIVE_MARKERS = (
         "çok mutluyum",
@@ -65,6 +68,45 @@ class DialogueEngine:
         "ne düşünüyorsun",
         "ne dusunuyorsun",
         "sence ne",
+    )
+    AFFECTION_MARKERS = (
+        "seni seviyorum",
+        "iyi ki varsın",
+        "iyi ki varsin",
+        "seni özledim",
+        "seni ozledim",
+        "çok tatlısın",
+        "cok tatlisin",
+    )
+    PLANNING_MARKERS = (
+        "bir plan yapalım",
+        "plan yapalım",
+        "plan çıkaralım",
+        "plan cikaralim",
+        "bana plan çıkar",
+        "bana plan cikar",
+    )
+    CLARIFICATION_MARKERS = (
+        "daha basit anlat",
+        "daha sade anlat",
+        "anlamadım",
+        "anlamadim",
+        "tekrar açıkla",
+        "tekrar acikla",
+        "kısaca anlat",
+    )
+    FRUSTRATION_MARKERS = (
+        "bu çalışmıyor",
+        "bu calismiyor",
+        "kafayı yiyeceğim",
+        "kafayi yiyecegim",
+        "kafayı yedim",
+        "kafayi yedim",
+        "sinirlendim",
+        "yeter artık",
+        "yeter artik",
+        "delireceğim",
+        "delirecegim",
     )
 
     def __init__(
@@ -160,6 +202,51 @@ class DialogueEngine:
             return direct_phrase
 
         route = route_message(message)
+        if any(marker in normalized for marker in self.AFFECTION_MARKERS):
+            return self._pick(
+                (
+                    "Teşekkür ederim {ad}. Bunu duymak güzel; ben de burada "
+                    "seninle konuşmaktan memnunum.",
+                    "Bunu söylemen hoşuma gitti {ad}. Buradayım; istersen "
+                    "biraz sohbet edelim.",
+                ),
+                session,
+            )
+
+        if any(marker in normalized for marker in self.PLANNING_MARKERS):
+            return self._pick(
+                (
+                    "Plan yapalım {ad}. Önce hedefi, sonra elimizdeki zamanı "
+                    "ve ilk küçük adımı belirleyelim. Hedefin ne?",
+                    "Olur {ad}. Planı sade tutalım: hedef, gerekli adımlar "
+                    "ve kontrol noktası. Nereden başlamak istiyorsun?",
+                ),
+                session,
+            )
+
+        if any(marker in normalized for marker in self.CLARIFICATION_MARKERS):
+            topic = self._context_topic(session) or "bu konuyu"
+            return self._pick(
+                (
+                    f"Tabii {self.personal.display_name}. {topic} başlığını "
+                    "daha basit parçalara ayırayım; önce hangi bölüm karıştı?",
+                    f"Haklısın {self.personal.display_name}; {topic} için "
+                    "daha sade anlatayım. Anlamadığın kısmı yaz, oradan başlayalım.",
+                ),
+                session,
+            )
+
+        if any(marker in normalized for marker in self.FRUSTRATION_MARKERS):
+            return self._pick(
+                (
+                    "Sakin olalım {ad}; sorun olan kısmı birlikte ayırabiliriz. "
+                    "Şu anda neyin çalışmadığını yaz, tek bir adımdan başlayalım.",
+                    "Bunun can sıkıcı olduğunu anlıyorum {ad}. Buradayım; "
+                    "hata mesajını veya takıldığın yeri gönder, birlikte çözelim.",
+                ),
+                session,
+            )
+
         if route.kind is RouteKind.RESEARCH:
             return None
 

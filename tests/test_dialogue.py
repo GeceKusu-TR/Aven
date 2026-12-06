@@ -156,3 +156,52 @@ def test_opinion_question_asks_for_a_topic_without_fabricating(tmp_path):
 
     assert "hangi konu" in response.lower() or "konu" in response.lower()
     assert app.source.calls == []
+
+
+def test_affection_message_stays_local(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("seni seviyorum")
+
+    assert "teşekkür" in response.lower() or "buradayım" in response.lower()
+    assert "kaynak:" not in response.lower()
+    assert app.source.calls == []
+
+
+def test_planning_request_gets_a_local_next_step(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("bir plan yapalım")
+
+    assert "hedef" in response.lower()
+    assert "kaynak:" not in response.lower()
+    assert app.source.calls == []
+
+
+def test_clarification_request_stays_local(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("bunu daha basit anlatır mısın?")
+
+    assert "basit" in response.lower() or "açıkl" in response.lower()
+    assert "kaynak:" not in response.lower()
+    assert app.source.calls == []
+
+
+def test_frustration_message_gets_local_support(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("bu çalışmıyor, kafayı yiyeceğim")
+
+    assert "sorun" in response.lower() or "buradayım" in response.lower()
+    assert "kaynak:" not in response.lower()
+    assert app.source.calls == []
+
+
+def test_health_concern_gets_empathy_without_web_search(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("annem hasta")
+
+    assert "üzüldüm" in response.lower() or "buradayım" in response.lower()
+    assert app.source.calls == []
