@@ -196,6 +196,12 @@ class LocalSentenceEngine:
         if self.learner:
             self.learner.observe(message, response)
 
+    def teach(self, message: str, response: str) -> bool:
+        if self.learner is None:
+            return False
+        self.learner.teach(message, response)
+        return True
+
     def learned_response(self, message: str) -> str | None:
         if not self.learner:
             return None

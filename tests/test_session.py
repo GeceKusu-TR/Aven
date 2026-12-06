@@ -24,6 +24,13 @@ def test_command_parser_keeps_netops_and_page_reading_explicit():
     assert read.args == "https://example.com"
 
 
+def test_command_parser_supports_explicit_teaching():
+    teach = parse_command("/öğret merhaba => Selam, buradayım.")
+
+    assert teach.name == "teach"
+    assert teach.args == "merhaba => Selam, buradayım."
+
+
 def test_session_keeps_bounded_turns_and_research_context():
     state = SessionState(max_turns=2)
     source = SourceDocument(

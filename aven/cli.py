@@ -129,6 +129,8 @@ class AvenApp:
             "Kişiselleştirme için komut ezberlemene gerek yok:\n"
             "- 'Benim adım Deniz' diyerek adını söyleyebilirsin.\n"
             "- 'Naber deyince İyiyim {ad} de' diyerek bana tepki öğretebilirsin.\n\n"
+            "Açık öğretme:\n"
+            "/öğret <soru> => <cevap>  yalnızca senin verdiğin cevabı kaydeder.\n\n"
             "Terminal komutları:\n"
             "/ara <konu>  /karşılaştır <konu>  /yenile <konu>\n"
             "/oku <url>  /net dns|ping|port|http|durum\n"
@@ -170,6 +172,22 @@ class AvenApp:
         self.profile.custom_replies[key] = reply[:500]
         self.profile_store.save(self.profile)
         return f"'{key}' için sana özel tepki kaydedildi."
+
+    def _teach_reply(self, args: str) -> str:
+        if "=>" not in args:
+            return (
+                "Öğretme biçimi: /öğret <soru> => <cevap>\n"
+                "Örnek: /öğret merhaba => Selam, buradayım."
+            )
+        message, response = (part.strip() for part in args.split("=>", 1))
+        if not message or not response:
+            return "Öğretme sorusu ve cevabı boş bırakılamaz."
+        if len(message) > 4000 or len(response) > 8000:
+            return "Öğretme kaydı çok uzun. Soruyu 4000, cevabı 8000 karakter içinde tut."
+        teach = getattr(self.local_generator, "teach", None)
+        if teach is None or not teach(message, response):
+            return "Yerel öğrenme motoru hazır değil; kayıt yapılamadı."
+        return "Öğretildi ve yerel hafızaya kaydedildi."
 
     def _replies_reply(self) -> str:
         if not self.profile.custom_replies:
@@ -627,6 +645,8 @@ class AvenApp:
             return self._set_name(command.args)
         if command.name == "set_reply":
             return self._set_reply(command.args)
+        if command.name == "teach":
+            return self._teach_reply(command.args)
         if command.name == "list_replies":
             return self._replies_reply()
         if command.name == "forget":

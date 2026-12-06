@@ -322,6 +322,26 @@ def test_trained_reply_does_not_override_a_live_utility_result(tmp_path):
     assert ":" in response
 
 
+def test_explicit_teaching_persists_and_replays_after_restart(tmp_path):
+    app = make_app(tmp_path)
+
+    saved = app.handle("/öğret merhaba aven => Selam, buradayım.")
+    reloaded = make_app(tmp_path)
+
+    assert "öğretildi" in saved.lower()
+    assert reloaded.handle("merhaba aven") == "Selam, buradayım."
+    assert reloaded.source.calls == []
+
+
+def test_explicit_teaching_rejects_malformed_input(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("/öğret merhaba")
+
+    assert "=>" in response
+    assert app.local_generator.learner.response_for("merhaba") is None
+
+
 def test_new_app_recalls_the_previous_full_sentence_for_a_follow_up(tmp_path):
     first_app = make_app(tmp_path)
     first_app.handle("Ankara hakkında bilgi ver")
