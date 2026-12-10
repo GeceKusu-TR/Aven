@@ -1,5 +1,5 @@
 Package: aven
-Version: 6.0.0-32
+Version: 6.0.0-33
 Architecture: all
 Maintainer: NetoApps <netoapps-tr@users.noreply.github.com>
 Installed-Size: 679
@@ -11,10 +11,10 @@ Description: Aven Turkish terminal assistant
  Local dialogue, web research and persistent memory for Termux.
  .
  Optional web and developer dependencies are selected by the wizard.
-Filename: dists/stable/main/binary-all/aven_6.0.0-32_all.deb
-Size: 80920
-MD5Sum: c8ebb95d71fb357408a427d7ed00f218
-SHA1: 74449dd462b1956dcad89dd312122aa771eec0ce
-SHA256: b1140fea8a803fbfaa5cb65c438b037bf69d6d10b0b0df434fcc470fea13ea04
-SHA512: 7511e3a6094df1e824a468d46034042b4526fa8b8fb46d6cefb5e16fbbdbbb3a23a4309f0661a91bbc21d6650a63b8e4b2ab552a617e22eccf0011824260d250
+Filename: dists/stable/main/binary-all/aven_6.0.0-33_all.deb
+Size: 80976
+MD5Sum: 5870dce905679ff7884285812af9286e
+SHA1: c2cfb30ff4ae5fe8fe67fda6755ae51fd24dbe96
+SHA256: 7379cf34b37480e8edf9f7ea520580a960424d992d5e1c6a8380eee4ba99ac66
+SHA512: 12eaaa93e2f298f7dce906c1e0ebb906c606f2ccf82102cd13116f8a582a39c1c0430ab9e3a1db190ada12706b741ac2c93fd41b51bbd1d72e7464abbab69fd6
 
