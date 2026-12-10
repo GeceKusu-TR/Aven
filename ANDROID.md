@@ -37,7 +37,7 @@ dener. Bunun için `allow-external-apps` ayarını hazırlar. Android cihazda
 açılamaz; bu durumda Aven kurulumun sonunda mevcut oturumda otomatik başlar.
 Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
 
-`Aven 6.0` kurulumu `termux-api` komut paketini otomatik kurar. Müzik, ses
+`Aven 6.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
 seviyesi, pil ve TTS için Termux:API Android yardımcı uygulamasını da Termux ile
 aynı kaynaktan ayrıca kurup izinlerini vermelisin; Android güvenliği bu APK'nın
 normal bir Termux betiğiyle sessizce yüklenmesine izin vermez.
@@ -79,7 +79,7 @@ bu işlem model indirmez ve CPU'yu uzun süre meşgul etmez. Android
 tarafında ayrıca sistem arayüzü veya root modülü kurulmaz.
 
 Aven içinde `/ayarlar` yazınca güncelleme, kurulum durumu ve çıkış menüsü açılır.
-Paket kurulumunda güncelleme `pkg update` ve `pkg upgrade aven` ile yapılır;
+Paket kurulumunda güncelleme `pkg update`, `pkg install termux-api` ve `pkg upgrade aven` ile yapılır;
 kaynak kurulumunda mevcut Git/arşiv güncellemesi kullanılır.
 `termux_setup.sh` ve `termux_update.sh` eski kurulumlar için geriye dönük
 uyumluluk kısayollarıdır.

@@ -66,6 +66,11 @@ AUDIO_PREFIXES = (
     "muzigi ",
     "şarkıyı ",
     "sarkiyi ",
+    "çalan şarkı",
+    "çalan müzik",
+    "şarkı listesi",
+    "müzik listesi",
+    "hangi şarkı",
 )
 
 RESEARCH_MARKERS = (

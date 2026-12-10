@@ -13,6 +13,11 @@ from .sources import normalize_text
 CommandRunner = Callable[..., subprocess.CompletedProcess[str]]
 CommandFinder = Callable[[str], str | None]
 
+AUDIO_EXTENSIONS = frozenset(
+    {".aac", ".flac", ".m4a", ".mp3", ".ogg", ".opus", ".wav"}
+)
+MAX_TRACKS = 50
+
 
 def _run_command(args: Sequence[str], **kwargs) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
@@ -33,9 +38,95 @@ class AudioTools:
         *,
         runner: CommandRunner | None = None,
         which: CommandFinder | None = None,
+        music_roots: Sequence[Path | str] | None = None,
     ) -> None:
         self._runner = runner or _run_command
         self._which = which or shutil.which
+        roots = music_roots or (
+            Path.home() / "storage" / "shared" / "Music",
+            Path.home() / "storage" / "music",
+            Path.home() / "Music",
+            Path.cwd() / "music",
+        )
+        self._music_roots = self._unique_paths(roots)
+
+    @staticmethod
+    def _unique_paths(paths: Sequence[Path | str]) -> tuple[Path, ...]:
+        unique: list[Path] = []
+        seen: set[str] = set()
+        for value in paths:
+            path = Path(value).expanduser()
+            key = str(path).casefold()
+            if key not in seen:
+                seen.add(key)
+                unique.append(path)
+        return tuple(unique)
+
+    def _tracks(self) -> list[Path]:
+        """Return a bounded, deterministic list of tracks in known music folders."""
+
+        tracks: list[Path] = []
+        seen: set[str] = set()
+        for root in self._music_roots:
+            if not root.is_dir():
+                continue
+            try:
+                candidates = root.rglob("*")
+                for path in candidates:
+                    if len(tracks) >= MAX_TRACKS:
+                        break
+                    try:
+                        is_track = (
+                            path.is_file()
+                            and path.suffix.casefold() in AUDIO_EXTENSIONS
+                        )
+                    except OSError:
+                        continue
+                    if not is_track:
+                        continue
+                    key = str(path.resolve(strict=False)).casefold()
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    tracks.append(path)
+            except OSError:
+                continue
+        return sorted(
+            tracks,
+            key=lambda path: (path.name.casefold(), str(path).casefold()),
+        )[:MAX_TRACKS]
+
+    def list_tracks(self) -> str:
+        tracks = self._tracks()
+        if not tracks:
+            return (
+                "Müzik listesi boş. Müzik dosyalarını `~/storage/shared/Music` "
+                "klasörüne koyup `termux-setup-storage` komutunu çalıştır."
+            )
+
+        lines = ["Müzik listesi:"]
+        lines.extend(
+            f"{index}. {track.name}" for index, track in enumerate(tracks, 1)
+        )
+        lines.append("Çalmak için: /müzik çal <numara>")
+        return "\n".join(lines)
+
+    def _resolve_track(self, value: str) -> Path | str | None:
+        """Resolve a number, filename, or explicit path without shell parsing."""
+
+        if value.isdecimal():
+            tracks = self._tracks()
+            index = int(value)
+            if not 1 <= index <= len(tracks):
+                return "Müzik numarası geçersiz. `şarkı çal` yazarak listeyi aç."
+            return tracks[index - 1]
+
+        tracks = self._tracks()
+        lowered = value.casefold()
+        for track in tracks:
+            if track.name.casefold() == lowered:
+                return track
+        return Path(value).expanduser()
 
     def _run(
         self, args: Sequence[str], *, timeout: int = 8
@@ -85,15 +176,17 @@ class AudioTools:
     def play(self, track: str) -> str:
         value = track.strip()
         if not value:
-            return "Çalınacak yerel müzik dosyasını yazmalısın."
+            return self.list_tracks()
+        resolved = self._resolve_track(value)
+        if isinstance(resolved, str):
+            return resolved
+        if resolved is None or not resolved.is_file():
+            return f"Müzik dosyası bulunamadı: {resolved or value}"
         if not self._has("termux-media-player"):
             return self._api_missing("Müzik oynatma")
-        path = Path(value).expanduser()
-        if not path.is_file():
-            return f"Müzik dosyası bulunamadı: {path}"
-        result = self._run(["termux-media-player", "play", str(path)])
+        result = self._run(["termux-media-player", "play", str(resolved)])
         if result is not None and result.returncode == 0:
-            return f"Müzik başladı: {path.name}"
+            return f"Müzik başladı: {resolved.name}"
         return (
             "Müzik başlatılamadı. Termux:API yardımcı uygulamasını, izinleri "
             "ve dosya yolunu kontrol et."
@@ -158,6 +251,16 @@ class AudioTools:
 
         if action in {"", "durum", "status"}:
             return self.status()
+        if action in {
+            "liste",
+            "list",
+            "şarkı",
+            "sarki",
+            "müzik",
+            "muzik",
+            "çalan",
+        }:
+            return self.list_tracks()
         if action in {"çal", "cal", "oynat", "play", "aç", "ac"}:
             return self.play(value)
         if action in {"dur", "duraklat", "pause"}:
@@ -186,8 +289,39 @@ class AudioTools:
     def natural_action(self, text: str) -> str:
         """Handle simple natural music phrases without sending them to the web."""
 
-        parts = text.strip().split(maxsplit=1)
+        original = text.strip()
+        normalized = normalize_text(original).rstrip("?!.,:;")
+        if any(
+            phrase in normalized
+            for phrase in (
+                "çalan şarkı",
+                "çalan müzik",
+                "hangi şarkı",
+                "şarkı listesi",
+                "müzik listesi",
+            )
+        ):
+            return self.list_tracks()
+
+        parts = original.split(maxsplit=2)
         if not parts:
             return self.status()
-        remainder = parts[1] if len(parts) == 2 else ""
+        first = normalize_text(parts[0])
+        if len(parts) >= 2 and first in {
+            "şarkı",
+            "sarki",
+            "müzik",
+            "muzik",
+            "müziği",
+            "muzigi",
+            "şarkıyı",
+            "sarkiyi",
+        }:
+            action = normalize_text(parts[1])
+            if action in {"çal", "cal", "oynat", "play", "aç", "ac"}:
+                track = parts[2] if len(parts) == 3 else ""
+                return self.action(f"çal {track}".strip())
+            return self.action(" ".join(parts[1:]))
+
+        remainder = " ".join(parts[1:]) if len(parts) > 1 else ""
         return self.action(remainder or "durum")

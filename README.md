@@ -106,6 +106,7 @@ Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek i
 - `/dosya indeksle <klasör>`, `/dosya ara <metin>`, `/dosya oku <dosya>`: seçilen klasörde yerel TXT/MD/JSON araması.
 - `/doctor`: Python, web ve hafıza durumunu raporlar.
 - `/cihaz yetkinlik`: Termux:API özelliklerinin gerçekten kurulu olup olmadığını gösterir.
+- `şarkı çal`, `çalan şarkı` veya `/müzik liste`: Termux müzik klasöründeki parçaları numaralı listeler; `/müzik çal <numara>` seçilen parçayı başlatır.
 - `/müzik çal <dosya>` ve `/ses durum|ses <0-100>|söyle <metin>`: Termux:API ile yerel ses oynatma, ses seviyesi ve Türkçe TTS.
 - `/eklenti`: yalnızca metadata manifestlerini listeler; eklentiler rastgele kod veya shell çalıştıramaz.
 - +18 içerik web'e veya hafızaya gönderilmeden engellenir; küfürlü ifade temizlenerek işlenir.
@@ -199,7 +200,7 @@ açıp Aven'i başlatır ve doğrudan `aven` yazman yeterlidir. Android'in arka 
 izni yeni oturumu engellerse Aven mevcut oturumda otomatik açılır; paket kurulumu
 tekrar başlamaz.
 
-`Aven 6.0` kurulumu `termux-api` komut paketini otomatik kurar. Pil, müzik,
+`Aven 6.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
 ses seviyesi ve TTS için Termux:API Android yardımcı uygulamasının da Termux ile
 aynı kaynaktan ayrıca kurulması ve izinlerinin verilmesi gerekir; Android bunu
 normal bir Termux betiğinin sessizce kurmasına izin vermez.

@@ -51,6 +51,14 @@ def test_common_device_requests_use_local_utility_routes():
     assert battery_route.intent == "battery"
 
 
+def test_music_list_phrases_stay_local():
+    for message in ("şarkı çal", "çalan şarkı", "müzik listesi"):
+        route = route_message(message)
+
+        assert route.kind is RouteKind.UTILITY
+        assert route.intent == "audio"
+
+
 def test_research_phrase_is_routed_to_web():
     route = route_message("Ankara hakkında bilgi bul")
 

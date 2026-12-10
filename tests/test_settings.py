@@ -105,5 +105,9 @@ def test_package_update_runs_pkg_refresh_and_upgrade(monkeypatch):
 
     result = update_application()
 
-    assert commands == [["pkg", "update", "-y"], ["pkg", "upgrade", "-y", "aven"]]
+    assert commands == [
+        ["pkg", "update", "-y"],
+        ["pkg", "install", "-y", "termux-api"],
+        ["pkg", "upgrade", "-y", "aven"],
+    ]
     assert "tamamlandı" in result.lower()

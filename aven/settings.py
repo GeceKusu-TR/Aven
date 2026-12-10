@@ -68,7 +68,11 @@ def update_application(app_dir: Path | None = None) -> str:
     if _package_mode():
         if shutil.which("pkg") is None:
             return "Paket güncellemesi için Termux pkg komutu bulunamadı."
-        for command in (["pkg", "update", "-y"], ["pkg", "upgrade", "-y", "aven"]):
+        for command in (
+            ["pkg", "update", "-y"],
+            ["pkg", "install", "-y", "termux-api"],
+            ["pkg", "upgrade", "-y", "aven"],
+        ):
             try:
                 result = subprocess.run(
                     command,

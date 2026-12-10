@@ -175,6 +175,7 @@ class AvenApp:
             "/kaynaklar  /aç <no>  /not <metin>  /notlar  /not-sil <id>\n"
             "/görev sistem durumu  /görev klasör aç <yol>  /onayla  /reddet\n"
             "/cihaz  /pil  /android <bildirim|titre|fener|pano>\n"
+            "şarkı çal / çalan şarkı  parçaları listeler; /müzik çal <no> başlatır\n"
             "/müzik çal <dosya>  /ses durum|ses <0-100>|söyle <metin>\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
             "/temizle  /durum  /ayarlar  /güncelle\n"

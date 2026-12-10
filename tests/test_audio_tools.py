@@ -93,3 +93,44 @@ def test_audio_reports_missing_termux_api_instead_of_faking_playback(tmp_path):
 
     assert "Termux:API" in response
     assert "yardımcı uygulaması" in response
+
+
+def test_short_music_phrases_show_a_local_track_list(tmp_path):
+    music_dir = tmp_path / "Music"
+    music_dir.mkdir()
+    (music_dir / "Bir Sarki.mp3").write_bytes(b"audio")
+    (music_dir / "Ikinci Parca.ogg").write_bytes(b"audio")
+
+    tools = AudioTools(which=lambda _name: False, music_roots=[music_dir])
+
+    response = tools.natural_action("şarkı çal")
+
+    assert "Müzik listesi" in response
+    assert "1. Bir Sarki.mp3" in response
+    assert "2. Ikinci Parca.ogg" in response
+    assert "termux" not in response.casefold()
+
+
+def test_selected_track_number_is_played_from_the_local_list(tmp_path):
+    music_dir = tmp_path / "Music"
+    music_dir.mkdir()
+    first = music_dir / "Bir Sarki.mp3"
+    second = music_dir / "Ikinci Parca.ogg"
+    first.write_bytes(b"audio")
+    second.write_bytes(b"audio")
+    calls = []
+
+    def runner(args, **kwargs):
+        calls.append(list(args))
+        return CompletedProcess(args, 0, "", "")
+
+    tools = AudioTools(
+        runner=runner,
+        which=lambda name: name == "termux-media-player",
+        music_roots=[music_dir],
+    )
+
+    response = tools.action("çal 2")
+
+    assert "başladı" in response.lower()
+    assert calls == [["termux-media-player", "play", str(second)]]
