@@ -98,6 +98,8 @@ ALIASES = {
     "güncelle": "update",
     "guncelle": "update",
     "update": "update",
+    "link": "link",
+    "bağlantı": "link",
     "cihaz": "device",
     "android": "device",
     "telefon": "device",

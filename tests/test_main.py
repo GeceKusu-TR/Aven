@@ -1,6 +1,9 @@
 from main import build_banner
+import json
+
 from aven.banner import render_logo, render_logo_lines, render_startup_panel
 from aven.__main__ import format_chat_turn, input_prompt
+from aven.__main__ import link_token
 
 
 def test_terminal_banner_mentions_power_commands():
@@ -71,3 +74,18 @@ def test_chat_turns_use_blue_for_aven_and_white_for_user():
 def test_input_prompt_keeps_typed_user_text_white():
     assert input_prompt(color=True) == "\x1b[97mSen: "
     assert input_prompt(color=False) == "Sen: "
+
+
+def test_link_token_command_only_prints_secret_when_requested(tmp_path, capsys):
+    path = tmp_path / "link.json"
+
+    link_token(["--path", str(path)])
+    hidden = capsys.readouterr().out
+    link_token(["--path", str(path), "--show"])
+    shown = capsys.readouterr().out
+    token = json.loads(path.read_text(encoding="utf-8"))["token"]
+
+    assert token not in hidden
+    assert "gizli" in hidden.lower()
+    assert "Token:" in shown
+    assert token in shown

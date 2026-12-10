@@ -12,6 +12,7 @@ from . import __version__
 from .banner import ansi_enabled, colorize, render_startup_panel, set_ansi_enabled
 from .cli import AvenApp
 from .incremental_learning import IncrementalLearner
+from .link_identity import load_or_create
 from .trainer import LocalCorpusTrainer
 
 
@@ -126,6 +127,20 @@ def serve_web(argv: list[str] | None = None) -> None:
         server.server_close()
 
 
+def link_token(argv: list[str] | None = None) -> None:
+    """Create or display the explicit Aven Link pairing token."""
+
+    parser = argparse.ArgumentParser(prog="aven link-token")
+    parser.add_argument("--path", type=Path, default=None)
+    parser.add_argument("--name", default=None)
+    parser.add_argument("--show", action="store_true")
+    options = parser.parse_args(argv)
+    identity = load_or_create(options.path, name=options.name)
+    print(identity.safe_summary())
+    if options.show:
+        print(f"Token: {identity.token}")
+
+
 def train_local(argv: list[str] | None = None) -> None:
     """Train the bounded local profile from a JSON corpus and resume safely."""
 
@@ -172,6 +187,9 @@ def main(argv: list[str] | None = None) -> None:
         return
     if arguments and arguments[0].casefold() in {"train", "egit", "eğit"}:
         train_local(arguments[1:])
+        return
+    if arguments and arguments[0].casefold() in {"link-token", "linktoken"}:
+        link_token(arguments[1:])
         return
     configure_console()
     app = AvenApp(status_output=print)

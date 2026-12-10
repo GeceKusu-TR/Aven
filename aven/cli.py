@@ -20,6 +20,7 @@ from .device_profile import DeviceProfile, DeviceProfileStore
 from .doctor import Doctor
 from .guardrails import ContentAction, ContentGuard
 from .incremental_learning import IncrementalLearner
+from .link_identity import load_or_create
 from .local_files import LocalFileIndex
 from .local_generation import LocalGenerationResult, LocalSentenceEngine
 from .memory import MemoryStore
@@ -68,11 +69,13 @@ class AvenApp:
         cache_age_seconds: int | None = None,
         device_profile: DeviceProfile | None = None,
         device_profile_path: Path | None = None,
+        link_identity_path: Path | None = None,
     ) -> None:
         self.device_profile_store = DeviceProfileStore(
             device_profile_path or Path.home() / ".aven" / "device_profile.json"
         )
         self.device_profile = device_profile or self.device_profile_store.load_or_create()
+        self.link_identity_path = link_identity_path
         self.source = source or WebSearchSource(
             max_results=self.device_profile.search_max_results
         )
@@ -186,6 +189,14 @@ class AvenApp:
         name = self.personal.display_name
         custom_count = len(self.profile.custom_replies)
         return f"Profil: {name}\nÖzel tepkiler: {custom_count}\nTon: {self.profile.tone}"
+
+    def _link_reply(self) -> str:
+        identity = load_or_create(self.link_identity_path)
+        return (
+            f"{identity.safe_summary()}\n"
+            "Core'u başlatmak için: `aven serve --host 0.0.0.0 --token <token>`\n"
+            "Tokenı görmek için ayrı olarak: `aven link-token --show`"
+        )
 
     def _set_name(self, name: str) -> str:
         clean_name = name.strip()
@@ -678,6 +689,8 @@ class AvenApp:
             return result.message
         if command.name == "update":
             return self.settings.update_runner()
+        if command.name == "link":
+            return self._link_reply()
         if command.name == "profile":
             return self._profile_reply()
         if command.name == "set_name":
