@@ -18,4 +18,11 @@ public class LinkJsonTest {
         assertTrue(LinkClient.isAllowedMediaAction("previous"));
         assertTrue(!LinkClient.isAllowedMediaAction("shell"));
     }
+
+    @Test
+    public void loopbackTermuxUrlDoesNotNeedToken() {
+        assertTrue(LinkClient.isLoopbackUrl("http://127.0.0.1:8765"));
+        assertTrue(LinkClient.isLoopbackUrl("http://localhost:8765"));
+        assertTrue(!LinkClient.isLoopbackUrl("http://192.168.1.20:8765"));
+    }
 }

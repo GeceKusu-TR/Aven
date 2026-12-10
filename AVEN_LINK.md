@@ -71,12 +71,12 @@ bash install.sh
 Kurulumdan sonra:
 
 ```sh
-aven link-token --show
-aven serve --host 0.0.0.0 --token TOKEN_BURAYA
+aven serve
 ```
 
-Aven Link ayni telefonda calisiyorsa Core adresi `http://127.0.0.1:8765` olur.
-Baska cihaz baglanacaksa Termux cihazinin yerel IP'sini kullan ve ayni Wi-Fi
+Aven Link ayni telefonda calisiyorsa Core adresi `http://127.0.0.1:8765` olur ve
+token gerekmez. Baska cihaz baglanacaksa Core'u `--host 0.0.0.0 --token
+TOKEN_BURAYA` ile ac, Termux cihazinin yerel IP'sini kullan ve ayni Wi-Fi
 aginda oldugundan emin ol.
 
 ## 3. Android APK'sini derle
@@ -135,7 +135,8 @@ adb install -r android/aven-link/app/build/outputs/apk/debug/app-debug.apk
 Uygulamayi acip su alanlari doldur:
 
 1. `Aven Core adresi`: Core'un IP'si ve `8765` portu.
-2. `Token`: `aven link-token --show` ciktisindaki token.
+2. `Token`: Ayni telefondaki Termux icin bos birak; LAN baglantisinda
+   `aven link-token --show` ciktisindaki token'i gir.
 3. `Cihaz adi`: ornegin `Telefon`; uygulama bunu `Aven Telefon` olarak kaydeder.
 
 `Baglan` dugmesine bastiginda uygulama Core saglik kontrolu yapar ve baglanti
@@ -154,7 +155,8 @@ Link yalnizca kullanicinin verdigi Android izinleriyle calisir.
 
 ## 5. Guvenlik sinirlari
 
-- Loopback disinda butun Link isteklerinde `X-Aven-Token` zorunludur.
+- Loopback disinda butun Link isteklerinde `X-Aven-Token` zorunludur; ayni
+  telefondaki Termux loopback baglantisinda token gerekmez.
 - Core, telefondan gelen metni shell komutu olarak calistirmaz.
 - Muzik komutlari yalnizca `play`, `pause`, `resume`, `stop`, `next` ve
   `previous` eylemleriyle sinirlidir.

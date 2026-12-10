@@ -130,7 +130,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
 
     def _authorized(self) -> bool:
         expected = self.aven_server.access_token
-        if expected is None:
+        if expected is None or _is_loopback(self.client_address[0]):
             return True
         provided = self.headers.get("X-Aven-Token", "")
         if provided == expected:

@@ -9,6 +9,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
@@ -50,6 +51,25 @@ public final class LinkClient {
             }
         }
         return false;
+    }
+
+    public static boolean isLoopbackUrl(String value) {
+        if (value == null || value.trim().length() == 0) {
+            return false;
+        }
+        try {
+            String host = new URI(value.trim()).getHost();
+            if (host == null) {
+                return false;
+            }
+            String normalized = host.toLowerCase();
+            return normalized.equals("localhost")
+                    || normalized.equals("127.0.0.1")
+                    || normalized.equals("::1")
+                    || normalized.equals("[::1]");
+        } catch (Exception ignored) {
+            return false;
+        }
     }
 
     public static JSONObject registrationPayload(

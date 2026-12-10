@@ -8,7 +8,7 @@ import pytest
 
 from aven.cli import AvenApp
 from aven.link import LinkRegistry
-from aven.web_server import create_server
+from aven.web_server import _is_loopback, create_server
 
 
 class FakeSource:
@@ -129,17 +129,24 @@ def test_link_http_flow_registers_status_messages_and_media_commands(tmp_path):
         thread.join(timeout=2)
 
 
-def test_link_requests_require_token_when_configured(tmp_path):
+def test_link_loopback_does_not_require_token_when_configured(tmp_path):
     _, server, thread = start_server(tmp_path, token="secret-token")
     try:
-        with pytest.raises(HTTPError) as error:
-            request_json(f"http://127.0.0.1:{server.server_port}", "/api/link/health")
+        health = request_json(
+            f"http://127.0.0.1:{server.server_port}", "/api/link/health"
+        )
 
-        assert error.value.code == 401
+        assert health["name"] == "Aven Core"
     finally:
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+def test_link_loopback_detection_keeps_lan_requests_distinct():
+    assert _is_loopback("127.0.0.1")
+    assert _is_loopback("::1")
+    assert not _is_loopback("192.168.1.20")
 
 
 def test_link_rejects_oversized_payload_before_app_handling(tmp_path):

@@ -52,11 +52,11 @@ public final class MainActivity extends Activity {
         root.addView(title);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Aven Telefon bağlantısı");
+        subtitle.setText("Termux ile yerel bağlantı için önce: aven serve");
         root.addView(subtitle);
 
         urlInput = field("Aven Core adresi", "http://127.0.0.1:8765");
-        tokenInput = field("Token", "");
+        tokenInput = field("Token (yalnızca LAN bağlantısı için)", "");
         tokenInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         nameInput = field("Cihaz adı", "Aven Telefon");
         root.addView(urlInput);
@@ -64,7 +64,7 @@ public final class MainActivity extends Activity {
         root.addView(nameInput);
 
         LinearLayout connectionButtons = new LinearLayout(this);
-        Button connect = button("Bağlan");
+        Button connect = button("Termux / Core'a bağlan");
         Button disconnect = button("Bağlantıyı kes");
         connectionButtons.addView(connect, weightParams());
         connectionButtons.addView(disconnect, weightParams());
@@ -98,8 +98,12 @@ public final class MainActivity extends Activity {
         final String url = urlInput.getText().toString().trim();
         final String token = tokenInput.getText().toString().trim();
         final String name = LinkClient.normalizeName(nameInput.getText().toString());
-        if (url.length() == 0 || token.length() == 0) {
-            statusText.setText("Adres ve token gerekli.");
+        if (url.length() == 0 || (!LinkClient.isLoopbackUrl(url) && token.length() == 0)) {
+            statusText.setText(
+                    LinkClient.isLoopbackUrl(url)
+                            ? "Termux adresi gerekli. Token yerel bağlantıda gerekmez."
+                            : "LAN bağlantısında adres ve token gerekli."
+            );
             return;
         }
         statusText.setText("Aven Core deneniyor...");
@@ -166,8 +170,12 @@ public final class MainActivity extends Activity {
     private LinkClient clientFromFields() {
         String url = urlInput.getText().toString().trim();
         String token = tokenInput.getText().toString().trim();
-        if (url.length() == 0 || token.length() == 0) {
-            statusText.setText("Adres ve token gerekli.");
+        if (url.length() == 0 || (!LinkClient.isLoopbackUrl(url) && token.length() == 0)) {
+            statusText.setText(
+                    LinkClient.isLoopbackUrl(url)
+                            ? "Termux adresi gerekli. Token yerel bağlantıda gerekmez."
+                            : "LAN bağlantısında adres ve token gerekli."
+            );
             return null;
         }
         return new LinkClient(url, token);
