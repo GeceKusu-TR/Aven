@@ -153,3 +153,46 @@ def test_aven_link_service_supports_tokenless_local_core():
 
     assert "url == null || url.trim().length() == 0" in service
     assert "token == null || token.trim().length() == 0" not in service
+
+
+def test_aven_link_uses_obsidian_status_pill_and_icon_actions():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity_path = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    )
+    activity = activity_path.read_text(encoding="utf-8")
+    night_colors = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "res"
+        / "values-night"
+        / "colors.xml"
+    ).read_text(encoding="utf-8")
+    drawables = root / "android" / "aven-link" / "app" / "src" / "main" / "res" / "drawable"
+
+    assert "#0A0D0C" in night_colors
+    assert "#141917" in night_colors
+    assert "statusPill" in activity
+    assert "ObjectAnimator" in activity
+    assert "setIconResource" in activity
+    assert "setSingleLine(true)" in activity
+    assert (drawables / "ic_device_link.xml").exists()
+    assert (drawables / "ic_music_note.xml").exists()
+    assert (drawables / "ic_chat_bubble.xml").exists()
+    assert (drawables / "ic_chevron_right.xml").exists()

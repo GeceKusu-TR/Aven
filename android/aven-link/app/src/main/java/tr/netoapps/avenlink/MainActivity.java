@@ -1,5 +1,6 @@
 package tr.netoapps.avenlink;
 
+import android.animation.ObjectAnimator;
 import android.Manifest;
 import android.app.Activity;
 import android.content.pm.PackageManager;
@@ -7,6 +8,7 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -67,6 +69,10 @@ public final class MainActivity extends Activity {
     private TextView toolsStatusText;
     private TextView messageStatusText;
     private Chip connectionBadge;
+    private LinearLayout toolsStatusPill;
+    private View toolsStatusDot;
+    private TextView toolsStatusBadge;
+    private ObjectAnimator statusPulse;
     private FrameLayout tabContent;
     private BottomNavigationView bottomNavigation;
     private View toolsTab;
@@ -145,18 +151,18 @@ public final class MainActivity extends Activity {
         boolean dark = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         if (dark) {
-            background = Color.rgb(16, 20, 18);
-            surface = Color.rgb(29, 34, 31);
-            surfaceVariant = Color.rgb(23, 28, 25);
-            outline = Color.rgb(82, 96, 87);
-            onSurface = Color.rgb(232, 239, 234);
-            onSurfaceVariant = Color.rgb(184, 197, 188);
-            primary = Color.rgb(113, 220, 184);
-            onPrimary = Color.rgb(0, 55, 41);
-            primaryContainer = Color.rgb(27, 81, 63);
-            onPrimaryContainer = Color.rgb(168, 247, 211);
+            background = Color.rgb(10, 13, 12);
+            surface = Color.rgb(20, 25, 23);
+            surfaceVariant = Color.rgb(17, 22, 19);
+            outline = Color.argb(20, 255, 255, 255);
+            onSurface = Color.rgb(241, 246, 242);
+            onSurfaceVariant = Color.rgb(163, 177, 168);
+            primary = Color.rgb(110, 231, 183);
+            onPrimary = Color.rgb(3, 33, 23);
+            primaryContainer = Color.rgb(24, 53, 42);
+            onPrimaryContainer = Color.rgb(167, 243, 208);
             error = Color.rgb(255, 180, 171);
-            errorContainer = Color.rgb(92, 15, 23);
+            errorContainer = Color.rgb(83, 16, 23);
         }
     }
 
@@ -221,7 +227,7 @@ public final class MainActivity extends Activity {
 
         bottomNavigation = buildTabBar();
         root.addView(bottomNavigation, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(82)
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(76)
         ));
 
         toolsTab = buildToolsTab();
@@ -269,21 +275,22 @@ public final class MainActivity extends Activity {
 
     private BottomNavigationView buildTabBar() {
         BottomNavigationView navigation = new BottomNavigationView(this);
-        navigation.setBackgroundTintList(ColorStateList.valueOf(surface));
+        navigation.setBackgroundTintList(ColorStateList.valueOf(withAlpha(surface, 238)));
+        navigation.setElevation(dp(8));
         navigation.setLabelVisibilityMode(NavigationBarView.LABEL_VISIBILITY_LABELED);
         navigation.setItemHorizontalTranslationEnabled(false);
         navigation.setItemIconTintList(navigationColors());
         navigation.setItemTextColor(navigationColors());
         navigation.setItemActiveIndicatorColor(ColorStateList.valueOf(primaryContainer));
-        navigation.setPadding(0, dp(4), 0, dp(4));
+        navigation.setPadding(0, dp(2), 0, 0);
 
         Menu menu = navigation.getMenu();
         menu.add(Menu.NONE, TAB_TOOLS, Menu.NONE, "Cihaz araçları")
-                .setIcon(android.R.drawable.ic_menu_view);
+                .setIcon(R.drawable.ic_device_link);
         menu.add(Menu.NONE, TAB_CHAT, Menu.NONE, "Sohbet")
-                .setIcon(android.R.drawable.ic_menu_send);
+                .setIcon(R.drawable.ic_chat_bubble);
         menu.add(Menu.NONE, TAB_SETTINGS, Menu.NONE, "Ayarlar")
-                .setIcon(android.R.drawable.ic_menu_preferences);
+                .setIcon(R.drawable.ic_settings);
 
         navigation.setOnItemSelectedListener(item -> {
             if (item.getItemId() == TAB_CHAT) {
@@ -363,7 +370,7 @@ public final class MainActivity extends Activity {
         addGap(panel, 14);
 
         LinearLayout buttons = row();
-        MaterialButton connect = actionButton("Bağlan", true);
+        MaterialButton connect = actionButton("Bağlan", true, R.drawable.ic_device_link);
         MaterialButton disconnect = actionButton("Bağlantıyı kes", false);
         buttons.addView(connect, weightedButtonParams(8));
         buttons.addView(disconnect, weightedButtonParams(0));
@@ -380,7 +387,7 @@ public final class MainActivity extends Activity {
             setConnectionState("KAPALI", onSurfaceVariant, surfaceVariant);
             statusText.setText("Bağlantı kapatıldı.");
             if (toolsStatusText != null) {
-                toolsStatusText.setText("Aven Core kapalı. Ayarlar sekmesinden yeniden bağlan.");
+                setToolsStatus(false, "Aven Core kapalı. Ayarlar sekmesinden yeniden bağlan.");
             }
         });
         return card;
@@ -420,27 +427,40 @@ public final class MainActivity extends Activity {
     private View buildToolsPanel() {
         MaterialCardView card = panelCard();
         LinearLayout panel = cardContent(card);
-        panel.addView(heading("Cihaz araçları", 20));
-        panel.addView(body("Telefonundaki medya ve Aven Core bağlantısı.", 13));
-        addGap(panel, 16);
-
-        Chip state = badge("Aven Core bağlantısını Ayarlar'dan aç", onSurfaceVariant, surfaceVariant);
-        state.setChipStrokeColor(ColorStateList.valueOf(outline));
-        panel.addView(state, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)
+        LinearLayout titleRow = iconTitleRow(
+                R.drawable.ic_device_link,
+                "Cihaz araçları",
+                "Telefonundaki medya ve Aven Core bağlantısı."
+        );
+        toolsStatusPill = statusPill("KAPALI", false);
+        titleRow.addView(toolsStatusPill, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(36)
         ));
-        addGap(panel, 14);
+        panel.addView(titleRow);
+        addGap(panel, 20);
+
+        MaterialCardView settingsAction = secondaryActionRow(
+                "Aven Core bağlantısını Ayarlar'dan aç",
+                R.drawable.ic_settings
+        );
+        settingsAction.setOnClickListener(view -> selectTab(TAB_SETTINGS));
+        panel.addView(settingsAction, fullWidthParams());
+        addGap(panel, 18);
 
         LinearLayout buttons = row();
-        MaterialButton music = actionButton("Müzikleri listele", true);
-        MaterialButton message = actionButton("Sohbete geç", false);
+        MaterialButton music = actionButton(
+                "Müzikleri listele", true, R.drawable.ic_music_note
+        );
+        MaterialButton message = actionButton(
+                "Sohbete geç", false, R.drawable.ic_chat_bubble
+        );
         buttons.addView(music, weightedButtonParams(8));
         buttons.addView(message, weightedButtonParams(0));
         panel.addView(buttons);
 
-        toolsStatusText = body("Ayarlar sekmesinden Aven Core bağlantısını aç.", 13);
+        toolsStatusText = body("Aven Core bağlantısı kapalı.", 13);
         toolsStatusText.setTextColor(onSurfaceVariant);
-        toolsStatusText.setPadding(0, dp(14), 0, 0);
+        toolsStatusText.setPadding(0, dp(16), 0, 0);
         panel.addView(toolsStatusText);
         music.setOnClickListener(view -> listMusic());
         message.setOnClickListener(view -> selectTab(TAB_CHAT));
@@ -450,9 +470,12 @@ public final class MainActivity extends Activity {
     private View buildMessagePanel() {
         MaterialCardView card = panelCard();
         LinearLayout panel = cardContent(card);
-        panel.addView(heading("Aven sohbeti", 20));
-        panel.addView(body("Mesaj yerel Aven Core kanalına gönderilir.", 13));
-        addGap(panel, 14);
+        panel.addView(iconTitleRow(
+                R.drawable.ic_chat_bubble,
+                "Aven sohbeti",
+                "Mesaj yerel Aven Core kanalına gönderilir."
+        ));
+        addGap(panel, 18);
 
         TextInputLayout messageField = field("Aven'e mesaj yaz", "", false);
         messageInput = messageField.getEditText();
@@ -463,7 +486,7 @@ public final class MainActivity extends Activity {
         panel.addView(messageField, fullWidthParams());
         addGap(panel, 10);
 
-        MaterialButton send = actionButton("Mesaj gönder", true);
+        MaterialButton send = actionButton("Mesaj gönder", true, R.drawable.ic_chat_bubble);
         panel.addView(send, fullWidthParams());
         messageStatusText = body("Bağlandıktan sonra Aven'e mesaj gönderebilirsin.", 13);
         messageStatusText.setTextColor(onSurfaceVariant);
@@ -498,7 +521,7 @@ public final class MainActivity extends Activity {
                     setConnectionState("BAĞLI", primary, primaryContainer);
                     statusText.setText("Bağlandı: " + health.optString("name", "Aven Core"));
                     if (toolsStatusText != null) {
-                        toolsStatusText.setText("Aven Core bağlı. Cihaz araçları hazır.");
+                        setToolsStatus(true, "Cihaz araçları hazır.");
                     }
                     if (messageStatusText != null) {
                         messageStatusText.setText("Aven Core hazır. Mesajını yazabilirsin.");
@@ -509,7 +532,7 @@ public final class MainActivity extends Activity {
                     setConnectionState("HATA", MainActivity.this.error, errorContainer);
                     statusText.setText("Bağlantı kurulamadı: " + error.getMessage());
                     if (toolsStatusText != null) {
-                        toolsStatusText.setText("Aven Core'a erişilemedi. Adresi ve aven serve durumunu kontrol et.");
+                        setToolsStatus(false, "Aven Core'a erişilemedi. Adresi ve aven serve durumunu kontrol et.");
                     }
                 });
             }
@@ -583,6 +606,31 @@ public final class MainActivity extends Activity {
         connectionBadge.setChipStrokeColor(ColorStateList.valueOf(foreground));
     }
 
+    private void setToolsStatus(boolean connected, String message) {
+        if (toolsStatusText != null) {
+            toolsStatusText.setText(message);
+        }
+        if (toolsStatusPill == null || toolsStatusDot == null || toolsStatusBadge == null) {
+            return;
+        }
+        int foreground = connected ? onPrimaryContainer : onSurfaceVariant;
+        int backgroundColor = connected ? primaryContainer : surfaceVariant;
+        toolsStatusPill.setBackground(roundBackground(backgroundColor, outline, 20));
+        toolsStatusDot.setBackground(circleBackground(connected ? primary : onSurfaceVariant));
+        toolsStatusBadge.setText(connected ? "BAĞLI" : "KAPALI");
+        toolsStatusBadge.setTextColor(foreground);
+        if (statusPulse != null) {
+            statusPulse.cancel();
+            toolsStatusDot.setAlpha(1f);
+        }
+        if (connected) {
+            statusPulse = ObjectAnimator.ofFloat(toolsStatusDot, "alpha", 1f, 0.35f, 1f);
+            statusPulse.setDuration(1300);
+            statusPulse.setRepeatCount(ObjectAnimator.INFINITE);
+            statusPulse.start();
+        }
+    }
+
     private void requestAudioPermission() {
         String permission = Build.VERSION.SDK_INT >= 33
                 ? Manifest.permission.READ_MEDIA_AUDIO
@@ -629,13 +677,19 @@ public final class MainActivity extends Activity {
     }
 
     private MaterialButton actionButton(String label, boolean primaryButton) {
+        return actionButton(label, primaryButton, 0);
+    }
+
+    private MaterialButton actionButton(String label, boolean primaryButton, int iconResource) {
         MaterialButton button = new MaterialButton(this);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextSize(14);
+        button.setTextSize(13);
         button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setTextColor(primaryButton ? onPrimary : onSurface);
         button.setMinHeight(dp(52));
+        button.setSingleLine(true);
+        button.setMaxLines(1);
         button.setInsetTop(0);
         button.setInsetBottom(0);
         button.setCornerRadius(dp(16));
@@ -645,6 +699,14 @@ public final class MainActivity extends Activity {
                 primaryButton ? primary : surfaceVariant
         ));
         button.setRippleColor(ColorStateList.valueOf(primaryContainer));
+        button.setElevation(primaryButton ? dp(2) : 0f);
+        if (iconResource != 0) {
+            button.setIconResource(iconResource);
+            button.setIconTint(ColorStateList.valueOf(primaryButton ? onPrimary : onSurfaceVariant));
+            button.setIconPadding(dp(8));
+            button.setIconSize(dp(18));
+            button.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
+        }
         return button;
     }
 
@@ -669,7 +731,7 @@ public final class MainActivity extends Activity {
         card.setCardBackgroundColor(surface);
         card.setStrokeColor(outline);
         card.setStrokeWidth(dp(1));
-        card.setRadius(dp(20));
+        card.setRadius(dp(22));
         card.setCardElevation(0f);
         card.setUseCompatPadding(false);
         return card;
@@ -677,12 +739,112 @@ public final class MainActivity extends Activity {
 
     private LinearLayout cardContent(MaterialCardView card) {
         LinearLayout content = column();
-        content.setPadding(dp(18), dp(18), dp(18), dp(18));
+        content.setPadding(dp(22), dp(22), dp(22), dp(22));
         card.addView(content, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         ));
         return content;
+    }
+
+    private LinearLayout iconTitleRow(int iconResource, String title, String subtitle) {
+        LinearLayout titleRow = row();
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        titleRow.setMinimumHeight(dp(44));
+
+        titleRow.addView(iconView(iconResource, dp(40), surfaceVariant, dp(9)),
+                new LinearLayout.LayoutParams(dp(40), dp(40)));
+        LinearLayout titleStack = column();
+        titleStack.setPadding(dp(12), 0, 0, 0);
+        titleStack.addView(heading(title, 20));
+        titleStack.addView(body(subtitle, 13));
+        titleRow.addView(titleStack, new LinearLayout.LayoutParams(0, -2, 1f));
+        return titleRow;
+    }
+
+    private LinearLayout statusPill(String text, boolean connected) {
+        LinearLayout pill = row();
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        pill.setPadding(dp(12), 0, dp(12), 0);
+        pill.setBackground(roundBackground(
+                connected ? primaryContainer : surfaceVariant,
+                outline,
+                20
+        ));
+
+        toolsStatusDot = new View(this);
+        toolsStatusDot.setBackground(circleBackground(connected ? primary : onSurfaceVariant));
+        pill.addView(toolsStatusDot, new LinearLayout.LayoutParams(dp(8), dp(8)));
+
+        toolsStatusBadge = body(text, 11);
+        toolsStatusBadge.setTextColor(connected ? onPrimaryContainer : onSurfaceVariant);
+        toolsStatusBadge.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        toolsStatusBadge.setPadding(dp(7), 0, 0, 0);
+        pill.addView(toolsStatusBadge, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+        return pill;
+    }
+
+    private MaterialCardView secondaryActionRow(String text, int iconResource) {
+        MaterialCardView card = panelCard();
+        card.setCardBackgroundColor(surfaceVariant);
+        card.setRadius(dp(16));
+        card.setClickable(true);
+        card.setFocusable(true);
+
+        LinearLayout content = row();
+        content.setGravity(Gravity.CENTER_VERTICAL);
+        content.setPadding(dp(14), dp(8), dp(10), dp(8));
+        ImageView icon = iconView(iconResource, dp(28), Color.TRANSPARENT, dp(5));
+        content.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
+
+        TextView label = body(text, 14);
+        label.setTextColor(onSurface);
+        label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        label.setPadding(dp(12), 0, dp(8), 0);
+        content.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        ImageView chevron = iconView(
+                R.drawable.ic_chevron_right, dp(28), Color.TRANSPARENT, dp(3)
+        );
+        chevron.setImageTintList(ColorStateList.valueOf(onSurfaceVariant));
+        content.addView(chevron, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        card.addView(content, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(56)
+        ));
+        return card;
+    }
+
+    private ImageView iconView(int iconResource, int size, int backgroundColor, int padding) {
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(iconResource);
+        icon.setImageTintList(ColorStateList.valueOf(primary));
+        icon.setPadding(padding, padding, padding, padding);
+        icon.setBackground(roundBackground(backgroundColor, 0, 12));
+        icon.setContentDescription(null);
+        return icon;
+    }
+
+    private GradientDrawable roundBackground(int fill, int stroke, int radius) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(fill);
+        drawable.setCornerRadius(dp(radius));
+        if (stroke != 0) {
+            drawable.setStroke(dp(1), stroke);
+        }
+        return drawable;
+    }
+
+    private GradientDrawable circleBackground(int fill) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setShape(GradientDrawable.OVAL);
+        drawable.setColor(fill);
+        return drawable;
+    }
+
+    private int withAlpha(int color, int alpha) {
+        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
     }
 
     private LinearLayout column() {
