@@ -16,6 +16,7 @@ from . import __version__
 from .activity import ActivityLog
 from .cli import AvenApp
 from .guardrails import ContentAction
+from .link import LinkError, LinkRegistry, PROTOCOL_VERSION
 from .plugins import PluginError
 from .system_info import collect_system_info
 
@@ -95,6 +96,7 @@ class AvenWebServer(ThreadingHTTPServer):
         self.web_root = web_root.resolve()
         self.access_token = token.strip() if token else None
         self.activity = ActivityLog()
+        self.link = LinkRegistry()
         super().__init__(address, _RequestHandler)
 
 
@@ -231,6 +233,34 @@ class _RequestHandler(BaseHTTPRequestHandler):
             self._send_error_json("Aven erişim tokenı gerekli.", 401)
             return
         parsed = urlparse(self.path)
+        if parsed.path == "/api/link/health":
+            self._activity_detail = "Aven Link sağlık kontrolü"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    "name": "Aven Core",
+                    "version": __version__,
+                }
+            )
+            return
+        if parsed.path == "/api/link/status":
+            device_id = parse_qs(parsed.query).get("device_id", [None])[0]
+            self._activity_detail = "Aven Link cihaz durumu okundu"
+            self._send_json(self.aven_server.link.snapshot(device_id))
+            return
+        if parsed.path == "/api/link/commands":
+            device_id = parse_qs(parsed.query).get("device_id", [""])[0]
+            try:
+                commands = self.aven_server.link.commands(device_id)
+            except LinkError as exc:
+                self._send_error_json(str(exc), 400)
+                return
+            self._activity_detail = "Aven Link komutları okundu"
+            self._send_json(
+                {"ok": True, "protocol": PROTOCOL_VERSION, "commands": commands}
+            )
+            return
         if parsed.path == "/api/health":
             self._activity_detail = "Sağlık kontrolü"
             self._send_json({"ok": True, "version": __version__})
@@ -307,6 +337,86 @@ class _RequestHandler(BaseHTTPRequestHandler):
             return
 
         parsed = urlparse(self.path)
+        if parsed.path == "/api/link/register":
+            try:
+                device = self.aven_server.link.register(
+                    payload.get("device_id"),
+                    payload.get("name"),
+                    payload.get("capabilities", []),
+                )
+            except LinkError as exc:
+                self._send_error_json(str(exc), 400)
+                return
+            self._activity_detail = "Aven Link cihazı kaydedildi"
+            self._send_json(
+                {"ok": True, "protocol": PROTOCOL_VERSION, "device": device}
+            )
+            return
+        if parsed.path == "/api/link/status":
+            device_id = payload.get("device_id")
+            status_payload = {
+                key: value for key, value in payload.items() if key != "device_id"
+            }
+            try:
+                device = self.aven_server.link.update_status(device_id, status_payload)
+            except LinkError as exc:
+                self._send_error_json(str(exc), 400)
+                return
+            self._activity_detail = "Aven Link cihaz durumu güncellendi"
+            self._send_json(
+                {"ok": True, "protocol": PROTOCOL_VERSION, "device": device}
+            )
+            return
+        if parsed.path == "/api/link/message":
+            message = payload.get("message")
+            if not isinstance(message, str) or not message.strip():
+                self._send_error_json("message metni gerekli.")
+                return
+            reply = self.aven_server.aven_app.handle(message)
+            self._activity_detail = "Aven Link mesajı işlendi"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    "reply": reply,
+                    "should_exit": self.aven_server.aven_app.should_exit,
+                }
+            )
+            return
+        if parsed.path == "/api/link/command":
+            try:
+                command = self.aven_server.link.queue_command(
+                    payload.get("device_id"),
+                    payload.get("action"),
+                    payload.get("args", ""),
+                )
+            except LinkError as exc:
+                self._send_error_json(str(exc), 400)
+                return
+            self._activity_detail = "Aven Link medya komutu kuyruğa alındı"
+            self._send_json(
+                {"ok": True, "protocol": PROTOCOL_VERSION, "command": command}
+            )
+            return
+        if parsed.path == "/api/link/commands/result":
+            ok = payload.get("ok")
+            if not isinstance(ok, bool):
+                self._send_error_json("ok doğru/yanlış olmalı.")
+                return
+            try:
+                result = self.aven_server.link.acknowledge(
+                    payload.get("device_id"),
+                    payload.get("command_id"),
+                    ok=ok,
+                )
+            except LinkError as exc:
+                self._send_error_json(str(exc), 400)
+                return
+            self._activity_detail = "Aven Link medya komutu onaylandı"
+            self._send_json(
+                {"ok": True, "protocol": PROTOCOL_VERSION, "result": result}
+            )
+            return
         if parsed.path == "/api/chat":
             message = payload.get("message")
             if not isinstance(message, str):
