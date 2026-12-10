@@ -50,3 +50,18 @@ def test_aven_link_project_and_clone_guide_are_present():
     gitignore = (root / ".gitignore").read_text(encoding="utf-8")
     assert "android/**/build/" in gitignore
     assert "android/**/local.properties" in gitignore
+
+
+def test_aven_link_branding_asset_and_splash_are_present():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    android_root = root / "android" / "aven-link" / "app" / "src" / "main"
+    activity = (
+        android_root / "java" / "tr" / "netoapps" / "avenlink" / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert (android_root / "res" / "drawable" / "aven_link_logo.png").exists()
+    assert "buildSplashView" in activity
+    assert "aven_link_logo" in activity
+    assert "Ayarlar / Aven kurulum ipucu" in activity
