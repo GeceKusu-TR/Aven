@@ -13,6 +13,7 @@ from .answer import (
     compose_research_paragraph,
 )
 from .android_tools import AndroidTools
+from .audio_tools import AudioTools
 from .commands import Command, parse_command
 from .dialogue import DialogueEngine
 from .device_profile import DeviceProfile, DeviceProfileStore
@@ -55,6 +56,7 @@ class AvenApp:
         settings_output: Callable[[str], object] | None = None,
         update_runner: UpdateFunction | None = None,
         android_tools: AndroidTools | None = None,
+        audio_tools: AudioTools | None = None,
         guard: ContentGuard | None = None,
         netops_engine: NetOpsEngine | None = None,
         file_index: LocalFileIndex | None = None,
@@ -94,6 +96,7 @@ class AvenApp:
             device_profile_store=self.device_profile_store,
         )
         self.android_tools = android_tools or AndroidTools()
+        self.audio_tools = audio_tools or AudioTools()
         self.guard = guard or ContentGuard()
         self.netops_engine = netops_engine or NetOpsEngine()
         self.file_index = file_index or LocalFileIndex()
@@ -172,6 +175,7 @@ class AvenApp:
             "/kaynaklar  /aç <no>  /not <metin>  /notlar  /not-sil <id>\n"
             "/görev sistem durumu  /görev klasör aç <yol>  /onayla  /reddet\n"
             "/cihaz  /pil  /android <bildirim|titre|fener|pano>\n"
+            "/müzik çal <dosya>  /ses durum|ses <0-100>|söyle <metin>\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
             "/temizle  /durum  /ayarlar  /güncelle\n"
             "/yardım  /çık"
@@ -659,6 +663,8 @@ class AvenApp:
             return self._device_reply(command.args)
         if command.name == "battery":
             return self.android_tools.battery()
+        if command.name == "audio":
+            return self.audio_tools.action(command.args)
         if command.name == "approve":
             return self.task_runner.approve()
         if command.name == "reject":
@@ -787,6 +793,8 @@ class AvenApp:
                 return self._device_reply("")
             if route.intent == "battery":
                 return self.android_tools.battery()
+            if route.intent == "audio":
+                return self.audio_tools.natural_action(message)
             return self._help_reply()
 
         if route.kind is RouteKind.UNKNOWN:

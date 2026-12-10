@@ -54,6 +54,16 @@ BUILTIN_MODULES = (
         "status": "active",
     },
     {
+        "name": "Audio",
+        "version": __version__,
+        "capabilities": ["android"],
+        "commands": ["müzik", "ses"],
+        "providers": ["termux-media-player", "termux-volume", "termux-tts-speak"],
+        "description": "Yerel müzik, ses seviyesi ve Türkçe seslendirme.",
+        "source": "built-in",
+        "status": "active",
+    },
+    {
         "name": "Memory",
         "version": __version__,
         "capabilities": ["memory"],

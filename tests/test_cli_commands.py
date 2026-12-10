@@ -522,6 +522,21 @@ def test_device_commands_use_the_rootless_android_layer(tmp_path):
     assert app.handle("/android titre") == "İşlem: titre"
 
 
+class FakeAudioTools:
+    def action(self, args):
+        return f"Ses işlemi: {args}"
+
+
+def test_music_commands_use_the_termux_audio_layer(tmp_path):
+    app = AvenApp(
+        source=FakeSource(),
+        memory_path=tmp_path / "memory.db",
+        audio_tools=FakeAudioTools(),
+    )
+
+    assert app.handle("/müzik çal demo.mp3") == "Ses işlemi: çal demo.mp3"
+
+
 def test_local_note_commands_round_trip_through_sqlite(tmp_path):
     app = make_app(tmp_path)
 

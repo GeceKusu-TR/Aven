@@ -218,9 +218,10 @@ class AndroidTools:
 
         if action in {"api", "termux-api"}:
             return (
-                "Pil ve telefon kontrolleri için Android'e Termux:API uygulamasını "
-                "Termux ile aynı kaynaktan kur. Sonra Termux'ta `pkg install "
-                "termux-api` çalıştırıp Aven'i yeniden aç."
+                "Aven 6.0 kurulumu `termux-api` komut paketini otomatik kurar. "
+                "Komutlar hâlâ eksikse `pkg install termux-api` çalıştır. "
+                "Android Termux:API yardımcı uygulaması ayrıca, Termux ile aynı "
+                "kaynaktan kurulmalı ve izinleri verilmelidir."
             )
 
         if action in {"bildirim", "notification"}:

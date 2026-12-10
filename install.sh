@@ -175,7 +175,7 @@ if [ "$MODE" = "update" ]; then
     WEB_SELECTED="${web:-1}"
     GIT_SELECTED="${git:-1}"
     DEV_SELECTED="${dev:-0}"
-    API_SELECTED="${api:-1}"
+    API_SELECTED=1
 else
     say ""
     say "NetoApps Aven Sihirbazı"
@@ -187,11 +187,12 @@ else
         WEB_SELECTED="${AVEN_WEB_SELECTED:-1}"
         GIT_SELECTED="${AVEN_GIT_SELECTED:-1}"
         DEV_SELECTED="${AVEN_DEV_SELECTED:-0}"
-        API_SELECTED="${AVEN_API_SELECTED:-1}"
+        API_SELECTED=1
     else
         if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then WEB_SELECTED=1; else WEB_SELECTED=0; fi
         if ask_yes_no "Güncelleme desteği (Git)" "y"; then GIT_SELECTED=1; else GIT_SELECTED=0; fi
-        if ask_yes_no "Telefon kontrolleri (Termux:API komutları; uygulaması ayrıca gerekir)" "y"; then API_SELECTED=1; else API_SELECTED=0; fi
+        API_SELECTED=1
+        say "Aven 6.0 ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
         if ask_yes_no "Geliştirici araçları (pytest)" "n"; then DEV_SELECTED=1; else DEV_SELECTED=0; fi
     fi
 fi

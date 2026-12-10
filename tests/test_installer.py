@@ -96,6 +96,16 @@ def test_installers_offer_termux_api_and_guard_the_final_restart():
         assert "AVEN_NO_RESTART" in script
 
 
+def test_aven_60_installs_termux_api_as_a_required_audio_dependency():
+    installer = (ROOT / "install.sh").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
+
+    assert "Aven 6.0 ses" in installer
+    assert "API_SELECTED=1" in installer
+    assert "Aven 6.0 ses" in bootstrap
+    assert "api_selected=1" in bootstrap
+
+
 def test_restart_flow_enables_termux_external_command_property():
     for name in ("quick_install.sh", "install.sh"):
         script = (ROOT / name).read_text(encoding="utf-8")

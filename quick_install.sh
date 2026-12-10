@@ -50,11 +50,8 @@ select_components() {
     else
         web_selected=0
     fi
-    if ask_yes_no "Telefon kontrolleri (Termux:API komutları; uygulaması ayrıca gerekir)" "y"; then
-        api_selected=1
-    else
-        api_selected=0
-    fi
+    api_selected=1
+    say "Aven 6.0 ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
     if ask_yes_no "Geliştirici araçları (pytest)" "n"; then
         dev_selected=1
     fi

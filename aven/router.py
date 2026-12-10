@@ -57,6 +57,17 @@ UTILITY_PHRASES = {
     "telefonumun pili kac": "battery",
 }
 
+AUDIO_PREFIXES = (
+    "müzik ",
+    "muzik ",
+    "şarkı ",
+    "sarki ",
+    "müziği ",
+    "muzigi ",
+    "şarkıyı ",
+    "sarkiyi ",
+)
+
 RESEARCH_MARKERS = (
     "nedir",
     "ne demek",
@@ -90,6 +101,9 @@ def route_message(text: str) -> Route:
 
     if normalized in UTILITY_PHRASES:
         return Route(RouteKind.UTILITY, UTILITY_PHRASES[normalized], normalized)
+
+    if normalized.startswith(AUDIO_PREFIXES):
+        return Route(RouteKind.UTILITY, "audio", normalized)
 
     if any(marker in normalized for marker in RESEARCH_MARKERS):
         return Route(RouteKind.RESEARCH, "research", normalized)

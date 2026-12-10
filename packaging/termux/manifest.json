@@ -6,7 +6,7 @@
     "Maintainer": "NetoApps <netoapps-tr@users.noreply.github.com>",
     "Section": "misc",
     "Priority": "optional",
-    "Depends": ["python"],
+    "Depends": ["python", "termux-api"],
     "Homepage": "https://github.com/GeceKusu-TR/Aven",
     "Description": [
       "Aven Turkish terminal assistant",

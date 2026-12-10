@@ -103,6 +103,12 @@ ALIASES = {
     "telefon": "device",
     "pil": "battery",
     "batarya": "battery",
+    "ses": "audio",
+    "audio": "audio",
+    "müzik": "audio",
+    "muzik": "audio",
+    "şarkı": "audio",
+    "sarki": "audio",
 }
 
 

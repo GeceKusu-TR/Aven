@@ -27,7 +27,7 @@ Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri
 
 - Temel Python motoru (zorunlu)
 - Web araştırması (`requests` ve `beautifulsoup4`)
-- Telefon kontrolleri (`termux-api`; Android uygulaması ayrıca gerekir)
+- Termux:API (`termux-api`; Aven 6.0 ses ve telefon özellikleri için zorunlu komut paketi)
 - Güncelleme desteği (`git`)
 - Geliştirici araçları (`pytest`)
 
@@ -36,6 +36,11 @@ dener. Bunun için `allow-external-apps` ayarını hazırlar. Android cihazda
 "Diğer uygulamaların üzerinde göster" izni kapalıysa yeni terminal oturumu
 açılamaz; bu durumda Aven kurulumun sonunda mevcut oturumda otomatik başlar.
 Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
+
+`Aven 6.0` kurulumu `termux-api` komut paketini otomatik kurar. Müzik, ses
+seviyesi, pil ve TTS için Termux:API Android yardımcı uygulamasını da Termux ile
+aynı kaynaktan ayrıca kurup izinlerini vermelisin; Android güvenliği bu APK'nın
+normal bir Termux betiğiyle sessizce yüklenmesine izin vermez.
 
 Aven'i daha sonra her yerden şu komutla başlat:
 
