@@ -58,6 +58,14 @@ def test_quick_installer_can_use_the_termux_package_repository():
     assert "quick installer" in bootstrap
 
 
+def test_quick_installer_rejects_a_package_without_link_api():
+    bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
+
+    assert "package_has_link_api" in bootstrap
+    assert 'grep -Fq "/api/link/health"' in bootstrap
+    assert "güncel kaynak kurulumuna geçiliyor" in bootstrap
+
+
 def test_quick_installer_collects_choices_before_package_installation():
     bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
 

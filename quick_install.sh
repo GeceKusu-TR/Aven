@@ -97,6 +97,12 @@ if ! command -v curl >/dev/null 2>&1; then
     pkg install -y curl
 fi
 
+package_has_link_api() {
+    link_module="${PREFIX}/share/aven/aven/web_server.py"
+    [ -f "$link_module" ] || return 1
+    grep -Fq "/api/link/health" "$link_module"
+}
+
 install_from_package_repo() {
     source_dir="${PREFIX}/etc/apt/sources.list.d"
     source_file="$source_dir/aven.list"
@@ -110,8 +116,11 @@ install_from_package_repo() {
 
     say "Aven paket deposu denetleniyor..."
     if pkg update -y && pkg install -y aven; then
-        say "Aven çekirdeği paket olarak kuruldu."
-        return 0
+        if package_has_link_api; then
+            say "Aven çekirdeği paket olarak kuruldu."
+            return 0
+        fi
+        say "Aven paket deposundaki paket eski; güncel kaynak kurulumuna geçiliyor."
     fi
     return 1
 }
