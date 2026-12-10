@@ -1,3 +1,3 @@
-"""Aven: a deterministic Turkish web research assistant."""
+"""Aven 6.0: a deterministic Turkish web research assistant."""
 
-__version__ = "5.0.0"
+__version__ = "6.0.0"

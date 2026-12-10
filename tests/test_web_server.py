@@ -8,6 +8,7 @@ import pytest
 
 from aven.cli import AvenApp
 from aven.netops import NetOpsEngine
+from aven.sources import SourceDocument
 from aven.web_server import create_server
 
 
@@ -51,7 +52,7 @@ def test_localhost_dashboard_and_health_endpoint(tmp_path):
         assert "LOCAL OPERATOR" in html
         assert 'id="metric-learning"' in html
         assert health["ok"] is True
-        assert health["version"].startswith("5.")
+        assert health["version"].startswith("6.")
     finally:
         server.shutdown()
         server.server_close()
@@ -91,6 +92,32 @@ def test_status_reports_local_cpu_generation_runtime(tmp_path):
         assert payload["resources"]["backend"] == "local-python"
         assert payload["resources"]["cpu_cores"] >= 1
         assert payload["resources"]["memory"]
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_status_syncs_shared_topic_and_source_snapshot(tmp_path):
+    app, server, thread = run_server(tmp_path)
+    app.memory.save_session_snapshot(
+        "Ankara",
+        [
+            SourceDocument(
+                title="Ankara",
+                url="https://example.test/ankara",
+                text="Ankara Türkiye'nin başkentidir.",
+            )
+        ],
+    )
+    try:
+        with urlopen(
+            f"http://127.0.0.1:{server.server_port}/api/status", timeout=2
+        ) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        assert payload["topic"] == "Ankara"
+        assert payload["source_count"] == 1
     finally:
         server.shutdown()
         server.server_close()

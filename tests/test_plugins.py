@@ -13,6 +13,8 @@ def test_plugin_registry_loads_metadata_without_importing_code(tmp_path):
                 "name": "net-check",
                 "version": "1.0",
                 "capabilities": ["netops"],
+                "commands": ["dns-check"],
+                "providers": ["dns"],
                 "description": "NetOps ölçümleri",
             }
         ),
@@ -23,6 +25,8 @@ def test_plugin_registry_loads_metadata_without_importing_code(tmp_path):
 
     assert plugins[0].name == "net-check"
     assert plugins[0].capabilities == ("netops",)
+    assert plugins[0].commands == ("dns-check",)
+    assert plugins[0].providers == ("dns",)
 
 
 def test_plugin_registry_rejects_unknown_capabilities(tmp_path):

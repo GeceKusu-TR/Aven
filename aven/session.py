@@ -31,6 +31,11 @@ class SessionState:
             return list(self._turns)
         return self._turns[-max(0, limit) :]
 
+    def replace_turns(self, turns: list[Turn]) -> None:
+        """Replace local turns with the latest snapshot from shared storage."""
+
+        self._turns = list(turns)[-self.max_turns :]
+
     def last_user_message(self) -> str | None:
         for turn in reversed(self._turns):
             if turn.role == "user":

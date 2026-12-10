@@ -1,4 +1,4 @@
-# Aven 5.0
+# Aven 6.0
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
@@ -88,7 +88,16 @@ girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşi
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
-## 5.0 Gerçek özellikler
+## 6.0 Gerçek özellikler
+
+Aven 6.0; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
+ve terminal-localhost ortak oturumuyla çalışır. Harici LLM, ücretli API, root veya
+Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek için
+`/ayarlar` menüsündeki `Localhost erişimini aç/kapat` seçeneğini kullanabilirsin.
+
+- Cihaz profili işlemci sayısına göre web sonuç bütçesi ve cache süresi seçer; `~/.aven/device_profile.json` içinde saklanır.
+- Modüller yalnızca açıkça bildirilmiş komut/sağlayıcı sözleşmesiyle router'a bağlanır; manifest eklentileri kod çalıştırmaz.
+- Terminal ve localhost aynı SQLite konuşma geçmişi, son konu ve kaynak snapshot'ını kullanır.
 
 - `/net dns`, `/net ping`, `/net port`, `/net http`, `/net durum`: salt-okuma NetOps ölçümleri.
 - `/oku <url>`: script ve stil temizlenmiş tam HTML sayfası okuma.
@@ -106,7 +115,7 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven 5.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
+Aven 6.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
 
 ```sh
 aven train

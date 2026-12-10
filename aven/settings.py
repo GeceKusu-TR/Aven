@@ -10,6 +10,8 @@ import shutil
 import subprocess
 from typing import Callable
 
+from .device_profile import DeviceProfileStore
+
 
 InputFunction = Callable[[str], str]
 OutputFunction = Callable[[str], object]
@@ -128,6 +130,7 @@ class SettingsMenu:
         output_fn: OutputFunction = print,
         update_runner: UpdateFunction | None = None,
         app_dir: Path | None = None,
+        device_profile_store: DeviceProfileStore | None = None,
     ) -> None:
         self.input_fn = input_fn
         self.output_fn = output_fn
@@ -135,6 +138,7 @@ class SettingsMenu:
             lambda: update_application(app_dir)
         )
         self.app_dir = app_dir
+        self.device_profile_store = device_profile_store
 
     def _show_menu(self) -> None:
         self.output_fn(
@@ -143,6 +147,7 @@ class SettingsMenu:
             "1. Güncellemeyi denetle\n"
             "2. Kurulum durumunu göster\n"
             "3. Aven'den Çıkış\n"
+            "4. Localhost erişimini aç/kapat\n"
             "0. Ayarlardan çık"
         )
 
@@ -166,6 +171,15 @@ class SettingsMenu:
                 continue
             if choice in {"3", "çık", "cik", "exit", "quit"}:
                 return SettingsResult("Görüşürüz.", exit_app=True)
+            if choice in {"4", "localhost", "web", "yerel ağ"}:
+                if self.device_profile_store is None:
+                    self.output_fn("Cihaz profili bu oturumda kullanılamıyor.")
+                else:
+                    profile = self.device_profile_store.toggle_localhost()
+                    state = "açık" if profile.localhost_enabled else "kapalı"
+                    self.output_fn(f"Localhost erişimi {state}.")
+                self._show_menu()
+                continue
 
-            self.output_fn("Geçersiz seçim. 1, 2, 3 veya 0 yazmalısın.")
+            self.output_fn("Geçersiz seçim. 1, 2, 3, 4 veya 0 yazmalısın.")
 

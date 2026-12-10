@@ -149,7 +149,7 @@ def test_termux_package_build_and_publish_workflow_are_present():
     assert "share/aven/web" in manifest["data_files"]
     assert 'cp -R "$ROOT/data" "$FILES_DIR/data"' in builder
     assert 'cp -R "$ROOT/web" "$FILES_DIR/web"' in builder
-    assert "AVEN_PACKAGE_VERSION: 5.0.0-${{ github.run_number }}" in workflow_text
+    assert "AVEN_PACKAGE_VERSION: 6.0.0-${{ github.run_number }}" in workflow_text
     assert "stable main" in builder
     assert "termux-repo" in workflow
     assert "contents: write" in workflow

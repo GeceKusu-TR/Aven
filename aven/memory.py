@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+import json
 from pathlib import Path
 import re
 import sqlite3
@@ -103,6 +104,16 @@ class MemoryStore:
                     role TEXT NOT NULL,
                     text TEXT NOT NULL,
                     created_at REAL NOT NULL
+                )
+                """
+            )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS session_snapshot (
+                    id INTEGER PRIMARY KEY CHECK (id = 1),
+                    topic TEXT,
+                    sources_json TEXT NOT NULL,
+                    updated_at REAL NOT NULL
                 )
                 """
             )
@@ -360,6 +371,71 @@ class MemoryStore:
             )
             for row in reversed(rows)
         ]
+
+    def save_session_snapshot(
+        self, topic: str | None, sources: list[SourceDocument]
+    ) -> None:
+        """Persist the small shared context used by terminal and localhost."""
+
+        payload = [
+            {
+                "title": source.title[:500],
+                "url": source.url[:2000],
+                "text": source.text[:8000],
+                "source": source.source[:120],
+                "fetched_at": float(source.fetched_at),
+            }
+            for source in sources[:20]
+        ]
+        clean_topic = topic.strip()[:500] if topic and topic.strip() else None
+        with self._connect() as connection:
+            connection.execute(
+                """
+                INSERT INTO session_snapshot (id, topic, sources_json, updated_at)
+                VALUES (1, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    topic = excluded.topic,
+                    sources_json = excluded.sources_json,
+                    updated_at = excluded.updated_at
+                """,
+                (clean_topic, json.dumps(payload, ensure_ascii=False), time.time()),
+            )
+
+    def load_session_snapshot(self) -> tuple[str | None, list[SourceDocument]]:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT topic, sources_json FROM session_snapshot WHERE id = 1"
+            ).fetchone()
+        if row is None:
+            return None, []
+        try:
+            raw_sources = json.loads(str(row["sources_json"]))
+        except json.JSONDecodeError:
+            return str(row["topic"]) if row["topic"] is not None else None, []
+        if not isinstance(raw_sources, list):
+            return str(row["topic"]) if row["topic"] is not None else None, []
+        sources: list[SourceDocument] = []
+        for item in raw_sources:
+            if not isinstance(item, dict):
+                continue
+            try:
+                sources.append(
+                    SourceDocument(
+                        title=str(item["title"]),
+                        url=str(item["url"]),
+                        text=str(item["text"]),
+                        source=str(item.get("source", "Wikipedia")),
+                        fetched_at=float(item.get("fetched_at", time.time())),
+                    )
+                )
+            except (KeyError, TypeError, ValueError):
+                continue
+        topic = str(row["topic"]) if row["topic"] is not None else None
+        return topic, sources
+
+    def clear_session_snapshot(self) -> None:
+        with self._connect() as connection:
+            connection.execute("DELETE FROM session_snapshot WHERE id = 1")
 
     def conversation_count(self) -> int:
         with self._connect() as connection:

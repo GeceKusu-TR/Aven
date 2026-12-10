@@ -6,7 +6,7 @@ from aven.__main__ import format_chat_turn, input_prompt
 def test_terminal_banner_mentions_power_commands():
     banner = build_banner()
 
-    assert "Aven 5.0" in banner
+    assert "Aven 6.0" in banner
     assert "/ara" in banner
     assert "/yardım" in banner
     assert "Web:" in banner
@@ -29,9 +29,9 @@ def test_terminal_banner_does_not_use_the_old_hand_drawn_logo():
 
 
 def test_startup_panel_is_a_compact_text_only_dashboard():
-    panel = render_startup_panel(version="5.0", color=False, terminal_width=100)
+    panel = render_startup_panel(version="6.0", color=False, terminal_width=100)
 
-    assert "Aven 5.0" in panel
+    assert "Aven 6.0" in panel
     assert "Web:" in panel
     assert "Model:" not in panel
     assert "#" not in panel
@@ -40,7 +40,7 @@ def test_startup_panel_is_a_compact_text_only_dashboard():
 
 
 def test_startup_dashboard_does_not_draw_logo_or_half_block_lines():
-    panel = render_startup_panel(version="5.0", color=False, terminal_width=100)
+    panel = render_startup_panel(version="6.0", color=False, terminal_width=100)
 
     assert "▀" not in panel
     assert "#" not in panel

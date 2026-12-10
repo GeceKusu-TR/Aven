@@ -109,6 +109,22 @@ def test_conversation_memory_ignores_empty_turns(tmp_path):
     assert store.recent_conversation() == []
 
 
+def test_shared_session_snapshot_persists_topic_and_sources(tmp_path):
+    path = tmp_path / "memory.db"
+    store = MemoryStore(path)
+    source = make_source()
+
+    store.save_session_snapshot("Türkiye", [source])
+
+    reopened = MemoryStore(path)
+    topic, sources = reopened.load_session_snapshot()
+
+    assert topic == "Türkiye"
+    assert sources == [source]
+    reopened.clear_session_snapshot()
+    assert reopened.load_session_snapshot() == (None, [])
+
+
 def test_memory_search_finds_research_and_notes(tmp_path):
     store = MemoryStore(tmp_path / "memory.db")
     store.save_research("DNS nedir?", "DNS alan adını çözer.", make_source())

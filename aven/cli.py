@@ -1,4 +1,4 @@
-"""Terminal application for the first Aven release."""
+"""Terminal application for Aven 6.0."""
 
 from __future__ import annotations
 
@@ -15,12 +15,14 @@ from .answer import (
 from .android_tools import AndroidTools
 from .commands import Command, parse_command
 from .dialogue import DialogueEngine
+from .device_profile import DeviceProfile, DeviceProfileStore
 from .doctor import Doctor
 from .guardrails import ContentAction, ContentGuard
 from .incremental_learning import IncrementalLearner
 from .local_files import LocalFileIndex
 from .local_generation import LocalGenerationResult, LocalSentenceEngine
 from .memory import MemoryStore
+from .module_contract import ModuleRouter
 from .netops import NetOpsEngine
 from .plugins import PluginError, PluginRegistry
 from .profile import (
@@ -31,7 +33,7 @@ from .profile import (
 )
 from .reminders import parse_reminder
 from .router import RouteKind, route_message
-from .session import SessionState
+from .session import SessionState, Turn
 from .settings import SettingsMenu, UpdateFunction
 from .sources import NetworkError, WebSearchSource, normalize_text
 from .tasks import TaskRunner
@@ -58,11 +60,20 @@ class AvenApp:
         file_index: LocalFileIndex | None = None,
         doctor: Doctor | None = None,
         plugin_registry: PluginRegistry | None = None,
+        module_router: ModuleRouter | None = None,
         local_generator: LocalSentenceEngine | None = None,
         status_output: Callable[[str], object] | None = None,
-        cache_age_seconds: int = 24 * 60 * 60,
+        cache_age_seconds: int | None = None,
+        device_profile: DeviceProfile | None = None,
+        device_profile_path: Path | None = None,
     ) -> None:
-        self.source = source or WebSearchSource()
+        self.device_profile_store = DeviceProfileStore(
+            device_profile_path or Path.home() / ".aven" / "device_profile.json"
+        )
+        self.device_profile = device_profile or self.device_profile_store.load_or_create()
+        self.source = source or WebSearchSource(
+            max_results=self.device_profile.search_max_results
+        )
         self.memory = memory or MemoryStore(
             memory_path or Path.home() / ".aven" / "memory.db"
         )
@@ -80,6 +91,7 @@ class AvenApp:
             input_fn=settings_input or input,
             output_fn=settings_output or print,
             update_runner=update_runner,
+            device_profile_store=self.device_profile_store,
         )
         self.android_tools = android_tools or AndroidTools()
         self.guard = guard or ContentGuard()
@@ -89,12 +101,20 @@ class AvenApp:
         self.plugin_registry = plugin_registry or PluginRegistry(
             Path.home() / ".aven" / "plugins"
         )
+        self.module_router = module_router or ModuleRouter()
         self.local_generator = local_generator or LocalSentenceEngine(
             learner=IncrementalLearner(self.memory.path)
         )
         self.last_local_generation: LocalGenerationResult | None = None
         self.status_output = status_output
-        self.cache_age_seconds = cache_age_seconds
+        self.cache_age_seconds = max(
+            0,
+            int(
+                self.device_profile.cache_age_seconds
+                if cache_age_seconds is None
+                else cache_age_seconds
+            ),
+        )
         self.should_exit = False
         self._greeting_index = 0
 
@@ -103,10 +123,21 @@ class AvenApp:
             self.status_output("Web'de aranıyor...")
 
     def _restore_conversation(self) -> None:
-        if self.session.recent_turns():
-            return
-        for turn in self.memory.recent_conversation(self.session.max_turns):
-            self.session.add_turn(turn.role, turn.text)
+        self.sync_shared_session()
+
+    def sync_shared_session(self) -> None:
+        """Refresh in-memory context so terminal and localhost share one session."""
+
+        turns = self.memory.recent_conversation(self.session.max_turns)
+        self.session.replace_turns(
+            [
+                Turn(role=turn.role, text=turn.text, created_at=turn.created_at)
+                for turn in turns
+            ]
+        )
+        topic, sources = self.memory.load_session_snapshot()
+        self.session.last_topic = topic
+        self.session.last_sources = sources
 
     def _wellbeing_reply(self) -> str:
         reply = self.personal.wellbeing(self._greeting_index)
@@ -634,6 +665,7 @@ class AvenApp:
             return self.task_runner.reject()
         if command.name == "settings":
             result = self.settings.open()
+            self.device_profile = self.device_profile_store.load_or_create()
             if result.exit_app:
                 self.should_exit = True
             return result.message
@@ -658,6 +690,7 @@ class AvenApp:
         if command.name in {"clear", "new"}:
             self.session.clear()
             self.memory.clear_conversation()
+            self.memory.clear_session_snapshot()
             return "Bu oturum temizlendi; yeni bir sohbet hazır."
         if command.name == "status":
             topic = self.session.last_topic or "yok"
@@ -673,6 +706,9 @@ class AvenApp:
         if command.name == "exit":
             self.should_exit = True
             return "Görüşürüz."
+        module_result = self.module_router.dispatch(command.key, command.args)
+        if module_result is not None:
+            return module_result.text
         return "Bilinmeyen komut. Komut listesini görmek için /yardım yaz."
 
     def _natural_reply(self, message: str) -> str:
@@ -776,6 +812,8 @@ class AvenApp:
         if not message:
             return "Bir mesaj veya komut yazmalısın."
 
+        self.sync_shared_session()
+
         decision = self.guard.inspect(message)
         if decision.action is ContentAction.BLOCK:
             return decision.message
@@ -800,6 +838,9 @@ class AvenApp:
         self.session.add_turn("assistant", response)
         self.memory.save_conversation_turn("user", message)
         self.memory.save_conversation_turn("assistant", response)
+        self.memory.save_session_snapshot(
+            self.session.last_topic, self.session.last_sources
+        )
         observe = getattr(self.local_generator, "observe", None)
         if observe is not None:
             observe(message, response)

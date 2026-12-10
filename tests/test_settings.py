@@ -64,6 +64,22 @@ def test_direct_update_command_uses_the_same_runner(tmp_path):
     assert "tamamlandı" in response.lower()
 
 
+def test_settings_can_toggle_localhost_profile(tmp_path):
+    shown = []
+    answers = iter(["4", "0"])
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        device_profile_path=tmp_path / "device_profile.json",
+        settings_input=lambda _prompt: next(answers),
+        settings_output=shown.append,
+    )
+
+    app.handle("/ayarlar")
+
+    assert app.device_profile.localhost_enabled is False
+    assert any("localhost" in message.lower() for message in shown)
+
+
 def test_package_installation_status_points_to_pkg_upgrade(monkeypatch):
     monkeypatch.setenv("AVEN_PACKAGE_MODE", "1")
 

@@ -12,6 +12,7 @@ class Command:
     name: str
     args: str
     raw: str
+    key: str = ""
 
 
 ALIASES = {
@@ -116,4 +117,5 @@ def parse_command(text: str) -> Command:
         name=ALIASES.get(key, "unknown"),
         args=parts[1].strip() if len(parts) == 2 else "",
         raw=raw,
+        key=key,
     )

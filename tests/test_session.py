@@ -49,6 +49,20 @@ def test_session_keeps_bounded_turns_and_research_context():
     assert state.last_sources[0].title == "Ankara"
 
 
+def test_session_can_replace_turns_from_shared_storage():
+    state = SessionState(max_turns=2)
+
+    state.replace_turns(
+        [
+            Turn(role="user", text="bir"),
+            Turn(role="assistant", text="iki"),
+            Turn(role="user", text="üç"),
+        ]
+    )
+
+    assert [turn.text for turn in state.recent_turns()] == ["iki", "üç"]
+
+
 def test_session_exports_markdown_without_ui_dependency():
     state = SessionState()
     state.add_turn("user", "Merhaba")

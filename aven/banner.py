@@ -101,7 +101,7 @@ def render_logo(color: bool | None = None) -> str:
 
 def render_startup_panel(
     *,
-    version: str = "5.0",
+    version: str = "6.0",
     color: bool | None = None,
     terminal_width: int | None = None,
 ) -> str:

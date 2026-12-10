@@ -27,6 +27,8 @@ BUILTIN_MODULES = (
         "name": "NetOps Core",
         "version": __version__,
         "capabilities": ["netops"],
+        "commands": ["net", "durum"],
+        "providers": ["dns", "ping", "tcp"],
         "description": "DNS, ping, TCP port ve HTTP tanılama araçları.",
         "source": "built-in",
         "status": "active",
@@ -35,6 +37,8 @@ BUILTIN_MODULES = (
         "name": "Web Reader",
         "version": __version__,
         "capabilities": ["web"],
+        "commands": ["ara", "oku"],
+        "providers": ["duckduckgo", "wikipedia"],
         "description": "Web sayfalarını güvenli sınırlarla okuyup metne dönüştürür.",
         "source": "built-in",
         "status": "active",
@@ -43,6 +47,8 @@ BUILTIN_MODULES = (
         "name": "Android Tools",
         "version": __version__,
         "capabilities": ["android"],
+        "commands": ["cihaz", "pil"],
+        "providers": ["termux-api"],
         "description": "Root gerektirmeden Termux:API yeteneklerini raporlar.",
         "source": "built-in",
         "status": "active",
@@ -51,6 +57,8 @@ BUILTIN_MODULES = (
         "name": "Memory",
         "version": __version__,
         "capabilities": ["memory"],
+        "commands": ["hafiza", "not", "gecmis"],
+        "providers": ["sqlite"],
         "description": "Yerel konuşma geçmişi, notlar ve hatırlatıcıları yönetir.",
         "source": "built-in",
         "status": "active",
@@ -81,7 +89,7 @@ class AvenWebServer(ThreadingHTTPServer):
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "AvenLocalhost/5.0"
+    server_version = "AvenLocalhost/6.0"
 
     @property
     def aven_server(self) -> AvenWebServer:
@@ -155,6 +163,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
 
     def _status_payload(self) -> dict[str, Any]:
         app = self.aven_server.aven_app
+        app.sync_shared_session()
         system = collect_system_info()
         generation = app.last_local_generation
         runtime = app.local_generator.runtime_info()
@@ -198,6 +207,8 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 "version": plugin.version,
                 "capabilities": list(plugin.capabilities),
                 "description": plugin.description,
+                "commands": list(plugin.commands),
+                "providers": list(plugin.providers),
                 "source": "manifest",
                 "status": "available",
             }

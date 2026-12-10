@@ -36,7 +36,7 @@ def _connect(address: tuple[str, int], timeout: float) -> object:
 def _fetch_http(url: str) -> tuple[int, str, str, str]:
     request = Request(
         url,
-        headers={"User-Agent": "Aven-NetOps/5.0", "Accept": "text/plain,text/html"},
+        headers={"User-Agent": "Aven-NetOps/6.0", "Accept": "text/plain,text/html"},
     )
     with urlopen(request, timeout=5) as response:
         content_type = response.headers.get_content_type()

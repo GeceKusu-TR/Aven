@@ -410,11 +410,20 @@ class DuckDuckGoSource:
 class WebSearchSource:
     """Try several free web providers in order until one returns sources."""
 
-    def __init__(self, providers: tuple[Any, ...] | None = None) -> None:
+    def __init__(
+        self,
+        providers: tuple[Any, ...] | None = None,
+        *,
+        max_results: int = 5,
+    ) -> None:
+        bounded_results = max(1, int(max_results))
         if providers is not None:
             self.providers = providers
         elif web_dependencies_available():
-            self.providers = (DuckDuckGoSource(), WikipediaSource())
+            self.providers = (
+                DuckDuckGoSource(max_results=bounded_results),
+                WikipediaSource(max_results=bounded_results),
+            )
         else:
             self.providers = ()
 
@@ -473,7 +482,7 @@ class WebSearchSource:
             try:
                 response = requests.get(
                     final_url,
-                    headers={"User-Agent": "Aven/5.0 (local Turkish research assistant)"},
+                    headers={"User-Agent": "Aven/6.0 (local Turkish research assistant)"},
                     timeout=8,
                     allow_redirects=True,
                 )

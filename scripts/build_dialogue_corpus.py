@@ -1,4 +1,4 @@
-"""Build the 4200-example Turkish intent corpus used by Aven 5.0."""
+"""Build the 4200-example Turkish intent corpus used by Aven 6.0."""
 
 from __future__ import annotations
 

@@ -84,13 +84,13 @@ def serve_web(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="aven serve")
     parser.add_argument(
         "--host",
-        default=os.getenv("AVEN_WEB_HOST", "127.0.0.1"),
+        default=os.getenv("AVEN_WEB_HOST"),
         help="Bağlanılacak adres; varsayılan yalnızca bu cihazdır.",
     )
     parser.add_argument(
         "--port",
         type=int,
-        default=int(os.getenv("AVEN_WEB_PORT", "8765")),
+        default=int(os.getenv("AVEN_WEB_PORT")) if os.getenv("AVEN_WEB_PORT") else None,
         help="Web portu (varsayılan: 8765).",
     )
     parser.add_argument(
@@ -101,13 +101,21 @@ def serve_web(argv: list[str] | None = None) -> None:
     options = parser.parse_args(argv)
     configure_console()
     app = AvenApp()
+    if not app.device_profile.localhost_enabled:
+        print(
+            "Aven localhost profilde kapalı. Açmak için terminalde /ayarlar "
+            "menüsünden 'Localhost erişimini aç/kapat' seçeneğini kullan."
+        )
+        return
+    host = options.host if options.host is not None else app.device_profile.localhost_host
+    port = options.port if options.port is not None else app.device_profile.localhost_port
     server = create_server(
         app,
-        host=options.host,
-        port=options.port,
+        host=host,
+        port=port,
         token=options.token,
     )
-    display_host = "127.0.0.1" if options.host == "0.0.0.0" else options.host
+    display_host = "127.0.0.1" if host == "0.0.0.0" else host
     print(build_banner())
     print(f"\nAven localhost hazır: http://{display_host}:{server.server_port}")
     try:

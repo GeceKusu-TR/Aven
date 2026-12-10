@@ -2,6 +2,7 @@ from aven.cli import AvenApp
 from aven.incremental_learning import IncrementalLearner
 from aven.local_files import LocalFileIndex
 from aven.local_generation import LocalSentenceEngine
+from aven.module_contract import ModuleRequest, ModuleResult, ModuleRouter
 from aven.netops import NetOpsEngine
 from aven.plugins import PluginRegistry
 from aven.sources import NetworkError, SourceDocument, WebSearchSource
@@ -178,6 +179,28 @@ def test_plugin_command_reports_metadata_only_plugins(tmp_path):
     assert "netops" in response
 
 
+class EchoModule:
+    name = "echo"
+    commands = ("echo",)
+    providers = ()
+
+    def handle(self, request: ModuleRequest) -> ModuleResult:
+        return ModuleResult(True, f"Modül yanıtı: {request.args}", self.name)
+
+
+def test_declared_module_command_stays_inside_the_core_router(tmp_path):
+    app = AvenApp(
+        source=FakeSource(),
+        memory_path=tmp_path / "memory.db",
+        module_router=ModuleRouter([EchoModule()]),
+    )
+
+    response = app.handle("/echo merhaba")
+
+    assert response == "Modül yanıtı: merhaba"
+    assert app.source.calls == []
+
+
 class FakeAndroidTools:
     def status(self):
         return "Cihaz durumu hazır"
@@ -200,6 +223,32 @@ def test_explicit_research_and_follow_up_keep_topic_context(tmp_path):
     assert "Kaynak:" not in answer
     assert "http" not in answer.lower()
     assert "başkentidir" in answer
+
+
+def test_terminal_and_second_app_share_topic_and_sources(tmp_path):
+    first = make_app(tmp_path)
+    first.handle("/ara Ankara")
+
+    second = make_app(tmp_path)
+    answer = second.handle("peki nerede?")
+
+    assert second.session.last_topic == "Ankara"
+    assert second.session.last_sources[0].title == "Ankara"
+    assert "Ankara" in second.source.calls[0]
+    assert "başkentidir" in answer
+
+
+def test_clearing_shared_session_does_not_restore_old_context(tmp_path):
+    first = make_app(tmp_path)
+    first.handle("/ara Ankara")
+
+    second = make_app(tmp_path)
+    second.handle("/temizle")
+    third = make_app(tmp_path)
+
+    assert third.session.recent_turns() == []
+    assert third.session.last_topic is None
+    assert third.session.last_sources == []
 
 
 def test_research_emits_web_status_before_fetching_sources(tmp_path):
@@ -418,6 +467,18 @@ def test_default_app_uses_the_free_web_search_chain(tmp_path):
     app = AvenApp(memory_path=tmp_path / "memory.db")
 
     assert isinstance(app.source, WebSearchSource)
+
+
+def test_app_uses_device_profile_cache_defaults(tmp_path, monkeypatch):
+    monkeypatch.setattr("aven.device_profile.os.cpu_count", lambda: 2)
+
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        device_profile_path=tmp_path / "device_profile.json",
+    )
+
+    assert app.device_profile.tier == "low"
+    assert app.cache_age_seconds == 12 * 60 * 60
 
 
 def test_source_listing_and_open_command_use_last_research(tmp_path):

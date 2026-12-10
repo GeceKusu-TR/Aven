@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import re
 
 
 class PluginError(ValueError):
@@ -17,12 +18,15 @@ class PluginManifest:
     version: str
     capabilities: tuple[str, ...]
     description: str = ""
+    commands: tuple[str, ...] = ()
+    providers: tuple[str, ...] = ()
 
 
 class PluginRegistry:
     ALLOWED_CAPABILITIES = frozenset(
         {"web", "netops", "android", "memory", "files", "reminders"}
     )
+    TOKEN_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
     def __init__(self, root: Path) -> None:
         self.root = Path(root).expanduser()
@@ -53,9 +57,29 @@ class PluginRegistry:
             raise PluginError(
                 f"Eklenti izinleri desteklenmiyor: {', '.join(unknown)}"
             )
+        raw_commands = payload.get("commands", [])
+        raw_providers = payload.get("providers", [])
+        if not isinstance(raw_commands, list) or not isinstance(raw_providers, list):
+            raise PluginError(f"Eklenti komutları/sağlayıcıları liste olmalı: {path.name}")
+        commands = self._metadata_tokens(raw_commands, "komut", path)
+        providers = self._metadata_tokens(raw_providers, "sağlayıcı", path)
         return PluginManifest(
             name=name[:80],
             version=version[:40],
             capabilities=capabilities,
             description=str(payload.get("description", ""))[:300],
+            commands=commands,
+            providers=providers,
         )
+
+    @classmethod
+    def _metadata_tokens(
+        cls, values: list[object], label: str, path: Path
+    ) -> tuple[str, ...]:
+        tokens: list[str] = []
+        for value in values:
+            token = str(value).strip().casefold()
+            if not cls.TOKEN_RE.fullmatch(token):
+                raise PluginError(f"Eklenti {label} adı geçersiz: {path.name}")
+            tokens.append(token)
+        return tuple(tokens)
