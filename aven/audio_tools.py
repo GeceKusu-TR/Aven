@@ -53,7 +53,18 @@ class AudioTools:
 
     @staticmethod
     def _api_missing(feature: str) -> str:
-        return f"{feature} için Termux:API kurulu değil. Aven kurulumu bunu otomatik kurar."
+        return (
+            f"{feature} kullanılamıyor. `termux-api` paketi ve Termux:API "
+            "yardımcı uygulaması aynı kaynaktan kurulmalı; uygulamaya izin verilmelidir."
+        )
+
+    def _media_player_state(self) -> str:
+        if not self._has("termux-media-player"):
+            return "eksik"
+        result = self._run(["termux-media-player", "info"])
+        if result is None or result.returncode != 0:
+            return "yardımcı uygulama/izin eksik"
+        return "hazır"
 
     def status(self) -> str:
         checks = (
@@ -63,10 +74,12 @@ class AudioTools:
             ("Mikrofon", "termux-speech-to-text"),
         )
         lines = ["Aven ses durumu (Termux:API):"]
-        lines.extend(
-            f"{label}: {'hazır' if self._has(command) else 'eksik'}"
-            for label, command in checks
-        )
+        for label, command in checks:
+            if command == "termux-media-player":
+                state = self._media_player_state()
+            else:
+                state = "hazır" if self._has(command) else "eksik"
+            lines.append(f"{label}: {state}")
         return "\n".join(lines)
 
     def play(self, track: str) -> str:
@@ -81,7 +94,10 @@ class AudioTools:
         result = self._run(["termux-media-player", "play", str(path)])
         if result is not None and result.returncode == 0:
             return f"Müzik başladı: {path.name}"
-        return "Müzik başlatılamadı. Termux:API uygulamasını ve dosya iznini kontrol et."
+        return (
+            "Müzik başlatılamadı. Termux:API yardımcı uygulamasını, izinleri "
+            "ve dosya yolunu kontrol et."
+        )
 
     def _player_action(self, action: str, message: str) -> str:
         if not self._has("termux-media-player"):
@@ -112,7 +128,15 @@ class AudioTools:
         if not self._has("termux-tts-speak"):
             return self._api_missing("Metin seslendirme")
         result = self._run(
-            ["termux-tts-speak", "-l", "tr-TR", value[:2000]], timeout=20
+            [
+                "termux-tts-speak",
+                "-l",
+                "tr-TR",
+                "-s",
+                "MUSIC",
+                value[:2000],
+            ],
+            timeout=20,
         )
         if result is not None and result.returncode == 0:
             return "Metin seslendirildi."
@@ -134,9 +158,9 @@ class AudioTools:
 
         if action in {"", "durum", "status"}:
             return self.status()
-        if action in {"çal", "cal", "oynat", "play"}:
+        if action in {"çal", "cal", "oynat", "play", "aç", "ac"}:
             return self.play(value)
-        if action in {"duraklat", "pause"}:
+        if action in {"dur", "duraklat", "pause"}:
             return self._player_action("pause", "duraklatıldı")
         if action in {"devam", "sürdür", "surdur", "resume"}:
             return self._player_action("play", "devam etti")
@@ -155,7 +179,7 @@ class AudioTools:
         if action in {"dinle", "listen", "mikrofon"}:
             return self.listen()
         return (
-            "Ses komutları: durum, çal <dosya>, duraklat, devam, durdur, "
+            "Ses komutları: durum, çal/aç <dosya>, dur/duraklat, devam, durdur, "
             "bilgi, ses <0-100>, söyle <metin>, dinle"
         )
 
