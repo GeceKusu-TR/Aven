@@ -24,7 +24,6 @@ public final class MainActivity extends Activity {
     private static final int NOTIFICATION_PERMISSION_REQUEST = 101;
 
     private EditText urlInput;
-    private EditText tokenInput;
     private EditText nameInput;
     private EditText messageInput;
     private TextView statusText;
@@ -55,12 +54,24 @@ public final class MainActivity extends Activity {
         subtitle.setText("Termux ile yerel bağlantı için önce: aven serve");
         root.addView(subtitle);
 
+        Button setup = button("Ayarlar / Aven kurulum ipucu");
+        TextView setupHint = new TextView(this);
+        setupHint.setText(
+                "Termux'ta önce Aven'i kur:\n"
+                        + "1) Termux'u aç.\n"
+                        + "2) pkg update -y && pkg install -y curl\n"
+                        + "3) curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash\n"
+                        + "4) Kurulum bitince aven serve yaz.\n"
+                        + "5) Bu ekranda http://127.0.0.1:8765 ile bağlan."
+        );
+        setupHint.setVisibility(View.GONE);
+        setupHint.setPadding(0, dp(8), 0, dp(8));
+        root.addView(setup);
+        root.addView(setupHint);
+
         urlInput = field("Aven Core adresi", "http://127.0.0.1:8765");
-        tokenInput = field("Token (yalnızca LAN bağlantısı için)", "");
-        tokenInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         nameInput = field("Cihaz adı", "Aven Telefon");
         root.addView(urlInput);
-        root.addView(tokenInput);
         root.addView(nameInput);
 
         LinearLayout connectionButtons = new LinearLayout(this);
@@ -84,6 +95,9 @@ public final class MainActivity extends Activity {
         root.addView(send);
 
         connect.setOnClickListener(view -> connect());
+        setup.setOnClickListener(view -> setupHint.setVisibility(
+                setupHint.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
+        ));
         disconnect.setOnClickListener(view -> {
             LinkService.stop(this);
             statusText.setText("Bağlantı kapatıldı.");
@@ -96,22 +110,17 @@ public final class MainActivity extends Activity {
     private void connect() {
         requestNotificationPermission();
         final String url = urlInput.getText().toString().trim();
-        final String token = tokenInput.getText().toString().trim();
         final String name = LinkClient.normalizeName(nameInput.getText().toString());
-        if (url.length() == 0 || (!LinkClient.isLoopbackUrl(url) && token.length() == 0)) {
-            statusText.setText(
-                    LinkClient.isLoopbackUrl(url)
-                            ? "Termux adresi gerekli. Token yerel bağlantıda gerekmez."
-                            : "LAN bağlantısında adres ve token gerekli."
-            );
+        if (url.length() == 0) {
+            statusText.setText("Termux adresi gerekli: http://127.0.0.1:8765");
             return;
         }
         statusText.setText("Aven Core deneniyor...");
         executor.execute(() -> {
             try {
-                LinkClient client = new LinkClient(url, token);
+                LinkClient client = new LinkClient(url, "");
                 JSONObject health = client.health();
-                LinkService.start(this, url, token, name);
+                LinkService.start(this, url, "", name);
                 runOnUiThread(() -> statusText.setText(
                         "Bağlandı: " + health.optString("name", "Aven Core")
                 ));
@@ -169,16 +178,11 @@ public final class MainActivity extends Activity {
 
     private LinkClient clientFromFields() {
         String url = urlInput.getText().toString().trim();
-        String token = tokenInput.getText().toString().trim();
-        if (url.length() == 0 || (!LinkClient.isLoopbackUrl(url) && token.length() == 0)) {
-            statusText.setText(
-                    LinkClient.isLoopbackUrl(url)
-                            ? "Termux adresi gerekli. Token yerel bağlantıda gerekmez."
-                            : "LAN bağlantısında adres ve token gerekli."
-            );
+        if (url.length() == 0) {
+            statusText.setText("Termux adresi gerekli: http://127.0.0.1:8765");
             return null;
         }
-        return new LinkClient(url, token);
+        return new LinkClient(url, "");
     }
 
     private void requestAudioPermission() {

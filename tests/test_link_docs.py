@@ -33,3 +33,16 @@ def test_android_workflow_runs_tests_and_uploads_debug_apk():
     assert ":app:assembleDebug" in workflow
     assert "upload-artifact" in workflow
     assert "app-debug.apk" in workflow
+
+
+def test_aven_link_guide_explains_tokenless_termux_install():
+    guide = (ROOT / "AVEN_LINK.md").read_text(encoding="utf-8")
+
+    for fragment in (
+        "quick_install.sh",
+        "curl -fsSL",
+        "aven serve",
+        "http://127.0.0.1:8765",
+        "token gerekmez",
+    ):
+        assert fragment.lower() in guide.lower(), fragment

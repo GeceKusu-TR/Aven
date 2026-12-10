@@ -58,19 +58,30 @@ Telefonda Core adresi `http://PC_IP_ADRESI:8765` biciminde olacak. Ornegin:
 
 ### Termux
 
-Termux'ta Core'u calistirmak icin once Aven'i kur:
+Termux'ta Core'u calistirmanin en kolay yolu, Aven kurulum sihirbazini
+calistirmaktir:
 
 ```sh
 pkg update -y
-pkg install -y git python
+pkg install -y curl
+curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash
+```
+
+Sihirbaz tamamlandiktan sonra:
+
+```sh
+aven serve
+```
+
+Ayni telefondaki Aven Link icin uygulamadaki kurulum ipucunu da takip
+edebilirsin. Core adresi `http://127.0.0.1:8765` olur ve token gerekmez.
+Kaynak koddan kurmak isteyenler icin alternatif akista:
+
+```sh
+pkg update -y && pkg install -y git python
 git clone https://github.com/GeceKusu-TR/Aven.git
 cd Aven
 bash install.sh
-```
-
-Kurulumdan sonra:
-
-```sh
 aven serve
 ```
 
@@ -134,10 +145,12 @@ adb install -r android/aven-link/app/build/outputs/apk/debug/app-debug.apk
 
 Uygulamayi acip su alanlari doldur:
 
-1. `Aven Core adresi`: Core'un IP'si ve `8765` portu.
-2. `Token`: Ayni telefondaki Termux icin bos birak; LAN baglantisinda
-   `aven link-token --show` ciktisindaki token'i gir.
-3. `Cihaz adi`: ornegin `Telefon`; uygulama bunu `Aven Telefon` olarak kaydeder.
+1. `Aven Core adresi`: ayni telefon icin `http://127.0.0.1:8765`.
+2. `Cihaz adi`: ornegin `Telefon`; uygulama bunu `Aven Telefon` olarak kaydeder.
+
+Bu yerel Termux ekraninda token alani yoktur; Aven Link dogrudan ayni cihazdaki
+Core'a baglanir. LAN baglantisi gerekiyorsa terminal/web istemcisinde token
+korumasini kullan.
 
 `Baglan` dugmesine bastiginda uygulama Core saglik kontrolu yapar ve baglanti
 servisini baslatir. Android ses dosyalarini gostermek icin istenen muzik iznini
