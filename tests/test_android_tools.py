@@ -65,6 +65,39 @@ def test_battery_explains_the_required_android_companion_when_unavailable():
     assert "Termux:API uygulaması gerekli" in response
 
 
+def test_battery_falls_back_to_android_power_supply_files(tmp_path):
+    battery = tmp_path / "BAT0"
+    battery.mkdir()
+    (battery / "type").write_text("Battery\n", encoding="utf-8")
+    (battery / "capacity").write_text("74\n", encoding="utf-8")
+    (battery / "status").write_text("Charging\n", encoding="utf-8")
+
+    tools = AndroidTools(
+        which=lambda name: False,
+        power_supply_root=tmp_path,
+    )
+
+    response = tools.battery()
+
+    assert response == "Pil: %74 (şarj oluyor)"
+
+
+def test_capabilities_reports_native_battery_fallback(tmp_path):
+    battery = tmp_path / "battery"
+    battery.mkdir()
+    (battery / "capacity").write_text("91\n", encoding="utf-8")
+    (battery / "status").write_text("Full\n", encoding="utf-8")
+
+    tools = AndroidTools(
+        which=lambda name: False,
+        power_supply_root=tmp_path,
+    )
+
+    report = tools.capabilities()
+
+    assert "Pil: yerleşik" in report
+
+
 def test_device_status_does_not_claim_api_ready_when_probe_times_out(tmp_path):
     def runner(args, **kwargs):
         if list(args) == ["termux-battery-status"]:

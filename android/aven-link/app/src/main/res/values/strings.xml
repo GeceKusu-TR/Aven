@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Aven Link</string>
+    <string name="notification_channel">Aven Link bağlantısı</string>
+    <string name="notification_text">Aven cihaz bağlantısı etkin</string>
+</resources>

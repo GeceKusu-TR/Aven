@@ -134,3 +134,48 @@ def test_selected_track_number_is_played_from_the_local_list(tmp_path):
 
     assert "başladı" in response.lower()
     assert calls == [["termux-media-player", "play", str(second)]]
+
+
+def test_track_opens_with_termux_builtin_player_without_termux_api(tmp_path):
+    track = tmp_path / "Bir Sarki.mp3"
+    track.write_bytes(b"audio")
+    calls = []
+
+    def runner(args, **kwargs):
+        calls.append(list(args))
+        return CompletedProcess(args, 0, "", "")
+
+    tools = AudioTools(
+        runner=runner,
+        which=lambda name: name == "termux-open",
+    )
+
+    response = tools.action(f"çal {track}")
+
+    assert "varsayılan" in response.lower()
+    assert calls == [["termux-open", str(track)]]
+
+
+def test_failed_termux_api_play_falls_back_to_builtin_player(tmp_path):
+    track = tmp_path / "Bir Sarki.mp3"
+    track.write_bytes(b"audio")
+    calls = []
+
+    def runner(args, **kwargs):
+        calls.append(list(args))
+        if list(args)[:2] == ["termux-media-player", "play"]:
+            return CompletedProcess(args, 1, "", "Termux:API app is missing")
+        return CompletedProcess(args, 0, "", "")
+
+    tools = AudioTools(
+        runner=runner,
+        which=lambda name: name in {"termux-media-player", "termux-open"},
+    )
+
+    response = tools.action(f"çal {track}")
+
+    assert "varsayılan" in response.lower()
+    assert calls == [
+        ["termux-media-player", "play", str(track)],
+        ["termux-open", str(track)],
+    ]

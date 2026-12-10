@@ -107,7 +107,7 @@ Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek i
 - `/doctor`: Python, web ve hafıza durumunu raporlar.
 - `/cihaz yetkinlik`: Termux:API özelliklerinin gerçekten kurulu olup olmadığını gösterir.
 - `şarkı çal`, `çalan şarkı` veya `/müzik liste`: Termux müzik klasöründeki parçaları numaralı listeler; `/müzik çal <numara>` seçilen parçayı başlatır.
-- `/müzik çal <dosya>` ve `/ses durum|ses <0-100>|söyle <metin>`: Termux:API ile yerel ses oynatma, ses seviyesi ve Türkçe TTS.
+- `/müzik çal <dosya>` ve `/ses durum|ses <0-100>|söyle <metin>`: Termux:API ile yerel ses oynatma, ses seviyesi ve Türkçe TTS. Termux:API yardımcı APK’si yoksa müzik varsayılan Android oynatıcısında açılır.
 - `/eklenti`: yalnızca metadata manifestlerini listeler; eklentiler rastgele kod veya shell çalıştıramaz.
 - +18 içerik web'e veya hafızaya gönderilmeden engellenir; küfürlü ifade temizlenerek işlenir.
 
@@ -218,3 +218,17 @@ dönük uyumluluk için sihirbazı çağıran kısayollardır.
 `quick_install.sh`, gerçek bir Magisk modülü değildir ve root istemez. Termux
 içinde aynı kolay kurulum akışını sağlar; Aven'in hafıza ve ayar dosyaları
 `~/.aven` altında korunur.
+
+## Native Aven Link
+
+Termux çekirdeğinin yanında Android için native bir `Aven Link` eşlikçi
+uygulaması da bulunur. Uygulama Android'in kendi `BatteryManager`, RAM,
+`MediaStore` ve `MediaPlayer` API'lerini kullanır; Termux:API, root, Magisk,
+bulut sunucusu veya üçüncü taraf mesaj uygulaması gerektirmez. Pil, şarj, RAM,
+yerel müzik durumu ve Aven mesajları Aven Core'a token korumalı yerel ağ
+bağlantısıyla aktarılır.
+
+Kurulum, APK derleme, `git clone`, token eşleştirme ve güncelleme adımları için
+[AVEN_LINK.md](AVEN_LINK.md) rehberine bak. Android Studio kullanmadan proje
+klasöründe `gradlew.bat :app:assembleDebug` veya `./gradlew :app:assembleDebug`
+çalıştırılabilir.

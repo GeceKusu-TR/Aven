@@ -68,10 +68,14 @@ class AndroidTools:
         runner: CommandRunner | None = None,
         which: CommandFinder | None = None,
         home: Path | None = None,
+        power_supply_root: Path | None = None,
     ) -> None:
         self._runner = runner or _run_command
         self._which = which or shutil.which
         self._home = Path(home or Path.home())
+        self._power_supply_root = Path(
+            power_supply_root or "/sys/class/power_supply"
+        )
         self._api_probe_ok: bool | None = None
 
     def _run(self, args: Sequence[str]) -> subprocess.CompletedProcess[str] | None:
@@ -91,6 +95,51 @@ class AndroidTools:
             return bool(self._which(command))
         except OSError:
             return False
+
+    @staticmethod
+    def _read_file(path: Path) -> str:
+        try:
+            return path.read_text(encoding="utf-8").strip()
+        except (OSError, UnicodeError):
+            return ""
+
+    def _native_battery(self) -> str | None:
+        """Read Android's exposed battery files without a helper APK."""
+
+        try:
+            supplies = sorted(path for path in self._power_supply_root.iterdir())
+        except OSError:
+            return None
+
+        battery_supplies: list[Path] = []
+        for supply in supplies:
+            if not supply.is_dir():
+                continue
+            supply_type = self._read_file(supply / "type").casefold()
+            name = supply.name.casefold()
+            if supply_type == "battery" or "battery" in name or name.startswith("bat"):
+                battery_supplies.append(supply)
+
+        for battery in battery_supplies:
+            raw_capacity = self._read_file(battery / "capacity")
+            try:
+                capacity = int(raw_capacity)
+            except ValueError:
+                continue
+            if not 0 <= capacity <= 100:
+                continue
+
+            state = normalize_text(self._read_file(battery / "status"))
+            state_labels = {
+                "charging": "şarj oluyor",
+                "discharging": "kullanılıyor",
+                "full": "dolu",
+                "not charging": "şarj edilmiyor",
+            }
+            label = state_labels.get(state, state or "durum bilinmiyor")
+            return f"%{capacity} ({label})"
+
+        return None
 
     def _battery(self) -> str:
         if self._has("termux-battery-status"):
@@ -117,14 +166,8 @@ class AndroidTools:
         else:
             self._api_probe_ok = False
 
-        capacity_path = Path("/sys/class/power_supply/battery/capacity")
-        status_path = Path("/sys/class/power_supply/battery/status")
-        try:
-            capacity = capacity_path.read_text(encoding="utf-8").strip()
-            status = status_path.read_text(encoding="utf-8").strip().lower()
-        except (OSError, UnicodeError):
-            return "erişim için Termux:API uygulaması gerekli"
-        return f"%{capacity} ({status or 'durum bilinmiyor'})"
+        native = self._native_battery()
+        return native or "erişim için Termux:API uygulaması gerekli"
 
     def battery(self) -> str:
         return f"Pil: {self._battery()}"
@@ -137,11 +180,15 @@ class AndroidTools:
             ("Pano", "termux-clipboard-get"),
             ("Pil", "termux-battery-status"),
         )
+        native_battery_ready = self._native_battery() is not None
         lines = ["Android yetenekleri (root gerekmez):"]
-        lines.extend(
-            f"{label}: {'hazır' if self._has(command) else 'eksik'}"
-            for label, command in checks
-        )
+        for label, command in checks:
+            ready = self._has(command)
+            if command == "termux-battery-status" and not ready:
+                state = "yerleşik" if native_battery_ready else "eksik"
+            else:
+                state = "hazır" if ready else "eksik"
+            lines.append(f"{label}: {state}")
         return "\n".join(lines)
 
     def _api_status(self) -> str:

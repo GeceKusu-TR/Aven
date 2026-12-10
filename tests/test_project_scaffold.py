@@ -31,3 +31,22 @@ def test_termux_distribution_files_are_present():
     assert "install.sh" in (root / "termux_setup.sh").read_text(
         encoding="utf-8"
     )
+
+
+def test_aven_link_project_and_clone_guide_are_present():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    android_project = root / "android" / "aven-link"
+
+    assert (android_project / "gradlew").exists()
+    assert (android_project / "gradlew.bat").exists()
+    assert (android_project / "app" / "src" / "main" / "AndroidManifest.xml").exists()
+    assert (root / "AVEN_LINK.md").exists()
+    assert (root / "scripts" / "build_aven_link.ps1").exists()
+    assert (root / "scripts" / "build_aven_link.sh").exists()
+    assert (root / ".github" / "workflows" / "aven-link.yml").exists()
+
+    gitignore = (root / ".gitignore").read_text(encoding="utf-8")
+    assert "android/**/build/" in gitignore
+    assert "android/**/local.properties" in gitignore

@@ -40,7 +40,9 @@ Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
 `Aven 6.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
 seviyesi, pil ve TTS için Termux:API Android yardımcı uygulamasını da Termux ile
 aynı kaynaktan ayrıca kurup izinlerini vermelisin; Android güvenliği bu APK'nın
-normal bir Termux betiğiyle sessizce yüklenmesine izin vermez.
+normal bir Termux betiğiyle sessizce yüklenmesine izin vermez. Yardımcı uygulama
+kurulu değilse Aven yine açılır; müzik seçimi varsayılan Android oynatıcısına
+aktarılır, diğer API özellikleri kullanılabilir olmadığını bildirir.
 
 Aven'i daha sonra her yerden şu komutla başlat:
 
@@ -110,5 +112,7 @@ Naber deyince İyiyim {ad}, sen nasılsın de
 
 Aven bu bilgileri komut gerektirmeden yerel profil dosyasına kaydeder.
 
-Native APK ve sistem içine yerleşen dokunmatik arayüz bu sürüme dahil değildir;
-dokunmatik kullanım localhost web paneli üzerinden sağlanır.
+Native dokunmatik eşlikçi uygulama artık `android/aven-link` altında bulunan
+Aven Link projesidir. Bu uygulama Termux:API olmadan Android'in pil, RAM ve
+MediaStore API'lerini kullanır. APK derleme, kurulum ve Aven Core ile token
+eşleştirme adımları için [AVEN_LINK.md](AVEN_LINK.md) dosyasını kullan.

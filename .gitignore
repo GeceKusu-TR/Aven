@@ -10,3 +10,6 @@ dist/
 *.log
 Aven_Sohbet_*.md
 .env
+android/**/.gradle/
+android/**/build/
+android/**/local.properties

@@ -151,10 +151,14 @@ class AudioTools:
 
     def _media_player_state(self) -> str:
         if not self._has("termux-media-player"):
-            return "eksik"
+            return "varsayılan oynatıcı" if self._has("termux-open") else "eksik"
         result = self._run(["termux-media-player", "info"])
         if result is None or result.returncode != 0:
-            return "yardımcı uygulama/izin eksik"
+            return (
+                "varsayılan oynatıcı"
+                if self._has("termux-open")
+                else "yardımcı uygulama/izin eksik"
+            )
         return "hazır"
 
     def status(self) -> str:
@@ -183,14 +187,45 @@ class AudioTools:
         if resolved is None or not resolved.is_file():
             return f"Müzik dosyası bulunamadı: {resolved or value}"
         if not self._has("termux-media-player"):
-            return self._api_missing("Müzik oynatma")
+            return self._open_with_builtin_player(resolved) or self._api_missing(
+                "Müzik oynatma"
+            )
         result = self._run(["termux-media-player", "play", str(resolved)])
         if result is not None and result.returncode == 0:
             return f"Müzik başladı: {resolved.name}"
+        fallback = self._open_with_builtin_player(resolved)
+        if fallback:
+            return fallback
         return (
             "Müzik başlatılamadı. Termux:API yardımcı uygulamasını, izinleri "
             "ve dosya yolunu kontrol et."
         )
+
+    def _open_with_builtin_player(self, path: Path) -> str | None:
+        """Open a track with Android's default player without Termux:API."""
+
+        if self._has("termux-open"):
+            result = self._run(["termux-open", str(path)])
+            if result is not None and result.returncode == 0:
+                return f"Varsayılan Android müzik oynatıcısı açıldı: {path.name}"
+
+        if self._has("am"):
+            uri = path.resolve(strict=False).as_uri()
+            result = self._run(
+                [
+                    "am",
+                    "start",
+                    "-a",
+                    "android.intent.action.VIEW",
+                    "-d",
+                    uri,
+                    "-t",
+                    "audio/*",
+                ]
+            )
+            if result is not None and result.returncode == 0:
+                return f"Varsayılan Android müzik oynatıcısı açıldı: {path.name}"
+        return None
 
     def _player_action(self, action: str, message: str) -> str:
         if not self._has("termux-media-player"):

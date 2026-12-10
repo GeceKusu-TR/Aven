@@ -1,0 +1,35 @@
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_aven_link_guide_contains_clone_build_and_pairing_steps():
+    guide = (ROOT / "AVEN_LINK.md").read_text(encoding="utf-8")
+
+    required_fragments = (
+        "https://github.com/GeceKusu-TR/Aven.git",
+        "git clone",
+        "cd Aven",
+        "Aven Telefon",
+        "aven serve",
+        "X-Aven-Token",
+        "gradlew.bat :app:assembleDebug",
+        "adb install -r",
+        "no cloud",
+    )
+
+    for fragment in required_fragments:
+        assert fragment.lower() in guide.lower(), fragment
+
+
+def test_android_workflow_runs_tests_and_uploads_debug_apk():
+    workflow = (ROOT / ".github" / "workflows" / "aven-link.yml").read_text(
+        encoding="utf-8"
+    )
+
+    assert "gradlew" in workflow
+    assert ":app:test" in workflow
+    assert ":app:assembleDebug" in workflow
+    assert "upload-artifact" in workflow
+    assert "app-debug.apk" in workflow

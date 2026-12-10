@@ -1,0 +1,198 @@
+# Aven Link: Clone, Build and Pair
+
+`Aven Link`, Aven Core ile ayni ev aginda calisan native Android eslikci
+uygulamasidir. Core Python/Termux tarafinda, Link ise telefonda calisir.
+Ilk surumde veri akisi yerlidir: **No cloud**, hesap ve uzak relay sunucusu
+yoktur.
+
+## 1. Depoyu klonla
+
+Windows PowerShell, Linux veya Termux:
+
+```sh
+git clone https://github.com/GeceKusu-TR/Aven.git
+cd Aven
+```
+
+Daha once klonladiysan:
+
+```sh
+cd Aven
+git pull --ff-only
+```
+
+## 2. Aven Core'u baslat
+
+### Windows
+
+Python 3.10 veya daha yenisini kur. Python ortamini ve cekirdegi hazirla:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Link kimligi icin bir token uret ve ekrana yalnizca sen istediginde cikar:
+
+```powershell
+.\.venv\Scripts\python.exe -m aven link-token --show
+```
+
+Ciktidaki token'i kopyala. Sonra Core'u yerel agdan erisilebilir sekilde ac:
+
+```powershell
+.\.venv\Scripts\python.exe -m aven serve --host 0.0.0.0 --token TOKEN_BURAYA
+```
+
+`TOKEN_BURAYA` yerine gercek token'i yaz. Windows Guvenlik Duvari sorarsa
+yalnizca guvendigin ozel ag icin TCP `8765` erisimine izin ver.
+
+PC'nin yerel IP adresini gormek icin:
+
+```powershell
+ipconfig
+```
+
+Telefonda Core adresi `http://PC_IP_ADRESI:8765` biciminde olacak. Ornegin:
+`http://192.168.1.20:8765`.
+
+### Termux
+
+Termux'ta Core'u calistirmak icin once Aven'i kur:
+
+```sh
+pkg update -y
+pkg install -y git python
+git clone https://github.com/GeceKusu-TR/Aven.git
+cd Aven
+bash install.sh
+```
+
+Kurulumdan sonra:
+
+```sh
+aven link-token --show
+aven serve --host 0.0.0.0 --token TOKEN_BURAYA
+```
+
+Aven Link ayni telefonda calisiyorsa Core adresi `http://127.0.0.1:8765` olur.
+Baska cihaz baglanacaksa Termux cihazinin yerel IP'sini kullan ve ayni Wi-Fi
+aginda oldugundan emin ol.
+
+## 3. Android APK'sini derle
+
+Android SDK ve Java 17 kurulu olmalidir. Proje Android Studio gerektirmez;
+Wrapper Gradle'i kendisi kullanir.
+
+Windows:
+
+```powershell
+cd android\aven-link
+gradlew.bat test
+gradlew.bat :app:assembleDebug
+```
+
+Linux, macOS veya Termux:
+
+```sh
+cd android/aven-link
+chmod +x gradlew
+./gradlew test
+./gradlew :app:assembleDebug
+```
+
+Olusan dosya:
+
+```text
+android/aven-link/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Tek komutlu yardimcilar da vardir. Bunlar yalnizca test ve APK derler; telefona
+kendiliginden kurulum yapmaz:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build_aven_link.ps1
+```
+
+```sh
+bash scripts/build_aven_link.sh
+```
+
+## 4. Telefona kur ve eslestir
+
+USB hata ayiklama acik bir cihaz bagliysa Android platform-tools ile acikca
+kurabilirsin:
+
+```sh
+adb install -r android/aven-link/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Uygulamayi acip su alanlari doldur:
+
+1. `Aven Core adresi`: Core'un IP'si ve `8765` portu.
+2. `Token`: `aven link-token --show` ciktisindaki token.
+3. `Cihaz adi`: ornegin `Telefon`; uygulama bunu `Aven Telefon` olarak kaydeder.
+
+`Baglan` dugmesine bastiginda uygulama Core saglik kontrolu yapar ve baglanti
+servisini baslatir. Android ses dosyalarini gostermek icin istenen muzik iznini
+ver. Bildirim izni baglantinin arka planda gorunur kalmasi icin kullanilir.
+
+Baglantidan sonra Core tarafinda:
+
+- pil yuzdesi ve sarj durumu,
+- toplam/kullanilabilir RAM,
+- MediaStore'daki yerel muzik listesi ve calan parca,
+- telefondan gonderilen Aven mesajlari
+
+gorulebilir. Muzik ve cihaz bilgisi icin Termux:API kurulmasi gerekmez. Aven
+Link yalnizca kullanicinin verdigi Android izinleriyle calisir.
+
+## 5. Guvenlik sinirlari
+
+- Loopback disinda butun Link isteklerinde `X-Aven-Token` zorunludur.
+- Core, telefondan gelen metni shell komutu olarak calistirmaz.
+- Muzik komutlari yalnizca `play`, `pause`, `resume`, `stop`, `next` ve
+  `previous` eylemleriyle sinirlidir.
+- Aven Link SMS, WhatsApp, root, Magisk veya sistem bolumu erisimi saglamaz.
+- Token'i ekran goruntusunde, GitHub'a veya herkese acik bir dosyaya koyma.
+
+## 6. Guncelleme
+
+Core ve Android kaynaklarini yenile:
+
+```sh
+cd Aven
+git pull --ff-only
+```
+
+Sonra APK'yi yeniden derle ve acikca guncelle:
+
+```sh
+cd android/aven-link
+./gradlew test :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Windows'ta son iki komutta `./gradlew` yerine `gradlew.bat` kullanabilirsin.
+Core Termux paketinden kurulduysa ayrica `pkg upgrade aven` komutu kullanilabilir.
+
+## Sorun giderme
+
+**Baglanti kurulamadi:** Core'un calistigini, telefondan Core IP'sine erisildigini,
+iki cihazin ayni aga bagli oldugunu ve Windows Guvenlik Duvari'nin TCP `8765`
+portunu engellemedigini kontrol et.
+
+**401 yetkisiz:** Core'u baslatirken kullandigin token ile uygulamadaki token
+ayni degil. `link-token --show` ile yeniden kopyala; basinda veya sonunda bosluk
+olmadigindan emin ol.
+
+**Muzik listesi bos:** Android uygulamasinda muzik iznini ver, sonra uygulamayi
+yeniden ac. Dosyanin MediaStore tarafindan gorulebilen yerel bir ses dosyasi
+olmasi gerekir.
+
+**APK derlenmiyor:** Java 17 ve Android SDK API 35 kurulumunu kontrol et. SDK
+yolu otomatik bulunmazsa `ANDROID_HOME` degiskenini Android SDK klasorune ayarla.
+
+**Termux:API yok:** Bu, Aven Link'in pil/RAM/muzik baglantisini bozmaz. Yalnizca
+Termux icindeki eski `/cihaz` veya `/ses` komutlari icin ayri Termux:API yardimci
+uygulamasi gerekir.
