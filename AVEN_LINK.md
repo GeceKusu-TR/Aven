@@ -107,6 +107,11 @@ Olusan dosya:
 android/aven-link/app/build/outputs/apk/debug/app-debug.apk
 ```
 
+Depoda hazir bulunan debug APK'si icin GitHub'daki
+`downloads/Aven-Link-debug.apk` dosyasini kullanabilirsin. Bu dosya imzasiz
+test surumudur; yayin dagitimi icin ayrica guvenilir bir imzalama anahtariyla
+release APK uretilmelidir.
+
 Tek komutlu yardimcilar da vardir. Bunlar yalnizca test ve APK derler; telefona
 kendiliginden kurulum yapmaz:
 
