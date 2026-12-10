@@ -83,7 +83,7 @@ public final class LinkService extends Service {
         String url = preferences.getString(KEY_URL, "");
         String token = preferences.getString(KEY_TOKEN, "");
         String name = preferences.getString(KEY_NAME, "Aven Telefon");
-        if (url == null || url.trim().length() == 0 || token == null || token.trim().length() == 0) {
+        if (url == null || url.trim().length() == 0) {
             return;
         }
         String id = deviceId(this);

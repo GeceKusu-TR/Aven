@@ -1,0 +1,21 @@
+<resources>
+    <style name="Theme.AvenLink" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="colorPrimary">@color/aven_primary</item>
+        <item name="colorOnPrimary">@color/aven_on_primary</item>
+        <item name="colorPrimaryContainer">@color/aven_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/aven_on_primary_container</item>
+        <item name="colorSurface">@color/aven_surface</item>
+        <item name="colorSurfaceVariant">@color/aven_surface_variant</item>
+        <item name="colorOnSurface">@color/aven_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/aven_on_surface_variant</item>
+        <item name="colorOutline">@color/aven_outline</item>
+        <item name="colorError">@color/aven_error</item>
+        <item name="colorErrorContainer">@color/aven_error_container</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

@@ -65,3 +65,91 @@ def test_aven_link_branding_asset_and_splash_are_present():
     assert "buildSplashView" in activity
     assert "aven_link_logo" in activity
     assert "Ayarlar / Aven kurulum ipucu" in activity
+
+
+def test_aven_link_uses_bottom_tabs_for_tools_chat_and_settings():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "Cihaz araçları" in activity
+    assert "Sohbet" in activity
+    assert "Ayarlar" in activity
+    assert "buildTabBar" in activity
+    assert "showTab" in activity
+
+
+def test_aven_link_uses_material_you_components_instead_of_hand_drawn_controls():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+    build_gradle = (root / "android" / "aven-link" / "app" / "build.gradle").read_text(
+        encoding="utf-8"
+    )
+    themes = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "res"
+        / "values"
+        / "themes.xml"
+    ).read_text(encoding="utf-8")
+
+    assert "com.google.android.material:material" in build_gradle
+    assert "Theme.Material3" in themes
+    assert "DynamicColors" in activity
+    assert "BottomNavigationView" in activity
+    assert "MaterialCardView" in activity
+    assert "MaterialButton" in activity
+    assert "TextInputLayout" in activity
+
+
+def test_aven_link_service_supports_tokenless_local_core():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    service = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "LinkService.java"
+    ).read_text(encoding="utf-8")
+
+    assert "url == null || url.trim().length() == 0" in service
+    assert "token == null || token.trim().length() == 0" not in service

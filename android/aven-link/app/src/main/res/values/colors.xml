@@ -1,0 +1,13 @@
+<resources>
+    <color name="aven_primary">#006B52</color>
+    <color name="aven_on_primary">#FFFFFF</color>
+    <color name="aven_primary_container">#8FF8D1</color>
+    <color name="aven_on_primary_container">#002117</color>
+    <color name="aven_surface">#F8FAF8</color>
+    <color name="aven_surface_variant">#E9EFEB</color>
+    <color name="aven_on_surface">#191C1A</color>
+    <color name="aven_on_surface_variant">#414944</color>
+    <color name="aven_outline">#727974</color>
+    <color name="aven_error">#BA1A1A</color>
+    <color name="aven_error_container">#FFDAD6</color>
+</resources>
