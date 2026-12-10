@@ -4,6 +4,7 @@ data/data/com.termux/files/usr/share/aven/aven/__main__.py                      
 data/data/com.termux/files/usr/share/aven/aven/activity.py                       aven
 data/data/com.termux/files/usr/share/aven/aven/android_tools.py                  aven
 data/data/com.termux/files/usr/share/aven/aven/answer.py                         aven
+data/data/com.termux/files/usr/share/aven/aven/audio_tools.py                    aven
 data/data/com.termux/files/usr/share/aven/aven/banner.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/cli.py                            aven
 data/data/com.termux/files/usr/share/aven/aven/commands.py                       aven
