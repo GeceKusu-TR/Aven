@@ -33,6 +33,8 @@ def test_android_workflow_runs_tests_and_uploads_release_apk():
     assert ":app:assembleRelease" in workflow
     assert "upload-artifact" in workflow
     assert "app-release-unsigned.apk" in workflow
+    assert "packages: platform-tools" in workflow
+    assert "packages: tools platform-tools" not in workflow
 
 
 def test_aven_link_guide_explains_tokenless_termux_install():
