@@ -33,6 +33,26 @@ def test_local_corpus_trainer_processes_one_small_example_at_a_time(tmp_path):
     assert json.loads((tmp_path / "training.json").read_text())['index'] == 2
 
 
+def test_local_corpus_trainer_reports_checkpoint_progress(tmp_path):
+    source = tmp_path / "corpus.json"
+    source.write_text(
+        json.dumps([{"text": "bir"}, {"text": "iki"}], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+    progress = []
+
+    LocalCorpusTrainer(
+        learner,
+        source,
+        checkpoint_path=tmp_path / "training.json",
+        delay_ms=0,
+    ).run(progress_callback=progress.append)
+
+    assert [(item.index, item.processed) for item in progress] == [(1, 1), (2, 2)]
+    assert progress[-1].completed is True
+
+
 def test_local_corpus_trainer_resumes_after_a_limited_run(tmp_path):
     source = tmp_path / "corpus.json"
     source.write_text(

@@ -90,6 +90,23 @@ token gerekmez. Baska cihaz baglanacaksa Core'u `--host 0.0.0.0 --token
 TOKEN_BURAYA` ile ac, Termux cihazinin yerel IP'sini kullan ve ayni Wi-Fi
 aginda oldugundan emin ol.
 
+### Aven Link icinden baslatma ve guncelleme
+
+Uygulamanin `Ayarlar` sekmesinde:
+
+- `Core'u Termux'ta baslat`, Termux RunCommandService ile `aven serve`
+  komutunu gonderir. Termux dis uygulama komutu izni kapaliysa uygulama
+  Termux'u acip hangi iznin verilmesi gerektigini gosterir.
+- `GitHub'dan guncelle`, Termux kurulumundaki `install.sh --update` akisini
+  Core API'si uzerinden calistirir. Guncelleme tamamlaninca Core yeniden
+  baslatilir.
+- `Aven Core'u yeniden baslat`, cevap donmeden soket kapansa bile uygulamanin
+  yeniden saglik kontrolu yapmasini bekler.
+
+`aven serve` komutu acik ama `8765` portu zaten doluysa Python traceback
+gostermez. Mevcut Aven Core'un kullanilabilecegini bildirir; baska bir servis
+portu kullaniyorsa o servisi kapatip komutu yeniden calistir.
+
 ## 3. Android APK'sini derle
 
 Android SDK ve Java 17 kurulu olmalidir. Proje Android Studio gerektirmez;
@@ -216,3 +233,7 @@ yolu otomatik bulunmazsa `ANDROID_HOME` degiskenini Android SDK klasorune ayarla
 **Termux:API yok:** Bu, Aven Link'in pil/RAM/muzik baglantisini bozmaz. Yalnizca
 Termux icindeki eski `/cihaz` veya `/ses` komutlari icin ayri Termux:API yardimci
 uygulamasi gerekir.
+
+**`Address already in use`:** `8765` portunda eski bir `aven serve` sureci
+calisiyor olabilir. Yeni Core baslatmak yerine Aven Link'te baglanti kontrolunu
+yenile; yeni surum bu durumu hata ekranina dusurmeden bildirir.

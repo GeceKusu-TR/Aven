@@ -96,6 +96,34 @@ public final class LinkClient {
         return request("/api/link/health", "GET", null);
     }
 
+    public JSONObject control() throws Exception {
+        return request("/api/link/control", "GET", null);
+    }
+
+    public JSONObject updateControl(JSONObject payload) throws Exception {
+        return request("/api/link/control", "POST", payload);
+    }
+
+    public JSONObject startTraining(JSONObject payload) throws Exception {
+        return request(
+                "/api/link/train",
+                "POST",
+                payload == null ? new JSONObject() : payload
+        );
+    }
+
+    public JSONObject stopTraining() throws Exception {
+        return request("/api/link/train/stop", "POST", new JSONObject());
+    }
+
+    public JSONObject restartCore() throws Exception {
+        return request("/api/link/restart", "POST", new JSONObject());
+    }
+
+    public JSONObject updateCore() throws Exception {
+        return request("/api/link/update", "POST", new JSONObject());
+    }
+
     public JSONObject register(String deviceId, String name, String[] capabilities)
             throws Exception {
         return request(

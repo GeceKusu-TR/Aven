@@ -71,6 +71,7 @@ public final class MainActivity extends Activity {
     private TextView statusText;
     private TextView toolsStatusText;
     private TextView messageStatusText;
+    private TextView coreControlStatusText;
     private Chip connectionBadge;
     private LinearLayout toolsStatusPill;
     private View toolsStatusDot;
@@ -92,7 +93,13 @@ public final class MainActivity extends Activity {
     private LinearLayout toolsNavItem;
     private LinearLayout chatNavItem;
     private LinearLayout settingsNavItem;
+    private EditText memoryLimitInput;
+    private EditText trainingLimitInput;
+    private EditText trainingDelayInput;
+    private EditText trainingBudgetInput;
     private ExecutorService executor;
+    private Handler mainHandler;
+    private int restartAttempts;
     private MediaLibrary media;
 
     @Override
@@ -103,6 +110,7 @@ public final class MainActivity extends Activity {
         getWindow().setStatusBarColor(background);
         getWindow().setNavigationBarColor(surface);
         executor = Executors.newSingleThreadExecutor();
+        mainHandler = new Handler(Looper.getMainLooper());
         media = new MediaLibrary(this);
         setContentView(buildSplashView());
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -628,6 +636,75 @@ public final class MainActivity extends Activity {
         statusText = body("Bağlantı kapalı. Termux'ta önce aven serve çalışmalı.", 13);
         statusText.setTextColor(onSurfaceVariant);
         content.addView(statusText, fullWidthParams());
+        addGap(content, 8);
+        MaterialButton startTermux = actionButton("Core'u Termux'ta başlat", false, R.drawable.ic_device_link);
+        content.addView(startTermux, fullWidthParams());
+        content.addView(divider());
+
+        content.addView(sectionLabel("Aven hafızası ve eğitim"));
+        addGap(content, 6);
+        content.addView(body(
+                "Bu ayarlar telefondan Aven Core'a gönderilir. Kayıtlar cihazdaki SQLite hafızasında kalır.",
+                13
+        ), fullWidthParams());
+        addGap(content, 10);
+
+        TextInputLayout memoryField = field("Öğrenme kayıt limiti", "100000", false);
+        memoryLimitInput = memoryField.getEditText();
+        memoryLimitInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        content.addView(memoryField, fullWidthParams());
+        addGap(content, 8);
+
+        TextInputLayout trainingLimitField = field("Eğitim kayıt limiti", "5000", false);
+        trainingLimitInput = trainingLimitField.getEditText();
+        trainingLimitInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        content.addView(trainingLimitField, fullWidthParams());
+        addGap(content, 8);
+
+        LinearLayout trainingTiming = row();
+        TextInputLayout delayField = field("Gecikme (ms)", "250", false);
+        trainingDelayInput = delayField.getEditText();
+        trainingDelayInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        trainingTiming.addView(delayField, new LinearLayout.LayoutParams(0, -2, 1f));
+        addHorizontalGap(trainingTiming, 8);
+        TextInputLayout budgetField = field("CPU bütçesi (ms)", "2", false);
+        trainingBudgetInput = budgetField.getEditText();
+        trainingBudgetInput.setInputType(
+                InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL
+        );
+        trainingTiming.addView(budgetField, new LinearLayout.LayoutParams(0, -2, 1f));
+        content.addView(trainingTiming, fullWidthParams());
+        addGap(content, 10);
+
+        coreControlStatusText = body("Core ayarları henüz okunmadı.", 13);
+        coreControlStatusText.setTextColor(onSurfaceVariant);
+        content.addView(coreControlStatusText, fullWidthParams());
+        addGap(content, 10);
+
+        LinearLayout controlActions = row();
+        MaterialButton saveControl = actionButton("Kaydet", false, R.drawable.ic_settings);
+        MaterialButton refreshControl = actionButton("Durumu yenile", false);
+        controlActions.addView(saveControl, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        addHorizontalGap(controlActions, 8);
+        controlActions.addView(refreshControl, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        content.addView(controlActions, fullWidthParams());
+        addGap(content, 8);
+
+        LinearLayout trainingActions = row();
+        MaterialButton startTraining = actionButton("Eğitimi başlat", true);
+        MaterialButton stopTraining = actionButton("Durdur", false);
+        trainingActions.addView(startTraining, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        addHorizontalGap(trainingActions, 8);
+        trainingActions.addView(stopTraining, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        content.addView(trainingActions, fullWidthParams());
+        addGap(content, 8);
+
+        MaterialButton restartCore = actionButton("Aven Core'u yeniden başlat", false);
+        content.addView(restartCore, fullWidthParams());
+        addGap(content, 8);
+        MaterialButton updateCore = actionButton("GitHub'dan güncelle", false, R.drawable.ic_settings);
+        content.addView(updateCore, fullWidthParams());
+        addGap(content, 12);
         content.addView(divider());
 
         MaterialSwitch backgroundSwitch = settingSwitch(
@@ -683,6 +760,14 @@ public final class MainActivity extends Activity {
         setup.setOnClickListener(view -> setupHint.setVisibility(
                 setupHint.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
         ));
+
+        saveControl.setOnClickListener(view -> saveCoreControl());
+        refreshControl.setOnClickListener(view -> refreshCoreControl());
+        startTraining.setOnClickListener(view -> startCoreTraining());
+        stopTraining.setOnClickListener(view -> stopCoreTraining());
+        restartCore.setOnClickListener(view -> restartCore());
+        startTermux.setOnClickListener(view -> startCoreInTermux());
+        updateCore.setOnClickListener(view -> updateCoreFromGithub());
 
         scroll.addView(content, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT,
@@ -1093,11 +1178,15 @@ public final class MainActivity extends Activity {
                     if (messageStatusText != null) {
                         messageStatusText.setText("Aven Core hazır. Mesajını yazabilirsin.");
                     }
+                    refreshCoreControl();
                 });
             } catch (Exception error) {
                 runOnUiThread(() -> {
                     setConnectionState("HATA", MainActivity.this.error, errorContainer);
-                    statusText.setText("Bağlantı kurulamadı: " + error.getMessage());
+                    statusText.setText(connectionError(error));
+                    if (coreControlStatusText != null) {
+                        coreControlStatusText.setText(connectionError(error));
+                    }
                     if (toolsStatusText != null) {
                         setToolsStatus(false, "Aven Core'a erişilemedi. Adresi ve aven serve durumunu kontrol et.");
                     }
@@ -1165,12 +1254,354 @@ public final class MainActivity extends Activity {
     }
 
     private LinkClient clientFromFields() {
-        String url = urlInput.getText().toString().trim();
-        if (url.length() == 0) {
+        LinkClient client = coreClient();
+        if (client == null && messageStatusText != null) {
             messageStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
+        }
+        return client;
+    }
+
+    private LinkClient coreClient() {
+        if (urlInput == null) {
             return null;
         }
-        return new LinkClient(url, "");
+        String url = urlInput.getText().toString().trim();
+        return url.length() == 0 ? null : new LinkClient(url, "");
+    }
+
+    private String connectionError(Exception error) {
+        String detail = error.getMessage();
+        if (detail == null || detail.trim().length() == 0) {
+            detail = error.getClass().getSimpleName();
+        }
+        return "Ağ bağlantısı kurulamadı. Termux'ta Aven Core açık mı?\n"
+                + "Adres: " + urlInput.getText().toString().trim() + "\n"
+                + detail;
+    }
+
+    private JSONObject readCoreSettings() throws Exception {
+        if (memoryLimitInput == null || trainingLimitInput == null
+                || trainingDelayInput == null || trainingBudgetInput == null) {
+            throw new IllegalStateException("Aven Core ayar alanları hazır değil.");
+        }
+        JSONObject settings = new JSONObject();
+        settings.put("memory_limit", Integer.parseInt(
+                memoryLimitInput.getText().toString().trim()
+        ));
+        settings.put("training_limit", Integer.parseInt(
+                trainingLimitInput.getText().toString().trim()
+        ));
+        settings.put("training_delay_ms", Integer.parseInt(
+                trainingDelayInput.getText().toString().trim()
+        ));
+        settings.put("training_budget_ms", Double.parseDouble(
+                trainingBudgetInput.getText().toString().trim()
+        ));
+        return settings;
+    }
+
+    private void applyCoreControl(JSONObject payload) {
+        JSONObject settings = payload.optJSONObject("settings");
+        if (settings != null) {
+            if (memoryLimitInput != null) {
+                memoryLimitInput.setText(String.valueOf(settings.optInt("memory_limit", 100000)));
+            }
+            if (trainingLimitInput != null) {
+                trainingLimitInput.setText(String.valueOf(settings.optInt("training_limit", 5000)));
+            }
+            if (trainingDelayInput != null) {
+                trainingDelayInput.setText(String.valueOf(settings.optInt("training_delay_ms", 250)));
+            }
+            if (trainingBudgetInput != null) {
+                trainingBudgetInput.setText(String.valueOf(settings.optDouble("training_budget_ms", 2.0)));
+            }
+        }
+        JSONObject memory = payload.optJSONObject("memory");
+        JSONObject training = payload.optJSONObject("training");
+        if (coreControlStatusText == null) {
+            return;
+        }
+        if (training != null && training.optBoolean("running", false)) {
+            coreControlStatusText.setText(
+                    "Eğitim sürüyor: "
+                            + training.optInt("index", 0) + "/"
+                            + training.optInt("total", 0)
+                            + " kayıt | hafıza: "
+                            + (memory == null ? 0 : memory.optInt("learning_examples", 0))
+            );
+            return;
+        }
+        if (training != null && training.optString("error", "").length() > 0) {
+            coreControlStatusText.setText("Eğitim hatası: " + training.optString("error"));
+            return;
+        }
+        String completion = training != null && training.optBoolean("completed", false)
+                ? "Eğitim tamamlandı. "
+                : "Core hazır. ";
+        coreControlStatusText.setText(
+                completion + "Öğrenilmiş kayıt: "
+                        + (memory == null ? 0 : memory.optInt("learning_examples", 0))
+        );
+    }
+
+    private void refreshCoreControl() {
+        LinkClient client = coreClient();
+        if (client == null || coreControlStatusText == null) {
+            return;
+        }
+        coreControlStatusText.setText("Aven Core ayarları okunuyor...");
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.control();
+                runOnUiThread(() -> applyCoreControl(response));
+            } catch (Exception error) {
+                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+            }
+        });
+    }
+
+    private void saveCoreControl() {
+        LinkClient client = coreClient();
+        if (client == null) {
+            if (coreControlStatusText != null) {
+                coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
+            }
+            return;
+        }
+        final JSONObject settings;
+        try {
+            settings = readCoreSettings();
+        } catch (Exception error) {
+            coreControlStatusText.setText("Ayarları kontrol et: " + error.getMessage());
+            return;
+        }
+        coreControlStatusText.setText("Aven Core ayarları kaydediliyor...");
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.updateControl(settings);
+                runOnUiThread(() -> {
+                    applyCoreControl(response);
+                    coreControlStatusText.setText("Aven Core ayarları kaydedildi.");
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+            }
+        });
+    }
+
+    private void startCoreTraining() {
+        LinkClient client = coreClient();
+        if (client == null) {
+            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
+            return;
+        }
+        final JSONObject settings;
+        try {
+            settings = readCoreSettings();
+        } catch (Exception error) {
+            coreControlStatusText.setText("Eğitim ayarlarını kontrol et: " + error.getMessage());
+            return;
+        }
+        coreControlStatusText.setText("Aven eğitimi başlatılıyor...");
+        executor.execute(() -> {
+            try {
+                client.updateControl(settings);
+                JSONObject response = client.startTraining(new JSONObject());
+                runOnUiThread(() -> {
+                    applyCoreControl(response);
+                    pollTraining(client);
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+            }
+        });
+    }
+
+    private void stopCoreTraining() {
+        LinkClient client = coreClient();
+        if (client == null) {
+            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
+            return;
+        }
+        coreControlStatusText.setText("Aven eğitimi durduruluyor...");
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.stopTraining();
+                runOnUiThread(() -> applyCoreControl(response));
+            } catch (Exception error) {
+                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+            }
+        });
+    }
+
+    private void startCoreInTermux() {
+        LinkClient existing = coreClient();
+        if (existing != null) {
+            if (coreControlStatusText != null) {
+                coreControlStatusText.setText("Aven Core durumu kontrol ediliyor...");
+            }
+            executor.execute(() -> {
+                try {
+                    JSONObject health = existing.health();
+                    runOnUiThread(() -> {
+                        setConnectionState("BAĞLI", primary, primaryContainer);
+                        statusText.setText(
+                                "Aven Core zaten çalışıyor: "
+                                        + health.optString("name", "Aven Core")
+                        );
+                        if (coreControlStatusText != null) {
+                            coreControlStatusText.setText(
+                                    "Core zaten açık; Termux'ta ikinci bir serve başlatılmadı."
+                            );
+                        }
+                        if (toolsStatusText != null) {
+                            setToolsStatus(true, "Cihaz araçları hazır.");
+                        }
+                    });
+                } catch (Exception ignored) {
+                    runOnUiThread(this::dispatchCoreToTermux);
+                }
+            });
+            return;
+        }
+        dispatchCoreToTermux();
+    }
+
+    private void dispatchCoreToTermux() {
+        if (coreControlStatusText != null) {
+            coreControlStatusText.setText("Termux'ta Aven Core başlatılıyor...");
+        }
+        statusText.setText("Termux'a Aven serve komutu gönderiliyor...");
+        Intent command = new Intent("com.termux.RUN_COMMAND");
+        command.setClassName("com.termux", "com.termux.app.RunCommandService");
+        command.putExtra(
+                "com.termux.RUN_COMMAND_PATH",
+                "/data/data/com.termux/files/usr/bin/aven"
+        );
+        command.putExtra("com.termux.RUN_COMMAND_ARGUMENTS", new String[]{"serve"});
+        command.putExtra(
+                "com.termux.RUN_COMMAND_WORKDIR",
+                "/data/data/com.termux/files/home"
+        );
+        command.putExtra("com.termux.RUN_COMMAND_BACKGROUND", false);
+        command.putExtra("com.termux.RUN_COMMAND_SESSION_ACTION", 0);
+        try {
+            startService(command);
+            restartAttempts = 0;
+            LinkClient client = coreClient();
+            if (client != null) {
+                mainHandler.postDelayed(() -> pollCoreRestart(client), 1000);
+            }
+        } catch (Exception error) {
+            Intent termux = getPackageManager().getLaunchIntentForPackage("com.termux");
+            if (termux != null) {
+                startActivity(termux);
+                String message = "Termux açıldı. Dış uygulama komutu kapalı; "
+                        + "Aven'i Termux ayarlarından izin vererek başlatabilirsin.";
+                statusText.setText(message);
+                if (coreControlStatusText != null) {
+                    coreControlStatusText.setText(message);
+                }
+            } else {
+                String message = "Termux bulunamadı. Önce Termux'u kurmalısın.";
+                statusText.setText(message);
+                if (coreControlStatusText != null) {
+                    coreControlStatusText.setText(message);
+                }
+            }
+        }
+    }
+
+    private void updateCoreFromGithub() {
+        LinkClient client = coreClient();
+        if (client == null) {
+            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
+            return;
+        }
+        coreControlStatusText.setText("GitHub güncellemesi denetleniyor...");
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.updateCore();
+                boolean updated = "updated".equals(response.optString("status"));
+                runOnUiThread(() -> {
+                    coreControlStatusText.setText(
+                            updated
+                                    ? "GitHub güncellemesi tamamlandı. Core yeniden başlatılıyor.\n"
+                                    + response.optString("message", "")
+                                    : response.optString("message", "Güncelleme başarısız.")
+                    );
+                    if (updated) {
+                        mainHandler.postDelayed(this::restartCore, 350);
+                    }
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+            }
+        });
+    }
+
+    private void pollTraining(LinkClient client) {
+        if (isFinishing() || coreControlStatusText == null) {
+            return;
+        }
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.control();
+                runOnUiThread(() -> {
+                    applyCoreControl(response);
+                    JSONObject training = response.optJSONObject("training");
+                    if (training != null && training.optBoolean("running", false)) {
+                        mainHandler.postDelayed(() -> pollTraining(client), 700);
+                    }
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+            }
+        });
+    }
+
+    private void restartCore() {
+        LinkClient client = coreClient();
+        if (client == null) {
+            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
+            return;
+        }
+        restartAttempts = 0;
+        coreControlStatusText.setText("Aven yeniden başlıyor... Termux Core yeniden kuruluyor.");
+        executor.execute(() -> {
+            try {
+                client.restartCore();
+            } catch (Exception ignored) {
+                // The Core can close the socket immediately after sending the acknowledgement.
+            }
+            runOnUiThread(() -> pollCoreRestart(client));
+        });
+    }
+
+    private void pollCoreRestart(LinkClient client) {
+        if (restartAttempts == 5) {
+            startCoreInTermux();
+            return;
+        }
+        if (restartAttempts++ >= 15) {
+            coreControlStatusText.setText(
+                    "Core yeniden başlatılamadı. Termux'ta `aven serve` durumunu kontrol et."
+            );
+            return;
+        }
+        executor.execute(() -> {
+            try {
+                JSONObject health = client.health();
+                runOnUiThread(() -> {
+                    setConnectionState("BAĞLI", primary, primaryContainer);
+                    statusText.setText("Yeniden başladı: " + health.optString("name", "Aven Core"));
+                    coreControlStatusText.setText("Aven Core yeniden başladı ve hazır.");
+                    setToolsStatus(true, "Cihaz araçları hazır.");
+                });
+            } catch (Exception ignored) {
+                mainHandler.postDelayed(() -> pollCoreRestart(client), 700);
+            }
+        });
     }
 
     private void setConnectionState(String text, int foreground, int backgroundColor) {
@@ -1489,6 +1920,9 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (mainHandler != null) {
+            mainHandler.removeCallbacksAndMessages(null);
+        }
         if (executor != null) {
             executor.shutdownNow();
         }

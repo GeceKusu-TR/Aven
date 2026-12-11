@@ -2,8 +2,9 @@ from main import build_banner
 import json
 
 from aven.banner import render_logo, render_logo_lines, render_startup_panel
-from aven.__main__ import format_chat_turn, input_prompt
-from aven.__main__ import link_token
+from aven.__main__ import format_chat_turn, input_prompt, link_token
+from aven.__main__ import is_address_in_use_error, resolve_web_binding, serve_web
+from aven.device_profile import DeviceProfile
 
 
 def test_terminal_banner_mentions_power_commands():
@@ -89,3 +90,61 @@ def test_link_token_command_only_prints_secret_when_requested(tmp_path, capsys):
     assert "gizli" in hidden.lower()
     assert "Token:" in shown
     assert token in shown
+
+
+def _profile(*, localhost_enabled: bool) -> DeviceProfile:
+    return DeviceProfile(
+        platform="Linux",
+        machine="aarch64",
+        cpu_cores=4,
+        tier="balanced",
+        search_max_results=5,
+        cache_age_seconds=60,
+        localhost_enabled=localhost_enabled,
+        localhost_host="127.0.0.1",
+        localhost_port=8765,
+    )
+
+
+def test_serve_falls_back_to_loopback_when_saved_profile_is_disabled():
+    host, port, forced_loopback = resolve_web_binding(
+        _profile(localhost_enabled=False),
+    )
+
+    assert (host, port) == ("127.0.0.1", 8765)
+    assert forced_loopback is True
+
+
+def test_serve_keeps_explicit_binding_over_profile_defaults():
+    host, port, forced_loopback = resolve_web_binding(
+        _profile(localhost_enabled=False),
+        requested_host="127.0.0.1",
+        requested_port=9876,
+    )
+
+    assert (host, port) == ("127.0.0.1", 9876)
+    assert forced_loopback is False
+
+
+def test_serve_recognizes_address_in_use_errors_across_platforms():
+    assert is_address_in_use_error(OSError(98, "Address already in use"))
+    assert is_address_in_use_error(OSError(10048, "Only one usage of each socket"))
+    assert not is_address_in_use_error(OSError(13, "Permission denied"))
+
+
+def test_serve_reports_occupied_port_without_traceback(monkeypatch, capsys):
+    class FakeApp:
+        device_profile = _profile(localhost_enabled=True)
+
+    def occupied_server(*_args, **_kwargs):
+        raise OSError(98, "Address already in use")
+
+    monkeypatch.setattr("aven.__main__.AvenApp", lambda: FakeApp())
+    monkeypatch.setattr("aven.__main__.configure_console", lambda: None)
+    monkeypatch.setattr("aven.web_server.create_server", occupied_server)
+
+    serve_web(["--host", "127.0.0.1", "--port", "18765"])
+
+    output = capsys.readouterr().out
+    assert "zaten çalışıyor" in output
+    assert "traceback" not in output.casefold()

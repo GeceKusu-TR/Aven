@@ -20,6 +20,33 @@ AVEN_BLUE = "\x1b[38;5;45m"
 WHITE = "\x1b[97m"
 
 
+def resolve_web_binding(
+    profile,
+    requested_host: str | None = None,
+    requested_port: int | None = None,
+) -> tuple[str, int, bool]:
+    """Resolve the web address without letting a disabled profile block ``serve``.
+
+    A direct ``aven serve`` request is an explicit request to start the local
+    interface.  When the saved profile has localhost disabled, keep that
+    request safe by falling back to loopback instead of exposing the service
+    or silently exiting.
+    """
+
+    forced_loopback = not profile.localhost_enabled and requested_host is None
+    host = requested_host or ("127.0.0.1" if forced_loopback else profile.localhost_host)
+    port = requested_port if requested_port is not None else profile.localhost_port
+    return host, port, forced_loopback
+
+
+def is_address_in_use_error(error: OSError) -> bool:
+    """Recognize the platform-specific error raised for an occupied port."""
+
+    return error.errno in {48, 98, 10048} or "address already in use" in str(
+        error
+    ).casefold()
+
+
 def format_chat_turn(
     speaker: str,
     text: str,
@@ -101,30 +128,50 @@ def serve_web(argv: list[str] | None = None) -> None:
     )
     options = parser.parse_args(argv)
     configure_console()
-    app = AvenApp()
-    if not app.device_profile.localhost_enabled:
-        print(
-            "Aven localhost profilde kapalı. Açmak için terminalde /ayarlar "
-            "menüsünden 'Localhost erişimini aç/kapat' seçeneğini kullan."
-        )
-        return
-    host = options.host if options.host is not None else app.device_profile.localhost_host
-    port = options.port if options.port is not None else app.device_profile.localhost_port
-    server = create_server(
-        app,
-        host=host,
-        port=port,
-        token=options.token,
+    profile_app = AvenApp()
+    host, port, forced_loopback = resolve_web_binding(
+        profile_app.device_profile,
+        options.host,
+        options.port,
     )
+    if forced_loopback:
+        print(
+            "Aven localhost profilde kapalı; açıkça 'aven serve' istendiği için "
+            "yalnızca bu cihazda (127.0.0.1) başlatılıyor."
+        )
     display_host = "127.0.0.1" if host == "0.0.0.0" else host
-    print(build_banner())
-    print(f"\nAven localhost hazır: http://{display_host}:{server.server_port}")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nAven localhost kapatıldı.")
-    finally:
-        server.server_close()
+    while True:
+        app = AvenApp()
+        try:
+            server = create_server(
+                app,
+                host=host,
+                port=port,
+                token=options.token,
+            )
+        except OSError as error:
+            if not is_address_in_use_error(error):
+                raise
+            print(
+                f"Aven localhost zaten çalışıyor veya {display_host}:{port} "
+                "portu başka bir süreç tarafından kullanılıyor. "
+                "Aven Link mevcut Core'a bağlanabilir."
+            )
+            break
+        print(build_banner())
+        print(f"\nAven localhost hazır: http://{display_host}:{server.server_port}")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("\nAven localhost kapatıldı.")
+            break
+        finally:
+            should_restart = server.restart_requested.is_set()
+            server.server_close()
+        if not should_restart:
+            print("\nAven localhost kapatıldı.")
+            break
+        print("Aven yeniden başladı.", flush=True)
 
 
 def link_token(argv: list[str] | None = None) -> None:

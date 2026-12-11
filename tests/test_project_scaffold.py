@@ -250,3 +250,45 @@ def test_aven_link_integrates_the_reference_screen_structure():
     assert "Mesaj yaz" in activity
     assert "Arka planda bağlantı" in activity
     assert "Bildirimler" in activity
+
+
+def test_aven_link_exposes_real_core_memory_training_and_restart_controls():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+    client = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "LinkClient.java"
+    ).read_text(encoding="utf-8")
+
+    assert "Aven hafızası ve eğitim" in activity
+    assert "startCoreTraining" in activity
+    assert "restartCore" in activity
+    assert "pollCoreRestart" in activity
+    assert "startCoreInTermux" in activity
+    assert "GitHub'dan güncelle" in activity
+    assert "public JSONObject control()" in client
+    assert "public JSONObject restartCore()" in client
+    assert "public JSONObject updateCore()" in client

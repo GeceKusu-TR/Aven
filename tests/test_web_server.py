@@ -21,12 +21,13 @@ class FakeSource:
         return []
 
 
-def run_server(tmp_path, *, netops=None, token=None):
+def run_server(tmp_path, *, netops=None, token=None, update_runner=None):
     web_root = Path(__file__).resolve().parents[1] / "web"
     app = AvenApp(
         source=FakeSource(),
         memory_path=tmp_path / "memory.db",
         netops_engine=netops,
+        update_runner=update_runner,
     )
     server = create_server(
         app,
@@ -34,6 +35,7 @@ def run_server(tmp_path, *, netops=None, token=None):
         port=0,
         web_root=web_root,
         token=token,
+        control_path=tmp_path / "core_control.json",
     )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -212,3 +214,124 @@ def test_network_binding_requires_an_access_token(tmp_path):
 
     with pytest.raises(ValueError, match="token"):
         create_server(app, host="0.0.0.0", port=0, web_root=Path("web"))
+
+
+def test_link_control_reports_and_updates_memory_training_settings(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        with urlopen(base + "/api/link/control", timeout=2) as response:
+            initial = json.loads(response.read().decode("utf-8"))
+
+        assert initial["ok"] is True
+        assert initial["memory"]["learning_examples"] == 0
+        assert initial["training"]["running"] is False
+        assert initial["settings"]["memory_limit"] == 100000
+
+        body = json.dumps(
+            {
+                "memory_limit": 2500,
+                "training_limit": 3400,
+                "training_delay_ms": 250,
+                "training_budget_ms": 2,
+            }
+        ).encode("utf-8")
+        request = Request(
+            base + "/api/link/control",
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=2) as response:
+            updated = json.loads(response.read().decode("utf-8"))
+
+        assert updated["settings"] == {
+            "memory_limit": 2500,
+            "training_limit": 3400,
+            "training_delay_ms": 250,
+            "training_budget_ms": 2.0,
+        }
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_link_restart_returns_acknowledgement_and_marks_server(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        body = b"{}"
+        request = Request(
+            f"http://127.0.0.1:{server.server_port}/api/link/restart",
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=2) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        assert payload["ok"] is True
+        assert payload["status"] == "restarting"
+        assert "yeniden başlıyor" in payload["message"].casefold()
+        assert server.restart_requested.is_set()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_link_training_endpoint_exposes_real_checkpoint_progress(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        body = json.dumps({"training_limit": 1, "training_delay_ms": 0}).encode("utf-8")
+        request = Request(
+            base + "/api/link/train",
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=2) as response:
+            started = json.loads(response.read().decode("utf-8"))
+
+        assert started["ok"] is True
+        assert started["status"] in {"started", "already_running"}
+
+        for _ in range(20):
+            with urlopen(base + "/api/link/control", timeout=2) as response:
+                progress = json.loads(response.read().decode("utf-8"))
+            if not progress["training"]["running"]:
+                break
+            threading.Event().wait(0.02)
+
+        assert progress["training"]["processed"] >= 1
+        assert progress["memory"]["learning_examples"] >= 1
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_link_update_endpoint_uses_the_core_update_runner(tmp_path):
+    _, server, thread = run_server(
+        tmp_path,
+        update_runner=lambda: "Güncelleme tamamlandı.",
+    )
+    try:
+        request = Request(
+            f"http://127.0.0.1:{server.server_port}/api/link/update",
+            data=b"{}",
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=2) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        assert payload["ok"] is True
+        assert payload["status"] == "updated"
+        assert "Güncelleme tamamlandı" in payload["message"]
+        assert payload["restart_required"] is True
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)

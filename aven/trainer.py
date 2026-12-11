@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from threading import Event
 import time
-from typing import Any
+from typing import Any, Callable
 
 from .incremental_learning import IncrementalLearner
 
@@ -228,6 +228,7 @@ class LocalCorpusTrainer:
         *,
         max_examples: int | None = None,
         stop_event: Event | None = None,
+        progress_callback: Callable[[TrainingStats], None] | None = None,
     ) -> TrainingStats:
         processed = 0
         limit = max_examples if max_examples and max_examples > 0 else None
@@ -244,6 +245,15 @@ class LocalCorpusTrainer:
             processed += 1
             completed = self.index >= len(self.records)
             self._save_checkpoint(self.index, completed)
+            if progress_callback is not None:
+                progress_callback(
+                    TrainingStats(
+                        processed=processed,
+                        total=len(self.records),
+                        index=self.index,
+                        completed=completed,
+                    )
+                )
             if not completed and self.delay_seconds:
                 time.sleep(self.delay_seconds)
 

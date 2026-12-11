@@ -8,13 +8,14 @@ import mimetypes
 from pathlib import Path
 import platform
 import threading
-from time import perf_counter
+from time import perf_counter, sleep
 from typing import Any, cast
 from urllib.parse import parse_qs, unquote, urlparse
 
 from . import __version__
 from .activity import ActivityLog
 from .cli import AvenApp
+from .core_control import CoreControl
 from .guardrails import ContentAction
 from .link import LinkError, LinkRegistry, PROTOCOL_VERSION
 from .plugins import PluginError
@@ -91,13 +92,43 @@ class AvenWebServer(ThreadingHTTPServer):
         app: AvenApp,
         web_root: Path,
         token: str | None,
+        control_path: Path | None,
     ) -> None:
         self.aven_app = app
         self.web_root = web_root.resolve()
         self.access_token = token.strip() if token else None
         self.activity = ActivityLog()
         self.link = LinkRegistry()
+        self.control = CoreControl(app, settings_path=control_path)
+        self.restart_requested = threading.Event()
+        self._serve_started = False
         super().__init__(address, _RequestHandler)
+
+    def serve_forever(self, poll_interval: float = 0.5) -> None:
+        self._serve_started = True
+        try:
+            super().serve_forever(poll_interval)
+        finally:
+            self._serve_started = False
+
+    def request_restart(self) -> None:
+        self.restart_requested.set()
+        print("Aven yeniden başlıyor...", flush=True)
+        if self._serve_started:
+            threading.Thread(
+                target=self._shutdown_for_restart,
+                name="aven-web-restart",
+                daemon=True,
+            ).start()
+
+    def _shutdown_for_restart(self) -> None:
+        # The response must reach Aven Link before serve_forever is stopped.
+        sleep(0.05)
+        self.shutdown()
+
+    def server_close(self) -> None:
+        self.control.shutdown()
+        super().server_close()
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
@@ -244,6 +275,16 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 }
             )
             return
+        if parsed.path == "/api/link/control":
+            self._activity_detail = "Aven Core kontrol durumu okundu"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    **self.aven_server.control.snapshot(),
+                }
+            )
+            return
         if parsed.path == "/api/link/status":
             device_id = parse_qs(parsed.query).get("device_id", [None])[0]
             self._activity_detail = "Aven Link cihaz durumu okundu"
@@ -337,6 +378,105 @@ class _RequestHandler(BaseHTTPRequestHandler):
             return
 
         parsed = urlparse(self.path)
+        if parsed.path == "/api/link/update":
+            try:
+                message = str(self.aven_server.aven_app.settings.update_runner())
+            except Exception as exc:
+                message = f"Güncelleme çalıştırılamadı: {exc}"
+            failed_markers = (
+                "başarısız",
+                "çalıştırılamadı",
+                "bulunamadı",
+                "yalnızca termux",
+            )
+            updated = not any(marker in message.casefold() for marker in failed_markers)
+            self._activity_detail = "Aven GitHub güncellemesi çalıştırıldı"
+            self._send_json(
+                {
+                    "ok": updated,
+                    "status": "updated" if updated else "failed",
+                    "message": message,
+                    "restart_required": updated,
+                },
+                200 if updated else 422,
+            )
+            return
+        if parsed.path == "/api/link/control":
+            try:
+                settings = self.aven_server.control.update(payload)
+            except (TypeError, ValueError) as exc:
+                self._send_error_json(str(exc), 422)
+                return
+            self._activity_detail = "Aven Core kontrol ayarları güncellendi"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    "message": "Aven Core ayarları kaydedildi.",
+                    "settings": settings,
+                    **self.aven_server.control.snapshot(),
+                }
+            )
+            return
+        if parsed.path == "/api/link/train":
+            try:
+                if any(
+                    key in payload
+                    for key in (
+                        "memory_limit",
+                        "training_limit",
+                        "training_delay_ms",
+                        "training_budget_ms",
+                        "settings",
+                    )
+                ):
+                    self.aven_server.control.update(payload)
+                status = self.aven_server.control.start_training(
+                    reset=bool(payload.get("reset", False))
+                )
+            except (TypeError, ValueError) as exc:
+                self._send_error_json(str(exc), 422)
+                return
+            self._activity_detail = "Aven Core yerel eğitimi başlatıldı"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    "status": status,
+                    "message": (
+                        "Aven eğitimi başladı."
+                        if status == "started"
+                        else "Aven eğitimi zaten çalışıyor."
+                    ),
+                    **self.aven_server.control.snapshot(),
+                }
+            )
+            return
+        if parsed.path == "/api/link/train/stop":
+            status = self.aven_server.control.stop_training()
+            self._activity_detail = "Aven Core yerel eğitimi durduruldu"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    "status": status,
+                    "message": "Aven eğitimi durduruluyor.",
+                    **self.aven_server.control.snapshot(),
+                }
+            )
+            return
+        if parsed.path == "/api/link/restart":
+            self._activity_detail = "Aven Core yeniden başlatma istendi"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    "status": "restarting",
+                    "message": "Aven yeniden başlıyor...",
+                }
+            )
+            self.aven_server.request_restart()
+            return
         if parsed.path == "/api/link/register":
             try:
                 device = self.aven_server.link.register(
@@ -464,6 +604,7 @@ def create_server(
     port: int = 8765,
     web_root: Path | None = None,
     token: str | None = None,
+    control_path: Path | None = None,
 ) -> AvenWebServer:
     """Create the localhost web server without changing device system state."""
 
@@ -474,4 +615,4 @@ def create_server(
         raise ValueError(f"Web arayüzü bulunamadı: {root}")
     if not 0 <= port <= 65535:
         raise ValueError("Port 0-65535 arasında olmalı.")
-    return AvenWebServer((host, port), app, root, token)
+    return AvenWebServer((host, port), app, root, token, control_path)

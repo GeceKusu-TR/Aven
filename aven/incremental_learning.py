@@ -32,11 +32,15 @@ class IncrementalLearner:
         *,
         step_budget_ms: float = 4.0,
         max_queue: int = 256,
+        max_examples: int | None = None,
     ) -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.step_budget_ms = max(1.0, float(step_budget_ms))
         self.max_queue = max(1, int(max_queue))
+        self._max_examples = (
+            None if max_examples is None else max(1, int(max_examples))
+        )
         self._pending: deque[tuple[str, str, str]] = deque()
         self._token_counts: Counter[str] = Counter()
         self._bigram_counts: Counter[tuple[str, str]] = Counter()
@@ -160,6 +164,8 @@ class IncrementalLearner:
             if not self._pending:
                 return False
             message, response, source = self._pending.popleft()
+            if self._max_examples is not None and self._examples >= self._max_examples:
+                return False
 
             deadline = monotonic() + self.step_budget_ms / 1000
             response_tokens = self._tokens(response)
@@ -202,6 +208,16 @@ class IncrementalLearner:
             if source == "training" and normalize_text(message) != normalize_text(response):
                 self._examples_by_message.append((message, response))
             return True
+
+    def set_max_examples(self, value: int | None) -> None:
+        """Set the local learned-example cap without deleting existing data."""
+
+        with self._lock:
+            self._max_examples = None if value is None else max(1, int(value))
+
+    def max_examples(self) -> int | None:
+        with self._lock:
+            return self._max_examples
 
     def observe(self, message: str, response: str) -> None:
         self.enqueue(message, response)
