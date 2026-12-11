@@ -1472,21 +1472,11 @@ public final class MainActivity extends Activity {
             coreControlStatusText.setText("Termux'ta Aven Core başlatılıyor...");
         }
         statusText.setText("Termux'a Aven serve komutu gönderiliyor...");
-        Intent command = new Intent("com.termux.RUN_COMMAND");
-        command.setClassName("com.termux", "com.termux.app.RunCommandService");
-        command.putExtra(
-                "com.termux.RUN_COMMAND_PATH",
-                "/data/data/com.termux/files/usr/bin/aven"
-        );
-        command.putExtra("com.termux.RUN_COMMAND_ARGUMENTS", new String[]{"serve"});
-        command.putExtra(
-                "com.termux.RUN_COMMAND_WORKDIR",
-                "/data/data/com.termux/files/home"
-        );
-        command.putExtra("com.termux.RUN_COMMAND_BACKGROUND", false);
-        command.putExtra("com.termux.RUN_COMMAND_SESSION_ACTION", 0);
         try {
-            startService(command);
+            dispatchTermuxCommand(
+                    "/data/data/com.termux/files/usr/bin/aven",
+                    new String[]{"serve"}
+            );
             restartAttempts = 0;
             LinkClient client = coreClient();
             if (client != null) {
@@ -1512,6 +1502,34 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private void dispatchTermuxCommand(String path, String[] arguments) {
+        Intent command = new Intent("com.termux.RUN_COMMAND");
+        command.setClassName("com.termux", "com.termux.app.RunCommandService");
+        command.putExtra("com.termux.RUN_COMMAND_PATH", path);
+        command.putExtra("com.termux.RUN_COMMAND_ARGUMENTS", arguments);
+        command.putExtra(
+                "com.termux.RUN_COMMAND_WORKDIR",
+                "/data/data/com.termux/files/home"
+        );
+        command.putExtra("com.termux.RUN_COMMAND_BACKGROUND", false);
+        command.putExtra("com.termux.RUN_COMMAND_SESSION_ACTION", 0);
+        startService(command);
+    }
+
+    private void updateTermuxAndRestartCore() {
+        String updateScript =
+                "set -e; "
+                        + "if [ -f \"$HOME/.aven/app/install.sh\" ]; then "
+                        + "bash \"$HOME/.aven/app/install.sh\" --update; "
+                        + "else pkg update -y && pkg upgrade -y aven; fi; "
+                        + "pkill -f '[p]ython -m aven serve' 2>/dev/null || true; "
+                        + "exec /data/data/com.termux/files/usr/bin/aven serve";
+        dispatchTermuxCommand(
+                "/data/data/com.termux/files/usr/bin/bash",
+                new String[]{"-lc", updateScript}
+        );
+    }
+
     private void updateCoreFromGithub() {
         LinkClient client = coreClient();
         if (client == null) {
@@ -1535,7 +1553,18 @@ public final class MainActivity extends Activity {
                     }
                 });
             } catch (Exception error) {
-                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+                try {
+                    updateTermuxAndRestartCore();
+                    runOnUiThread(() -> coreControlStatusText.setText(
+                            "Eski Core güncelleme API'sini desteklemiyor. "
+                                    + "GitHub güncellemesi Termux'ta başlatıldı; "
+                                    + "işlem bitince Aven yeniden açılacak."
+                    ));
+                } catch (Exception fallbackError) {
+                    runOnUiThread(() -> coreControlStatusText.setText(
+                            connectionError(fallbackError)
+                    ));
+                }
             }
         });
     }

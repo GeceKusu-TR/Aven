@@ -98,8 +98,9 @@ Uygulamanin `Ayarlar` sekmesinde:
   komutunu gonderir. Termux dis uygulama komutu izni kapaliysa uygulama
   Termux'u acip hangi iznin verilmesi gerektigini gosterir.
 - `GitHub'dan guncelle`, Termux kurulumundaki `install.sh --update` akisini
-  Core API'si uzerinden calistirir. Guncelleme tamamlaninca Core yeniden
-  baslatilir.
+  Core API'si uzerinden calistirir. Eski Core API'si bu yolu tanimiyorsa
+  uygulama ayni guncellemeyi Termux RunCommandService ile baslatir. Guncelleme
+  tamamlaninca Core yeniden baslatilir.
 - `Aven Core'u yeniden baslat`, cevap donmeden soket kapansa bile uygulamanin
   yeniden saglik kontrolu yapmasini bekler.
 
