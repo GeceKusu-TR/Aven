@@ -103,6 +103,14 @@ Uygulamanin `Ayarlar` sekmesinde:
   tamamlaninca Core yeniden baslatilir.
 - `Aven Core'u yeniden baslat`, cevap donmeden soket kapansa bile uygulamanin
   yeniden saglik kontrolu yapmasini bekler.
+- `Aven Link APK'sini indir`, GitHub'daki guncel Android APK'sini telefonun
+  `Downloads` klasorune indirir ve indirme bitince Android paket kurucusunu
+  acar. Termux gerekmez; Android, "bu kaynaktan yuklemeye izin ver"
+  uyarisi gosterirse bu izni Aven Link icin acman gerekir.
+- `Aven kaynak paketini indir`, Python Core kaynak ZIP'ini `Downloads` klasorune
+  indirir. Bu ZIP Android'de kendi basina calisan bir APK degildir; Core'u
+  telefonda calistirmak icin Termux, bilgisayarda calistirmak icin Python
+  gerekir.
 
 `aven serve` komutu acik ama `8765` portu zaten doluysa Python traceback
 gostermez. Mevcut Aven Core'un kullanilabilecegini bildirir; baska bir servis

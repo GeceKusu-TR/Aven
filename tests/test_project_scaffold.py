@@ -292,3 +292,38 @@ def test_aven_link_exposes_real_core_memory_training_and_restart_controls():
     assert "public JSONObject control()" in client
     assert "public JSONObject restartCore()" in client
     assert "public JSONObject updateCore()" in client
+
+
+def test_aven_link_can_download_github_apk_and_core_package_without_termux():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+    manifest = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "AndroidManifest.xml"
+    ).read_text(encoding="utf-8")
+
+    assert "DownloadManager" in activity
+    assert "Aven Link APK'sını indir" in activity
+    assert "Aven kaynak paketini indir" in activity
+    assert "GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk" in activity
+    assert "GeceKusu-TR/Aven/archive/refs/heads/main.zip" in activity
+    assert "REQUEST_INSTALL_PACKAGES" in manifest

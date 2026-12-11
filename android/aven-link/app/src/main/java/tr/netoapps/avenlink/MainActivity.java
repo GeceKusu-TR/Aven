@@ -4,6 +4,7 @@ import android.animation.ObjectAnimator;
 import android.Manifest;
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.app.DownloadManager;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
@@ -12,9 +13,12 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Build;
 import android.os.BatteryManager;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
@@ -51,6 +55,10 @@ public final class MainActivity extends Activity {
     private static final int TAB_TOOLS = 1;
     private static final int TAB_CHAT = 2;
     private static final int TAB_SETTINGS = 3;
+    private static final String GITHUB_APK_URL =
+            "https://github.com/GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk";
+    private static final String GITHUB_CORE_URL =
+            "https://github.com/GeceKusu-TR/Aven/archive/refs/heads/main.zip";
 
     private int background;
     private int surface;
@@ -72,6 +80,7 @@ public final class MainActivity extends Activity {
     private TextView toolsStatusText;
     private TextView messageStatusText;
     private TextView coreControlStatusText;
+    private TextView packageDownloadStatusText;
     private Chip connectionBadge;
     private LinearLayout toolsStatusPill;
     private View toolsStatusDot;
@@ -704,6 +713,39 @@ public final class MainActivity extends Activity {
         addGap(content, 8);
         MaterialButton updateCore = actionButton("GitHub'dan güncelle", false, R.drawable.ic_settings);
         content.addView(updateCore, fullWidthParams());
+        addGap(content, 18);
+
+        content.addView(sectionLabel("GitHub paket merkezi"));
+        addGap(content, 6);
+        TextView packageInfo = body(
+                "Aven Link, GitHub'dan doğrudan APK veya kaynak paketi indirebilir. "
+                        + "APK, Android'in kendi kurucusunu açar. Kaynak paket Python Core'dur; "
+                        + "Android'de çalıştırmak için Termux veya PC gerekir.",
+                13
+        );
+        packageInfo.setTextColor(onSurfaceVariant);
+        content.addView(packageInfo, fullWidthParams());
+        addGap(content, 10);
+
+        MaterialButton downloadApk = actionButton(
+                "Aven Link APK'sını indir",
+                true,
+                R.drawable.ic_device_link
+        );
+        content.addView(downloadApk, fullWidthParams());
+        addGap(content, 8);
+
+        MaterialButton downloadCore = actionButton(
+                "Aven kaynak paketini indir",
+                false,
+                R.drawable.ic_settings
+        );
+        content.addView(downloadCore, fullWidthParams());
+        addGap(content, 8);
+
+        packageDownloadStatusText = body("GitHub indirme durumu hazır.", 13);
+        packageDownloadStatusText.setTextColor(onSurfaceVariant);
+        content.addView(packageDownloadStatusText, fullWidthParams());
         addGap(content, 12);
         content.addView(divider());
 
@@ -768,6 +810,8 @@ public final class MainActivity extends Activity {
         restartCore.setOnClickListener(view -> restartCore());
         startTermux.setOnClickListener(view -> startCoreInTermux());
         updateCore.setOnClickListener(view -> updateCoreFromGithub());
+        downloadApk.setOnClickListener(view -> downloadGithubApk());
+        downloadCore.setOnClickListener(view -> downloadGithubCore());
 
         scroll.addView(content, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT,
@@ -1567,6 +1611,163 @@ public final class MainActivity extends Activity {
                 }
             }
         });
+    }
+
+    private void downloadGithubApk() {
+        enqueueGithubDownload(
+                GITHUB_APK_URL,
+                "Aven-Link-update",
+                ".apk",
+                "application/vnd.android.package-archive",
+                true
+        );
+    }
+
+    private void downloadGithubCore() {
+        enqueueGithubDownload(
+                GITHUB_CORE_URL,
+                "Aven-source",
+                ".zip",
+                "application/zip",
+                false
+        );
+    }
+
+    private void enqueueGithubDownload(
+            String url,
+            String filePrefix,
+            String extension,
+            String mimeType,
+            boolean installApk
+    ) {
+        if (packageDownloadStatusText == null) {
+            return;
+        }
+        DownloadManager manager =
+                (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+        if (manager == null) {
+            packageDownloadStatusText.setText("Android indirme yöneticisi kullanılamıyor.");
+            return;
+        }
+
+        String filename = filePrefix + "-" + System.currentTimeMillis() + extension;
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+        request.setTitle(filePrefix);
+        request.setDescription("GitHub'dan Aven paketi indiriliyor");
+        request.setMimeType(mimeType);
+        request.setNotificationVisibility(
+                DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
+        );
+        request.setAllowedOverMetered(true);
+        request.setAllowedOverRoaming(true);
+        request.setDestinationInExternalPublicDir(
+                Environment.DIRECTORY_DOWNLOADS,
+                filename
+        );
+
+        try {
+            long downloadId = manager.enqueue(request);
+            packageDownloadStatusText.setText(
+                    "GitHub'dan indiriliyor... Downloads/" + filename
+            );
+            pollGithubDownload(manager, downloadId, filename, mimeType, installApk);
+        } catch (Exception error) {
+            packageDownloadStatusText.setText(
+                    "İndirme başlatılamadı: " + safeError(error)
+            );
+        }
+    }
+
+    private void pollGithubDownload(
+            DownloadManager manager,
+            long downloadId,
+            String filename,
+            String mimeType,
+            boolean installApk
+    ) {
+        if (isFinishing() || packageDownloadStatusText == null) {
+            return;
+        }
+
+        Cursor cursor = null;
+        try {
+            cursor = manager.query(new DownloadManager.Query().setFilterById(downloadId));
+            if (cursor != null && cursor.moveToFirst()) {
+                int status = cursor.getInt(
+                        cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)
+                );
+                if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                    Uri uri = manager.getUriForDownloadedFile(downloadId);
+                    packageDownloadStatusText.setText(
+                            "İndirildi: Downloads/" + filename
+                    );
+                    if (installApk) {
+                        openDownloadedApk(uri, mimeType);
+                    } else {
+                        packageDownloadStatusText.setText(
+                                "Kaynak paket indirildi: Downloads/" + filename
+                                        + "\nPython Core'u çalıştırmak için Termux veya PC gerekir."
+                        );
+                    }
+                    return;
+                }
+                if (status == DownloadManager.STATUS_FAILED) {
+                    int reason = cursor.getInt(
+                            cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)
+                    );
+                    packageDownloadStatusText.setText(
+                            "GitHub indirmesi başarısız oldu (" + reason + ")."
+                    );
+                    return;
+                }
+            }
+        } catch (Exception error) {
+            packageDownloadStatusText.setText(
+                    "İndirme durumu okunamadı: " + safeError(error)
+            );
+            return;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+
+        mainHandler.postDelayed(
+                () -> pollGithubDownload(
+                        manager,
+                        downloadId,
+                        filename,
+                        mimeType,
+                        installApk
+                ),
+                500
+        );
+    }
+
+    private void openDownloadedApk(Uri uri, String mimeType) {
+        if (uri == null) {
+            packageDownloadStatusText.setText(
+                    "APK indirildi fakat Android dosya konumunu açamadı."
+            );
+            return;
+        }
+        Intent install = new Intent(Intent.ACTION_VIEW);
+        install.setDataAndType(uri, mimeType);
+        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try {
+            startActivity(install);
+        } catch (Exception error) {
+            packageDownloadStatusText.setText(
+                    "APK indirildi. Kurulum iznini açıp Downloads klasöründeki APK'yı çalıştır."
+            );
+        }
+    }
+
+    private String safeError(Exception error) {
+        String message = error.getMessage();
+        return message == null || message.trim().isEmpty()
+                ? error.getClass().getSimpleName()
+                : message;
     }
 
     private void pollTraining(LinkClient client) {

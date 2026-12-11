@@ -41,7 +41,8 @@ class CoreControl:
             / "turkish_dialogue_corpus.json"
         )
         self.checkpoint_path = Path(
-            checkpoint_path or Path.home() / ".aven" / "training_state.json"
+            checkpoint_path
+            or self.settings_path.with_name("training_state.json")
         )
         self._lock = RLock()
         self._stop_event: Event | None = None
