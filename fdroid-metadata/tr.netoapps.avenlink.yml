@@ -1,0 +1,31 @@
+Categories:
+  - Connectivity
+License: MIT
+AuthorName: NetoApps
+Name: Aven Link
+Summary: Local device bridge for Aven Core and Termux
+Description: |
+  Aven Link is a local Android companion for Aven Core and Termux.
+
+  It provides a focused device dashboard for battery, memory, network status
+  and local music. It can also open a local conversation view and send
+  supported commands to an Aven Core session running on the same device or
+  local network.
+
+  The app does not require root, Magisk, a cloud account or a paid AI service.
+  Termux integration is optional and unavailable capabilities are shown in the
+  app.
+WebSite: https://github.com/GeceKusu-TR/Aven
+SourceCode: https://github.com/GeceKusu-TR/Aven
+IssueTracker: https://github.com/GeceKusu-TR/Aven/issues
+Changelog: https://github.com/GeceKusu-TR/Aven/releases
+RepoType: git
+Repo: https://github.com/GeceKusu-TR/Aven.git
+Builds:
+  - versionName: 0.2.0
+    versionCode: 2
+    commit: e781e2d04926fa5e107cadc30ad6940821e81777
+    subdir: android/aven-link
+    gradle:
+      - yes
+    output: app/build/outputs/apk/release/app-release-unsigned.apk
