@@ -294,6 +294,58 @@ def test_aven_link_exposes_real_core_memory_training_and_restart_controls():
     assert "public JSONObject updateCore()" in client
 
 
+def test_aven_link_requests_termux_run_command_permission_before_dispatch():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "TERMUX_RUN_COMMAND_PERMISSION" in activity
+    assert '"com.termux.permission.RUN_COMMAND"' in activity
+    assert "checkSelfPermission(TERMUX_RUN_COMMAND_PERMISSION)" in activity
+    assert "requestPermissions" in activity
+    assert "TERMUX_COMMAND_PERMISSION_REQUEST" in activity
+    assert "onRequestPermissionsResult" in activity
+
+
+def test_aven_link_persists_core_settings_when_core_is_offline():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "SharedPreferences" in activity
+    assert "CORE_SETTINGS_PREFERENCES" in activity
+    assert '"aven_link_settings"' in activity
+    assert "restoreLocalCoreSettings" in activity
+    assert "persistLocalCoreSettings" in activity
+    assert "Ayarlar cihazda kaydedildi" in activity
+
+
 def test_aven_link_chat_has_a_real_conversation_surface_and_progress_copy():
     from pathlib import Path
 

@@ -7,6 +7,7 @@ import android.app.ActivityManager;
 import android.app.DownloadManager;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -60,6 +61,9 @@ import java.util.concurrent.Executors;
 public final class MainActivity extends Activity {
     private static final int AUDIO_PERMISSION_REQUEST = 100;
     private static final int NOTIFICATION_PERMISSION_REQUEST = 101;
+    private static final int TERMUX_COMMAND_PERMISSION_REQUEST = 102;
+    private static final String TERMUX_RUN_COMMAND_PERMISSION =
+            "com.termux.permission.RUN_COMMAND";
     private static final int TAB_TOOLS = 1;
     private static final int TAB_CHAT = 2;
     private static final int TAB_SETTINGS = 3;
@@ -68,6 +72,11 @@ public final class MainActivity extends Activity {
             "https://github.com/GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk";
     private static final String GITHUB_CORE_URL =
             "https://github.com/GeceKusu-TR/Aven/archive/refs/heads/main.zip";
+    private static final String CORE_SETTINGS_PREFERENCES = "aven_link_settings";
+    private static final String PREF_MEMORY_LIMIT = "memory_limit";
+    private static final String PREF_TRAINING_LIMIT = "training_limit";
+    private static final String PREF_TRAINING_DELAY = "training_delay_ms";
+    private static final String PREF_TRAINING_BUDGET = "training_budget_ms";
 
     private int background;
     private int surface;
@@ -122,13 +131,20 @@ public final class MainActivity extends Activity {
     private ObjectAnimator typingPulse;
     private ExecutorService executor;
     private Handler mainHandler;
+    private SharedPreferences coreSettingsPreferences;
     private int restartAttempts;
     private MediaLibrary media;
+    private String pendingTermuxPath;
+    private String[] pendingTermuxArguments;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         DynamicColors.applyToActivityIfAvailable(this);
         super.onCreate(savedInstanceState);
+        coreSettingsPreferences = getSharedPreferences(
+                CORE_SETTINGS_PREFERENCES,
+                MODE_PRIVATE
+        );
         resolveThemeColors();
         getWindow().setSoftInputMode(
                 WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
@@ -935,6 +951,7 @@ public final class MainActivity extends Activity {
         updateCore.setOnClickListener(view -> updateCoreFromGithub());
         downloadApk.setOnClickListener(view -> downloadGithubApk());
         downloadCore.setOnClickListener(view -> downloadGithubCore());
+        restoreLocalCoreSettings();
 
         scroll.addView(content, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT,
@@ -1644,6 +1661,52 @@ public final class MainActivity extends Activity {
         return settings;
     }
 
+    private void persistLocalCoreSettings(JSONObject settings) {
+        if (coreSettingsPreferences == null || settings == null) {
+            return;
+        }
+        coreSettingsPreferences.edit()
+                .putString(PREF_MEMORY_LIMIT, String.valueOf(
+                        settings.optInt("memory_limit", 100000)
+                ))
+                .putString(PREF_TRAINING_LIMIT, String.valueOf(
+                        settings.optInt("training_limit", TRAINING_SOURCE_FALLBACK_TOTAL)
+                ))
+                .putString(PREF_TRAINING_DELAY, String.valueOf(
+                        settings.optInt("training_delay_ms", 250)
+                ))
+                .putString(PREF_TRAINING_BUDGET, String.valueOf(
+                        settings.optDouble("training_budget_ms", 2.0)
+                ))
+                .apply();
+    }
+
+    private void restoreLocalCoreSettings() {
+        if (coreSettingsPreferences == null) {
+            return;
+        }
+        if (memoryLimitInput != null) {
+            memoryLimitInput.setText(coreSettingsPreferences.getString(
+                    PREF_MEMORY_LIMIT, "100000"
+            ));
+        }
+        if (trainingLimitInput != null) {
+            trainingLimitInput.setText(coreSettingsPreferences.getString(
+                    PREF_TRAINING_LIMIT, String.valueOf(TRAINING_SOURCE_FALLBACK_TOTAL)
+            ));
+        }
+        if (trainingDelayInput != null) {
+            trainingDelayInput.setText(coreSettingsPreferences.getString(
+                    PREF_TRAINING_DELAY, "250"
+            ));
+        }
+        if (trainingBudgetInput != null) {
+            trainingBudgetInput.setText(coreSettingsPreferences.getString(
+                    PREF_TRAINING_BUDGET, "2"
+            ));
+        }
+    }
+
     private int trainingTotal(JSONObject training) {
         int total = training == null ? 0 : training.optInt("total", 0);
         return total > 0 ? total : TRAINING_SOURCE_FALLBACK_TOTAL;
@@ -1666,6 +1729,7 @@ public final class MainActivity extends Activity {
             if (trainingBudgetInput != null) {
                 trainingBudgetInput.setText(String.valueOf(settings.optDouble("training_budget_ms", 2.0)));
             }
+            persistLocalCoreSettings(settings);
         }
         JSONObject memory = payload.optJSONObject("memory");
         JSONObject training = payload.optJSONObject("training");
@@ -1701,6 +1765,11 @@ public final class MainActivity extends Activity {
     private void refreshCoreControl() {
         LinkClient client = coreClient();
         if (client == null || coreControlStatusText == null) {
+            if (coreControlStatusText != null) {
+                coreControlStatusText.setText(
+                        "Core kapalı. Yerel ayarlar cihazda korunuyor."
+                );
+            }
             return;
         }
         coreControlStatusText.setText("Aven Core ayarları okunuyor...");
@@ -1715,18 +1784,21 @@ public final class MainActivity extends Activity {
     }
 
     private void saveCoreControl() {
-        LinkClient client = coreClient();
-        if (client == null) {
-            if (coreControlStatusText != null) {
-                coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
-            }
-            return;
-        }
         final JSONObject settings;
         try {
             settings = readCoreSettings();
         } catch (Exception error) {
             coreControlStatusText.setText("Ayarları kontrol et: " + error.getMessage());
+            return;
+        }
+        persistLocalCoreSettings(settings);
+        LinkClient client = coreClient();
+        if (client == null) {
+            if (coreControlStatusText != null) {
+                coreControlStatusText.setText(
+                        "Ayarlar cihazda kaydedildi. Core kapalı; bağlanınca gönderilecek."
+                );
+            }
             return;
         }
         coreControlStatusText.setText("Aven Core ayarları kaydediliyor...");
@@ -1744,16 +1816,19 @@ public final class MainActivity extends Activity {
     }
 
     private void startCoreTraining() {
-        LinkClient client = coreClient();
-        if (client == null) {
-            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
-            return;
-        }
         final JSONObject settings;
         try {
             settings = readCoreSettings();
         } catch (Exception error) {
             coreControlStatusText.setText("Eğitim ayarlarını kontrol et: " + error.getMessage());
+            return;
+        }
+        persistLocalCoreSettings(settings);
+        LinkClient client = coreClient();
+        if (client == null) {
+            coreControlStatusText.setText(
+                    "Ayarlar cihazda kaydedildi. Eğitim için önce Core'u başlat."
+            );
             return;
         }
         coreControlStatusText.setText("Aven eğitimi başlatılıyor...");
@@ -1837,26 +1912,25 @@ public final class MainActivity extends Activity {
                 mainHandler.postDelayed(() -> pollCoreRestart(client), 1000);
             }
         } catch (Exception error) {
-            Intent termux = getPackageManager().getLaunchIntentForPackage("com.termux");
-            if (termux != null) {
-                startActivity(termux);
-                String message = "Termux açıldı. Dış uygulama komutu kapalı; "
-                        + "Aven'i Termux ayarlarından izin vererek başlatabilirsin.";
-                statusText.setText(message);
-                if (coreControlStatusText != null) {
-                    coreControlStatusText.setText(message);
-                }
-            } else {
-                String message = "Termux bulunamadı. Önce Termux'u kurmalısın.";
-                statusText.setText(message);
-                if (coreControlStatusText != null) {
-                    coreControlStatusText.setText(message);
-                }
-            }
+            showTermuxCommandPermissionHelp();
         }
     }
 
     private void dispatchTermuxCommand(String path, String[] arguments) {
+        if (checkSelfPermission(TERMUX_RUN_COMMAND_PERMISSION)
+                != PackageManager.PERMISSION_GRANTED) {
+            pendingTermuxPath = path;
+            pendingTermuxArguments = arguments == null ? new String[0] : arguments.clone();
+            requestPermissions(
+                    new String[]{TERMUX_RUN_COMMAND_PERMISSION},
+                    TERMUX_COMMAND_PERMISSION_REQUEST
+            );
+            return;
+        }
+        sendTermuxCommand(path, arguments);
+    }
+
+    private void sendTermuxCommand(String path, String[] arguments) {
         Intent command = new Intent("com.termux.RUN_COMMAND");
         command.setClassName("com.termux", "com.termux.app.RunCommandService");
         command.putExtra("com.termux.RUN_COMMAND_PATH", path);
@@ -1868,6 +1942,24 @@ public final class MainActivity extends Activity {
         command.putExtra("com.termux.RUN_COMMAND_BACKGROUND", false);
         command.putExtra("com.termux.RUN_COMMAND_SESSION_ACTION", 0);
         startService(command);
+    }
+
+    private void showTermuxCommandPermissionHelp() {
+        Intent termux = getPackageManager().getLaunchIntentForPackage("com.termux");
+        String message;
+        if (termux != null) {
+            startActivity(termux);
+            message = "Termux açıldı. Aven Link'in Termux komutu iznini ver, "
+                    + "sonra Core'u yeniden başlat.";
+        } else {
+            message = "Termux bulunamadı. Önce Termux'u kurmalısın.";
+        }
+        if (statusText != null) {
+            statusText.setText(message);
+        }
+        if (coreControlStatusText != null) {
+            coreControlStatusText.setText(message);
+        }
     }
 
     private void updateTermuxAndRestartCore() {
@@ -2195,6 +2287,33 @@ public final class MainActivity extends Activity {
                     NOTIFICATION_PERMISSION_REQUEST
             );
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(
+            int requestCode,
+            String[] permissions,
+            int[] grantResults
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != TERMUX_COMMAND_PERMISSION_REQUEST) {
+            return;
+        }
+        String path = pendingTermuxPath;
+        String[] arguments = pendingTermuxArguments;
+        pendingTermuxPath = null;
+        pendingTermuxArguments = null;
+        if (grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED
+                && path != null) {
+            try {
+                dispatchTermuxCommand(path, arguments);
+            } catch (Exception error) {
+                showTermuxCommandPermissionHelp();
+            }
+            return;
+        }
+        showTermuxCommandPermissionHelp();
     }
 
     private TextInputLayout field(String hint, String value, boolean password) {
