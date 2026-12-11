@@ -196,3 +196,34 @@ def test_aven_link_uses_obsidian_status_pill_and_icon_actions():
     assert (drawables / "ic_music_note.xml").exists()
     assert (drawables / "ic_chat_bubble.xml").exists()
     assert (drawables / "ic_chevron_right.xml").exists()
+
+
+def test_aven_link_integrates_the_reference_screen_structure():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "buildDeviceDashboard" in activity
+    assert "buildReferenceSettings" in activity
+    assert "buildMusicPanel" in activity
+    assert "Aven Core" in activity
+    assert "Pil" in activity
+    assert "Bellek" in activity
+    assert "Ağ" in activity
+    assert "Sıradaki" in activity
+    assert "Mesaj yaz" in activity
+    assert "Arka planda bağlantı" in activity
+    assert "Bildirimler" in activity

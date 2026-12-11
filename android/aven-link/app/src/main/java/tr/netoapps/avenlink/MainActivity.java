@@ -3,6 +3,9 @@ package tr.netoapps.avenlink;
 import android.animation.ObjectAnimator;
 import android.Manifest;
 import android.app.Activity;
+import android.app.ActivityManager;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -10,6 +13,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.os.BatteryManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -22,6 +26,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -33,6 +38,7 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.navigation.NavigationBarView;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -75,9 +81,17 @@ public final class MainActivity extends Activity {
     private ObjectAnimator statusPulse;
     private FrameLayout tabContent;
     private BottomNavigationView bottomNavigation;
+    private MaterialToolbar topBar;
     private View toolsTab;
     private View chatTab;
     private View settingsTab;
+    private View deviceDashboard;
+    private View musicPanel;
+    private FrameLayout toolsContent;
+    private LinearLayout chatThread;
+    private LinearLayout musicQueue;
+    private TextView musicTrackTitle;
+    private TextView musicTrackArtist;
     private ExecutorService executor;
     private MediaLibrary media;
 
@@ -209,19 +223,9 @@ public final class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(74)
         ));
 
-        LinearLayout body = column();
-        body.setPadding(dp(16), 0, dp(16), 0);
-        TextView section = sectionLabel("AVEN LINK  /  YEREL CİHAZ KÖPRÜSÜ");
-        body.addView(section, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(32)
-        ));
-
         tabContent = new FrameLayout(this);
         tabContent.setBackgroundColor(background);
-        body.addView(tabContent, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
-        ));
-        root.addView(body, new LinearLayout.LayoutParams(
+        root.addView(tabContent, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
         ));
 
@@ -239,26 +243,21 @@ public final class MainActivity extends Activity {
     }
 
     private View buildToolsTab() {
-        LinearLayout content = column();
-        content.setPadding(0, 0, 0, dp(18));
-        content.addView(buildToolsPanel());
-        return tabScroll(content);
+        toolsContent = new FrameLayout(this);
+        deviceDashboard = buildDeviceDashboard();
+        musicPanel = buildMusicPanel();
+        musicPanel.setVisibility(View.GONE);
+        toolsContent.addView(deviceDashboard, frameMatchParams());
+        toolsContent.addView(musicPanel, frameMatchParams());
+        return toolsContent;
     }
 
     private View buildChatTab() {
-        LinearLayout content = column();
-        content.setPadding(0, 0, 0, dp(18));
-        content.addView(buildMessagePanel());
-        return tabScroll(content);
+        return buildReferenceChat();
     }
 
     private View buildSettingsTab() {
-        LinearLayout content = column();
-        content.setPadding(0, 0, 0, dp(18));
-        content.addView(buildConnectionPanel());
-        addGap(content, 12);
-        content.addView(buildSetupPanel());
-        return tabScroll(content);
+        return buildReferenceSettings();
     }
 
     private ScrollView tabScroll(LinearLayout content) {
@@ -328,17 +327,20 @@ public final class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
         ));
+        if (topBar != null) {
+            topBar.setSubtitle(index == 0 ? "" : index == 1 ? "Sohbet" : "Ayarlar");
+        }
     }
 
     private MaterialToolbar buildTopBar() {
-        MaterialToolbar toolbar = new MaterialToolbar(this);
-        toolbar.setTitle("Aven Link");
-        toolbar.setSubtitle("Aven Core cihaz köprüsü");
-        toolbar.setTitleTextColor(onSurface);
-        toolbar.setSubtitleTextColor(onSurfaceVariant);
-        toolbar.setBackgroundColor(background);
-        toolbar.setContentInsetsRelative(dp(16), dp(16));
-        return toolbar;
+        topBar = new MaterialToolbar(this);
+        topBar.setTitle("Aven Link");
+        topBar.setSubtitle("");
+        topBar.setTitleTextColor(onSurface);
+        topBar.setSubtitleTextColor(onSurfaceVariant);
+        topBar.setBackgroundColor(background);
+        topBar.setContentInsetsRelative(dp(16), dp(16));
+        return topBar;
     }
 
     private View buildConnectionPanel() {
@@ -422,6 +424,540 @@ public final class MainActivity extends Activity {
                 hintCard.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
         ));
         return card;
+    }
+
+    private View buildDeviceDashboard() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
+        scroll.setBackgroundColor(background);
+
+        LinearLayout content = column();
+        content.setPadding(dp(16), dp(16), dp(16), dp(28));
+        content.addView(heading("Cihaz araçları", 25));
+        addGap(content, 18);
+
+        MaterialCardView coreCard = panelCard();
+        coreCard.setOnClickListener(view -> selectTab(TAB_SETTINGS));
+        LinearLayout coreContent = column();
+        coreContent.setPadding(dp(16), dp(16), dp(16), dp(16));
+        LinearLayout coreRow = row();
+        coreRow.setGravity(Gravity.CENTER_VERTICAL);
+        coreRow.addView(iconView(
+                R.drawable.ic_device_link, dp(48), surfaceVariant, dp(11)
+        ), new LinearLayout.LayoutParams(dp(48), dp(48)));
+
+        LinearLayout coreStack = column();
+        coreStack.setPadding(dp(14), 0, dp(8), 0);
+        coreStack.addView(heading("Aven Core", 18));
+        toolsStatusPill = statusPill("KAPALI", false);
+        coreStack.addView(toolsStatusPill, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)
+        ));
+        coreRow.addView(coreStack, new LinearLayout.LayoutParams(0, -2, 1f));
+        ImageView coreChevron = iconView(
+                R.drawable.ic_chevron_right, dp(28), Color.TRANSPARENT, dp(3)
+        );
+        coreChevron.setImageTintList(ColorStateList.valueOf(onSurfaceVariant));
+        coreRow.addView(coreChevron, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        coreContent.addView(coreRow);
+        coreCard.addView(coreContent, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(82)
+        ));
+        content.addView(coreCard, fullWidthParams());
+
+        toolsStatusText = body("Aven Core bağlantısı kapalı.", 13);
+        toolsStatusText.setTextColor(onSurfaceVariant);
+        toolsStatusText.setPadding(dp(4), dp(12), dp(4), 0);
+        content.addView(toolsStatusText);
+        addGap(content, 18);
+
+        MaterialCardView metricsCard = panelCard();
+        LinearLayout metrics = cardContent(metricsCard);
+        int battery = batteryPercent();
+        metrics.addView(metricRow(
+                "Pil", "%" + battery + " · Yerel cihaz", battery, R.drawable.ic_battery, true
+        ));
+        metrics.addView(divider());
+        int memory = memoryPercent();
+        metrics.addView(metricRow(
+                "Bellek", memoryDetail(), memory, R.drawable.ic_memory, true
+        ));
+        metrics.addView(divider());
+        metrics.addView(metricRow(
+                "Ağ", "Yerel kanal · 127.0.0.1", 0, R.drawable.ic_wifi, false
+        ));
+        content.addView(metricsCard, fullWidthParams());
+        addGap(content, 18);
+
+        MaterialCardView musicCard = panelCard();
+        musicCard.setOnClickListener(view -> {
+            showMusicPanel();
+            listMusic();
+        });
+        LinearLayout musicContent = row();
+        musicContent.setGravity(Gravity.CENTER_VERTICAL);
+        musicContent.setPadding(dp(16), dp(12), dp(14), dp(12));
+        musicContent.addView(iconView(
+                R.drawable.ic_music_note, dp(44), surfaceVariant, dp(10)
+        ), new LinearLayout.LayoutParams(dp(44), dp(44)));
+        LinearLayout musicStack = column();
+        musicStack.setPadding(dp(14), 0, dp(8), 0);
+        musicStack.addView(heading("Müzik", 17));
+        musicStack.addView(body("Listeyi görüntüle ve kontrol et", 13));
+        musicContent.addView(musicStack, new LinearLayout.LayoutParams(0, -2, 1f));
+        ImageView musicChevron = iconView(
+                R.drawable.ic_chevron_right, dp(28), Color.TRANSPARENT, dp(3)
+        );
+        musicChevron.setImageTintList(ColorStateList.valueOf(onSurfaceVariant));
+        musicContent.addView(musicChevron, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        musicCard.addView(musicContent, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(70)
+        ));
+        content.addView(musicCard, fullWidthParams());
+
+        scroll.addView(content, new ScrollView.LayoutParams(
+                ScrollView.LayoutParams.MATCH_PARENT,
+                ScrollView.LayoutParams.WRAP_CONTENT
+        ));
+        return scroll;
+    }
+
+    private View buildReferenceChat() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
+        scroll.setBackgroundColor(background);
+
+        LinearLayout content = column();
+        content.setPadding(dp(16), dp(16), dp(16), dp(24));
+        chatThread = column();
+        TextView empty = body("Aven Core'a bağlandıktan sonra konuşma burada görünür.", 14);
+        empty.setTextColor(onSurfaceVariant);
+        empty.setPadding(dp(4), dp(4), dp(4), dp(18));
+        chatThread.addView(empty);
+        content.addView(chatThread, fullWidthParams());
+
+        LinearLayout composer = row();
+        composer.setGravity(Gravity.CENTER_VERTICAL);
+        TextInputLayout messageField = field("Mesaj yaz", "", false);
+        messageInput = messageField.getEditText();
+        messageInput.setInputType(
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        );
+        messageField.setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT);
+        composer.addView(messageField, new LinearLayout.LayoutParams(0, -2, 1f));
+        addHorizontalGap(composer, 8);
+        MaterialButton send = iconButton(R.drawable.ic_chat_bubble, true);
+        send.setContentDescription("Mesaj gönder");
+        composer.addView(send, new LinearLayout.LayoutParams(dp(56), dp(56)));
+        content.addView(composer, fullWidthParams());
+
+        messageStatusText = body("Bağlandıktan sonra Aven'e mesaj gönderebilirsin.", 13);
+        messageStatusText.setTextColor(onSurfaceVariant);
+        messageStatusText.setPadding(dp(4), dp(12), dp(4), 0);
+        content.addView(messageStatusText, fullWidthParams());
+        send.setOnClickListener(view -> sendMessage());
+
+        scroll.addView(content, new ScrollView.LayoutParams(
+                ScrollView.LayoutParams.MATCH_PARENT,
+                ScrollView.LayoutParams.WRAP_CONTENT
+        ));
+        return scroll;
+    }
+
+    private View buildReferenceSettings() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
+        scroll.setBackgroundColor(background);
+
+        LinearLayout content = column();
+        content.setPadding(dp(16), dp(16), dp(16), dp(28));
+        content.addView(sectionLabel("Genel"));
+        addGap(content, 8);
+
+        TextInputLayout nameField = field("Cihaz adı", "Aven Core", false);
+        nameInput = nameField.getEditText();
+        content.addView(nameField, fullWidthParams());
+        content.addView(divider());
+
+        content.addView(sectionLabel("Bağlantı"));
+        addGap(content, 8);
+        TextInputLayout urlField = field("Sunucu URL'si", "http://127.0.0.1:8765", false);
+        urlInput = urlField.getEditText();
+        content.addView(urlField, fullWidthParams());
+        addGap(content, 12);
+
+        LinearLayout connectionRow = row();
+        connectionRow.setGravity(Gravity.CENTER_VERTICAL);
+        connectionBadge = badge("KAPALI", onSurfaceVariant, surfaceVariant);
+        connectionRow.addView(connectionBadge, new LinearLayout.LayoutParams(0, dp(32), 1f));
+        MaterialButton connect = actionButton("Bağlan", true, R.drawable.ic_device_link);
+        connectionRow.addView(connect, new LinearLayout.LayoutParams(dp(128), dp(48)));
+        content.addView(connectionRow, fullWidthParams());
+        addGap(content, 8);
+
+        statusText = body("Bağlantı kapalı. Termux'ta önce aven serve çalışmalı.", 13);
+        statusText.setTextColor(onSurfaceVariant);
+        content.addView(statusText, fullWidthParams());
+        content.addView(divider());
+
+        MaterialSwitch backgroundSwitch = settingSwitch(
+                "Arka planda bağlantı",
+                "Uygulama kapalıyken de bağlı kalır",
+                R.drawable.ic_device_link,
+                false
+        );
+        backgroundSwitch.setOnCheckedChangeListener((button, checked) -> {
+            if (checked) {
+                connect();
+            } else {
+                LinkService.stop(this);
+            }
+        });
+        content.addView(backgroundSwitch.getTag() instanceof View
+                ? (View) backgroundSwitch.getTag() : backgroundSwitch, fullWidthParams());
+        content.addView(divider());
+
+        MaterialSwitch notificationsSwitch = settingSwitch(
+                "Bildirimler",
+                "Bağlantı, cihaz durumu ve müzik bildirimleri",
+                R.drawable.ic_settings,
+                false
+        );
+        notificationsSwitch.setOnCheckedChangeListener((button, checked) -> {
+            if (checked) {
+                requestNotificationPermission();
+            }
+        });
+        content.addView(notificationsSwitch.getTag() instanceof View
+                ? (View) notificationsSwitch.getTag() : notificationsSwitch, fullWidthParams());
+        content.addView(divider());
+
+        content.addView(settingRow("Sürüm", "1.4.2", R.drawable.ic_device_link), fullWidthParams());
+        addGap(content, 18);
+        content.addView(sectionLabel("Ayarlar / Aven kurulum ipucu"));
+        addGap(content, 8);
+        MaterialButton setup = actionButton("Kurulum yönergesini göster", false);
+        content.addView(setup, fullWidthParams());
+        TextView setupHint = body(
+                "Termux'u aç ve şu sırayla çalıştır:\n\n"
+                        + "pkg update -y && pkg install -y curl\n"
+                        + "curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash\n\n"
+                        + "Kurulum bitince: aven serve",
+                13
+        );
+        setupHint.setTextColor(onSurface);
+        setupHint.setPadding(dp(14), dp(14), dp(14), dp(14));
+        setupHint.setBackground(roundBackground(surfaceVariant, outline, 16));
+        setupHint.setVisibility(View.GONE);
+        content.addView(setupHint, fullWidthParams());
+        setup.setOnClickListener(view -> setupHint.setVisibility(
+                setupHint.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
+        ));
+
+        scroll.addView(content, new ScrollView.LayoutParams(
+                ScrollView.LayoutParams.MATCH_PARENT,
+                ScrollView.LayoutParams.WRAP_CONTENT
+        ));
+        return scroll;
+    }
+
+    private View buildMusicPanel() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
+        scroll.setBackgroundColor(background);
+
+        LinearLayout content = column();
+        content.setPadding(dp(16), dp(16), dp(16), dp(28));
+        LinearLayout titleRow = row();
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        titleRow.addView(heading("Müzik", 25), new LinearLayout.LayoutParams(0, -2, 1f));
+        MaterialButton back = actionButton("Cihaz araçları", false, R.drawable.ic_chevron_right);
+        back.setRotation(180f);
+        titleRow.addView(back, new LinearLayout.LayoutParams(dp(170), dp(48)));
+        content.addView(titleRow, fullWidthParams());
+        addGap(content, 18);
+
+        ImageView artwork = iconView(R.drawable.ic_music_note, dp(148), surfaceVariant, dp(48));
+        artwork.setImageTintList(ColorStateList.valueOf(onSurface));
+        LinearLayout artworkRow = row();
+        artworkRow.setGravity(Gravity.CENTER);
+        artworkRow.addView(artwork, new LinearLayout.LayoutParams(dp(148), dp(148)));
+        content.addView(artworkRow, fullWidthParams());
+        addGap(content, 16);
+
+        musicTrackTitle = heading("Müzik bekleniyor", 20);
+        musicTrackTitle.setGravity(Gravity.CENTER);
+        content.addView(musicTrackTitle, fullWidthParams());
+        musicTrackArtist = body("Aven", 14);
+        musicTrackArtist.setGravity(Gravity.CENTER);
+        content.addView(musicTrackArtist, fullWidthParams());
+        addGap(content, 16);
+
+        ProgressBar progress = progressBar(0);
+        content.addView(progress, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(6)
+        ));
+        addGap(content, 12);
+
+        LinearLayout controls = row();
+        controls.setGravity(Gravity.CENTER);
+        controls.addView(iconButton(android.R.drawable.ic_media_previous, false),
+                new LinearLayout.LayoutParams(dp(56), dp(56)));
+        addHorizontalGap(controls, 14);
+        controls.addView(iconButton(android.R.drawable.ic_media_play, true),
+                new LinearLayout.LayoutParams(dp(64), dp(64)));
+        addHorizontalGap(controls, 14);
+        controls.addView(iconButton(android.R.drawable.ic_media_next, false),
+                new LinearLayout.LayoutParams(dp(56), dp(56)));
+        content.addView(controls, fullWidthParams());
+        addGap(content, 24);
+
+        content.addView(sectionLabel("Sıradaki"));
+        addGap(content, 8);
+        musicQueue = column();
+        musicQueue.addView(body("Müzik listesi yüklendiğinde burada görünür.", 13));
+        content.addView(musicQueue, fullWidthParams());
+
+        scroll.addView(content, new ScrollView.LayoutParams(
+                ScrollView.LayoutParams.MATCH_PARENT,
+                ScrollView.LayoutParams.WRAP_CONTENT
+        ));
+        return scroll;
+    }
+
+    private void showMusicPanel() {
+        if (deviceDashboard != null) {
+            deviceDashboard.setVisibility(View.GONE);
+        }
+        if (musicPanel != null) {
+            musicPanel.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void showDeviceDashboard() {
+        if (musicPanel != null) {
+            musicPanel.setVisibility(View.GONE);
+        }
+        if (deviceDashboard != null) {
+            deviceDashboard.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private FrameLayout.LayoutParams frameMatchParams() {
+        return new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        );
+    }
+
+    private View metricRow(
+            String title,
+            String detail,
+            int progressValue,
+            int iconResource,
+            boolean showProgress
+    ) {
+        LinearLayout row = row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(64));
+        row.addView(iconView(iconResource, dp(34), Color.TRANSPARENT, dp(5)),
+                new LinearLayout.LayoutParams(dp(34), dp(34)));
+        LinearLayout stack = column();
+        stack.setPadding(dp(14), 0, dp(10), 0);
+        stack.addView(heading(title, 16));
+        stack.addView(body(detail, 13));
+        row.addView(stack, new LinearLayout.LayoutParams(0, -2, 1f));
+        if (showProgress) {
+            row.addView(progressBar(progressValue), new LinearLayout.LayoutParams(dp(112), dp(6)));
+        } else {
+            ImageView chevron = iconView(
+                    R.drawable.ic_chevron_right, dp(26), Color.TRANSPARENT, dp(2)
+            );
+            chevron.setImageTintList(ColorStateList.valueOf(onSurfaceVariant));
+            row.addView(chevron, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        }
+        return row;
+    }
+
+    private View divider() {
+        View divider = new View(this);
+        divider.setBackgroundColor(outline);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(1)
+        );
+        params.topMargin = dp(4);
+        params.bottomMargin = dp(4);
+        divider.setLayoutParams(params);
+        return divider;
+    }
+
+    private ProgressBar progressBar(int value) {
+        ProgressBar progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(100);
+        progress.setProgress(Math.max(0, Math.min(100, value)));
+        progress.setIndeterminate(false);
+        progress.setProgressTintList(ColorStateList.valueOf(primary));
+        progress.setProgressBackgroundTintList(ColorStateList.valueOf(surfaceVariant));
+        progress.setScaleY(0.55f);
+        return progress;
+    }
+
+    private int batteryPercent() {
+        Intent battery = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (battery == null) {
+            return 0;
+        }
+        int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+        int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+        if (level < 0 || scale <= 0) {
+            return 0;
+        }
+        return Math.round(level * 100f / scale);
+    }
+
+    private int memoryPercent() {
+        ActivityManager manager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+        if (manager == null) {
+            return 0;
+        }
+        ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
+        manager.getMemoryInfo(info);
+        if (info.totalMem <= 0) {
+            return 0;
+        }
+        return (int) (((info.totalMem - info.availMem) * 100L) / info.totalMem);
+    }
+
+    private String memoryDetail() {
+        ActivityManager manager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+        if (manager == null) {
+            return "Bellek bilgisi yok";
+        }
+        ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
+        manager.getMemoryInfo(info);
+        long usedMb = (info.totalMem - info.availMem) / (1024 * 1024);
+        long totalMb = info.totalMem / (1024 * 1024);
+        return usedMb + " MB / " + totalMb + " MB";
+    }
+
+    private MaterialSwitch settingSwitch(
+            String title,
+            String subtitle,
+            int iconResource,
+            boolean checked
+    ) {
+        LinearLayout row = row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(8), 0, dp(8));
+        row.addView(iconView(iconResource, dp(32), Color.TRANSPARENT, dp(4)),
+                new LinearLayout.LayoutParams(dp(32), dp(32)));
+        LinearLayout stack = column();
+        stack.setPadding(dp(14), 0, dp(8), 0);
+        stack.addView(heading(title, 16));
+        stack.addView(body(subtitle, 13));
+        row.addView(stack, new LinearLayout.LayoutParams(0, -2, 1f));
+        MaterialSwitch toggle = new MaterialSwitch(this);
+        toggle.setChecked(checked);
+        toggle.setText("");
+        toggle.setContentDescription(title);
+        row.addView(toggle, new LinearLayout.LayoutParams(dp(52), dp(48)));
+        toggle.setTag(row);
+        return toggle;
+    }
+
+    private View settingRow(String title, String value, int iconResource) {
+        LinearLayout row = row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(12), 0, dp(12));
+        row.addView(iconView(iconResource, dp(32), Color.TRANSPARENT, dp(4)),
+                new LinearLayout.LayoutParams(dp(32), dp(32)));
+        TextView label = heading(title, 16);
+        label.setPadding(dp(14), 0, 0, 0);
+        row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView valueView = body(value, 14);
+        valueView.setTextColor(onSurface);
+        row.addView(valueView);
+        return row;
+    }
+
+    private MaterialButton iconButton(int iconResource, boolean primaryButton) {
+        MaterialButton button = actionButton("", primaryButton, iconResource);
+        button.setCornerRadius(dp(28));
+        button.setIconPadding(0);
+        button.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
+        button.setContentDescription("Medya kontrolü");
+        return button;
+    }
+
+    private void addHorizontalGap(LinearLayout parent, int width) {
+        parent.addView(new View(this), new LinearLayout.LayoutParams(dp(width), 1));
+    }
+
+    private void appendChatBubble(String sender, String text, boolean user) {
+        if (chatThread == null) {
+            return;
+        }
+        MaterialCardView bubble = panelCard();
+        bubble.setCardBackgroundColor(user ? primary : surfaceVariant);
+        bubble.setStrokeColor(Color.TRANSPARENT);
+        bubble.setRadius(dp(18));
+        LinearLayout bubbleContent = column();
+        bubbleContent.setPadding(dp(14), dp(10), dp(14), dp(10));
+        TextView author = body(sender, 11);
+        author.setTextColor(user ? onPrimary : primary);
+        author.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        bubbleContent.addView(author);
+        TextView message = body(text, 15);
+        message.setTextColor(user ? onPrimary : onSurface);
+        bubbleContent.addView(message);
+        bubble.addView(bubbleContent, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
+        LinearLayout line = row();
+        line.setGravity(user ? Gravity.END : Gravity.START);
+        line.addView(bubble, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
+        chatThread.addView(line, fullWidthParams());
+        addGap(chatThread, 10);
+    }
+
+    private void renderMusicQueue(List<MediaLibrary.Track> tracks) {
+        if (musicQueue == null) {
+            return;
+        }
+        musicQueue.removeAllViews();
+        if (tracks.isEmpty()) {
+            musicQueue.addView(body("Okunabilir müzik bulunamadı.", 13));
+            return;
+        }
+        for (int index = 0; index < tracks.size() && index < 8; index++) {
+            MediaLibrary.Track track = tracks.get(index);
+            LinearLayout row = row();
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, dp(8), 0, dp(8));
+            row.addView(iconView(R.drawable.ic_music_note, dp(38), surfaceVariant, dp(8)),
+                    new LinearLayout.LayoutParams(dp(38), dp(38)));
+            LinearLayout stack = column();
+            stack.setPadding(dp(12), 0, 0, 0);
+            stack.addView(heading(track.title, 15));
+            stack.addView(body(track.artist, 12));
+            row.addView(stack, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.setOnClickListener(view -> {
+                if (media.play(track.id)) {
+                    musicTrackTitle.setText(track.title);
+                    musicTrackArtist.setText(track.artist);
+                }
+            });
+            musicQueue.addView(row, fullWidthParams());
+            if (index < tracks.size() - 1 && index < 7) {
+                musicQueue.addView(divider());
+            }
+        }
     }
 
     private View buildToolsPanel() {
@@ -550,12 +1086,15 @@ public final class MainActivity extends Activity {
             return;
         }
         messageStatusText.setText("Aven cevaplıyor...");
+        appendChatBubble("Sen", text, true);
+        messageInput.setText("");
         executor.execute(() -> {
             try {
                 JSONObject response = client.message(LinkService.deviceId(this), text);
-                runOnUiThread(() -> messageStatusText.setText(
-                        "Aven: " + response.optString("reply", "Yanıt yok.")
-                ));
+                runOnUiThread(() -> {
+                    appendChatBubble("Aven", response.optString("reply", "Yanıt yok."), false);
+                    messageStatusText.setText("Aven yanıt verdi.");
+                });
             } catch (Exception error) {
                 runOnUiThread(() -> messageStatusText.setText(
                         "Mesaj gönderilemedi: " + error.getMessage()
@@ -583,7 +1122,14 @@ public final class MainActivity extends Activity {
                             .append(" - ").append(track.artist).append('\n');
                 }
             }
-            runOnUiThread(() -> toolsStatusText.setText(text.toString()));
+            runOnUiThread(() -> {
+                renderMusicQueue(tracks);
+                if (!tracks.isEmpty()) {
+                    musicTrackTitle.setText(tracks.get(0).title);
+                    musicTrackArtist.setText(tracks.get(0).artist);
+                }
+                toolsStatusText.setText(text.toString());
+            });
         });
     }
 
