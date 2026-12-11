@@ -73,11 +73,6 @@ class CoreControl:
                 settings[key] = self._validated_value(key, payload[key])
             except ValueError:
                 continue
-        source_total = self._source_total()
-        if source_total and int(settings["training_limit"]) > 0:
-            settings["training_limit"] = min(
-                int(settings["training_limit"]), source_total
-            )
         return settings
 
     @staticmethod
@@ -138,11 +133,6 @@ class CoreControl:
             for key in DEFAULT_SETTINGS:
                 if key in values:
                     updated[key] = self._validated_value(key, values[key])
-            source_total = self._source_total()
-            if source_total and int(updated["training_limit"]) > 0:
-                updated["training_limit"] = min(
-                    int(updated["training_limit"]), source_total
-                )
             self._settings = updated
             self._persist_settings()
             self._apply_memory_limit()

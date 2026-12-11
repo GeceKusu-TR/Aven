@@ -258,10 +258,10 @@ def test_link_control_reports_and_updates_memory_training_settings(tmp_path):
         thread.join(timeout=2)
 
 
-def test_link_control_caps_training_limit_to_available_corpus(tmp_path):
+def test_link_control_preserves_training_limit_above_available_corpus(tmp_path):
     _, server, thread = run_server(tmp_path)
     try:
-        body = json.dumps({"training_limit": 5000}).encode("utf-8")
+        body = json.dumps({"training_limit": 6000}).encode("utf-8")
         request = Request(
             f"http://127.0.0.1:{server.server_port}/api/link/control",
             data=body,
@@ -271,7 +271,7 @@ def test_link_control_caps_training_limit_to_available_corpus(tmp_path):
         with urlopen(request, timeout=2) as response:
             payload = json.loads(response.read().decode("utf-8"))
 
-        assert payload["settings"]["training_limit"] == 4200
+        assert payload["settings"]["training_limit"] == 6000
     finally:
         server.shutdown()
         server.server_close()
