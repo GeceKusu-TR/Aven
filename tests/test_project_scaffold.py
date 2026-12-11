@@ -312,13 +312,44 @@ def test_aven_link_chat_has_a_real_conversation_surface_and_progress_copy():
         / "MainActivity.java"
     ).read_text(encoding="utf-8")
 
-    assert "Sohbeti temizle" in activity
+    assert "Temizle" in activity
+    assert "Cihaz durumunu göster" in activity
+    assert "Aven ne yapabilir?" in activity
     assert "Yazıyor..." in activity
+    assert "startTypingAnimation" in activity
+    assert "animateChatMessage" in activity
+    assert "Mesaj gönderilemedi." in activity
     assert "scrollToChatBottom" in activity
     assert "setMaxLines(5)" in activity
     assert "kayıt işlendi." in activity
     assert "benzersiz" in activity
     assert "trainingTotal" in activity
+
+
+def test_aven_link_chat_does_not_restore_keyboard_when_switching_tabs():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "hideChatKeyboard" in activity
+    assert "messageInput.clearFocus()" in activity
+    assert "requestChatSurfaceFocus" in activity
+    assert "setFocusableInTouchMode(false)" in activity
+    assert "setShowSoftInputOnFocus(false)" in activity
+    assert "SOFT_INPUT_ADJUST_RESIZE" in activity
 
 
 def test_aven_link_can_download_github_apk_and_core_package_without_termux():
