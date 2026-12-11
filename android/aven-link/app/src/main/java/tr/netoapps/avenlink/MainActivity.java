@@ -19,7 +19,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
 import android.view.Gravity;
-import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -31,13 +30,11 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.MaterialColors;
-import com.google.android.material.navigation.NavigationBarView;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -80,7 +77,7 @@ public final class MainActivity extends Activity {
     private TextView toolsStatusBadge;
     private ObjectAnimator statusPulse;
     private FrameLayout tabContent;
-    private BottomNavigationView bottomNavigation;
+    private LinearLayout bottomNavigation;
     private MaterialToolbar topBar;
     private View toolsTab;
     private View chatTab;
@@ -92,6 +89,9 @@ public final class MainActivity extends Activity {
     private LinearLayout musicQueue;
     private TextView musicTrackTitle;
     private TextView musicTrackArtist;
+    private LinearLayout toolsNavItem;
+    private LinearLayout chatNavItem;
+    private LinearLayout settingsNavItem;
     private ExecutorService executor;
     private MediaLibrary media;
 
@@ -231,14 +231,14 @@ public final class MainActivity extends Activity {
 
         bottomNavigation = buildTabBar();
         root.addView(bottomNavigation, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(76)
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(88)
         ));
 
         toolsTab = buildToolsTab();
         chatTab = buildChatTab();
         settingsTab = buildSettingsTab();
         showTab(0);
-        bottomNavigation.setSelectedItemId(TAB_TOOLS);
+        updateNavigationSelection(TAB_TOOLS);
         return root;
     }
 
@@ -272,46 +272,73 @@ public final class MainActivity extends Activity {
         return scroll;
     }
 
-    private BottomNavigationView buildTabBar() {
-        BottomNavigationView navigation = new BottomNavigationView(this);
-        navigation.setBackgroundTintList(ColorStateList.valueOf(withAlpha(surface, 238)));
+    private LinearLayout buildTabBar() {
+        LinearLayout navigation = row();
+        navigation.setBackgroundColor(withAlpha(surface, 238));
         navigation.setElevation(dp(8));
-        navigation.setLabelVisibilityMode(NavigationBarView.LABEL_VISIBILITY_LABELED);
-        navigation.setItemHorizontalTranslationEnabled(false);
-        navigation.setItemIconTintList(navigationColors());
-        navigation.setItemTextColor(navigationColors());
-        navigation.setItemActiveIndicatorColor(ColorStateList.valueOf(primaryContainer));
-        navigation.setPadding(0, dp(2), 0, 0);
+        navigation.setGravity(Gravity.CENTER_VERTICAL);
+        navigation.setPadding(dp(12), dp(6), dp(12), dp(6));
 
-        Menu menu = navigation.getMenu();
-        menu.add(Menu.NONE, TAB_TOOLS, Menu.NONE, "Cihaz araçları")
-                .setIcon(R.drawable.ic_device_link);
-        menu.add(Menu.NONE, TAB_CHAT, Menu.NONE, "Sohbet")
-                .setIcon(R.drawable.ic_chat_bubble);
-        menu.add(Menu.NONE, TAB_SETTINGS, Menu.NONE, "Ayarlar")
-                .setIcon(R.drawable.ic_settings);
-
-        navigation.setOnItemSelectedListener(item -> {
-            if (item.getItemId() == TAB_CHAT) {
-                showTab(1);
-            } else if (item.getItemId() == TAB_SETTINGS) {
-                showTab(2);
-            } else {
-                showTab(0);
-            }
-            return true;
-        });
+        toolsNavItem = navigationItem(
+                TAB_TOOLS, "Cihaz araçları", R.drawable.ic_device_link
+        );
+        chatNavItem = navigationItem(TAB_CHAT, "Sohbet", R.drawable.ic_chat_bubble);
+        settingsNavItem = navigationItem(TAB_SETTINGS, "Ayarlar", R.drawable.ic_settings);
+        navigation.addView(toolsNavItem, new LinearLayout.LayoutParams(0, dp(72), 1f));
+        navigation.addView(chatNavItem, new LinearLayout.LayoutParams(0, dp(72), 1f));
+        navigation.addView(settingsNavItem, new LinearLayout.LayoutParams(0, dp(72), 1f));
         return navigation;
     }
 
-    private ColorStateList navigationColors() {
-        return new ColorStateList(
-                new int[][]{
-                        new int[]{android.R.attr.state_checked},
-                        new int[]{}
-                },
-                new int[]{onPrimaryContainer, onSurfaceVariant}
-        );
+    private LinearLayout navigationItem(int itemId, String label, int iconResource) {
+        LinearLayout item = column();
+        item.setGravity(Gravity.CENTER);
+        item.setPadding(dp(8), dp(4), dp(8), dp(4));
+        item.setClickable(true);
+        item.setFocusable(true);
+        item.setContentDescription(label);
+        item.setOnClickListener(view -> selectTab(itemId));
+
+        ImageView icon = iconView(iconResource, dp(26), Color.TRANSPARENT, dp(1));
+        icon.setLayoutParams(new LinearLayout.LayoutParams(dp(26), dp(26)));
+        TextView labelView = body(label, 12);
+        labelView.setGravity(Gravity.CENTER);
+        labelView.setSingleLine(true);
+        labelView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        labelView.setPadding(0, dp(4), 0, 0);
+        item.addView(icon);
+        item.addView(labelView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(26)
+        ));
+        return item;
+    }
+
+    private void updateNavigationSelection(int selectedId) {
+        updateNavigationItem(toolsNavItem, selectedId == TAB_TOOLS);
+        updateNavigationItem(chatNavItem, selectedId == TAB_CHAT);
+        updateNavigationItem(settingsNavItem, selectedId == TAB_SETTINGS);
+    }
+
+    private void updateNavigationItem(View item, boolean selected) {
+        if (!(item instanceof ViewGroup)) {
+            return;
+        }
+        item.setBackground(roundBackground(
+                selected ? primaryContainer : Color.TRANSPARENT,
+                0,
+                20
+        ));
+        ViewGroup group = (ViewGroup) item;
+        View icon = group.getChildAt(0);
+        View label = group.getChildAt(1);
+        if (icon instanceof ImageView) {
+            ((ImageView) icon).setImageTintList(ColorStateList.valueOf(
+                    selected ? onPrimaryContainer : onSurfaceVariant
+            ));
+        }
+        if (label instanceof TextView) {
+            ((TextView) label).setTextColor(selected ? onPrimaryContainer : onSurfaceVariant);
+        }
     }
 
     private void showTab(int index) {
@@ -330,6 +357,7 @@ public final class MainActivity extends Activity {
         if (topBar != null) {
             topBar.setSubtitle(index == 0 ? "" : index == 1 ? "Sohbet" : "Ayarlar");
         }
+        updateNavigationSelection(index == 0 ? TAB_TOOLS : index == 1 ? TAB_CHAT : TAB_SETTINGS);
     }
 
     private MaterialToolbar buildTopBar() {
@@ -450,20 +478,19 @@ public final class MainActivity extends Activity {
         LinearLayout coreStack = column();
         coreStack.setPadding(dp(14), 0, dp(8), 0);
         coreStack.addView(heading("Aven Core", 18));
+        coreStack.addView(body("Cihaz köprüsü", 13));
         toolsStatusPill = statusPill("KAPALI", false);
-        coreStack.addView(toolsStatusPill, new LinearLayout.LayoutParams(
+        coreRow.addView(coreStack, new LinearLayout.LayoutParams(0, -2, 1f));
+        coreRow.addView(toolsStatusPill, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)
         ));
-        coreRow.addView(coreStack, new LinearLayout.LayoutParams(0, -2, 1f));
         ImageView coreChevron = iconView(
                 R.drawable.ic_chevron_right, dp(28), Color.TRANSPARENT, dp(3)
         );
         coreChevron.setImageTintList(ColorStateList.valueOf(onSurfaceVariant));
         coreRow.addView(coreChevron, new LinearLayout.LayoutParams(dp(28), dp(28)));
         coreContent.addView(coreRow);
-        coreCard.addView(coreContent, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(82)
-        ));
+        coreCard.addView(coreContent, fullWidthParams());
         content.addView(coreCard, fullWidthParams());
 
         toolsStatusText = body("Aven Core bağlantısı kapalı.", 13);
@@ -1033,8 +1060,12 @@ public final class MainActivity extends Activity {
     }
 
     private void selectTab(int itemId) {
-        if (bottomNavigation != null) {
-            bottomNavigation.setSelectedItemId(itemId);
+        if (itemId == TAB_CHAT) {
+            showTab(1);
+        } else if (itemId == TAB_SETTINGS) {
+            showTab(2);
+        } else {
+            showTab(0);
         }
     }
 

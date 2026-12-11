@@ -127,8 +127,31 @@ def test_aven_link_uses_material_you_components_instead_of_hand_drawn_controls()
     assert "com.google.android.material:material" in build_gradle
     assert "Theme.Material3" in themes
     assert "DynamicColors" in activity
-    assert "BottomNavigationView" in activity
+    assert "MaterialButton" in activity
     assert "MaterialCardView" in activity
+
+
+def test_aven_link_separates_navigation_labels_and_core_status_content():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "navigationItem" in activity
+    assert "Cihaz köprüsü" in activity
+    assert "coreCard.addView(coreContent, fullWidthParams())" in activity
     assert "MaterialButton" in activity
     assert "TextInputLayout" in activity
 
