@@ -1444,6 +1444,11 @@ public final class MainActivity extends Activity {
         return settings;
     }
 
+    private int trainingTotal(JSONObject training) {
+        int total = training == null ? 0 : training.optInt("total", 0);
+        return total > 0 ? total : TRAINING_SOURCE_FALLBACK_TOTAL;
+    }
+
     private void applyCoreControl(JSONObject payload) {
         JSONObject settings = payload.optJSONObject("settings");
         if (settings != null) {
@@ -1469,7 +1474,7 @@ public final class MainActivity extends Activity {
         }
         if (training != null && training.optBoolean("running", false)) {
             int index = training.optInt("index", 0);
-            int total = training.optInt("total", TRAINING_SOURCE_FALLBACK_TOTAL);
+            int total = trainingTotal(training);
             coreControlStatusText.setText(
                     "Eğitim sürüyor: "
                             + index + "/" + total + " kayıt işlendi. "
@@ -1483,9 +1488,7 @@ public final class MainActivity extends Activity {
             return;
         }
         int index = training == null ? 0 : training.optInt("index", 0);
-        int total = training == null
-                ? TRAINING_SOURCE_FALLBACK_TOTAL
-                : training.optInt("total", TRAINING_SOURCE_FALLBACK_TOTAL);
+        int total = trainingTotal(training);
         String completion = training != null && training.optBoolean("completed", false)
                 ? "Eğitim tamamlandı: " + index + "/" + total + " kayıt işlendi. "
                 : "Core hazır. Kaynak kayıt: " + index + "/" + total + ". ";

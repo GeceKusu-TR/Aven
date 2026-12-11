@@ -318,6 +318,7 @@ def test_aven_link_chat_has_a_real_conversation_surface_and_progress_copy():
     assert "setMaxLines(5)" in activity
     assert "kayıt işlendi." in activity
     assert "benzersiz" in activity
+    assert "trainingTotal" in activity
 
 
 def test_aven_link_can_download_github_apk_and_core_package_without_termux():
