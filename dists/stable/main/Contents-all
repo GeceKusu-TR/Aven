@@ -8,6 +8,7 @@ data/data/com.termux/files/usr/share/aven/aven/audio_tools.py                   
 data/data/com.termux/files/usr/share/aven/aven/banner.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/cli.py                            aven
 data/data/com.termux/files/usr/share/aven/aven/commands.py                       aven
+data/data/com.termux/files/usr/share/aven/aven/core_control.py                   aven
 data/data/com.termux/files/usr/share/aven/aven/corpus.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/device_profile.py                 aven
 data/data/com.termux/files/usr/share/aven/aven/dialogue.py                       aven
