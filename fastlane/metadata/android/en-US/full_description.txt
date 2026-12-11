@@ -1,0 +1,5 @@
+Aven Link is a local Android companion for Aven Core and Termux.
+
+It provides a focused device dashboard for battery, memory, network status and local music. It can also open a local conversation view and send supported commands to an Aven Core session running on the same device or local network.
+
+The app does not require root, Magisk, a cloud account or a paid AI service. Device data stays on the local connection used by Aven Link. Termux integration is optional and is shown clearly in the app when it is unavailable.

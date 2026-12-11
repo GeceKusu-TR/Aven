@@ -29,15 +29,15 @@ jobs:
       - name: Install Android SDK components
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Test and build debug APK
+      - name: Test and build release APK
         working-directory: android/aven-link
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:test :app:assembleDebug
+          ./gradlew :app:test :app:assembleRelease
 
-      - name: Upload unsigned debug APK
+      - name: Upload unsigned release APK
         uses: actions/upload-artifact@v4
         with:
-          name: aven-link-debug-apk
-          path: android/aven-link/app/build/outputs/apk/debug/app-debug.apk
+          name: aven-link-release-apk
+          path: android/aven-link/app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error

@@ -1,0 +1,1 @@
+Aven Core ve Termux için yerel cihaz köprüsü

@@ -1,0 +1,1 @@
+Local device bridge for Aven Core and Termux

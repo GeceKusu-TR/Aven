@@ -484,4 +484,5 @@ def test_aven_link_can_download_github_apk_and_core_package_without_termux():
     assert "Aven kaynak paketini indir" in activity
     assert "GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk" in activity
     assert "GeceKusu-TR/Aven/archive/refs/heads/main.zip" in activity
-    assert "REQUEST_INSTALL_PACKAGES" in manifest
+    assert "REQUEST_INSTALL_PACKAGES" not in manifest
+    assert "WRITE_EXTERNAL_STORAGE" not in manifest

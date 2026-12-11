@@ -1,0 +1,5 @@
+Aven Link, Aven Core ve Termux için yerel bir Android eşlikçi uygulamasıdır.
+
+Pil, bellek, ağ durumu ve yerel müzik için sade bir cihaz paneli sunar. Aynı cihazda veya yerel ağda çalışan Aven Core oturumuna bağlanabilir; sohbet görünümünü ve desteklenen cihaz komutlarını tek bir yerden kullanmanı sağlar.
+
+Uygulama root, Magisk, bulut hesabı veya ücretli yapay zeka servisi gerektirmez. Cihaz bilgileri Aven Link'in kullandığı yerel bağlantı üzerinden kalır. Termux kullanılamadığında durum uygulama içinde açıkça gösterilir.

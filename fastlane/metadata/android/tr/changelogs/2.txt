@@ -1,0 +1,1 @@
+Yerel cihaz durumu, müzik kontrolleri, sohbet görünümü ve isteğe bağlı Termux bağlantısı içeren Android sürümü.

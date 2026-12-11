@@ -23,16 +23,16 @@ def test_aven_link_guide_contains_clone_build_and_pairing_steps():
         assert fragment.lower() in guide.lower(), fragment
 
 
-def test_android_workflow_runs_tests_and_uploads_debug_apk():
+def test_android_workflow_runs_tests_and_uploads_release_apk():
     workflow = (ROOT / ".github" / "workflows" / "aven-link.yml").read_text(
         encoding="utf-8"
     )
 
     assert "gradlew" in workflow
     assert ":app:test" in workflow
-    assert ":app:assembleDebug" in workflow
+    assert ":app:assembleRelease" in workflow
     assert "upload-artifact" in workflow
-    assert "app-debug.apk" in workflow
+    assert "app-release-unsigned.apk" in workflow
 
 
 def test_aven_link_guide_explains_tokenless_termux_install():
