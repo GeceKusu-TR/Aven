@@ -409,6 +409,49 @@ def test_aven_link_chat_does_not_restore_keyboard_when_switching_tabs():
     assert "tabContent.setPadding(0, 0, 0, imeBottom)" in activity
 
 
+def test_aven_link_voice_chat_has_native_speech_and_caption_flow():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+    manifest = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "AndroidManifest.xml"
+    ).read_text(encoding="utf-8")
+
+    assert "SpeechRecognizer" in activity
+    assert "RecognitionListener" in activity
+    assert "TextToSpeech" in activity
+    assert "startVoiceInput" in activity
+    assert "speakResponse" in activity
+    assert "EXTRA_PARTIAL_RESULTS" in activity
+    assert "EXTRA_PREFER_OFFLINE" in activity
+    assert "Manifest.permission.RECORD_AUDIO" in activity
+    assert "sendMessage(true)" in activity
+    assert "Altyazı" in activity
+    assert "Duyduğum" in activity
+    assert 'android.permission.RECORD_AUDIO' in manifest
+    assert 'android:icon="@drawable/aven_link_logo"' in manifest
+    assert 'android:roundIcon="@drawable/aven_link_logo"' in manifest
+
+
 def test_aven_link_can_download_github_apk_and_core_package_without_termux():
     from pathlib import Path
 

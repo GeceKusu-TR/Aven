@@ -22,6 +22,10 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -51,6 +55,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -62,6 +67,7 @@ public final class MainActivity extends Activity {
     private static final int AUDIO_PERMISSION_REQUEST = 100;
     private static final int NOTIFICATION_PERMISSION_REQUEST = 101;
     private static final int TERMUX_COMMAND_PERMISSION_REQUEST = 102;
+    private static final int VOICE_PERMISSION_REQUEST = 103;
     private static final String TERMUX_RUN_COMMAND_PERMISSION =
             "com.termux.permission.RUN_COMMAND";
     private static final int TAB_TOOLS = 1;
@@ -97,6 +103,7 @@ public final class MainActivity extends Activity {
     private TextView statusText;
     private TextView toolsStatusText;
     private TextView messageStatusText;
+    private TextView voiceCaptionText;
     private TextView coreControlStatusText;
     private TextView packageDownloadStatusText;
     private Chip connectionBadge;
@@ -129,6 +136,11 @@ public final class MainActivity extends Activity {
     private ScrollView chatScroll;
     private View typingBubble;
     private ObjectAnimator typingPulse;
+    private SpeechRecognizer speechRecognizer;
+    private TextToSpeech textToSpeech;
+    private MaterialButton voiceButton;
+    private boolean voiceListening;
+    private boolean speechOutputReady;
     private ExecutorService executor;
     private Handler mainHandler;
     private SharedPreferences coreSettingsPreferences;
@@ -155,6 +167,7 @@ public final class MainActivity extends Activity {
         executor = Executors.newSingleThreadExecutor();
         mainHandler = new Handler(Looper.getMainLooper());
         media = new MediaLibrary(this);
+        initializeSpeechOutput();
         setContentView(buildSplashView());
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             if (!isFinishing()) {
@@ -656,6 +669,12 @@ public final class MainActivity extends Activity {
         statusRow.addView(messageStatusText, new LinearLayout.LayoutParams(0, -2, 1f));
         root.addView(statusRow, fullWidthParams());
 
+        voiceCaptionText = body("Altyazı hazır. Mikrofonla konuşabilirsin.", 11);
+        voiceCaptionText.setTextColor(onSurfaceVariant);
+        voiceCaptionText.setMaxLines(3);
+        voiceCaptionText.setPadding(dp(2), dp(5), dp(2), 0);
+        root.addView(voiceCaptionText, fullWidthParams());
+
         chatScroll = new ScrollView(this);
         chatScroll.setFillViewport(true);
         chatScroll.setClipToPadding(false);
@@ -733,6 +752,11 @@ public final class MainActivity extends Activity {
         messageField.setOnClickListener(view -> focusChatInput());
         composer.addView(messageField, new LinearLayout.LayoutParams(0, -2, 1f));
         addHorizontalGap(composer, 8);
+        voiceButton = iconButton(R.drawable.ic_mic, false);
+        voiceButton.setContentDescription("Sesli konuşmayı başlat");
+        voiceButton.setOnClickListener(view -> toggleVoiceInput());
+        composer.addView(voiceButton, new LinearLayout.LayoutParams(dp(52), dp(52)));
+        addHorizontalGap(composer, 6);
         MaterialButton send = iconButton(R.drawable.ic_send, true);
         send.setContentDescription("Mesaj gönder");
         composer.addView(send, new LinearLayout.LayoutParams(dp(52), dp(52)));
@@ -1543,16 +1567,27 @@ public final class MainActivity extends Activity {
     }
 
     private void sendMessage() {
+        sendMessage(false);
+    }
+
+    private void sendMessage(boolean speakReply) {
+        if (messageInput == null) {
+            return;
+        }
         String text = messageInput.getText().toString().trim();
         if (text.length() == 0) {
-            messageStatusText.setText("Mesaj boş bırakılamaz.");
+            if (messageStatusText != null) {
+                messageStatusText.setText("Mesaj boş bırakılamaz.");
+            }
             return;
         }
         LinkClient client = clientFromFields();
         if (client == null) {
             return;
         }
-        messageStatusText.setText("Aven cevaplıyor...");
+        if (messageStatusText != null) {
+            messageStatusText.setText("Aven cevaplıyor...");
+        }
         if (chatSuggestionsContainer != null) {
             chatSuggestionsContainer.setVisibility(View.GONE);
         }
@@ -1565,8 +1600,15 @@ public final class MainActivity extends Activity {
                 JSONObject response = client.message(LinkService.deviceId(this), text);
                 runOnUiThread(() -> {
                     removeTypingBubble();
-                    appendChatBubble("Aven", response.optString("reply", "Yanıt yok."), false);
-                    messageStatusText.setText("Aven yanıt verdi.");
+                    String reply = response.optString("reply", "Yanıt yok.");
+                    appendChatBubble("Aven", reply, false);
+                    if (messageStatusText != null) {
+                        messageStatusText.setText("Aven yanıt verdi.");
+                    }
+                    if (speakReply) {
+                        setVoiceCaption("Altyazı: " + reply);
+                        speakResponse(reply);
+                    }
                 });
             } catch (Exception error) {
                 runOnUiThread(() -> {
@@ -1576,12 +1618,230 @@ public final class MainActivity extends Activity {
                             "Mesaj gönderilemedi. Core bağlantısını ve aven serve durumunu kontrol et.",
                             false
                     );
-                    messageStatusText.setText(
-                            "Mesaj gönderilemedi. Tekrar denemeye hazır."
-                    );
+                    if (messageStatusText != null) {
+                        messageStatusText.setText(
+                                "Mesaj gönderilemedi. Tekrar denemeye hazır."
+                        );
+                    }
                 });
             }
         });
+    }
+
+    private void initializeSpeechOutput() {
+        textToSpeech = new TextToSpeech(this, status -> {
+            if (status != TextToSpeech.SUCCESS || textToSpeech == null) {
+                speechOutputReady = false;
+                return;
+            }
+            int languageStatus = textToSpeech.setLanguage(new Locale("tr", "TR"));
+            speechOutputReady = languageStatus != TextToSpeech.LANG_MISSING_DATA
+                    && languageStatus != TextToSpeech.LANG_NOT_SUPPORTED;
+            if (!speechOutputReady && voiceCaptionText != null) {
+                setVoiceCaption("Altyazı hazır; cihazda Türkçe seslendirme bulunamadı.");
+            }
+        });
+    }
+
+    private void toggleVoiceInput() {
+        if (voiceListening) {
+            stopVoiceInput();
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                != PackageManager.PERMISSION_GRANTED) {
+            setVoiceCaption("Altyazı: Mikrofon izni isteniyor...");
+            requestPermissions(
+                    new String[]{Manifest.permission.RECORD_AUDIO},
+                    VOICE_PERMISSION_REQUEST
+            );
+            return;
+        }
+        startVoiceInput();
+    }
+
+    private void startVoiceInput() {
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            setVoiceCaption("Ses tanıma bu cihazda kullanılamıyor; metinle devam edebilirsin.");
+            return;
+        }
+        if (textToSpeech != null) {
+            textToSpeech.stop();
+        }
+        if (speechRecognizer == null) {
+            speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+            speechRecognizer.setRecognitionListener(new RecognitionListener() {
+                @Override
+                public void onReadyForSpeech(Bundle params) {
+                    voiceListening = true;
+                    updateVoiceButton();
+                    setVoiceCaption("Altyazı: Dinliyorum...");
+                }
+
+                @Override
+                public void onBeginningOfSpeech() {
+                    setVoiceCaption("Altyazı: Dinliyorum...");
+                }
+
+                @Override
+                public void onRmsChanged(float rmsdB) {
+                    // The native recognizer owns the audio level; no extra polling is needed.
+                }
+
+                @Override
+                public void onBufferReceived(byte[] buffer) {
+                    // Partial results are enough for the live subtitle line.
+                }
+
+                @Override
+                public void onEndOfSpeech() {
+                    setVoiceCaption("Altyazı: Cümle işleniyor...");
+                }
+
+                @Override
+                public void onError(int error) {
+                    voiceListening = false;
+                    updateVoiceButton();
+                    setVoiceCaption("Ses alınamadı: " + speechErrorMessage(error));
+                }
+
+                @Override
+                public void onResults(Bundle results) {
+                    voiceListening = false;
+                    updateVoiceButton();
+                    String text = firstRecognition(results);
+                    if (text.length() == 0) {
+                        setVoiceCaption("Ses alınamadı: Anlaşılır bir cümle duyamadım.");
+                        return;
+                    }
+                    messageInput.setText(text);
+                    messageInput.setSelection(messageInput.length());
+                    setVoiceCaption("Duyduğum: " + text);
+                    sendMessage(true);
+                }
+
+                @Override
+                public void onPartialResults(Bundle partialResults) {
+                    String text = firstRecognition(partialResults);
+                    if (text.length() > 0) {
+                        setVoiceCaption("Altyazı: " + text);
+                    }
+                }
+
+                @Override
+                public void onEvent(int eventType, Bundle params) {
+                    // Reserved for recognizer implementations that expose extra events.
+                }
+            });
+        }
+
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(
+                RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+        );
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR");
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "tr-TR");
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+        try {
+            voiceListening = true;
+            updateVoiceButton();
+            setVoiceCaption("Altyazı: Mikrofon hazırlanıyor...");
+            speechRecognizer.startListening(intent);
+        } catch (Exception error) {
+            voiceListening = false;
+            updateVoiceButton();
+            setVoiceCaption("Ses tanıma başlatılamadı; metinle devam edebilirsin.");
+        }
+    }
+
+    private void stopVoiceInput() {
+        if (speechRecognizer != null) {
+            speechRecognizer.cancel();
+        }
+        voiceListening = false;
+        updateVoiceButton();
+        setVoiceCaption("Altyazı: Dinleme durduruldu.");
+    }
+
+    private String firstRecognition(Bundle results) {
+        if (results == null) {
+            return "";
+        }
+        ArrayList<String> matches = results.getStringArrayList(
+                SpeechRecognizer.RESULTS_RECOGNITION
+        );
+        if (matches == null || matches.isEmpty() || matches.get(0) == null) {
+            return "";
+        }
+        return matches.get(0).trim();
+    }
+
+    private void setVoiceCaption(String text) {
+        if (voiceCaptionText != null) {
+            voiceCaptionText.setText(text);
+        }
+    }
+
+    private void updateVoiceButton() {
+        if (voiceButton == null) {
+            return;
+        }
+        voiceButton.setContentDescription(
+                voiceListening ? "Sesli konuşmayı durdur" : "Sesli konuşmayı başlat"
+        );
+        voiceButton.setIconTint(ColorStateList.valueOf(
+                voiceListening ? onPrimaryContainer : onSurfaceVariant
+        ));
+        voiceButton.setBackgroundTintList(ColorStateList.valueOf(
+                voiceListening ? primaryContainer : surfaceVariant
+        ));
+        voiceButton.setStrokeColor(ColorStateList.valueOf(
+                voiceListening ? primary : outline
+        ));
+    }
+
+    private void speakResponse(String response) {
+        if (!speechOutputReady || textToSpeech == null) {
+            setVoiceCaption("Altyazı hazır; cihazın Türkçe seslendirme motoru kullanılamıyor.");
+            return;
+        }
+        String text = response == null ? "" : response.trim();
+        if (text.length() == 0) {
+            return;
+        }
+        if (text.length() > 4000) {
+            text = text.substring(0, 4000);
+        }
+        try {
+            textToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, null, "aven-reply");
+        } catch (Exception error) {
+            setVoiceCaption("Altyazı hazır; yanıt seslendirilemedi.");
+        }
+    }
+
+    private String speechErrorMessage(int error) {
+        switch (error) {
+            case SpeechRecognizer.ERROR_AUDIO:
+                return "mikrofon açılamadı";
+            case SpeechRecognizer.ERROR_CLIENT:
+                return "ses tanıma istemcisi yanıt vermedi";
+            case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
+                return "mikrofon izni verilmedi";
+            case SpeechRecognizer.ERROR_NETWORK:
+            case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
+                return "konuşma hizmetine ulaşılamadı";
+            case SpeechRecognizer.ERROR_NO_MATCH:
+                return "anlaşılır bir cümle duyamadım";
+            case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
+                return "mikrofon zaten kullanımda";
+            case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
+                return "ses gelmedi";
+            default:
+                return "ses tanınamadı";
+        }
     }
 
     private void listMusic() {
@@ -2296,6 +2556,15 @@ public final class MainActivity extends Activity {
             int[] grantResults
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == VOICE_PERMISSION_REQUEST) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                startVoiceInput();
+            } else {
+                setVoiceCaption("Altyazı kullanılamıyor: mikrofon izni verilmedi.");
+            }
+            return;
+        }
         if (requestCode != TERMUX_COMMAND_PERMISSION_REQUEST) {
             return;
         }
@@ -2588,6 +2857,14 @@ public final class MainActivity extends Activity {
         }
         if (media != null) {
             media.release();
+        }
+        if (speechRecognizer != null) {
+            speechRecognizer.cancel();
+            speechRecognizer.destroy();
+        }
+        if (textToSpeech != null) {
+            textToSpeech.stop();
+            textToSpeech.shutdown();
         }
         super.onDestroy();
     }
