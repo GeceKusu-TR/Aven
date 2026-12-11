@@ -294,6 +294,32 @@ def test_aven_link_exposes_real_core_memory_training_and_restart_controls():
     assert "public JSONObject updateCore()" in client
 
 
+def test_aven_link_chat_has_a_real_conversation_surface_and_progress_copy():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "Sohbeti temizle" in activity
+    assert "Yazıyor..." in activity
+    assert "scrollToChatBottom" in activity
+    assert "setMaxLines(5)" in activity
+    assert "kayıt işlendi." in activity
+    assert "benzersiz" in activity
+
+
 def test_aven_link_can_download_github_apk_and_core_package_without_termux():
     from pathlib import Path
 

@@ -226,6 +226,7 @@ def test_link_control_reports_and_updates_memory_training_settings(tmp_path):
         assert initial["ok"] is True
         assert initial["memory"]["learning_examples"] == 0
         assert initial["training"]["running"] is False
+        assert initial["training"]["total"] == 4200
         assert initial["settings"]["memory_limit"] == 100000
 
         body = json.dumps(
@@ -251,6 +252,26 @@ def test_link_control_reports_and_updates_memory_training_settings(tmp_path):
             "training_delay_ms": 250,
             "training_budget_ms": 2.0,
         }
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_link_control_caps_training_limit_to_available_corpus(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        body = json.dumps({"training_limit": 5000}).encode("utf-8")
+        request = Request(
+            f"http://127.0.0.1:{server.server_port}/api/link/control",
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=2) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        assert payload["settings"]["training_limit"] == 4200
     finally:
         server.shutdown()
         server.server_close()

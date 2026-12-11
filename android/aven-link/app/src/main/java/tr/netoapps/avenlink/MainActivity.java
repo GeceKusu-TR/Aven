@@ -46,6 +46,9 @@ import com.google.android.material.textfield.TextInputLayout;
 import org.json.JSONObject;
 
 import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -55,6 +58,7 @@ public final class MainActivity extends Activity {
     private static final int TAB_TOOLS = 1;
     private static final int TAB_CHAT = 2;
     private static final int TAB_SETTINGS = 3;
+    private static final int TRAINING_SOURCE_FALLBACK_TOTAL = 4200;
     private static final String GITHUB_APK_URL =
             "https://github.com/GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk";
     private static final String GITHUB_CORE_URL =
@@ -106,6 +110,8 @@ public final class MainActivity extends Activity {
     private EditText trainingLimitInput;
     private EditText trainingDelayInput;
     private EditText trainingBudgetInput;
+    private ScrollView chatScroll;
+    private View typingBubble;
     private ExecutorService executor;
     private Handler mainHandler;
     private int restartAttempts;
@@ -568,46 +574,92 @@ public final class MainActivity extends Activity {
     }
 
     private View buildReferenceChat() {
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.setClipToPadding(false);
-        scroll.setBackgroundColor(background);
+        LinearLayout root = column();
+        root.setBackgroundColor(background);
+        root.setPadding(dp(16), dp(12), dp(16), dp(10));
 
-        LinearLayout content = column();
-        content.setPadding(dp(16), dp(16), dp(16), dp(24));
+        LinearLayout header = row();
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.addView(iconView(
+                R.drawable.ic_chat_bubble, dp(44), surfaceVariant, dp(10)
+        ), new LinearLayout.LayoutParams(dp(44), dp(44)));
+        LinearLayout titleStack = column();
+        titleStack.setPadding(dp(12), 0, dp(8), 0);
+        titleStack.addView(heading("Aven sohbeti", 21));
+        titleStack.addView(body("Yerel Core ile doğrudan konuş", 13));
+        header.addView(titleStack, new LinearLayout.LayoutParams(0, -2, 1f));
+        MaterialButton clear = actionButton("Sohbeti temizle", false, R.drawable.ic_settings);
+        clear.setMinWidth(dp(132));
+        header.addView(clear, new LinearLayout.LayoutParams(dp(142), dp(44)));
+        root.addView(header, fullWidthParams());
+
+        messageStatusText = body("Core'a bağlanınca mesajların burada görünecek.", 13);
+        messageStatusText.setTextColor(onSurfaceVariant);
+        messageStatusText.setPadding(dp(4), dp(8), dp(4), 0);
+        root.addView(messageStatusText, fullWidthParams());
+
+        MaterialCardView transcript = panelCard();
+        transcript.setCardBackgroundColor(surfaceVariant);
+        transcript.setRadius(dp(20));
+        chatScroll = new ScrollView(this);
+        chatScroll.setFillViewport(true);
+        chatScroll.setClipToPadding(false);
         chatThread = column();
-        TextView empty = body("Aven Core'a bağlandıktan sonra konuşma burada görünür.", 14);
-        empty.setTextColor(onSurfaceVariant);
-        empty.setPadding(dp(4), dp(4), dp(4), dp(18));
-        chatThread.addView(empty);
-        content.addView(chatThread, fullWidthParams());
+        chatThread.setPadding(dp(12), dp(12), dp(12), dp(12));
+        chatScroll.addView(chatThread, new ScrollView.LayoutParams(
+                ScrollView.LayoutParams.MATCH_PARENT,
+                ScrollView.LayoutParams.WRAP_CONTENT
+        ));
+        transcript.addView(chatScroll, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+        LinearLayout.LayoutParams transcriptParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
+        );
+        transcriptParams.topMargin = dp(12);
+        transcriptParams.bottomMargin = dp(10);
+        root.addView(transcript, transcriptParams);
 
+        MaterialCardView composerCard = panelCard();
+        composerCard.setCardBackgroundColor(surface);
         LinearLayout composer = row();
         composer.setGravity(Gravity.CENTER_VERTICAL);
+        composer.setPadding(dp(8), dp(6), dp(8), dp(6));
         TextInputLayout messageField = field("Mesaj yaz", "", false);
         messageInput = messageField.getEditText();
+        messageInput.setSingleLine(false);
+        messageInput.setMinLines(1);
+        messageInput.setMaxLines(5);
+        messageInput.setGravity(Gravity.TOP | Gravity.START);
+        messageInput.setPadding(dp(14), dp(10), dp(14), dp(10));
         messageInput.setInputType(
-                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                        | InputType.TYPE_TEXT_FLAG_MULTI_LINE
         );
+        messageInput.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+        messageInput.setMinHeight(dp(56));
         messageField.setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT);
         composer.addView(messageField, new LinearLayout.LayoutParams(0, -2, 1f));
         addHorizontalGap(composer, 8);
         MaterialButton send = iconButton(R.drawable.ic_chat_bubble, true);
         send.setContentDescription("Mesaj gönder");
         composer.addView(send, new LinearLayout.LayoutParams(dp(56), dp(56)));
-        content.addView(composer, fullWidthParams());
-
-        messageStatusText = body("Bağlandıktan sonra Aven'e mesaj gönderebilirsin.", 13);
-        messageStatusText.setTextColor(onSurfaceVariant);
-        messageStatusText.setPadding(dp(4), dp(12), dp(4), 0);
-        content.addView(messageStatusText, fullWidthParams());
-        send.setOnClickListener(view -> sendMessage());
-
-        scroll.addView(content, new ScrollView.LayoutParams(
-                ScrollView.LayoutParams.MATCH_PARENT,
-                ScrollView.LayoutParams.WRAP_CONTENT
+        composerCard.addView(composer, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
         ));
-        return scroll;
+        root.addView(composerCard, fullWidthParams());
+
+        clear.setOnClickListener(view -> clearChat());
+        send.setOnClickListener(view -> sendMessage());
+        appendChatBubble(
+                "Aven",
+                "Merhaba. Buradayım; konuşmayı bu ekrandan sürdürebiliriz.",
+                false
+        );
+        return root;
     }
 
     private View buildReferenceSettings() {
@@ -664,7 +716,7 @@ public final class MainActivity extends Activity {
         content.addView(memoryField, fullWidthParams());
         addGap(content, 8);
 
-        TextInputLayout trainingLimitField = field("Eğitim kayıt limiti", "5000", false);
+        TextInputLayout trainingLimitField = field("Eğitim kayıt limiti", "4200", false);
         trainingLimitInput = trainingLimitField.getEditText();
         trainingLimitInput.setInputType(InputType.TYPE_CLASS_NUMBER);
         content.addView(trainingLimitField, fullWidthParams());
@@ -1053,9 +1105,9 @@ public final class MainActivity extends Activity {
         parent.addView(new View(this), new LinearLayout.LayoutParams(dp(width), 1));
     }
 
-    private void appendChatBubble(String sender, String text, boolean user) {
+    private View appendChatBubble(String sender, String text, boolean user) {
         if (chatThread == null) {
-            return;
+            return null;
         }
         MaterialCardView bubble = panelCard();
         bubble.setCardBackgroundColor(user ? primary : surfaceVariant);
@@ -1069,7 +1121,16 @@ public final class MainActivity extends Activity {
         bubbleContent.addView(author);
         TextView message = body(text, 15);
         message.setTextColor(user ? onPrimary : onSurface);
+        message.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.82f));
         bubbleContent.addView(message);
+        TextView timestamp = body(
+                new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date()),
+                10
+        );
+        timestamp.setTextColor(user ? withAlpha(onPrimary, 190) : onSurfaceVariant);
+        timestamp.setGravity(Gravity.END);
+        timestamp.setPadding(0, dp(6), 0, 0);
+        bubbleContent.addView(timestamp);
         bubble.addView(bubbleContent, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ));
@@ -1078,8 +1139,42 @@ public final class MainActivity extends Activity {
         line.addView(bubble, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ));
-        chatThread.addView(line, fullWidthParams());
-        addGap(chatThread, 10);
+        LinearLayout item = column();
+        item.addView(line, fullWidthParams());
+        addGap(item, 10);
+        chatThread.addView(item, fullWidthParams());
+        scrollToChatBottom();
+        return item;
+    }
+
+    private void clearChat() {
+        if (chatThread == null) {
+            return;
+        }
+        typingBubble = null;
+        chatThread.removeAllViews();
+        appendChatBubble(
+                "Aven",
+                "Sohbet temizlendi. Yeni mesajını yazabilirsin.",
+                false
+        );
+        if (messageStatusText != null) {
+            messageStatusText.setText("Yeni bir konuşma başladı.");
+        }
+    }
+
+    private void removeTypingBubble() {
+        if (typingBubble == null || chatThread == null) {
+            return;
+        }
+        chatThread.removeView(typingBubble);
+        typingBubble = null;
+    }
+
+    private void scrollToChatBottom() {
+        if (chatScroll != null) {
+            chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
+        }
     }
 
     private void renderMusicQueue(List<MediaLibrary.Track> tracks) {
@@ -1252,17 +1347,22 @@ public final class MainActivity extends Activity {
         messageStatusText.setText("Aven cevaplıyor...");
         appendChatBubble("Sen", text, true);
         messageInput.setText("");
+        typingBubble = appendChatBubble("Aven", "Yazıyor...", false);
         executor.execute(() -> {
             try {
                 JSONObject response = client.message(LinkService.deviceId(this), text);
                 runOnUiThread(() -> {
+                    removeTypingBubble();
                     appendChatBubble("Aven", response.optString("reply", "Yanıt yok."), false);
                     messageStatusText.setText("Aven yanıt verdi.");
                 });
             } catch (Exception error) {
-                runOnUiThread(() -> messageStatusText.setText(
-                        "Mesaj gönderilemedi: " + error.getMessage()
-                ));
+                runOnUiThread(() -> {
+                    removeTypingBubble();
+                    messageStatusText.setText(
+                            "Mesaj gönderilemedi: " + error.getMessage()
+                    );
+                });
             }
         });
     }
@@ -1351,7 +1451,9 @@ public final class MainActivity extends Activity {
                 memoryLimitInput.setText(String.valueOf(settings.optInt("memory_limit", 100000)));
             }
             if (trainingLimitInput != null) {
-                trainingLimitInput.setText(String.valueOf(settings.optInt("training_limit", 5000)));
+                trainingLimitInput.setText(String.valueOf(
+                        settings.optInt("training_limit", TRAINING_SOURCE_FALLBACK_TOTAL)
+                ));
             }
             if (trainingDelayInput != null) {
                 trainingDelayInput.setText(String.valueOf(settings.optInt("training_delay_ms", 250)));
@@ -1366,11 +1468,12 @@ public final class MainActivity extends Activity {
             return;
         }
         if (training != null && training.optBoolean("running", false)) {
+            int index = training.optInt("index", 0);
+            int total = training.optInt("total", TRAINING_SOURCE_FALLBACK_TOTAL);
             coreControlStatusText.setText(
                     "Eğitim sürüyor: "
-                            + training.optInt("index", 0) + "/"
-                            + training.optInt("total", 0)
-                            + " kayıt | hafıza: "
+                            + index + "/" + total + " kayıt işlendi. "
+                            + "Hafızaya eklenen benzersiz: "
                             + (memory == null ? 0 : memory.optInt("learning_examples", 0))
             );
             return;
@@ -1379,11 +1482,15 @@ public final class MainActivity extends Activity {
             coreControlStatusText.setText("Eğitim hatası: " + training.optString("error"));
             return;
         }
+        int index = training == null ? 0 : training.optInt("index", 0);
+        int total = training == null
+                ? TRAINING_SOURCE_FALLBACK_TOTAL
+                : training.optInt("total", TRAINING_SOURCE_FALLBACK_TOTAL);
         String completion = training != null && training.optBoolean("completed", false)
-                ? "Eğitim tamamlandı. "
-                : "Core hazır. ";
+                ? "Eğitim tamamlandı: " + index + "/" + total + " kayıt işlendi. "
+                : "Core hazır. Kaynak kayıt: " + index + "/" + total + ". ";
         coreControlStatusText.setText(
-                completion + "Öğrenilmiş kayıt: "
+                completion + "Hafızaya eklenen benzersiz: "
                         + (memory == null ? 0 : memory.optInt("learning_examples", 0))
         );
     }

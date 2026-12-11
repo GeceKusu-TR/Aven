@@ -13,7 +13,7 @@ from .trainer import LocalCorpusTrainer
 
 DEFAULT_SETTINGS: dict[str, int | float] = {
     "memory_limit": 100000,
-    "training_limit": 5000,
+    "training_limit": 4200,
     "training_delay_ms": 250,
     "training_budget_ms": 2.0,
 }
@@ -52,7 +52,7 @@ class CoreControl:
             "running": False,
             "processed": 0,
             "index": 0,
-            "total": 0,
+            "total": self._source_total(),
             "completed": False,
             "error": "",
         }
@@ -73,6 +73,11 @@ class CoreControl:
                 settings[key] = self._validated_value(key, payload[key])
             except ValueError:
                 continue
+        source_total = self._source_total()
+        if source_total and int(settings["training_limit"]) > 0:
+            settings["training_limit"] = min(
+                int(settings["training_limit"]), source_total
+            )
         return settings
 
     @staticmethod
@@ -133,6 +138,11 @@ class CoreControl:
             for key in DEFAULT_SETTINGS:
                 if key in values:
                     updated[key] = self._validated_value(key, values[key])
+            source_total = self._source_total()
+            if source_total and int(updated["training_limit"]) > 0:
+                updated["training_limit"] = min(
+                    int(updated["training_limit"]), source_total
+                )
             self._settings = updated
             self._persist_settings()
             self._apply_memory_limit()
@@ -141,6 +151,13 @@ class CoreControl:
     def _training_payload(self) -> dict[str, Any]:
         with self._lock:
             return dict(self._training)
+
+    def _source_total(self) -> int:
+        try:
+            payload = json.loads(self.source_path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, OSError, json.JSONDecodeError):
+            return 0
+        return len(payload) if isinstance(payload, list) else 0
 
     def snapshot(self) -> dict[str, Any]:
         learner = self._learner()
