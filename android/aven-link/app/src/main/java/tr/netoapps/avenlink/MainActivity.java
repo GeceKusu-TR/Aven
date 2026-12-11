@@ -26,6 +26,7 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -273,6 +274,15 @@ public final class MainActivity extends Activity {
         settingsTab = buildSettingsTab();
         showTab(0);
         updateNavigationSelection(TAB_TOOLS);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            int imeBottom = 0;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                imeBottom = insets.getInsets(WindowInsets.Type.ime()).bottom;
+            }
+            tabContent.setPadding(0, 0, 0, imeBottom);
+            return insets;
+        });
+        root.post(root::requestApplyInsets);
         return root;
     }
 
