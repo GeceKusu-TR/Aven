@@ -60,7 +60,7 @@
 - [x] **Step 1: Set the Android release `versionName` to `0.2.0` and increment `versionCode` to `2`.**
 - [x] **Step 2: Remove the unused `REQUEST_INSTALL_PACKAGES` and `WRITE_EXTERNAL_STORAGE` permissions; retain permissions required by media, audio, foreground service, network, and optional Termux integration.**
 - [x] **Step 3: Add the matching changelog entry.**
-- [ ] **Step 4: Run Android manifest/resource validation and the release Gradle task.**
+- [x] **Step 4: Run Android manifest/resource validation and the release Gradle task.**
 
 ### Task 3: Source tag and F-Droid build metadata
 
@@ -73,9 +73,9 @@
 - Produces a reviewed F-Droid metadata draft and a CI release-build check.
 
 - [x] **Step 1: Configure CI to build and test the Android release variant with Java 17 and Android SDK 35.**
-- [ ] **Step 2: Create the Android-specific Git tag matching the manifest version.**
-- [ ] **Step 3: Write and lint the F-Droid YAML metadata with `RepoType`, `Repo`, `Builds`, `subdir`, and the release tag.**
-- [ ] **Step 4: Run the CI-equivalent build and metadata checks.**
+- [x] **Step 2: Create the `aven-link-v0.2.0` Android-specific Git tag matching the manifest version.**
+- [x] **Step 3: Write the F-Droid YAML metadata with `RepoType`, `Repo`, `Builds`, `subdir`, and the release commit.**
+- [x] **Step 4: Run the CI-equivalent release build and metadata consistency checks.**
 
 ### Task 4: Publish and submit
 
@@ -83,7 +83,7 @@
 - Remote: `https://github.com/GeceKusu-TR/Aven`
 - External fork: `https://gitlab.com/fdroid/fdroiddata`
 
-- [ ] **Step 1: Commit and push the verified source changes to GitHub.**
+- [x] **Step 1: Commit and push the verified source changes to GitHub.**
 - [ ] **Step 2: Fork `fdroiddata`, add `metadata/tr.netoapps.avenlink.yml`, and run the F-Droid lint/build checks.**
 - [ ] **Step 3: Open an app-inclusion merge request against the official F-Droid data repository.**
 - [ ] **Step 4: Respond to maintainer review feedback and track the build log until inclusion.**
