@@ -129,6 +129,49 @@ def test_chat_invitation_stays_local(tmp_path):
     assert app.source.calls == []
 
 
+def test_personal_statement_becomes_a_contextual_reply_without_web_search(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("Ben Aven için sesli konuşma yapıyorum.")
+
+    assert app.source.calls == []
+    assert "sesli" in response.lower() or "konuşma" in response.lower()
+    assert "?" in response
+
+
+def test_contextual_follow_up_keeps_the_previous_subject_local(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Ben Aven için sesli konuşma yapıyorum.")
+
+    response = app.handle("Bunu daha akıllı yapabilir misin?")
+
+    assert app.source.calls == []
+    assert "sesli" in response.lower() or "konuşma" in response.lower()
+    assert "?" in response
+
+
+def test_voice_problem_gets_a_direct_local_troubleshooting_reply(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Ben Aven için sesli konuşma yapıyorum.")
+
+    response = app.handle("Konuşamıyor.")
+
+    assert app.source.calls == []
+    assert any(word in response.lower() for word in ("mikrofon", "ses", "izin"))
+
+
+def test_follow_up_after_voice_problem_returns_to_the_voice_topic(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Ben Aven için sesli konuşma yapıyorum.")
+    app.handle("Konuşamıyor.")
+
+    response = app.handle("Sohbet edelim.")
+
+    assert "sesli" in response.lower() or "konuşma" in response.lower()
+    assert "konuşamıyor" not in response.lower()
+    assert app.source.calls == []
+
+
 def test_request_for_a_story_stays_local(tmp_path):
     app = make_app(tmp_path)
 

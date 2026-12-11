@@ -12,6 +12,16 @@ dependencies = [
     "beautifulsoup4>=4.12",
 ]
 
+[project.scripts]
+aven = "aven.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["aven*", "data*", "web*"]
+
+[tool.setuptools.package-data]
+data = ["*.json", "*.ansi"]
+web = ["*.html", "*.css", "*.js"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

@@ -4,10 +4,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import ctypes
+import getpass
 import os
 from pathlib import Path
 import platform
 import shutil
+from typing import Callable
+
+from .sources import web_dependencies_available
 
 
 @dataclass(frozen=True)
@@ -19,6 +23,15 @@ class SystemInfo:
     cpu: str
     memory: str
     web: str
+
+
+@dataclass(frozen=True)
+class StartupCapability:
+    """A capability state shown at startup without claiming a live probe."""
+
+    label: str
+    state: str
+    detail: str
 
 
 def _format_gb(value: int) -> str:
@@ -106,6 +119,73 @@ def collect_system_info() -> SystemInfo:
     )
 
 
+def collect_startup_capabilities(
+    *,
+    command_finder: Callable[[str], str | None] | None = None,
+) -> tuple[StartupCapability, ...]:
+    """Report local subsystems Aven can verify without making a network call."""
+
+    find_command = command_finder or shutil.which
+    try:
+        memory_root = Path.home() / ".aven"
+        memory_ready = memory_root.exists() or os.access(memory_root.parent, os.W_OK)
+    except OSError:
+        memory_ready = False
+
+    if web_dependencies_available():
+        web_state = StartupCapability(
+            "Ağ & arama",
+            "HAZIR",
+            "DuckDuckGo + Türkçe Wikipedia",
+        )
+    else:
+        web_state = StartupCapability(
+            "Ağ & arama",
+            "EKSİK",
+            "requests ve BeautifulSoup kurulmalı",
+        )
+
+    audio_commands = (
+        "termux-media-player",
+        "termux-tts-speak",
+        "termux-speech-to-text",
+    )
+    try:
+        available_audio = tuple(
+            command for command in audio_commands if find_command(command)
+        )
+    except OSError:
+        available_audio = ()
+
+    if available_audio:
+        audio_state = StartupCapability(
+            "Ses motoru",
+            "HAZIR",
+            f"Termux:API ({len(available_audio)}/{len(audio_commands)} komut)",
+        )
+    else:
+        audio_state = StartupCapability(
+            "Ses motoru",
+            "OPSİYONEL",
+            "Termux:API yardımcı uygulaması bulunamadı",
+        )
+
+    return (
+        StartupCapability(
+            "Yerel hafıza",
+            "HAZIR" if memory_ready else "SINIRLI",
+            "SQLite + cihaz içi profil",
+        ),
+        web_state,
+        audio_state,
+        StartupCapability(
+            "Güvenlik kalkanı",
+            "AKTİF",
+            "+18 ve küfür filtresi",
+        ),
+    )
+
+
 def _line(label: str, value: str, color: bool) -> str:
     if not color:
         return f"{label}: {value}"
@@ -113,6 +193,75 @@ def _line(label: str, value: str, color: bool) -> str:
     value_code = "\x1b[97m"
     reset = "\x1b[0m"
     return f"{label_code}{label}:{reset} {value_code}{value}{reset}"
+
+
+def _user_name() -> str:
+    try:
+        return getpass.getuser() or "yerel"
+    except (OSError, KeyError):
+        return "yerel"
+
+
+def _turkish_upper(value: str) -> str:
+    """Uppercase a display label while preserving Turkish dotted i."""
+
+    marker = "\ue000"
+    return value.replace("i", marker).replace("ı", "I").upper().replace(marker, "İ")
+
+
+def _capability_line(capability: StartupCapability, color: bool) -> str:
+    plain = (
+        f"• {_turkish_upper(capability.label):<19} "
+        f"[{_turkish_upper(capability.state):<10}] // {capability.detail}"
+    )
+    if not color:
+        return plain
+
+    state_colors = {
+        "AKTİF": "\x1b[38;5;46m",
+        "HAZIR": "\x1b[38;5;46m",
+        "OPSİYONEL": "\x1b[38;5;220m",
+        "SINIRLI": "\x1b[38;5;220m",
+        "EKSİK": "\x1b[38;5;203m",
+    }
+    label_code = "\x1b[38;5;45m"
+    state_code = state_colors.get(capability.state.upper(), "\x1b[97m")
+    reset = "\x1b[0m"
+    return (
+        f"{label_code}• {_turkish_upper(capability.label):<19}{reset} "
+        f"{state_code}[{_turkish_upper(capability.state):<10}]{reset}"
+        f" {label_code}//{reset} {capability.detail}"
+    )
+
+
+def render_startup_dashboard(
+    info: SystemInfo,
+    capabilities: tuple[StartupCapability, ...],
+    *,
+    version: str = "6.0",
+    color: bool = True,
+    terminal_width: int | None = None,
+) -> str:
+    """Render the truthful Aven Core terminal dashboard."""
+
+    del terminal_width  # Keep the signature stable for terminal callers.
+    title = f"Aven {version} // CORE"
+    subtitle = "TERMINAL HUB // yerel CPU + SQLite çekirdeği"
+    if color:
+        title = f"\x1b[38;5;45m{title}\x1b[0m"
+        subtitle = f"\x1b[38;5;39m{subtitle}\x1b[0m"
+
+    lines = [title, subtitle, ""]
+    lines.extend(_capability_line(capability, color) for capability in capabilities)
+    lines.extend(
+        [
+            "",
+            "ÇEKİRDEK DURUMU  [==========] 100% // HAZIR",
+            f"Aven {version} - TERMINAL HUB | Kullanıcı: {_user_name()} | RAM: {info.memory}",
+            f"Web: {info.web}",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def render_system_info(

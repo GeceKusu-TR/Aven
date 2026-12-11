@@ -171,3 +171,17 @@ def test_termux_package_build_and_publish_workflow_are_present():
     assert "stable main" in builder
     assert "termux-repo" in workflow
     assert "contents: write" in workflow
+
+
+def test_python_install_exposes_aven_command_and_bundles_web_panel():
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert "[project.scripts]" in pyproject
+    assert 'aven = "aven.__main__:main"' in pyproject
+    assert "[tool.setuptools.packages.find]" in pyproject
+    assert 'include = ["aven*", "data*", "web*"]' in pyproject
+    assert "[tool.setuptools.package-data]" in pyproject
+    assert 'data = ["*.json", "*.ansi"]' in pyproject
+    assert 'web = ["*.html", "*.css", "*.js"]' in pyproject
+    assert (ROOT / "data" / "__init__.py").exists()
+    assert (ROOT / "web" / "__init__.py").exists()

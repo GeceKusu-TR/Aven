@@ -40,3 +40,61 @@ def test_local_sentence_engine_avoids_a_recent_reply_when_possible():
 
     assert second.text != first.text
 
+
+def test_local_sentence_engine_uses_a_question_quality_blueprint():
+    engine = LocalSentenceEngine(cpu_cores=2)
+
+    result = engine.generate(
+        "Aven web paneli neden yavaş?",
+        context=("Aven web paneli açıldı",),
+    )
+
+    assert "belirti" in result.text.lower()
+    assert "hayat, her gün" not in result.text.lower()
+    assert "bazen bir soruya" not in result.text.lower()
+
+
+def test_local_sentence_engine_does_not_join_a_context_verb_to_the_topic():
+    engine = LocalSentenceEngine(cpu_cores=2)
+
+    result = engine.generate(
+        "Aven web paneli neden yavaş?",
+        context=("Aven web paneli açıldı",),
+    )
+
+    assert "açıldı için" not in result.text.lower()
+    assert "aven web paneli" in result.text.lower()
+
+
+def test_local_sentence_engine_uses_actionable_steps_for_how_questions():
+    engine = LocalSentenceEngine(cpu_cores=2)
+
+    result = engine.generate(
+        "Aven Link nasıl güncellenir?",
+        context=("Telefon bağlı",),
+    )
+
+    assert any(word in result.text.lower() for word in ("adım", "hedef", "kurulum"))
+    assert "hayat, her gün" not in result.text.lower()
+
+
+def test_local_sentence_engine_keeps_question_verbs_out_of_the_topic():
+    engine = LocalSentenceEngine(cpu_cores=2)
+
+    result = engine.generate(
+        "Aven Link nasıl güncellenir?",
+        context=("Telefon bağlı",),
+    )
+
+    assert "güncellenir konusunda" not in result.text.lower()
+    assert "telefon bağlı" not in result.text.lower()
+
+
+def test_local_sentence_engine_classifies_definition_questions():
+    engine = LocalSentenceEngine(cpu_cores=2)
+
+    result = engine.generate("Aven Link nedir?")
+
+    assert "aven link nedir konusunda" not in result.text.lower()
+    assert any(word in result.text.lower() for word in ("tanım", "açıklama", "kavram"))
+

@@ -119,6 +119,79 @@ class DialogueEngine:
         "kötü bir haber",
         "kotu bir haber",
     )
+    VOICE_PROBLEM_MARKERS = (
+        "konuşamıyor",
+        "konusamiyor",
+        "ses gelmiyor",
+        "sesimi almıyor",
+        "sesimi duymuyor",
+        "mikrofon çalışmıyor",
+        "mikrofon calismiyor",
+        "cevap vermiyor",
+        "yanıt vermiyor",
+    )
+    CONVERSATIONAL_STATEMENT_MARKERS = (
+        "ben ",
+        "bence ",
+        "şu an ",
+        "su an ",
+        "bugün ",
+        "bugun ",
+        "dün ",
+        "dun ",
+        "şimdi ",
+        "simdi ",
+        "yapıyorum",
+        "yapiyorum",
+        "çalışıyorum",
+        "calisiyorum",
+        "geliştiriyorum",
+        "gelistiriyorum",
+        "deniyorum",
+        "kullanıyorum",
+        "kullaniyorum",
+        "kuruyorum",
+        "ekliyorum",
+        "istiyorum",
+        "düşünüyorum",
+        "dusunuyorum",
+        "öğreniyorum",
+        "ogreniyorum",
+        "beğeniyorum",
+        "begeniyorum",
+    )
+    CONTEXT_REFERENCE_MARKERS = (
+        "bunu",
+        "buna",
+        "şunu",
+        "sunu",
+        "ona",
+        "onu",
+        "burada",
+        "şu konu",
+        "su konu",
+        "bu konu",
+    )
+    CONTEXT_REQUEST_MARKERS = (
+        "yapabilir misin",
+        "yapabilir miyiz",
+        "edebilir misin",
+        "yardım eder misin",
+        "yardim eder misin",
+        "anlıyor musun",
+        "anliyor musun",
+        "hatırlıyor musun",
+        "hatirliyor musun",
+        "daha akıllı",
+        "daha akilli",
+        "daha iyi",
+        "düzelt",
+        "duzelt",
+        "geliştir",
+        "gelistir",
+        "çalışır mı",
+        "calisir mi",
+    )
 
     def __init__(
         self,
@@ -147,8 +220,129 @@ class DialogueEngine:
         return options[start].replace("{ad}", self.personal.display_name)
 
     @staticmethod
-    def _context_topic(session: SessionState) -> str | None:
+    def _topic_phrase(message: str) -> str | None:
+        clean = re.sub(r"\s+", " ", message.strip(" .!?;,:"))
+        clean = re.sub(
+            r"^(?:benim|ben|bence|şu an|su an|bugün|bugun|dün|dun|şimdi|simdi)\s+",
+            "",
+            clean,
+            flags=re.IGNORECASE,
+        )
+        clean = re.sub(
+            r"\s+(?:yapıyorum|yapiyorum|çalışıyorum|calisiyorum|"
+            r"geliştiriyorum|gelistiriyorum|deniyorum|kullanıyorum|kullaniyorum|"
+            r"kuruyorum|ekliyorum|istiyorum|düşünüyorum|dusunuyorum|"
+            r"öğreniyorum|ogreniyorum|beğeniyorum|begeniyorum)$",
+            "",
+            clean,
+            flags=re.IGNORECASE,
+        )
+        clean = re.sub(r"\s+", " ", clean).strip()
+        if not clean or normalize_text(clean) in {"bir şey", "bir sey"}:
+            return None
+        return clean[:120]
+
+    def _is_generic_context(self, message: str) -> bool:
+        normalized = normalize_text(message).rstrip("?!.,:;")
+        if not normalized:
+            return True
+        if normalized in (
+            self.THANKS
+            | self.AGREEMENTS
+            | self.GOODBYE
+            | self.IDENTITY
+            | self.CAPABILITY
+        ):
+            return True
+        route = route_message(message)
+        if route.kind is RouteKind.CONVERSATION:
+            return True
+        return any(
+            marker in normalized
+            for marker in (
+                self.EMPATHY_MARKERS
+                + self.POSITIVE_MARKERS
+                + self.CASUAL_MARKERS
+                + self.AFFECTION_MARKERS
+                + self.PLANNING_MARKERS
+                + self.CLARIFICATION_MARKERS
+                + self.FRUSTRATION_MARKERS
+                + self.CONCERN_MARKERS
+                + self.VOICE_PROBLEM_MARKERS
+            )
+        )
+
+    def _context_topic(self, session: SessionState) -> str | None:
+        for turn in reversed(session.recent_turns()):
+            if turn.role != "user" or self._is_generic_context(turn.text):
+                continue
+            topic = self._topic_phrase(turn.text)
+            if topic:
+                return topic
         return session.last_topic
+
+    def _is_contextual_question(self, message: str, session: SessionState) -> bool:
+        if not self._context_topic(session):
+            return False
+        normalized = normalize_text(message)
+        return any(
+            marker in normalized
+            for marker in self.CONTEXT_REFERENCE_MARKERS + self.CONTEXT_REQUEST_MARKERS
+        )
+
+    def _contextual_question_reply(
+        self, message: str, session: SessionState
+    ) -> str:
+        topic = self._context_topic(session) or "bu konu"
+        normalized = normalize_text(message)
+        if "hatırlıyor" in normalized or "hatirliyor" in normalized:
+            return self._pick(
+                (
+                    "Evet {ad}, konuştuğumuz son konu {topic}. Oradan devam edebiliriz; "
+                    "hangi ayrıntıyı açalım?",
+                    "Aklımda {ad}: {topic}. Yeni sorunu bununla ilişkilendirip "
+                    "kaldığımız yerden ilerleyebilirim.",
+                ),
+                session,
+            ).replace("{topic}", topic)
+        return self._pick(
+            (
+                "Evet {ad}; {topic} konusunda yardımcı olabilirim. Önce neyin eksik "
+                "kaldığını ayıralım: sesin algılanması mı, cevabın doğal olması mı?",
+                "Yapabiliriz {ad}. {topic} için son cümleni bağlamda tutup ona göre "
+                "yanıt verecek bir akış kurabiliriz. Şu an hangi kısmı düzeltelim?",
+                "Anladım {ad}; {topic} üzerinden devam edelim. Sorunu tek bir adıma "
+                "indirirsek daha iyi ilerleriz. Önce neyi denedin?",
+            ),
+            session,
+        ).replace("{topic}", topic)
+
+    def _statement_reply(self, message: str, session: SessionState) -> str | None:
+        topic = self._topic_phrase(message)
+        if not topic:
+            return None
+        normalized = normalize_text(message)
+        if "ses" in normalized or "konuş" in normalized or "konus" in normalized:
+            return self._pick(
+                (
+                    "Anladım {ad}; {topic} üzerinde çalışıyorsun. Burada iki şeyi "
+                    "ayırmak önemli: sesi yazıya çevirmek ve cevabı konuşmanın "
+                    "bağlamına göre kurmak. Hangisinde takıldın?",
+                    "Tamam {ad}, gündemimiz {topic}. Konuşmanın kopmaması için son "
+                    "cümleyi takip edip kısa ama ilgili cevaplar üretmek gerekiyor. "
+                    "Şu an ses algılama mı, yanıtların doğallığı mı sorun?",
+                ),
+                session,
+            ).replace("{topic}", topic)
+        return self._pick(
+            (
+                "Anladım {ad}; {topic} üzerinde çalışıyorsun. Bunu aklımda tutuyorum. "
+                "Devamında neyi netleştirelim?",
+                "Tamam {ad}, {topic} gündemimizde. İstersen bunu küçük bir adıma "
+                "bölüp birlikte ilerleyelim. Şu an ne oldu?",
+            ),
+            session,
+        ).replace("{topic}", topic)
 
     @staticmethod
     def _direct_phrase(message: str) -> str | None:
@@ -213,6 +407,20 @@ class DialogueEngine:
             return direct_phrase
 
         route = route_message(message)
+        if any(marker in normalized for marker in self.VOICE_PROBLEM_MARKERS):
+            return self._pick(
+                (
+                    "Sesli konuşma tarafında bir şey kopmuş gibi görünüyor {ad}. "
+                    "Önce mikrofon iznini, sonra konuşma hizmetini ve en son Aven "
+                    "Core bağlantısını kontrol edelim. Hata mesajını yazabilir misin?",
+                    "Anladım {ad}; Aven konuşamıyorsa sorunu ikiye ayıralım: ses "
+                    "metne dönüşüyor mu, yoksa yanıt mı gelmiyor? Mikrofon düğmesine "
+                    "bastığında ekranda ne görüyorsun?",
+                ),
+                session,
+            )
+        if self._is_contextual_question(message, session):
+            return self._contextual_question_reply(message, session)
         if any(marker in normalized for marker in self.AFFECTION_MARKERS):
             return self._pick(
                 (
@@ -462,5 +670,11 @@ class DialogueEngine:
                 "bugün konuştuğumuz şeyleri aklımda tutacağım. "
                 "Ne zaman dönersen kaldığımız yerden devam ederiz."
             )
+
+        if any(
+            marker in normalized
+            for marker in self.CONVERSATIONAL_STATEMENT_MARKERS
+        ):
+            return self._statement_reply(message, session)
 
         return None

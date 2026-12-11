@@ -449,7 +449,12 @@ class AvenApp:
 
     def _local_research_fallback(self, message: str) -> str:
         self.session.last_sources = []
-        context = tuple(turn.text for turn in self.session.recent_turns(limit=6))
+        # The composer needs the user's subject, not Aven's own template replies.
+        context = tuple(
+            turn.text
+            for turn in self.session.recent_turns(limit=6)
+            if turn.role == "user"
+        )
         memory = tuple(
             hit.text
             for hit in self.memory.search_memory(message, limit=4)

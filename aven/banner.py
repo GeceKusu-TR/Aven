@@ -109,8 +109,16 @@ def render_startup_panel(
 
     if color is None:
         color = _color_enabled()
-    from .system_info import collect_system_info, render_system_info
+    from .system_info import (
+        collect_startup_capabilities,
+        collect_system_info,
+        render_startup_dashboard,
+    )
 
-    return render_system_info(
-        collect_system_info(), version=version, color=color
+    return render_startup_dashboard(
+        collect_system_info(),
+        collect_startup_capabilities(),
+        version=version,
+        color=color,
+        terminal_width=terminal_width,
     )
