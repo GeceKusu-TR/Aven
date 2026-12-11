@@ -373,22 +373,54 @@ class AvenApp:
 
     def _contextual_query(self, message: str) -> str:
         normalized = normalize_text(message)
-        bare_follow_up = normalized.rstrip("?!.,:;") in {
+        clean = normalized.rstrip("?!.,:;")
+        bare_follow_up = clean in {
             "nerede",
             "neden",
             "nasıl",
             "kim",
             "ne",
             "hangi",
+            "kaç",
+            "ne kadar",
+            "ne zaman",
+            "fiyat",
+            "fiyatı",
+            "yaş",
+            "yaşı",
+            "adı",
+            "ismi",
+            "tarihi",
         }
         follow_up = (
             bare_follow_up
+            or clean in {"peki", "bu", "şu", "aynı"}
             or normalized.startswith("peki ")
             or normalized.startswith("bunun ")
             or normalized.startswith("bu konu ")
+            or normalized.startswith("bu ")
             or normalized.startswith("orada ")
+            or normalized.startswith("burada ")
+            or normalized.startswith("ona ")
+            or normalized.startswith("onu ")
+            or normalized.startswith("o ")
+            or normalized.startswith("şu ")
             or normalized.startswith("hangi ")
         )
+        if not follow_up and message.strip().endswith("?"):
+            question_starts = (
+                "kaç ",
+                "ne kadar ",
+                "ne zaman ",
+                "fiyat ",
+                "fiyatı ",
+                "yaş ",
+                "yaşı ",
+                "adı ",
+                "ismi ",
+                "tarihi ",
+            )
+            follow_up = clean.startswith(question_starts)
         if follow_up:
             anchor = self.session.last_topic or self.session.last_user_message()
             if anchor and anchor.startswith("/"):

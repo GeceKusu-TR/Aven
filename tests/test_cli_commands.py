@@ -434,6 +434,33 @@ def test_bare_follow_up_question_uses_the_previous_topic(tmp_path):
     assert "Ankara" in app.source.calls[1]
 
 
+def test_short_question_follow_up_uses_the_previous_topic(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Ankara")
+
+    app.handle("kaç yaşında?")
+
+    assert "Ankara" in app.source.calls[-1]
+
+
+def test_bare_count_follow_up_uses_the_previous_topic(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Ankara")
+
+    app.handle("kaç?")
+
+    assert "Ankara" in app.source.calls[-1]
+
+
+def test_demonstrative_follow_up_uses_the_previous_topic(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Ankara")
+
+    app.handle("bu nerede?")
+
+    assert "Ankara" in app.source.calls[-1]
+
+
 def test_local_conversation_does_not_become_a_factual_topic(tmp_path):
     app = make_app(tmp_path)
 
