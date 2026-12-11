@@ -279,6 +279,9 @@ public final class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 imeBottom = insets.getInsets(WindowInsets.Type.ime()).bottom;
             }
+            if (imeBottom > 0 && bottomNavigation != null) {
+                imeBottom = Math.max(0, imeBottom - bottomNavigation.getHeight());
+            }
             tabContent.setPadding(0, 0, 0, imeBottom);
             return insets;
         });

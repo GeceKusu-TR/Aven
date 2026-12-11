@@ -352,6 +352,8 @@ def test_aven_link_chat_does_not_restore_keyboard_when_switching_tabs():
     assert "SOFT_INPUT_ADJUST_RESIZE" in activity
     assert "setOnApplyWindowInsetsListener" in activity
     assert "WindowInsets.Type.ime()" in activity
+    assert "bottomNavigation.getHeight()" in activity
+    assert "Math.max(0, imeBottom - bottomNavigation.getHeight())" in activity
     assert "tabContent.setPadding(0, 0, 0, imeBottom)" in activity
 
 
