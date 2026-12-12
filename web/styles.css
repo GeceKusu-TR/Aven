@@ -12,6 +12,7 @@
   --accent: #9fb7c8;
   --accent-strong: #c5d7e3;
   --green: #7dc89c;
+  --amber: #fbbf24;
   --red: #df8f8f;
   --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
   --sans: "Segoe UI", Tahoma, sans-serif;
@@ -31,6 +32,7 @@ button { color: inherit; }
 .topbar-meta { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .meta-divider { color: var(--line); }
 .server-state { display: inline-flex; align-items: center; gap: 6px; color: var(--green); }
+.server-state.rebuild-mode { color: var(--amber); border: 1px solid rgba(251, 191, 36, .35); padding: 5px 8px; border-radius: 999px; }
 .status-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--green); }
 .status-dot.offline { background: var(--red); }
 .header-action, .action-button, .text-button { border: 1px solid var(--line); background: transparent; cursor: pointer; }

@@ -16,10 +16,11 @@ class FakeSource:
         return []
 
 
-def start_server(tmp_path, *, token=None):
+def start_server(tmp_path, *, token=None, rebuild_mode_path=None):
     app = AvenApp(
         source=FakeSource(),
         memory_path=tmp_path / "memory.db",
+        rebuild_mode_path=rebuild_mode_path,
     )
     server = create_server(
         app,
@@ -137,6 +138,33 @@ def test_link_loopback_does_not_require_token_when_configured(tmp_path):
         )
 
         assert health["name"] == "Aven Core"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_link_rebuild_mode_requires_confirmation_and_persists_locally(tmp_path):
+    app, server, thread = start_server(
+        tmp_path,
+        rebuild_mode_path=tmp_path / "mode_state.json",
+    )
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        health = request_json(base, "/api/link/health")
+        rebuilt = request_json(
+            base,
+            "/api/link/rebuild",
+            method="POST",
+            payload={"confirm": True},
+        )
+        after = request_json(base, "/api/link/health")
+
+        assert health["mode_label"] == "VERIFIED MODE"
+        assert rebuilt["mode"] == "rebuild"
+        assert rebuilt["mode_label"] == "REBUILD MODE"
+        assert after["mode_label"] == "REBUILD MODE"
+        assert "REBUILD MODE" in app.handle("/durum")
     finally:
         server.shutdown()
         server.server_close()

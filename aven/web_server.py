@@ -132,7 +132,7 @@ class AvenWebServer(ThreadingHTTPServer):
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "AvenLocalhost/6.0"
+    server_version = "AvenLocalhost/7.0"
 
     @property
     def aven_server(self) -> AvenWebServer:
@@ -206,6 +206,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
 
     def _status_payload(self) -> dict[str, Any]:
         app = self.aven_server.aven_app
+        app.refresh_remote_profile()
         app.sync_shared_session()
         system = collect_system_info()
         generation = app.last_local_generation
@@ -213,6 +214,10 @@ class _RequestHandler(BaseHTTPRequestHandler):
         return {
             "ok": True,
             "version": __version__,
+            "engine_name": app.engine_name,
+            "assistant_name": app.assistant_name,
+            "mode": app.mode,
+            "mode_label": app.mode_label,
             "platform": platform.system() or "unknown",
             "address": f"127.0.0.1:{self.aven_server.server_port}",
             "memory_records": app.memory.count(),
@@ -266,11 +271,16 @@ class _RequestHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/link/health":
             self._activity_detail = "Aven Link sağlık kontrolü"
+            app = self.aven_server.aven_app
+            app.refresh_remote_profile()
             self._send_json(
                 {
                     "ok": True,
                     "protocol": PROTOCOL_VERSION,
-                    "name": "Aven Core",
+                    "name": f"{app.engine_name} Core",
+                    "assistant_name": app.assistant_name,
+                    "mode": app.mode,
+                    "mode_label": app.mode_label,
                     "version": __version__,
                 }
             )
@@ -477,6 +487,31 @@ class _RequestHandler(BaseHTTPRequestHandler):
             )
             self.aven_server.request_restart()
             return
+        if parsed.path == "/api/link/rebuild":
+            if payload.get("confirm") is not True:
+                self._send_error_json(
+                    "Rebuild Mode geçişi için açık onay gerekli.",
+                    422,
+                )
+                return
+            app = self.aven_server.aven_app
+            try:
+                message = app.enter_rebuild_mode(confirmed=True)
+            except ValueError as exc:
+                self._send_error_json(str(exc), 422)
+                return
+            self._activity_detail = "Aven Rebuild Mode etkinleştirildi"
+            self._send_json(
+                {
+                    "ok": True,
+                    "protocol": PROTOCOL_VERSION,
+                    "status": "rebuild",
+                    "mode": app.mode,
+                    "mode_label": app.mode_label,
+                    "message": message,
+                }
+            )
+            return
         if parsed.path == "/api/link/register":
             try:
                 device = self.aven_server.link.register(
@@ -512,14 +547,19 @@ class _RequestHandler(BaseHTTPRequestHandler):
             if not isinstance(message, str) or not message.strip():
                 self._send_error_json("message metni gerekli.")
                 return
-            reply = self.aven_server.aven_app.handle(message)
+            app = self.aven_server.aven_app
+            app.refresh_remote_profile()
+            reply = app.handle(message)
             self._activity_detail = "Aven Link mesajı işlendi"
             self._send_json(
                 {
                     "ok": True,
                     "protocol": PROTOCOL_VERSION,
                     "reply": reply,
-                    "should_exit": self.aven_server.aven_app.should_exit,
+                    "assistant_name": app.assistant_name,
+                    "mode": app.mode,
+                    "mode_label": app.mode_label,
+                    "should_exit": app.should_exit,
                 }
             )
             return
@@ -563,6 +603,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 self._send_error_json("message metni gerekli.")
                 return
             app = self.aven_server.aven_app
+            app.refresh_remote_profile()
             previous_generation = app.last_local_generation
             reply = app.handle(message)
             self._activity_detail = (
@@ -575,6 +616,9 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 {
                     "ok": True,
                     "reply": reply,
+                    "assistant_name": app.assistant_name,
+                    "mode": app.mode,
+                    "mode_label": app.mode_label,
                     "should_exit": should_exit,
                 }
             )

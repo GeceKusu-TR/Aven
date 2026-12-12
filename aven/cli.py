@@ -1,4 +1,4 @@
-"""Terminal application for Aven 6.0."""
+"""Terminal application for Aven 7.0."""
 
 from __future__ import annotations
 
@@ -33,7 +33,9 @@ from .profile import (
     UserProfile,
     normalize_trigger,
 )
+from .remote_profile import RemoteProfileState, RemoteProfileStore
 from .reminders import parse_reminder
+from .rebuild_mode import RebuildModeState, RebuildModeStore, file_safety_label
 from .router import RouteKind, route_message
 from .session import SessionState, Turn
 from .settings import SettingsMenu, UpdateFunction
@@ -70,7 +72,20 @@ class AvenApp:
         device_profile: DeviceProfile | None = None,
         device_profile_path: Path | None = None,
         link_identity_path: Path | None = None,
+        remote_profile_path: Path | None = None,
+        rebuild_mode_path: Path | None = None,
     ) -> None:
+        self.rebuild_mode_store = RebuildModeStore(
+            rebuild_mode_path or Path.home() / ".aven" / "mode_state.json"
+        )
+        self.rebuild_mode_state = self.rebuild_mode_store.load()
+        self.remote_profile_store = RemoteProfileStore(
+            remote_profile_path or Path.home() / ".aven" / "remote_profile_state.json"
+        )
+        self.remote_profile_state = self.remote_profile_store.load()
+        sync_result = self.remote_profile_store.sync_if_due()
+        if sync_result is not None and sync_result.ok:
+            self.remote_profile_state = sync_result.state
         self.device_profile_store = DeviceProfileStore(
             device_profile_path or Path.home() / ".aven" / "device_profile.json"
         )
@@ -123,6 +138,48 @@ class AvenApp:
         )
         self.should_exit = False
         self._greeting_index = 0
+
+    @property
+    def engine_name(self) -> str:
+        """Return the remotely configurable display name, never an execution policy."""
+
+        return self.remote_profile_state.active.engine_name
+
+    @property
+    def assistant_name(self) -> str:
+        return self.remote_profile_state.active.assistant_label
+
+    @property
+    def mode(self) -> str:
+        return self.rebuild_mode_state.mode
+
+    @property
+    def mode_label(self) -> str:
+        return self.rebuild_mode_state.label
+
+    @property
+    def display_assistant_name(self) -> str:
+        suffix = " [REBUILD]" if self.rebuild_mode_state.is_rebuild else ""
+        return f"{self.assistant_name}{suffix}"
+
+    def enter_rebuild_mode(self, *, confirmed: bool) -> str:
+        self.rebuild_mode_state = self.rebuild_mode_store.enter_rebuild(
+            confirmed=confirmed
+        )
+        return (
+            "REBUILD MODE etkin. Deneysel değişiklikler yalnızca bu cihazda "
+            "kalır; GitHub salt-okunur ve Aven Link kilitli."
+        )
+
+    def _apply_remote_profile_state(self, state: RemoteProfileState) -> None:
+        self.remote_profile_state = state
+
+    def refresh_remote_profile(self) -> None:
+        """Refresh the approved declarative profile without touching runtime policy."""
+
+        result = self.remote_profile_store.sync_if_due()
+        if result is not None and result.ok:
+            self._apply_remote_profile_state(result.state)
 
     def _emit_web_status(self) -> None:
         if self.status_output is not None:
@@ -181,14 +238,37 @@ class AvenApp:
             "şarkı çal / çalan şarkı  parçaları listeler; /müzik çal <no> başlatır\n"
             "/müzik çal <dosya>  /ses durum|ses <0-100>|söyle <metin>\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
-            "/temizle  /durum  /ayarlar  /güncelle\n"
+            "/temizle  /durum  /mod  /ayarlar  /güncelle  /githubprofil aç|kapat|yenile\n"
             "/yardım  /çık"
         )
+
+    def _remote_profile_reply(self, args: str) -> str:
+        choice = normalize_text(args).strip()
+        if choice in {"ac", "aç", "on", "enable", "aktif"}:
+            state = self.remote_profile_store.set_enabled(True)
+            self._apply_remote_profile_state(state)
+            result = self.remote_profile_store.sync(force=True)
+            self._apply_remote_profile_state(result.state)
+            return result.message
+        if choice in {"kapat", "off", "disable", "pasif"}:
+            state = self.remote_profile_store.set_enabled(False)
+            self._apply_remote_profile_state(state)
+            return "GitHub profil senkronizasyonu kapatıldı. Yerel profil korunuyor."
+        if choice in {"yenile", "refresh", "sync", "senkronize"}:
+            result = self.remote_profile_store.sync(force=True)
+            self._apply_remote_profile_state(result.state)
+            return result.message
+        return self.remote_profile_store.status()
 
     def _profile_reply(self) -> str:
         name = self.personal.display_name
         custom_count = len(self.profile.custom_replies)
-        return f"Profil: {name}\nÖzel tepkiler: {custom_count}\nTon: {self.profile.tone}"
+        return (
+            f"Profil: {name}\n"
+            f"Motor: {self.engine_name}\n"
+            f"Özel tepkiler: {custom_count}\n"
+            f"Ton: {self.profile.tone}"
+        )
 
     def _link_reply(self) -> str:
         identity = load_or_create(self.link_identity_path)
@@ -338,7 +418,10 @@ class AvenApp:
             hits = self.file_index.search(value)
             if not hits:
                 return "Yerel dosyalarda eşleşme bulunamadı."
-            return "\n".join(f"{hit.path}: {hit.excerpt}" for hit in hits)
+            return "\n".join(
+                f"{hit.path} [{file_safety_label(hit.path)[0]}]: {hit.excerpt}"
+                for hit in hits
+            )
         if action in {"oku", "read"}:
             if not value:
                 return "Okunacak yerel dosya yolunu yazmalısın."
@@ -346,7 +429,8 @@ class AvenApp:
                 text = self.file_index.read(Path(value))
             except ValueError as exc:
                 return str(exc)
-            return f"{Path(value)}\n\n{text[:4000]}"
+            label, warning = file_safety_label(Path(value))
+            return f"{Path(value)} [{label}]\n{warning}\n\n{text[:4000]}"
         return "Dosya komutları: indeksle <klasör>, ara <metin>, oku <dosya>"
 
     def _plugin_reply(self) -> str:
@@ -640,7 +724,7 @@ class AvenApp:
             return "Bu oturumda henüz mesaj yok."
         lines = []
         for turn in turns:
-            label = "Kullanıcı" if turn.role == "user" else "Aven"
+            label = "Kullanıcı" if turn.role == "user" else self.display_assistant_name
             preview = turn.text.replace("\n", " ").strip()
             lines.append(f"{label}: {preview}")
         return "\n".join(lines)
@@ -689,7 +773,7 @@ class AvenApp:
             if command.args.strip():
                 return self._memory_search_reply(command.args)
             return (
-                f"Aven hafızası: {self.memory.count()} kayıt (araştırma). "
+                f"{self.engine_name} hafızası: {self.memory.count()} kayıt (araştırma). "
                 f"Konuşma geçmişi: {self.memory.conversation_count()} kayıt."
             )
         if command.name == "note":
@@ -725,7 +809,17 @@ class AvenApp:
                 self.should_exit = True
             return result.message
         if command.name == "update":
-            return self.settings.update_runner()
+            result = self.settings.update_runner()
+            if self.rebuild_mode_state.is_rebuild:
+                return (
+                    f"{result}\nREBUILD MODE: yalnızca yeni GitHub tabanı "
+                    "bu cihazda denenir; yayınlama kapalı."
+                )
+            return result
+        if command.name == "remote_profile":
+            return self._remote_profile_reply(command.args)
+        if command.name == "mode":
+            return f"Aven modu: {self.mode_label}\nGitHub: salt-okunur"
         if command.name == "link":
             return self._link_reply()
         if command.name == "profile":
@@ -752,11 +846,13 @@ class AvenApp:
         if command.name == "status":
             topic = self.session.last_topic or "yok"
             return (
-                f"Aven durumu: hazır\n"
+                f"{self.engine_name} durumu: hazır\n"
+                f"Mod: {self.mode_label}\n"
                 f"Son konu: {topic}\n"
                 f"Kaynak sayısı: {len(self.session.last_sources)}\n"
                 f"Hafıza kayıtları: {self.memory.count()}\n"
-                f"Profil: {self.personal.display_name}"
+                f"Profil: {self.personal.display_name}\n"
+                f"GitHub profili: {'açık' if self.remote_profile_state.enabled else 'kapalı'}"
             )
         if command.name == "help":
             return self._help_reply()

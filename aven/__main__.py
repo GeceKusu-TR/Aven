@@ -55,7 +55,7 @@ def format_chat_turn(
 ) -> str:
     """Render Aven's cyan output and the user's white terminal text."""
 
-    tone = AVEN_BLUE if speaker == "Aven" else WHITE
+    tone = AVEN_BLUE if speaker.casefold() not in {"sen", "kullanıcı"} else WHITE
     return colorize(f"{speaker}: {text}", tone, enabled=color)
 
 
@@ -95,10 +95,10 @@ def configure_console(streams=None) -> None:
     set_ansi_enabled(_enable_windows_ansi())
 
 
-def build_banner() -> str:
+def build_banner(engine_name: str = "Aven", mode_label: str = "VERIFIED MODE") -> str:
     display_version = ".".join(__version__.split(".")[:2])
     return (
-        f"{render_startup_panel(version=display_version)}\n\n"
+        f"{render_startup_panel(version=display_version, engine_name=engine_name, mode_label=mode_label)}\n\n"
         "Türkçe web araştırması, yerel hafıza ve CPU cümle üretimi hazır.\n"
         "Örnekler: /ara Ankara | Benim adım Deniz | /yardım | /çık"
     )
@@ -158,7 +158,7 @@ def serve_web(argv: list[str] | None = None) -> None:
                 "Aven Link mevcut Core'a bağlanabilir."
             )
             break
-        print(build_banner())
+        print(build_banner(app.engine_name, app.mode_label))
         print(f"\nAven localhost hazır: http://{display_host}:{server.server_port}")
         try:
             server.serve_forever()
@@ -240,14 +240,14 @@ def main(argv: list[str] | None = None) -> None:
         return
     configure_console()
     app = AvenApp(status_output=print)
-    print(build_banner())
+    print(build_banner(app.engine_name, app.mode_label))
     while not app.should_exit:
         try:
             message = input(input_prompt())
         except (EOFError, KeyboardInterrupt):
-            print(format_chat_turn("Aven", "Görüşürüz."))
+            print(format_chat_turn(app.assistant_name, "Görüşürüz."))
             break
-        print(format_chat_turn("Aven", app.handle(message)))
+        print(format_chat_turn(app.assistant_name, app.handle(message)))
 
 
 if __name__ == "__main__":

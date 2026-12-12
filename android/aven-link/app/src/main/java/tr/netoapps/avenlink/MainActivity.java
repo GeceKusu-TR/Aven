@@ -3,6 +3,7 @@ package tr.netoapps.avenlink;
 import android.animation.ObjectAnimator;
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.ActivityManager;
 import android.app.DownloadManager;
 import android.content.Intent;
@@ -15,6 +16,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.database.Cursor;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.BatteryManager;
@@ -28,6 +30,7 @@ import android.speech.SpeechRecognizer;
 import android.speech.tts.TextToSpeech;
 import android.text.InputType;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -148,6 +151,12 @@ public final class MainActivity extends Activity {
     private MediaLibrary media;
     private String pendingTermuxPath;
     private String[] pendingTermuxArguments;
+    private String assistantName = "Aven";
+    private String modeLabel = "VERIFIED MODE";
+    private int activeTabIndex;
+    private boolean volumeUpPressed;
+    private boolean volumeDownPressed;
+    private long lastRebuildGestureAt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -438,7 +447,8 @@ public final class MainActivity extends Activity {
             animateChatTab(selected);
         }
         if (topBar != null) {
-            topBar.setSubtitle(index == 0 ? "" : index == 1 ? "Sohbet" : "Ayarlar");
+            activeTabIndex = index;
+            updateTopBarSubtitle();
         }
         updateNavigationSelection(index == 0 ? TAB_TOOLS : index == 1 ? TAB_CHAT : TAB_SETTINGS);
     }
@@ -452,6 +462,28 @@ public final class MainActivity extends Activity {
         topBar.setBackgroundColor(background);
         topBar.setContentInsetsRelative(dp(16), dp(16));
         return topBar;
+    }
+
+    private void updateTopBarSubtitle() {
+        if (topBar == null) {
+            return;
+        }
+        String base = activeTabIndex == 0 ? "" : activeTabIndex == 1 ? "Sohbet" : "Ayarlar";
+        if ("REBUILD MODE".equalsIgnoreCase(modeLabel)) {
+            base = base.length() == 0 ? "REBUILD MODE" : base + " · REBUILD MODE";
+        }
+        topBar.setSubtitle(base);
+    }
+
+    private void applyMode(JSONObject payload) {
+        if (payload == null) {
+            return;
+        }
+        String candidate = payload.optString("mode_label", "").trim();
+        if (candidate.length() > 0) {
+            modeLabel = candidate;
+            updateTopBarSubtitle();
+        }
     }
 
     private View buildConnectionPanel() {
@@ -694,7 +726,7 @@ public final class MainActivity extends Activity {
         root.addView(chatScroll, transcriptParams);
 
         appendChatBubble(
-                "Aven",
+                assistantName,
                 "Merhaba. Buradayım; konuşmayı bu ekrandan sürdürebiliriz.",
                 false
         );
@@ -1344,7 +1376,7 @@ public final class MainActivity extends Activity {
         typingBubble = null;
         chatThread.removeAllViews();
         appendChatBubble(
-                "Aven",
+                assistantName,
                 "Sohbet temizlendi. Yeni mesajını yazabilirsin.",
                 false
         );
@@ -1539,10 +1571,16 @@ public final class MainActivity extends Activity {
             try {
                 LinkClient client = new LinkClient(url, "");
                 JSONObject health = client.health();
+                String remoteAssistantName = health.optString("assistant_name", "Aven");
                 LinkService.start(this, url, "", name);
                 runOnUiThread(() -> {
+                    assistantName = remoteAssistantName;
+                    applyMode(health);
                     setConnectionState("BAĞLI", primary, primaryContainer);
-                    statusText.setText("Bağlandı: " + health.optString("name", "Aven Core"));
+                    statusText.setText(
+                            "Bağlandı: " + health.optString("name", "Aven Core")
+                                    + " · " + modeLabel
+                    );
                     if (toolsStatusText != null) {
                         setToolsStatus(true, "Cihaz araçları hazır.");
                     }
@@ -1593,15 +1631,17 @@ public final class MainActivity extends Activity {
         }
         appendChatBubble("Sen", text, true);
         messageInput.setText("");
-        typingBubble = appendChatBubble("Aven", "Yazıyor...", false);
+        typingBubble = appendChatBubble(assistantName, "Yazıyor...", false);
         startTypingAnimation(typingBubble);
         executor.execute(() -> {
             try {
                 JSONObject response = client.message(LinkService.deviceId(this), text);
                 runOnUiThread(() -> {
+                    assistantName = response.optString("assistant_name", assistantName);
+                    applyMode(response);
                     removeTypingBubble();
                     String reply = response.optString("reply", "Yanıt yok.");
-                    appendChatBubble("Aven", reply, false);
+                    appendChatBubble(assistantName, reply, false);
                     if (messageStatusText != null) {
                         messageStatusText.setText("Aven yanıt verdi.");
                     }
@@ -1614,7 +1654,7 @@ public final class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     removeTypingBubble();
                     appendChatBubble(
-                            "Aven",
+                            assistantName,
                             "Mesaj gönderilemedi. Core bağlantısını ve aven serve durumunu kontrol et.",
                             false
                     );
@@ -2133,6 +2173,8 @@ public final class MainActivity extends Activity {
                 try {
                     JSONObject health = existing.health();
                     runOnUiThread(() -> {
+                        assistantName = health.optString("assistant_name", assistantName);
+                        applyMode(health);
                         setConnectionState("BAĞLI", primary, primaryContainer);
                         statusText.setText(
                                 "Aven Core zaten çalışıyor: "
@@ -2485,8 +2527,13 @@ public final class MainActivity extends Activity {
             try {
                 JSONObject health = client.health();
                 runOnUiThread(() -> {
+                    assistantName = health.optString("assistant_name", assistantName);
+                    applyMode(health);
                     setConnectionState("BAĞLI", primary, primaryContainer);
-                    statusText.setText("Yeniden başladı: " + health.optString("name", "Aven Core"));
+                    statusText.setText(
+                            "Yeniden başladı: " + health.optString("name", "Aven Core")
+                                    + " · " + modeLabel
+                    );
                     coreControlStatusText.setText("Aven Core yeniden başladı ve hazır.");
                     setToolsStatus(true, "Cihaz araçları hazır.");
                 });
@@ -2494,6 +2541,98 @@ public final class MainActivity extends Activity {
                 mainHandler.postDelayed(() -> pollCoreRestart(client), 700);
             }
         });
+    }
+
+    private void enterRebuildMode() {
+        LinkClient client = coreClient();
+        if (client == null) {
+            showRebuildStatus("Core adresi gerekli: http://127.0.0.1:8765");
+            return;
+        }
+        showRebuildStatus("Rebuild Mode onayı Core'a gönderiliyor...");
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.enterRebuildMode();
+                runOnUiThread(() -> {
+                    applyMode(response);
+                    playRebuildSound();
+                    showRebuildStatus(
+                            response.optString(
+                                    "message",
+                                    "REBUILD MODE etkin. Değişiklikler bu cihazla sınırlı."
+                            )
+                    );
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> showRebuildStatus(connectionError(error)));
+            }
+        });
+    }
+
+    private void showRebuildStatus(String message) {
+        if (coreControlStatusText != null) {
+            coreControlStatusText.setText(message);
+        }
+        if (statusText != null) {
+            statusText.setText(message);
+        }
+    }
+
+    private void playRebuildSound() {
+        MediaPlayer player = MediaPlayer.create(this, R.raw.rebuild_enter);
+        if (player == null) {
+            return;
+        }
+        player.setOnCompletionListener(MediaPlayer::release);
+        player.start();
+    }
+
+    private void checkRebuildGesture() {
+        if (!volumeUpPressed || !volumeDownPressed) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - lastRebuildGestureAt < 1_000 || "REBUILD MODE".equalsIgnoreCase(modeLabel)) {
+            return;
+        }
+        lastRebuildGestureAt = now;
+        new AlertDialog.Builder(this)
+                .setTitle("Rebuild Mode")
+                .setMessage(
+                        "Deneysel çalışma moduna geçilecek. Kritik Aven dosyaları korunur; "
+                                + "GitHub'a gönderim yapılmaz ve bu mod uygulama içinden kapatılamaz."
+                )
+                .setNegativeButton("Vazgeç", null)
+                .setPositiveButton("Rebuild'e geç", (dialog, which) -> enterRebuildMode())
+                .show();
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+            volumeUpPressed = true;
+            checkRebuildGesture();
+            return true;
+        }
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            volumeDownPressed = true;
+            checkRebuildGesture();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public boolean onKeyUp(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+            volumeUpPressed = false;
+            return true;
+        }
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            volumeDownPressed = false;
+            return true;
+        }
+        return super.onKeyUp(keyCode, event);
     }
 
     private void setConnectionState(String text, int foreground, int backgroundColor) {

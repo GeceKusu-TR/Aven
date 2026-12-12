@@ -1,4 +1,4 @@
-# Aven 6.0
+# Aven 7.0
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
@@ -60,6 +60,34 @@ Root, sistem dosyası değişikliği ve Magisk enjeksiyonu yapılmaz.
 `%USERPROFILE%\.aven\memory.db` dosyasında yerel olarak saklar. Sana özel profil
 `%USERPROFILE%\.aven\profile.json` dosyasında tutulur.
 
+## GitHub profil senkronizasyonu
+
+Birden fazla cihazın aynı görünen Aven profilini kullanması için GitHub'daki
+`data/remote_profile.json` dosyası kullanılabilir. Telefonda veya Termux'ta bir
+kez `/githubprofil aç` yazıldığında Aven bu dosyayı yalnızca izinli HTTPS GitHub
+adresinden okur; sonraki açılışlarda değişiklikleri periyodik olarak denetler.
+Motor adı, asistan etiketi, dil, ton ve özellik bayrakları cihazda güncellenir.
+
+Bu dosya çalıştırılabilir kod değildir. Shell komutu, güncelleme adresi, token,
+veri yolu, ağ bağlama ayarı, paket bağımlılığı ve +18/küfür güvenlik kuralları
+uzaktan değiştirilemez; manifestte gönderilirse raporlanır ve yerelde yok sayılır.
+Senkronizasyonu kapatmak için `/githubprofil kapat`, elle yenilemek için
+`/githubprofil yenile` yazabilirsin. İnternet veya GitHub yoksa cihaz son geçerli
+yerel profili kullanmaya devam eder.
+
+## Verified ve Rebuild Mode
+
+Aven 7.0 normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
+ses açma ve ses kısma tuşlarına birlikte basınca önce açık bir uyarı gösterilir;
+onaydan sonra Core'a `REBUILD MODE` isteği gönderilir ve giriş sesi çalınır.
+Bu mod deneysel değişiklikleri yalnızca cihazın yerel `.aven` alanında tutar.
+
+Rebuild Mode'da GitHub güncellemesi yalnızca yeni tabanı okumak/denemek içindir;
+cihaz kendiliğinden push yapmaz. Kritik hafıza, profil, eğitim, kimlik ve mod
+dosyaları silinmeden önce `CORE - SİLME` uyarısı gösterilir. Root, Magisk,
+keyfi shell çalıştırma, gizli uzak komutlar, +18/küfür kalkanını kapatma ve
+uygulama içinden geri dönüp korumaları kaldırma desteklenmez.
+
 ## Sana özel tepkiler
 
 Profil ayarı için komut ezberlemek gerekmez:
@@ -88,9 +116,9 @@ girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşi
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
-## 6.0 Gerçek özellikler
+## 7.0 Gerçek özellikler
 
-Aven 6.0; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
+Aven 7.0; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
 ve terminal-localhost ortak oturumuyla çalışır. Harici LLM, ücretli API, root veya
 Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek için
 `/ayarlar` menüsündeki `Localhost erişimini aç/kapat` seçeneğini kullanabilirsin.
@@ -117,7 +145,7 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven 6.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
+Aven 7.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
 
 ```sh
 aven train
@@ -200,7 +228,7 @@ açıp Aven'i başlatır ve doğrudan `aven` yazman yeterlidir. Android'in arka 
 izni yeni oturumu engellerse Aven mevcut oturumda otomatik açılır; paket kurulumu
 tekrar başlamaz.
 
-`Aven 6.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
+`Aven 7.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
 ses seviyesi ve TTS için Termux:API Android yardımcı uygulamasının da Termux ile
 aynı kaynaktan ayrıca kurulması ve izinlerinin verilmesi gerekir; Android bunu
 normal bir Termux betiğinin sessizce kurmasına izin vermez.

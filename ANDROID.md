@@ -27,7 +27,7 @@ Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri
 
 - Temel Python motoru (zorunlu)
 - Web araştırması (`requests` ve `beautifulsoup4`)
-- Termux:API (`termux-api`; Aven 6.0 ses ve telefon özellikleri için zorunlu komut paketi)
+- Termux:API (`termux-api`; Aven 7.0 ses ve telefon özellikleri için zorunlu komut paketi)
 - Güncelleme desteği (`git`)
 - Geliştirici araçları (`pytest`)
 
@@ -37,7 +37,7 @@ dener. Bunun için `allow-external-apps` ayarını hazırlar. Android cihazda
 açılamaz; bu durumda Aven kurulumun sonunda mevcut oturumda otomatik başlar.
 Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
 
-`Aven 6.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
+`Aven 7.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
 seviyesi, pil ve TTS için Termux:API Android yardımcı uygulamasını da Termux ile
 aynı kaynaktan ayrıca kurup izinlerini vermelisin; Android güvenliği bu APK'nın
 normal bir Termux betiğiyle sessizce yüklenmesine izin vermez. Yardımcı uygulama
@@ -85,6 +85,23 @@ Paket kurulumunda güncelleme `pkg update`, `pkg install termux-api` ve `pkg upg
 kaynak kurulumunda mevcut Git/arşiv güncellemesi kullanılır.
 `termux_setup.sh` ve `termux_update.sh` eski kurulumlar için geriye dönük
 uyumluluk kısayollarıdır.
+
+GitHub'daki ortak profilin bu telefonda kullanılmasına izin vermek için Aven
+sohbetine `/githubprofil aç` yaz. Bu, `data/remote_profile.json` içindeki motor
+adını, asistan etiketini, dili, tonu ve güvenli özellik bayraklarını periyodik
+olarak alır. `/githubprofil yenile` hemen denetler, `/githubprofil kapat` yerel
+profilde kalır. Shell, token, veri yolu, port ve güvenlik kuralları uzaktan
+değiştirilemez.
+
+## Verified / Rebuild Mode
+
+Aven 7.0 varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
+açma ve ses kısma tuşlarına birlikte basıldığında onay penceresi açılır. Onay
+verilirse `REBUILD MODE` etkinleşir, giriş uyarı sesi çalar ve bu durum cihazın
+yerel Core'unda kalır. Rebuild Mode GitHub'a push yapmaz; güncelleme yalnızca
+yerel deneme içindir. Hafıza, profil, eğitim ve kimlik dosyalarında silme öncesi
+kritik uyarı gösterilir. Bu mod root, Magisk, keyfi shell veya güvenlik
+kalkanlarını kapatma yetkisi vermez.
 
 ## Magisk notu
 

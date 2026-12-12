@@ -116,6 +116,19 @@ Uygulamanin `Ayarlar` sekmesinde:
 gostermez. Mevcut Aven Core'un kullanilabilecegini bildirir; baska bir servis
 portu kullaniyorsa o servisi kapatip komutu yeniden calistir.
 
+### Verified / Rebuild Mode
+
+Aven 7.0 varsayilan olarak `VERIFIED MODE` ile baslar. Aven Link acikken ses
+acma ve ses kisma tuslarina birlikte basildiginda acik bir uyari gosterilir.
+Onaydan sonra uygulama Core'daki `/api/link/rebuild` yoluna acik onay gonderir;
+Core `REBUILD MODE` durumunu cihazdaki `.aven/mode_state.json` dosyasinda tutar
+ve uygulama `rebuild_enter.mp3` uyari sesini calar. Bu gecis tek yonludur.
+
+Rebuild Mode yalnizca yerel deney icindir: GitHub guncellemesi okuyup yeni tabani
+deneyebilir ama push yapmaz. Kritik hafiza/profil/egitim/kimlik dosyalari icin
+silme oncesi uyarilar vardir. Root, Magisk, keyfi shell veya +18/kufur
+guvenlik kalkanini kapatma yetkisi vermez.
+
 ## 3. Android APK'sini derle
 
 Android SDK ve Java 17 kurulu olmalidir. Proje Android Studio gerektirmez;
@@ -203,6 +216,19 @@ Link yalnizca kullanicinin verdigi Android izinleriyle calisir.
 - Token'i ekran goruntusunde, GitHub'a veya herkese acik bir dosyaya koyma.
 
 ## 6. Guncelleme
+
+### Paylasilan GitHub profili
+
+Bir cihazda Core calisirken `/githubprofil ac` komutu, GitHub'daki
+`data/remote_profile.json` dosyasini etkinlestirir. Bu, Aven Link'in baglandigi
+Core'un motor adini, asistan etiketini, dili, tonu ve guvenli ozellik bayraklarini
+cihazlar arasinda ayni tutar. Aven Link sohbet etiketini ve Core saglik adini bu
+profil bilgisinden alir.
+
+Profil yalnizca bildirime dayali veridir; uzaktan shell, token, guncelleme
+kaynagi, veri yolu, port, paket bagimliligi veya guvenlik kurali degistiremez.
+Manifestteki kritik alanlar yok sayilir ve etkinlik olarak raporlanir. Kapatmak
+icin `/githubprofil kapat`, zorla yenilemek icin `/githubprofil yenile` kullan.
 
 Core ve Android kaynaklarini yenile:
 

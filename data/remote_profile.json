@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "profile_version": "1.0.0",
+  "engine_name": "Aven",
+  "assistant_label": "Aven",
+  "language": "tr",
+  "tone": "samimi",
+  "features": {
+    "web_search": true,
+    "netops": true,
+    "voice": true,
+    "music": true,
+    "training": true,
+    "localhost_ui": true
+  }
+}

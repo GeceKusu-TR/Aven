@@ -101,7 +101,9 @@ def render_logo(color: bool | None = None) -> str:
 
 def render_startup_panel(
     *,
-    version: str = "6.0",
+    version: str = "7.0",
+    engine_name: str = "Aven",
+    mode_label: str = "VERIFIED MODE",
     color: bool | None = None,
     terminal_width: int | None = None,
 ) -> str:
@@ -119,6 +121,8 @@ def render_startup_panel(
         collect_system_info(),
         collect_startup_capabilities(),
         version=version,
+        engine_name=engine_name,
+        mode_label=mode_label,
         color=color,
         terminal_width=terminal_width,
     )

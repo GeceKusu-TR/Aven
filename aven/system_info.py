@@ -238,14 +238,16 @@ def render_startup_dashboard(
     info: SystemInfo,
     capabilities: tuple[StartupCapability, ...],
     *,
-    version: str = "6.0",
+    version: str = "7.0",
+    engine_name: str = "Aven",
+    mode_label: str = "VERIFIED MODE",
     color: bool = True,
     terminal_width: int | None = None,
 ) -> str:
     """Render the truthful Aven Core terminal dashboard."""
 
     del terminal_width  # Keep the signature stable for terminal callers.
-    title = f"Aven {version} // CORE"
+    title = f"{engine_name} {version} // CORE"
     subtitle = "TERMINAL HUB // yerel CPU + SQLite çekirdeği"
     if color:
         title = f"\x1b[38;5;45m{title}\x1b[0m"
@@ -257,7 +259,8 @@ def render_startup_dashboard(
         [
             "",
             "ÇEKİRDEK DURUMU  [==========] 100% // HAZIR",
-            f"Aven {version} - TERMINAL HUB | Kullanıcı: {_user_name()} | RAM: {info.memory}",
+            f"MOD: {mode_label}",
+            f"{engine_name} {version} - TERMINAL HUB | Kullanıcı: {_user_name()} | RAM: {info.memory}",
             f"Web: {info.web}",
         ]
     )
@@ -267,7 +270,7 @@ def render_startup_dashboard(
 def render_system_info(
     info: SystemInfo,
     *,
-    version: str = "6.0",
+    version: str = "7.0",
     color: bool = True,
 ) -> str:
     """Render the compact startup system-information block."""

@@ -7,6 +7,8 @@
   const panels = Array.from(document.querySelectorAll("[data-panel]"));
   const navItems = Array.from(document.querySelectorAll(".side-nav, .mobile-nav-item"));
   const token = new URLSearchParams(window.location.search).get("token") || "";
+  let assistantName = "AVEN / LOCAL";
+  let modeLabel = "VERIFIED MODE";
   const pageTitles = {
     home: "Genel bakış",
     netops: "Network",
@@ -53,7 +55,7 @@
     const item = document.createElement("div");
     item.className = "chat-message " + role;
     const label = document.createElement("span");
-    label.textContent = role === "user" ? "USER" : "AVEN / LOCAL";
+    label.textContent = role === "user" ? "USER" : assistantName + " / LOCAL";
     const body = document.createElement("p");
     body.textContent = text;
     item.append(label, body);
@@ -67,6 +69,14 @@
       minute: "2-digit",
       second: "2-digit",
     });
+  }
+
+  function renderModeLabel(value) {
+    if (value) modeLabel = value;
+    const target = document.getElementById("mode-state");
+    if (!target) return;
+    target.textContent = modeLabel;
+    target.classList.toggle("rebuild-mode", modeLabel.toUpperCase() === "REBUILD MODE");
   }
 
   function renderActivity(events) {
@@ -114,6 +124,12 @@
     try {
       const data = await request("/api/status");
       const resources = data.resources || {};
+      if (data.engine_name) {
+        document.querySelector(".brand-word").textContent = data.engine_name.toUpperCase();
+        document.title = data.engine_name + " / Local operator";
+      }
+      if (data.assistant_name) assistantName = data.assistant_name.toUpperCase();
+      renderModeLabel(data.mode_label);
       document.getElementById("version").textContent = "v" + data.version;
       document.getElementById("runtime").textContent = data.platform;
       document.getElementById("address").textContent = data.address;
@@ -217,6 +233,8 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),
       });
+      if (payload.assistant_name) assistantName = payload.assistant_name.toUpperCase();
+      renderModeLabel(payload.mode_label);
       addChatMessage("assistant", payload.reply);
       if (payload.should_exit) {
         input.disabled = true;

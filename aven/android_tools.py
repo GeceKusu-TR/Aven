@@ -265,7 +265,7 @@ class AndroidTools:
 
         if action in {"api", "termux-api"}:
             return (
-                "Aven 6.0 kurulumu `termux-api` komut paketini otomatik kurar. "
+                "Aven 7.0 kurulumu `termux-api` komut paketini otomatik kurar. "
                 "Komutlar hâlâ eksikse `pkg install termux-api` çalıştır. "
                 "Android Termux:API yardımcı uygulaması ayrıca, Termux ile aynı "
                 "kaynaktan kurulmalı ve izinleri verilmelidir."

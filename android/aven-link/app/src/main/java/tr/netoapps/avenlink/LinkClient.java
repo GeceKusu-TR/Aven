@@ -120,6 +120,12 @@ public final class LinkClient {
         return request("/api/link/restart", "POST", new JSONObject());
     }
 
+    public JSONObject enterRebuildMode() throws Exception {
+        JSONObject payload = new JSONObject();
+        payload.put("confirm", true);
+        return request("/api/link/rebuild", "POST", payload);
+    }
+
     public JSONObject updateCore() throws Exception {
         return request("/api/link/update", "POST", new JSONObject());
     }

@@ -1,7 +1,7 @@
 def test_aven_exposes_current_version():
     import aven
 
-    assert aven.__version__ == "6.0.0"
+    assert aven.__version__ == "7.0.0"
 
 
 def test_runtime_and_development_requirements_are_separate():
@@ -376,6 +376,30 @@ def test_aven_link_chat_has_a_real_conversation_surface_and_progress_copy():
     assert "kayıt işlendi." in activity
     assert "benzersiz" in activity
     assert "trainingTotal" in activity
+
+
+def test_aven_link_uses_core_profile_name_for_chat_labels():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert 'private String assistantName = "Aven";' in activity
+    assert 'health.optString("assistant_name", "Aven")' in activity
+    assert 'response.optString("assistant_name", assistantName)' in activity
+    assert 'appendChatBubble(assistantName, reply, false)' in activity
 
 
 def test_aven_link_chat_does_not_restore_keyboard_when_switching_tabs():
