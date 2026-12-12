@@ -92,6 +92,10 @@ uygulama içinden geri dönüp korumaları kaldırma desteklenmez.
 Android yan tuşları çalışmazsa Termux'ta `aven rebuild` veya sohbet içinde
 `/rebuild` yazabilirsin. Enter varsayılan onaydır; `h` ile iptal edilir.
 
+  Rebuild Mode'da yalnızca bu cihaza özel görünen adı değiştirmek için
+  `/avenad Nova` yazabilirsin. Bu ayar GitHub'a gönderilmez ve diğer cihazları
+  değiştirmez. `/ad Deniz` ise sana nasıl hitap edileceğini değiştirir.
+
 ## Sana özel tepkiler
 
 Profil ayarı için komut ezberlemek gerekmez:

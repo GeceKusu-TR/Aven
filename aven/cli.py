@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
+import re
 import webbrowser
 
 from .answer import (
@@ -141,12 +142,16 @@ class AvenApp:
 
     @property
     def engine_name(self) -> str:
-        """Return the remotely configurable display name, never an execution policy."""
+        """Return the local Rebuild override or the approved GitHub name."""
 
+        if self.rebuild_mode_state.is_rebuild and self.profile.engine_name.strip():
+            return self.profile.engine_name.strip()
         return self.remote_profile_state.active.engine_name
 
     @property
     def assistant_name(self) -> str:
+        if self.rebuild_mode_state.is_rebuild and self.profile.assistant_label.strip():
+            return self.profile.assistant_label.strip()
         return self.remote_profile_state.active.assistant_label
 
     @property
@@ -261,6 +266,7 @@ class AvenApp:
             "/müzik çal <dosya>  /ses durum|ses <0-100>|söyle <metin>\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
             "/temizle  /durum  /mod  /rebuild  /ayarlar  /güncelle  /githubprofil aç|kapat|yenile\n"
+            "/avenad <isim>  Rebuild Mode'da bu cihazdaki Aven adını değiştirir\n"
             "/yardım  /çık"
         )
 
@@ -307,6 +313,27 @@ class AvenApp:
         self.profile.name = clean_name[:80]
         self.profile_store.save(self.profile)
         return f"Tamam, sana bundan sonra {self.profile.name} diye hitap edeceğim."
+
+    def _set_engine_name(self, name: str) -> str:
+        if not self.rebuild_mode_state.is_rebuild:
+            return (
+                "Aven adı yalnızca REBUILD MODE'da yerel olarak değiştirilebilir. "
+                "Önce `aven rebuild` çalıştır."
+            )
+        clean_name = " ".join(name.split()).strip()
+        if not clean_name:
+            return "Yeni adı yazmalısın. Örnek: /avenad Nova"
+        if len(clean_name) > 48 or not re.fullmatch(
+            r"[\w .+\-çğıöşüÇĞİÖŞÜ]+", clean_name, flags=re.UNICODE
+        ):
+            return "Ad 1-48 karakter olmalı; yalnızca harf, sayı, boşluk, nokta, + veya - kullan."
+        self.profile.engine_name = clean_name
+        self.profile.assistant_label = clean_name
+        self.profile_store.save(self.profile)
+        return (
+            f"Yerel Aven adı artık {clean_name}. Bu değişiklik yalnızca REBUILD MODE'daki "
+            "bu cihazda geçerli; GitHub ve diğer cihazlar değişmedi."
+        )
 
     def _set_reply(self, args: str) -> str:
         if "=>" not in args:
@@ -853,6 +880,8 @@ class AvenApp:
             return self._profile_reply()
         if command.name == "set_name":
             return self._set_name(command.args)
+        if command.name == "set_engine_name":
+            return self._set_engine_name(command.args)
         if command.name == "set_reply":
             return self._set_reply(command.args)
         if command.name == "teach":

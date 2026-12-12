@@ -111,6 +111,35 @@ def test_rebuild_command_confirms_from_termux_input(tmp_path):
     assert app.mode == "rebuild"
 
 
+def test_rebuild_mode_can_change_local_aven_name(tmp_path):
+    answers = iter([""])
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        rebuild_mode_path=tmp_path / "mode_state.json",
+        profile_path=tmp_path / "profile.json",
+        settings_input=lambda _prompt: next(answers),
+    )
+
+    app.handle("/rebuild")
+    response = app.handle("/avenad Nova")
+
+    assert "Nova" in response
+    assert app.engine_name == "Nova"
+    assert app.assistant_name == "Nova"
+
+
+def test_verified_mode_rejects_local_aven_name_change(tmp_path):
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        profile_path=tmp_path / "profile.json",
+    )
+
+    response = app.handle("/avenad Nova")
+
+    assert "REBUILD MODE" in response
+    assert app.engine_name == "Aven"
+
+
 def test_console_configuration_requests_utf8():
     class Stream:
         def __init__(self):

@@ -20,6 +20,8 @@ class UserProfile:
     name: str = ""
     tone: str = "samimi"
     custom_replies: dict[str, str] = field(default_factory=dict)
+    engine_name: str = ""
+    assistant_label: str = ""
 
 
 class ProfileStore:
@@ -47,6 +49,8 @@ class ProfileStore:
                 for key, value in replies.items()
                 if normalize_trigger(str(key)) and str(value).strip()
             },
+            engine_name=str(data.get("engine_name", "")).strip(),
+            assistant_label=str(data.get("assistant_label", "")).strip(),
         )
 
     def save(self, profile: UserProfile) -> None:
@@ -56,6 +60,8 @@ class ProfileStore:
                     "name": profile.name.strip(),
                     "tone": profile.tone,
                     "custom_replies": profile.custom_replies,
+                    "engine_name": profile.engine_name.strip(),
+                    "assistant_label": profile.assistant_label.strip(),
                 },
                 ensure_ascii=False,
                 indent=2,

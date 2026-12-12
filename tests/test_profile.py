@@ -6,6 +6,8 @@ def test_profile_store_round_trips_name_and_custom_replies(tmp_path):
     profile = UserProfile(
         name="Deniz",
         custom_replies={"naber": "İyiyim {ad}, teşekkürler."},
+        engine_name="Nova",
+        assistant_label="Nova",
     )
     store.save(profile)
 
@@ -13,6 +15,8 @@ def test_profile_store_round_trips_name_and_custom_replies(tmp_path):
 
     assert loaded.name == "Deniz"
     assert loaded.custom_replies["naber"] == "İyiyim {ad}, teşekkürler."
+    assert loaded.engine_name == "Nova"
+    assert loaded.assistant_label == "Nova"
 
 
 def test_personal_response_engine_uses_name_and_custom_trigger():
