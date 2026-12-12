@@ -78,7 +78,8 @@ yerel profili kullanmaya devam eder.
 ## Verified ve Rebuild Mode
 
 Aven 7.0 normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
-ses açma ve ses kısma tuşlarına birlikte basınca önce açık bir uyarı gösterilir;
+ses açma ve ses kısma tuşlarına aynı anda veya 1,5 saniye içinde sırayla basınca
+önce açık bir uyarı gösterilir;
 onaydan sonra Core'a `REBUILD MODE` isteği gönderilir ve giriş sesi çalınır.
 Bu mod deneysel değişiklikleri yalnızca cihazın yerel `.aven` alanında tutar.
 

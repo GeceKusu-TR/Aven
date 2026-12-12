@@ -119,7 +119,9 @@ portu kullaniyorsa o servisi kapatip komutu yeniden calistir.
 ### Verified / Rebuild Mode
 
 Aven 7.0 varsayilan olarak `VERIFIED MODE` ile baslar. Aven Link acikken ses
-acma ve ses kisma tuslarina birlikte basildiginda acik bir uyari gosterilir.
+acma ve ses kisma tuslarina ayni anda veya 1,5 saniye icinde sirayla basildiginda
+acik bir uyari gosterilir. Uygulama ekranda acik olmalidir; Android arka planda
+kapali uygulamaya donanim tusu olayi gondermez.
 Onaydan sonra uygulama Core'daki `/api/link/rebuild` yoluna acik onay gonderir;
 Core `REBUILD MODE` durumunu cihazdaki `.aven/mode_state.json` dosyasinda tutar
 ve uygulama `rebuild_enter.mp3` uyari sesini calar. Bu gecis tek yonludur.

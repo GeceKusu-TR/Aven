@@ -322,6 +322,31 @@ def test_aven_link_requests_termux_run_command_permission_before_dispatch():
     assert "onRequestPermissionsResult" in activity
 
 
+def test_aven_link_supports_sequential_volume_button_rebuild_gesture():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    activity = (
+        root
+        / "android"
+        / "aven-link"
+        / "app"
+        / "src"
+        / "main"
+        / "java"
+        / "tr"
+        / "netoapps"
+        / "avenlink"
+        / "MainActivity.java"
+    ).read_text(encoding="utf-8")
+
+    assert "REBUILD_GESTURE_WINDOW_MS" in activity
+    assert "registerRebuildGesture" in activity
+    assert "dispatchKeyEvent" in activity
+    assert "KEYCODE_VOLUME_UP" in activity
+    assert "KEYCODE_VOLUME_DOWN" in activity
+
+
 def test_aven_link_persists_core_settings_when_core_is_offline():
     from pathlib import Path
 

@@ -71,6 +71,7 @@ public final class MainActivity extends Activity {
     private static final int NOTIFICATION_PERMISSION_REQUEST = 101;
     private static final int TERMUX_COMMAND_PERMISSION_REQUEST = 102;
     private static final int VOICE_PERMISSION_REQUEST = 103;
+    private static final long REBUILD_GESTURE_WINDOW_MS = 1_500L;
     private static final String TERMUX_RUN_COMMAND_PERMISSION =
             "com.termux.permission.RUN_COMMAND";
     private static final int TAB_TOOLS = 1;
@@ -154,9 +155,8 @@ public final class MainActivity extends Activity {
     private String assistantName = "Aven";
     private String modeLabel = "VERIFIED MODE";
     private int activeTabIndex;
-    private boolean volumeUpPressed;
-    private boolean volumeDownPressed;
-    private long lastRebuildGestureAt;
+    private int lastVolumeKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+    private long lastVolumeKeyAt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -2587,15 +2587,21 @@ public final class MainActivity extends Activity {
         player.start();
     }
 
-    private void checkRebuildGesture() {
-        if (!volumeUpPressed || !volumeDownPressed) {
-            return;
+    private boolean registerRebuildGesture(int keyCode) {
+        if ("REBUILD MODE".equalsIgnoreCase(modeLabel)) {
+            return false;
         }
         long now = System.currentTimeMillis();
-        if (now - lastRebuildGestureAt < 1_000 || "REBUILD MODE".equalsIgnoreCase(modeLabel)) {
-            return;
+        boolean paired = lastVolumeKeyCode != KeyEvent.KEYCODE_UNKNOWN
+                && lastVolumeKeyCode != keyCode
+                && now - lastVolumeKeyAt <= REBUILD_GESTURE_WINDOW_MS;
+        lastVolumeKeyCode = keyCode;
+        lastVolumeKeyAt = now;
+        if (!paired) {
+            return false;
         }
-        lastRebuildGestureAt = now;
+        lastVolumeKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+        lastVolumeKeyAt = 0L;
         new AlertDialog.Builder(this)
                 .setTitle("Rebuild Mode")
                 .setMessage(
@@ -2605,34 +2611,20 @@ public final class MainActivity extends Activity {
                 .setNegativeButton("Vazgeç", null)
                 .setPositiveButton("Rebuild'e geç", (dialog, which) -> enterRebuildMode())
                 .show();
+        return true;
     }
 
     @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-            volumeUpPressed = true;
-            checkRebuildGesture();
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int keyCode = event.getKeyCode();
+        boolean volumeKey = keyCode == KeyEvent.KEYCODE_VOLUME_UP
+                || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN;
+        if (volumeKey && event.getAction() == KeyEvent.ACTION_DOWN
+                && event.getRepeatCount() == 0
+                && registerRebuildGesture(keyCode)) {
             return true;
         }
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            volumeDownPressed = true;
-            checkRebuildGesture();
-            return true;
-        }
-        return super.onKeyDown(keyCode, event);
-    }
-
-    @Override
-    public boolean onKeyUp(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-            volumeUpPressed = false;
-            return true;
-        }
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            volumeDownPressed = false;
-            return true;
-        }
-        return super.onKeyUp(keyCode, event);
+        return super.dispatchKeyEvent(event);
     }
 
     private void setConnectionState(String text, int foreground, int backgroundColor) {
