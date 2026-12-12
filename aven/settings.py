@@ -148,12 +148,30 @@ class SettingsMenu:
         self.output_fn(
             "\nAven Ayarları\n"
             "─────────────\n"
-            "1. Güncellemeyi denetle\n"
+            "1. Güncelle (Enter/OK ile onayla)\n"
             "2. Kurulum durumunu göster\n"
             "3. Aven'den Çıkış\n"
             "4. Localhost erişimini aç/kapat\n"
             "0. Ayarlardan çık"
         )
+
+    def _confirm_update(self) -> bool:
+        """Use an affirmative default so Termux needs only an OK/Enter press."""
+
+        try:
+            answer = self.input_fn(
+                "Güncelleme başlatılsın mı? [E/h] (Enter = Evet) > "
+            )
+        except (EOFError, KeyboardInterrupt):
+            return False
+        return answer.strip().casefold() in {
+            "",
+            "e",
+            "evet",
+            "y",
+            "yes",
+            "ok",
+        }
 
     def open(self) -> SettingsResult:
         self._show_menu()
@@ -166,7 +184,11 @@ class SettingsMenu:
             if choice in {"0", "geri", "kapat", "back"}:
                 return SettingsResult("Ayarlar kapatıldı.")
             if choice in {"1", "güncelle", "guncelle", "update"}:
-                self.output_fn(self.update_runner())
+                if self._confirm_update():
+                    self.output_fn("Aven güncellemesi başlatılıyor...")
+                    self.output_fn(self.update_runner())
+                else:
+                    self.output_fn("Güncelleme iptal edildi.")
                 self._show_menu()
                 continue
             if choice in {"2", "durum", "status"}:

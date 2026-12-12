@@ -81,6 +81,8 @@ bu işlem model indirmez ve CPU'yu uzun süre meşgul etmez. Android
 tarafında ayrıca sistem arayüzü veya root modülü kurulmaz.
 
 Aven içinde `/ayarlar` yazınca güncelleme, kurulum durumu ve çıkış menüsü açılır.
+`Güncelle` seçeneğini seçtikten sonra Enter/OK'ye basman yeterlidir; onay varsayılan
+olarak evettir.
 Paket kurulumunda güncelleme `pkg update`, `pkg install termux-api` ve `pkg upgrade aven` ile yapılır;
 kaynak kurulumunda mevcut Git/arşiv güncellemesi kullanılır.
 `termux_setup.sh` ve `termux_update.sh` eski kurulumlar için geriye dönük

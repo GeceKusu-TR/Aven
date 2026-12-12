@@ -244,7 +244,8 @@ kaynak kurulumuna geri döner.
     aven
 
 Aven içinden `/ayarlar` ile güncelleme, kurulum durumu ve çıkış seçeneklerine
-ulaşabilirsin. Eski `termux_setup.sh` ve `termux_update.sh` dosyaları geriye
+ulaşabilirsin. `Güncelle` seçeneğini seçip Enter/OK'ye basman yeterlidir; onay
+varsayılan olarak evettir. Eski `termux_setup.sh` ve `termux_update.sh` dosyaları geriye
 dönük uyumluluk için sihirbazı çağıran kısayollardır.
 
 ## Acil durum recovery

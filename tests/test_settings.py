@@ -23,7 +23,7 @@ def test_settings_menu_shows_update_install_status_and_exit(tmp_path):
 
 def test_settings_update_uses_injected_runner_only_when_selected(tmp_path):
     shown = []
-    answers = iter(["1", "0"])
+    answers = iter(["1", "", "0"])
     updates = []
     app = AvenApp(
         memory_path=tmp_path / "memory.db",
@@ -36,6 +36,23 @@ def test_settings_update_uses_injected_runner_only_when_selected(tmp_path):
 
     assert updates == ["called"]
     assert any("Güncelleme tamamlandı" in message for message in shown)
+
+
+def test_settings_update_can_be_cancelled(tmp_path):
+    shown = []
+    answers = iter(["1", "h", "0"])
+    updates = []
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        settings_input=lambda _prompt: next(answers),
+        settings_output=shown.append,
+        update_runner=lambda: updates.append("called") or "Güncelleme tamamlandı.",
+    )
+
+    app.handle("/ayarlar")
+
+    assert updates == []
+    assert any("iptal edildi" in message for message in shown)
 
 
 def test_settings_can_exit_the_whole_application(tmp_path):
