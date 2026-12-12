@@ -110,7 +110,9 @@ değiştirilemez.
 ## Verified / Rebuild Mode
 
 Aven 7.0 varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
-açma ve ses kısma tuşlarına birlikte basıldığında onay penceresi açılır. Onay
+açma ve ses kısma tuşlarına birlikte basıldığında onay penceresi açılır. Yan
+tuşlar çalışmazsa Termux'ta `aven rebuild` yazıp Enter/OK ile onaylayabilirsin.
+Onay
 verilirse `REBUILD MODE` etkinleşir, giriş uyarı sesi çalar ve bu durum cihazın
 yerel Core'unda kalır. Rebuild Mode GitHub'a push yapmaz; güncelleme yalnızca
 yerel deneme içindir. Hafıza, profil, eğitim ve kimlik dosyalarında silme öncesi

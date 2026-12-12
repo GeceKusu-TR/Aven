@@ -3,7 +3,12 @@ import json
 
 from aven.banner import render_logo, render_logo_lines, render_startup_panel
 from aven.__main__ import format_chat_turn, input_prompt, link_token
-from aven.__main__ import is_address_in_use_error, resolve_web_binding, serve_web
+from aven.__main__ import (
+    is_address_in_use_error,
+    rebuild_mode,
+    resolve_web_binding,
+    serve_web,
+)
 from aven.device_profile import DeviceProfile
 
 
@@ -148,3 +153,16 @@ def test_serve_reports_occupied_port_without_traceback(monkeypatch, capsys):
     output = capsys.readouterr().out
     assert "zaten çalışıyor" in output
     assert "traceback" not in output.casefold()
+
+
+def test_rebuild_mode_command_supports_explicit_yes(monkeypatch, capsys):
+    class FakeApp:
+        def enter_rebuild_mode(self, *, confirmed):
+            assert confirmed is True
+            return "REBUILD MODE etkin."
+
+    monkeypatch.setattr("aven.__main__.AvenApp", lambda **_kwargs: FakeApp())
+
+    rebuild_mode(["--yes"])
+
+    assert "REBUILD MODE etkin" in capsys.readouterr().out

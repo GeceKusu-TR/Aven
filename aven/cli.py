@@ -171,6 +171,28 @@ class AvenApp:
             "kalır; GitHub salt-okunur ve Aven Link kilitli."
         )
 
+    def confirm_rebuild_mode(self) -> str:
+        """Ask for a simple terminal confirmation before the one-way mode change."""
+
+        if self.rebuild_mode_state.is_rebuild:
+            return "REBUILD MODE zaten etkin."
+        try:
+            answer = self.settings.input_fn(
+                "REBUILD MODE açılsın mı? [E/h] (Enter = Evet) > "
+            )
+        except (EOFError, KeyboardInterrupt):
+            return "REBUILD MODE geçişi iptal edildi."
+        if answer.strip().casefold() not in {
+            "",
+            "e",
+            "evet",
+            "y",
+            "yes",
+            "ok",
+        }:
+            return "REBUILD MODE geçişi iptal edildi."
+        return self.enter_rebuild_mode(confirmed=True)
+
     def _apply_remote_profile_state(self, state: RemoteProfileState) -> None:
         self.remote_profile_state = state
 
@@ -238,7 +260,7 @@ class AvenApp:
             "şarkı çal / çalan şarkı  parçaları listeler; /müzik çal <no> başlatır\n"
             "/müzik çal <dosya>  /ses durum|ses <0-100>|söyle <metin>\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
-            "/temizle  /durum  /mod  /ayarlar  /güncelle  /githubprofil aç|kapat|yenile\n"
+            "/temizle  /durum  /mod  /rebuild  /ayarlar  /güncelle  /githubprofil aç|kapat|yenile\n"
             "/yardım  /çık"
         )
 
@@ -819,6 +841,11 @@ class AvenApp:
         if command.name == "remote_profile":
             return self._remote_profile_reply(command.args)
         if command.name == "mode":
+            if command.key == "rebuild" or normalize_text(command.args).strip() in {
+                "rebuild",
+                "deneysel",
+            }:
+                return self.confirm_rebuild_mode()
             return f"Aven modu: {self.mode_label}\nGitHub: salt-okunur"
         if command.name == "link":
             return self._link_reply()

@@ -97,6 +97,20 @@ def test_exit_command_sets_exit_state(tmp_path):
     assert "görüşürüz" in response.lower()
 
 
+def test_rebuild_command_confirms_from_termux_input(tmp_path):
+    answers = iter([""])
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        rebuild_mode_path=tmp_path / "mode_state.json",
+        settings_input=lambda _prompt: next(answers),
+    )
+
+    response = app.handle("/rebuild")
+
+    assert "REBUILD MODE etkin" in response
+    assert app.mode == "rebuild"
+
+
 def test_console_configuration_requests_utf8():
     class Stream:
         def __init__(self):

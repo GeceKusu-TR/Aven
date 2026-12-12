@@ -89,6 +89,9 @@ dosyaları silinmeden önce `CORE - SİLME` uyarısı gösterilir. Root, Magisk,
 keyfi shell çalıştırma, gizli uzak komutlar, +18/küfür kalkanını kapatma ve
 uygulama içinden geri dönüp korumaları kaldırma desteklenmez.
 
+Android yan tuşları çalışmazsa Termux'ta `aven rebuild` veya sohbet içinde
+`/rebuild` yazabilirsin. Enter varsayılan onaydır; `h` ile iptal edilir.
+
 ## Sana özel tepkiler
 
 Profil ayarı için komut ezberlemek gerekmez:
@@ -203,6 +206,7 @@ oluşturur.
     /cihaz yetkinlik  Android yeteneklerini gösterir
     /eklenti          Güvenli metadata eklentilerini listeler
     /unut <soru>      Bir araştırma kaydını siler
+    /rebuild          Enter onayıyla Rebuild Mode'a geçer
     /temizle          Mevcut sohbet bağlamını temizler
     /durum            Oturum ve hafıza durumunu gösterir
     aven .recovery    Acil durum recovery yardımını açar

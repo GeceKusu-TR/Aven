@@ -237,6 +237,24 @@ def train_local(argv: list[str] | None = None) -> None:
     )
 
 
+def rebuild_mode(argv: list[str] | None = None) -> None:
+    """Enter the local experimental mode from Termux with explicit confirmation."""
+
+    parser = argparse.ArgumentParser(prog="aven rebuild")
+    parser.add_argument(
+        "--yes",
+        action="store_true",
+        help="onayı komut satırından açıkça ver",
+    )
+    options = parser.parse_args(argv)
+    configure_console()
+    app = _load_app_class()(status_output=print)
+    if options.yes:
+        print(app.enter_rebuild_mode(confirmed=True))
+    else:
+        print(app.confirm_rebuild_mode())
+
+
 def main(argv: list[str] | None = None) -> None:
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments and arguments[0].casefold() in {".recovery", "recovery"}:
@@ -254,6 +272,9 @@ def main(argv: list[str] | None = None) -> None:
         return
     if arguments and arguments[0].casefold() in {"train", "egit", "eğit"}:
         train_local(arguments[1:])
+        return
+    if arguments and arguments[0].casefold() in {"rebuild", "rebuild-mode"}:
+        rebuild_mode(arguments[1:])
         return
     if arguments and arguments[0].casefold() in {"link-token", "linktoken"}:
         link_token(arguments[1:])
