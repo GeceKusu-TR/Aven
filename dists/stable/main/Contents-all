@@ -25,6 +25,7 @@ data/data/com.termux/files/usr/share/aven/aven/netops.py                        
 data/data/com.termux/files/usr/share/aven/aven/plugins.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/profile.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/rebuild_mode.py                   aven
+data/data/com.termux/files/usr/share/aven/aven/recovery.py                       aven
 data/data/com.termux/files/usr/share/aven/aven/reminders.py                      aven
 data/data/com.termux/files/usr/share/aven/aven/remote_profile.py                 aven
 data/data/com.termux/files/usr/share/aven/aven/router.py                         aven
