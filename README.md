@@ -137,6 +137,7 @@ Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek i
 - `şarkı çal`, `çalan şarkı` veya `/müzik liste`: Termux müzik klasöründeki parçaları numaralı listeler; `/müzik çal <numara>` seçilen parçayı başlatır.
 - `/müzik çal <dosya>` ve `/ses durum|ses <0-100>|söyle <metin>`: Termux:API ile yerel ses oynatma, ses seviyesi ve Türkçe TTS. Termux:API yardımcı APK’si yoksa müzik varsayılan Android oynatıcısında açılır.
 - `/eklenti`: yalnızca metadata manifestlerini listeler; eklentiler rastgele kod veya shell çalıştıramaz.
+- `aven .recovery`: acil durum kurtarma yardımını açar; `aven core install <dosya.avn|GitHub URL>` doğrulanmış Core'u yerel olarak kurar.
 - +18 içerik web'e veya hafızaya gönderilmeden engellenir; küfürlü ifade temizlenerek işlenir.
 
 Yerel paneldeki `Etkinlik günlüğü`, her API işleminde yöntemi, yolu, durum
@@ -203,6 +204,9 @@ oluşturur.
     /unut <soru>      Bir araştırma kaydını siler
     /temizle          Mevcut sohbet bağlamını temizler
     /durum            Oturum ve hafıza durumunu gösterir
+    aven .recovery    Acil durum recovery yardımını açar
+    aven core install <dosya.avn|GitHub URL>  Doğrulanmış Core'u yerel kurar
+    aven core backups Yerel recovery yedeklerini listeler
     /yardım           Komut listesini gösterir
     /çık              Aven'den çıkar
 
@@ -242,6 +246,22 @@ kaynak kurulumuna geri döner.
 Aven içinden `/ayarlar` ile güncelleme, kurulum durumu ve çıkış seçeneklerine
 ulaşabilirsin. Eski `termux_setup.sh` ve `termux_update.sh` dosyaları geriye
 dönük uyumluluk için sihirbazı çağıran kısayollardır.
+
+## Acil durum recovery
+
+`.avn` dosyaları yalnızca `aven/`, `data/`, `web/` ve temel proje dosyalarını
+içeren doğrulanmış ZIP arşivleridir. İçlerinde çalıştırılabilir kurulum komutu
+yoktur. Paket içindeki her dosya boyut ve SHA-256 özetiyle kontrol edilir; kurulum
+öncesinde mevcut Core otomatik olarak `~/.aven/recovery/backups/` altında başka
+bir `.avn` yedeğine alınır.
+
+```sh
+aven .recovery
+aven core install https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/aven-7.0.0-recovery.avn
+```
+
+Yalnızca HTTPS GitHub adresleri kabul edilir. Kurulum yereldir, GitHub'a push
+yapmaz ve kritik dosyaları silmez. Kurulumdan sonra `aven` yeniden başlatılır.
 
 `quick_install.sh`, gerçek bir Magisk modülü değildir ve root istemez. Termux
 içinde aynı kolay kurulum akışını sağlar; Aven'in hafıza ve ayar dosyaları

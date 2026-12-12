@@ -9,4 +9,5 @@ export AVEN_INSTALL_DIR="$APP_DIR"
 export AVEN_LAUNCHER="$PREFIX/bin/aven"
 
 cd "$APP_DIR"
+export AVEN_INSTALL_DIR="$APP_DIR"
 exec python -m aven "$@"

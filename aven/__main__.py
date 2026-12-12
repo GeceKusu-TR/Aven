@@ -10,7 +10,6 @@ import sys
 
 from . import __version__
 from .banner import ansi_enabled, colorize, render_startup_panel, set_ansi_enabled
-from .cli import AvenApp
 from .incremental_learning import IncrementalLearner
 from .link_identity import load_or_create
 from .trainer import LocalCorpusTrainer
@@ -18,6 +17,16 @@ from .trainer import LocalCorpusTrainer
 
 AVEN_BLUE = "\x1b[38;5;45m"
 WHITE = "\x1b[97m"
+AvenApp = None
+
+
+def _load_app_class():
+    global AvenApp
+    if AvenApp is None:
+        from .cli import AvenApp as loaded_app
+
+        AvenApp = loaded_app
+    return AvenApp
 
 
 def resolve_web_binding(
@@ -128,7 +137,8 @@ def serve_web(argv: list[str] | None = None) -> None:
     )
     options = parser.parse_args(argv)
     configure_console()
-    profile_app = AvenApp()
+    app_class = _load_app_class()
+    profile_app = app_class()
     host, port, forced_loopback = resolve_web_binding(
         profile_app.device_profile,
         options.host,
@@ -141,7 +151,7 @@ def serve_web(argv: list[str] | None = None) -> None:
         )
     display_host = "127.0.0.1" if host == "0.0.0.0" else host
     while True:
-        app = AvenApp()
+        app = app_class()
         try:
             server = create_server(
                 app,
@@ -229,6 +239,16 @@ def train_local(argv: list[str] | None = None) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0].casefold() in {".recovery", "recovery"}:
+        from .recovery import recovery_command
+
+        recovery_command(arguments[1:])
+        return
+    if arguments and arguments[0].casefold() == "core":
+        from .recovery import core_command
+
+        core_command(arguments[1:])
+        return
     if arguments and arguments[0].casefold() in {"serve", "web"}:
         serve_web(arguments[1:])
         return
@@ -239,7 +259,7 @@ def main(argv: list[str] | None = None) -> None:
         link_token(arguments[1:])
         return
     configure_console()
-    app = AvenApp(status_output=print)
+    app = _load_app_class()(status_output=print)
     print(build_banner(app.engine_name, app.mode_label))
     while not app.should_exit:
         try:

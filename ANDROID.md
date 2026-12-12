@@ -86,6 +86,18 @@ kaynak kurulumunda mevcut Git/arşiv güncellemesi kullanılır.
 `termux_setup.sh` ve `termux_update.sh` eski kurulumlar için geriye dönük
 uyumluluk kısayollarıdır.
 
+Acil durumda `aven .recovery` yardımını açabilir veya doğrulanmış bir Core
+paketini yerel kurabilirsin:
+
+```sh
+aven core install https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/aven-7.0.0-recovery.avn
+```
+
+`.avn` arşivi yalnızca izinli Core dosyalarını taşır; SHA-256 kontrolü yapılır,
+önceki Core `~/.aven/recovery/backups/` altına yedeklenir ve GitHub'a yazma
+yapılmaz. Aven bozulsa bile bu komutun çalışabilmesi için `aven .recovery`
+akışı çekirdek modüllerini yüklemeden açılabilir.
+
 GitHub'daki ortak profilin bu telefonda kullanılmasına izin vermek için Aven
 sohbetine `/githubprofil aç` yaz. Bu, `data/remote_profile.json` içindeki motor
 adını, asistan etiketini, dili, tonu ve güvenli özellik bayraklarını periyodik

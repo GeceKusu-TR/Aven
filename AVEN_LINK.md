@@ -129,6 +129,19 @@ deneyebilir ama push yapmaz. Kritik hafiza/profil/egitim/kimlik dosyalari icin
 silme oncesi uyarilar vardir. Root, Magisk, keyfi shell veya +18/kufur
 guvenlik kalkanini kapatma yetkisi vermez.
 
+### Acil durum Core recovery
+
+Core bozulursa Termux'ta `aven .recovery` yardimini acip onceki veya GitHub'daki
+`.avn` paketini kurabilirsin:
+
+```sh
+aven core install ./aven-7.0.0-recovery.avn
+```
+
+Recovery paketi ZIP gibi dogrulanir, SHA-256 ozeti eslesmezse kurulmaz ve eski
+Core'u `~/.aven/recovery/backups/` altina alir. Uzak adres yalnizca HTTPS
+GitHub'dir; paket script calistirmaz ve GitHub'a push yapmaz.
+
 ## 3. Android APK'sini derle
 
 Android SDK ve Java 17 kurulu olmalidir. Proje Android Studio gerektirmez;

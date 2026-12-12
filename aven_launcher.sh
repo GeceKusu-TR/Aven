@@ -8,4 +8,5 @@ if [ ! -f "$APP_DIR/pyproject.toml" ]; then
 fi
 
 cd "$APP_DIR"
+export AVEN_INSTALL_DIR="$APP_DIR"
 exec python -m aven "$@"

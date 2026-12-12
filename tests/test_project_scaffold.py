@@ -44,6 +44,8 @@ def test_aven_link_project_and_clone_guide_are_present():
     assert (android_project / "app" / "src" / "main" / "AndroidManifest.xml").exists()
     assert (root / "AVEN_LINK.md").exists()
     assert (root / "scripts" / "build_aven_link.ps1").exists()
+    assert (root / "scripts" / "build_recovery_bundle.py").exists()
+    assert (root / "aven" / "recovery.py").exists()
     assert (root / "scripts" / "build_aven_link.sh").exists()
     assert (root / ".github" / "workflows" / "aven-link.yml").exists()
 
