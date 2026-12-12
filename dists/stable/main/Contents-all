@@ -24,7 +24,9 @@ data/data/com.termux/files/usr/share/aven/aven/module_contract.py               
 data/data/com.termux/files/usr/share/aven/aven/netops.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/plugins.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/profile.py                        aven
+data/data/com.termux/files/usr/share/aven/aven/rebuild_mode.py                   aven
 data/data/com.termux/files/usr/share/aven/aven/reminders.py                      aven
+data/data/com.termux/files/usr/share/aven/aven/remote_profile.py                 aven
 data/data/com.termux/files/usr/share/aven/aven/router.py                         aven
 data/data/com.termux/files/usr/share/aven/aven/session.py                        aven
 data/data/com.termux/files/usr/share/aven/aven/settings.py                       aven
@@ -35,6 +37,7 @@ data/data/com.termux/files/usr/share/aven/aven/trainer.py                       
 data/data/com.termux/files/usr/share/aven/aven/web_server.py                     aven
 data/data/com.termux/files/usr/share/aven/data/__init__.py                       aven
 data/data/com.termux/files/usr/share/aven/data/aven_logo.ansi                    aven
+data/data/com.termux/files/usr/share/aven/data/remote_profile.json               aven
 data/data/com.termux/files/usr/share/aven/data/turkish_dialogue_corpus.json      aven
 data/data/com.termux/files/usr/share/aven/pyproject.toml                         aven
 data/data/com.termux/files/usr/share/aven/requirements-dev.txt                   aven
