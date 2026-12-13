@@ -429,6 +429,19 @@ def test_duckduckgo_request_html_normalizes_errors(failure, message):
         DuckDuckGoSource(session=Session())._request_html("https://example.test", {})
 
 
+def test_duckduckgo_request_html_success_uses_session():
+    class Response:
+        text = "<main>Türkiye</main>"
+        def raise_for_status(self):
+            pass
+    class Session:
+        headers = {}
+        def get(self, *args, **kwargs):
+            return Response()
+    source = DuckDuckGoSource(session=Session())
+    assert "Türkiye" in source._request_html("https://example.test", {})
+
+
 def test_duckduckgo_result_url_unwraps_redirects_and_preserves_other_urls():
     from aven.sources import DuckDuckGoSource
 
@@ -442,7 +455,8 @@ def test_duckduckgo_search_skips_bad_results_and_uses_title_when_snippet_missing
     <div class="result"><span>no result link</span></div>
     <div class="result"><a class="result__a" href="">   </a></div>
     <div class="result"><a class="result__a" href="https://example.test/a">Türkiye rehberi</a></div>
-    <div class="result"><a class="result__a" href="https://example.test/b">İkinci rehber</a>
+    <div class="result"><a class="result__a" href="https://example.test/b">İkinci rehber</a></div>
+    <div class="result"><a class="result__a" href="https://example.test/c">Boş özet</a>
       <div class="result__snippet">   </div></div>
     """
     docs = DuckDuckGoSource(fetch_html=lambda *_: html).search("Türkiye")
