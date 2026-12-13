@@ -15,7 +15,7 @@ from pathlib import Path, PurePosixPath
 import re
 from typing import Any, Iterable
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import zipfile
 
 
@@ -235,6 +235,23 @@ def _allowed_remote_url(source: str) -> bool:
     return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
 
 
+class _AllowlistedRedirectHandler(HTTPRedirectHandler):
+    """Reject unsafe redirect targets before urllib sends the redirected request."""
+
+    def redirect_request(
+        self,
+        req: Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> Request | None:
+        if not _allowed_remote_url(newurl):
+            raise RecoveryError("İndirme izinli GitHub adresi dışına yönlendirildi.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
     value = str(source)
     if _allowed_remote_url(value):
@@ -243,7 +260,7 @@ def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
         destination = destination_dir / "incoming.avn"
         request = Request(value, headers={"User-Agent": "Aven-Recovery/7.0"})
         try:
-            with urlopen(request, timeout=20) as response:
+            with build_opener(_AllowlistedRedirectHandler()).open(request, timeout=20) as response:
                 final_url = response.geturl()
                 if not _allowed_remote_url(final_url):
                     raise RecoveryError("İndirme izinli GitHub adresi dışına yönlendirildi.")
