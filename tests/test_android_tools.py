@@ -175,6 +175,7 @@ def test_android_file_reads_handle_missing_and_invalid_utf8(tmp_path, monkeypatc
 
 
 def test_android_native_battery_skips_invalid_supplies_and_reports_unknown_state(tmp_path):
+    (tmp_path / "not-a-directory").write_text("x", encoding="utf-8")
     bad_type = tmp_path / "AC"
     bad_type.mkdir()
     (bad_type / "type").write_text("Mains", encoding="utf-8")
@@ -191,7 +192,7 @@ def test_android_native_battery_skips_invalid_supplies_and_reports_unknown_state
     valid.mkdir()
     (valid / "capacity").write_text("0", encoding="utf-8")
     (valid / "status").write_text("Mystery", encoding="utf-8")
-    assert AndroidTools(which=lambda _: False, power_supply_root=tmp_path)._battery() == "%0 (Mystery)"
+    assert AndroidTools(which=lambda _: False, power_supply_root=tmp_path)._battery() == "%0 (mystery)"
 
 
 def test_android_native_battery_handles_inaccessible_root(monkeypatch, tmp_path):
@@ -229,6 +230,11 @@ def test_android_battery_uses_native_fallback_when_api_command_fails(tmp_path):
     )
     assert tools._battery() == "%33 (şarj edilmiyor)"
     assert tools._api_probe_ok is False
+
+
+def test_android_command_finder_oserror_is_missing():
+    tools = AndroidTools(which=lambda _: (_ for _ in ()).throw(OSError("no path")))
+    assert not tools._has("termux-api")
 
 
 def test_android_device_name_falls_back_to_platform_node(monkeypatch):
@@ -307,7 +313,7 @@ def test_android_action_routes_status_settings_and_capabilities():
     assert "Bildirim:" in tools.action("yetkinlik")
     assert "Pano:" in tools.action("capabilities")
     assert "Wi-Fi ayarları" in tools.action("wifi")
-    assert "Açılabilir ayarlar" in tools.action("bilinmeyen")
+    assert "Root gerektirmeyen" in tools.action("bilinmeyen")
 
 
 def test_android_notification_validates_text_and_reports_api_and_runner_results():
