@@ -61,20 +61,8 @@ jobs:
           path: coverage.xml
           retention-days: 14
 
-      - name: Check whether Codecov upload is configured
-        id: codecov-secret
-        shell: bash
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: |
-          if [[ -n "$CODECOV_TOKEN" ]]; then
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Upload coverage to Codecov
-        if: steps.codecov-secret.outputs.configured == 'true'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: coverage.xml
