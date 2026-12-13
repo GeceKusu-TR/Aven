@@ -1,0 +1,7 @@
+{
+  "status": "pending_first_workflow_run",
+  "algorithm": "OpenSSF Criticality Score CLI v2.0.4",
+  "score_basis": "Live GitHub signals only; deps.dev dependent-count signal disabled",
+  "score": null,
+  "note": "This is not the complete upstream Criticality Score. The workflow will replace this file after its first successful calculation."
+}
