@@ -2079,11 +2079,23 @@ public final class MainActivity extends Activity {
     }
 
     private String phoneIdentityName() {
-        String[] candidates = new String[]{
-                Settings.Global.getString(getContentResolver(), Settings.Global.DEVICE_NAME),
-                Settings.Secure.getString(getContentResolver(), "bluetooth_name"),
-                Build.MODEL
-        };
+        String deviceName = null;
+        String bluetoothName = null;
+        try {
+            deviceName = Settings.Global.getString(
+                    getContentResolver(), Settings.Global.DEVICE_NAME
+            );
+        } catch (RuntimeException ignored) {
+            // Some vendor builds restrict direct access to the global device name.
+        }
+        try {
+            bluetoothName = Settings.Secure.getString(
+                    getContentResolver(), "bluetooth_name"
+            );
+        } catch (RuntimeException ignored) {
+            // Fall back to the model when the secure setting is unavailable.
+        }
+        String[] candidates = new String[]{deviceName, bluetoothName, Build.MODEL};
         for (String candidate : candidates) {
             if (candidate == null) {
                 continue;
