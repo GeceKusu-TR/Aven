@@ -3,25 +3,25 @@ Version: 1
 Architectures: all
 Description: stable repository
 Suite: stable
-Date: Sun, 13 Dec 2026 17:11:59 UTC
+Date: Sun, 13 Dec 2026 18:10:31 UTC
 Components: main
 MD5Sum:
- e84a1fa5b7ec879b2814b9b0e59f52f9 791 main/binary-all/Packages
- cd45c75615468dceb829a36cd3f9288d 644 main/binary-all/Packages.xz
+ 012b3e91135008f49f190a0dfef9cbb7 791 main/binary-all/Packages
+ c70893cb81d68dc733eb28da8650c367 644 main/binary-all/Packages.xz
  b926955488c1ca0a66b8bf5cf879b024 588 main/Contents-all.xz
  dba57161d232cdb5e403f4a04fd45559 4300 main/Contents-all
 SHA1:
- 2ab0b3069c91c402032340480a6bf435b693675a 791 main/binary-all/Packages
- fb7b0e6a4d4051994e6e3ac0ef43490e3e8b5a60 644 main/binary-all/Packages.xz
+ a7cd95b3452c797effb47634e75301a0a291c809 791 main/binary-all/Packages
+ ab8c468712dec933213522a77fabaa88fd478c38 644 main/binary-all/Packages.xz
  361741c2bf4b919c25e513859a212df489267cad 588 main/Contents-all.xz
  2e8eb54382f9baa04a36822d9d721893c3ceb1b9 4300 main/Contents-all
 SHA256:
- aad5778c6cd1e48161bbc51d095b66e6ec22f06e82c3545e83e84cb8cc63c4e6 791 main/binary-all/Packages
- 1befb55bf9de507cd8a12077bf69dc3db7fc4a032df1d8644a5feb38b108cac7 644 main/binary-all/Packages.xz
+ 7d045e18542b863682fecd830bc43e3f95dd7d6df8da3de550fb580e52913648 791 main/binary-all/Packages
+ d7563cd3b2280eb3c8809cf75b9f11d5dab414f5d53c3141a72a2d34443478f1 644 main/binary-all/Packages.xz
  4a21a713d7db879cdce1b767eaec7207313559b154418e504b545ac4e0323133 588 main/Contents-all.xz
  081430eb6d2cb9b0f80757c77787fe3af0f881eee9d96e76fb3fd41eb2ffce8f 4300 main/Contents-all
 SHA512:
- 56aba85720b59e33fcfd243a5b871cf847e5d8a962a89bd8fc0097a23a076d903c56e3469d81630a743cd62121b8d428818ada110de5d761becc2703569daf23 791 main/binary-all/Packages
- c4bc88bef8dcce454d412f59888d7f9cdc9bed0e52d4cc6dc2eebe56e042b486446f120bd7af2b1cc5bb8bfc6ad08b6e97fb83ae97e2db9b4b49daef1c647835 644 main/binary-all/Packages.xz
+ de8fd6ef53ca50549654c2282faa8446ff71d8f28aa352f5ad66439873c9dcac380e26b3cb94bd99ef9751703949e14c7b483ea24f63f3b5f1647c38bd982ae9 791 main/binary-all/Packages
+ b9ee3f3c24db4502d3a930e753cff48bedb17d1f561344d8b412da82d76e5fd37bd6bffb154970347eef3a0629ac5017d5edb44d91a985bffab9cf5e6f024e14 644 main/binary-all/Packages.xz
  bb7e45fdebb2ae79f61f7258d0b4feb4a8fad6140cb1068e3a1f5cc5ff43fd2a3a1b93b53cf469040c822743ff9b5cb79989461281ccb0bece56dcfea0e85de3 588 main/Contents-all.xz
  4d02fab15b3a84cc39b626bbad45cd271e838da0531063096cefed031466c0e5f3f6bb7d55db7deb6e6e2ec8dd03560d7e99876c907db294398383815d848617 4300 main/Contents-all
