@@ -190,7 +190,7 @@ def test_internal_http_fetch_sets_headers_decodes_and_returns_final_url(monkeypa
             return None
         def read(self, limit):
             assert limit == 8192
-            return b"caf\\xe9"
+            return bytes([99, 97, 102, 233])
         def geturl(self):
             return "https://example.com/final"
 
