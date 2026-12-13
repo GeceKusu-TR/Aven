@@ -37,6 +37,12 @@ def test_terminal_banner_does_not_use_the_old_hand_drawn_logo():
     assert "██" not in build_banner()
 
 
+def test_rebuild_banner_shows_installed_device_name():
+    banner = build_banner("Nova", "REBUILD MODE", "RMX3890")
+
+    assert "Cihaz: RMX3890" in banner
+
+
 def test_startup_panel_is_a_compact_text_only_dashboard():
     panel = render_startup_panel(version="6.0", color=False, terminal_width=100)
 

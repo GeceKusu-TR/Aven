@@ -241,6 +241,7 @@ def render_startup_dashboard(
     version: str = "7.0",
     engine_name: str = "Aven",
     mode_label: str = "VERIFIED MODE",
+    device_name: str | None = None,
     color: bool = True,
     terminal_width: int | None = None,
 ) -> str:
@@ -264,6 +265,8 @@ def render_startup_dashboard(
             f"Web: {info.web}",
         ]
     )
+    if mode_label == "REBUILD MODE" and device_name:
+        lines.insert(-1, f"Cihaz: {device_name}")
     return "\n".join(lines)
 
 

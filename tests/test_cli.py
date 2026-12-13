@@ -140,6 +140,35 @@ def test_verified_mode_rejects_local_aven_name_change(tmp_path):
     assert app.engine_name == "Aven"
 
 
+def test_rebuild_help_hides_mode_and_developer_commands(tmp_path):
+    app = AvenApp(memory_path=tmp_path / "memory.db")
+
+    help_text = app.handle("/yardım")
+
+    assert "/rebuild" not in help_text
+    assert "/dev" not in help_text
+    assert "/avenad" not in help_text
+
+
+def test_rebuild_developer_workspace_is_local_and_bounded(tmp_path):
+    answers = iter([""])
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        rebuild_mode_path=tmp_path / "mode_state.json",
+        developer_workspace_path=tmp_path / "rebuild",
+        settings_input=lambda _prompt: next(answers),
+    )
+
+    app.handle("/rebuild")
+    created = app.handle("/dev init demo")
+    written = app.handle("/dev yaz demo/main.py => print('ok')")
+    read = app.handle("/dev oku demo/main.py")
+
+    assert "Proje hazır" in created
+    assert "Dosya yazıldı" in written
+    assert read == "print('ok')"
+
+
 def test_console_configuration_requests_utf8():
     class Stream:
         def __init__(self):

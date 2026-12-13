@@ -104,6 +104,7 @@ def render_startup_panel(
     version: str = "7.0",
     engine_name: str = "Aven",
     mode_label: str = "VERIFIED MODE",
+    device_name: str | None = None,
     color: bool | None = None,
     terminal_width: int | None = None,
 ) -> str:
@@ -123,6 +124,7 @@ def render_startup_panel(
         version=version,
         engine_name=engine_name,
         mode_label=mode_label,
+        device_name=device_name,
         color=color,
         terminal_width=terminal_width,
     )

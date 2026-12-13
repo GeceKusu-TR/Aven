@@ -104,10 +104,14 @@ def configure_console(streams=None) -> None:
     set_ansi_enabled(_enable_windows_ansi())
 
 
-def build_banner(engine_name: str = "Aven", mode_label: str = "VERIFIED MODE") -> str:
+def build_banner(
+    engine_name: str = "Aven",
+    mode_label: str = "VERIFIED MODE",
+    device_name: str | None = None,
+) -> str:
     display_version = ".".join(__version__.split(".")[:2])
     return (
-        f"{render_startup_panel(version=display_version, engine_name=engine_name, mode_label=mode_label)}\n\n"
+        f"{render_startup_panel(version=display_version, engine_name=engine_name, mode_label=mode_label, device_name=device_name)}\n\n"
         "Türkçe web araştırması, yerel hafıza ve CPU cümle üretimi hazır.\n"
         "Örnekler: /ara Ankara | Benim adım Deniz | /yardım | /çık"
     )
@@ -168,7 +172,7 @@ def serve_web(argv: list[str] | None = None) -> None:
                 "Aven Link mevcut Core'a bağlanabilir."
             )
             break
-        print(build_banner(app.engine_name, app.mode_label))
+        print(build_banner(app.engine_name, app.mode_label, app.device_name))
         print(f"\nAven localhost hazır: http://{display_host}:{server.server_port}")
         try:
             server.serve_forever()
@@ -281,7 +285,7 @@ def main(argv: list[str] | None = None) -> None:
         return
     configure_console()
     app = _load_app_class()(status_output=print)
-    print(build_banner(app.engine_name, app.mode_label))
+    print(build_banner(app.engine_name, app.mode_label, app.device_name))
     while not app.should_exit:
         try:
             message = input(input_prompt())

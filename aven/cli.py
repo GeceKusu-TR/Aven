@@ -18,6 +18,7 @@ from .audio_tools import AudioTools
 from .commands import Command, parse_command
 from .dialogue import DialogueEngine
 from .device_profile import DeviceProfile, DeviceProfileStore
+from .developer_mode import DeveloperWorkspace, DeveloperWorkspaceError
 from .doctor import Doctor
 from .guardrails import ContentAction, ContentGuard
 from .incremental_learning import IncrementalLearner
@@ -75,6 +76,7 @@ class AvenApp:
         link_identity_path: Path | None = None,
         remote_profile_path: Path | None = None,
         rebuild_mode_path: Path | None = None,
+        developer_workspace_path: Path | None = None,
     ) -> None:
         self.rebuild_mode_store = RebuildModeStore(
             rebuild_mode_path or Path.home() / ".aven" / "mode_state.json"
@@ -102,6 +104,7 @@ class AvenApp:
             profile_path or Path.home() / ".aven" / "profile.json"
         )
         self.profile = profile or self.profile_store.load()
+        self.developer_workspace = DeveloperWorkspace(developer_workspace_path)
         self.personal = PersonalResponseEngine(self.profile)
         self.dialogue = DialogueEngine(self.personal)
         self.session = session or SessionState()
@@ -155,6 +158,10 @@ class AvenApp:
         return self.remote_profile_state.active.assistant_label
 
     @property
+    def device_name(self) -> str:
+        return self.android_tools.device_name()
+
+    @property
     def mode(self) -> str:
         return self.rebuild_mode_state.mode
 
@@ -173,7 +180,8 @@ class AvenApp:
         )
         return (
             "REBUILD MODE etkin. Deneysel değişiklikler yalnızca bu cihazda "
-            "kalır; GitHub salt-okunur ve Aven Link kilitli."
+            "kalır; GitHub salt-okunur ve Aven Link kilitli. Yerel geliştirici "
+            "alanı hazır."
         )
 
     def confirm_rebuild_mode(self) -> str:
@@ -265,8 +273,7 @@ class AvenApp:
             "şarkı çal / çalan şarkı  parçaları listeler; /müzik çal <no> başlatır\n"
             "/müzik çal <dosya>  /ses durum|ses <0-100>|söyle <metin>\n"
             "/geçmiş  /aktar [dosya]  /hafıza  /unut <soru>\n"
-            "/temizle  /durum  /mod  /rebuild  /ayarlar  /güncelle  /githubprofil aç|kapat|yenile\n"
-            "/avenad <isim>  Rebuild Mode'da bu cihazdaki Aven adını değiştirir\n"
+            "/temizle  /durum  /mod  /ayarlar  /güncelle  /githubprofil aç|kapat|yenile\n"
             "/yardım  /çık"
         )
 
@@ -334,6 +341,39 @@ class AvenApp:
             f"Yerel Aven adı artık {clean_name}. Bu değişiklik yalnızca REBUILD MODE'daki "
             "bu cihazda geçerli; GitHub ve diğer cihazlar değişmedi."
         )
+
+    def _developer_reply(self, args: str) -> str:
+        if not self.rebuild_mode_state.is_rebuild:
+            return "Geliştirici alanı yalnızca REBUILD MODE'da kullanılabilir."
+        parts = args.strip().split(maxsplit=1)
+        action = normalize_text(parts[0]) if parts else "durum"
+        rest = parts[1].strip() if len(parts) == 2 else ""
+        try:
+            if action in {"durum", "status", "alan", "workspace", ""}:
+                return self.developer_workspace.status()
+            if action in {"liste", "list", "projeler"}:
+                projects = self.developer_workspace.list_projects()
+                return "Projeler: " + (", ".join(projects) if projects else "henüz yok")
+            if action in {"init", "olustur", "oluştur", "yeni"}:
+                if not rest:
+                    return "Proje adı eksik."
+                return self.developer_workspace.init_project(rest)
+            if action in {"yaz", "write"}:
+                if "=>" not in rest:
+                    return "Biçim: /dev yaz <proje>/<dosya> => <içerik>"
+                target, content = (part.strip() for part in rest.split("=>", 1))
+                project, separator, relative = target.partition("/")
+                if not separator:
+                    return "Dosya yolu proje/dosya biçiminde olmalı."
+                return self.developer_workspace.write_file(project, relative, content)
+            if action in {"oku", "read"}:
+                project, separator, relative = rest.partition("/")
+                if not separator:
+                    return "Dosya yolu proje/dosya biçiminde olmalı."
+                return self.developer_workspace.read_file(project, relative)
+            return "Geliştirici alanı: durum, liste, init <proje>, yaz <proje>/<dosya> => <içerik>, oku <proje>/<dosya>"
+        except DeveloperWorkspaceError as exc:
+            return f"Geliştirici alanı: {exc}"
 
     def _set_reply(self, args: str) -> str:
         if "=>" not in args:
@@ -882,6 +922,8 @@ class AvenApp:
             return self._set_name(command.args)
         if command.name == "set_engine_name":
             return self._set_engine_name(command.args)
+        if command.name == "developer":
+            return self._developer_reply(command.args)
         if command.name == "set_reply":
             return self._set_reply(command.args)
         if command.name == "teach":
@@ -901,7 +943,7 @@ class AvenApp:
             return "Bu oturum temizlendi; yeni bir sohbet hazır."
         if command.name == "status":
             topic = self.session.last_topic or "yok"
-            return (
+            lines = [
                 f"{self.engine_name} durumu: hazır\n"
                 f"Mod: {self.mode_label}\n"
                 f"Son konu: {topic}\n"
@@ -909,7 +951,15 @@ class AvenApp:
                 f"Hafıza kayıtları: {self.memory.count()}\n"
                 f"Profil: {self.personal.display_name}\n"
                 f"GitHub profili: {'açık' if self.remote_profile_state.enabled else 'kapalı'}"
-            )
+            ]
+            if self.rebuild_mode_state.is_rebuild:
+                lines.extend(
+                    [
+                        f"Cihaz: {self.device_name}",
+                        f"Geliştirici alanı: {self.developer_workspace.root}",
+                    ]
+                )
+            return "\n".join(lines)
         if command.name == "help":
             return self._help_reply()
         if command.name == "exit":

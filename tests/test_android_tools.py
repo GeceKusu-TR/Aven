@@ -33,6 +33,17 @@ def test_device_status_reports_rootless_android_details(tmp_path):
     assert "Termux:API: kısmi" in report
 
 
+def test_device_name_uses_android_model_without_termux_api():
+    def runner(args, **kwargs):
+        if list(args) == ["getprop", "ro.product.model"]:
+            return CompletedProcess(args, 0, "Pixel 8a\n", "")
+        return CompletedProcess(args, 0, "", "")
+
+    tools = AndroidTools(runner=runner, which=lambda _name: False)
+
+    assert tools.device_name() == "Pixel 8a"
+
+
 def test_wifi_settings_are_opened_with_an_allowlisted_android_intent():
     calls = []
 

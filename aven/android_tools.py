@@ -172,6 +172,12 @@ class AndroidTools:
     def battery(self) -> str:
         return f"Pil: {self._battery()}"
 
+    def device_name(self) -> str:
+        """Return a display-only device name without requiring root or Termux:API."""
+
+        model = " ".join(self._text(["getprop", "ro.product.model"]).split())
+        return (model[:80] if model else (platform.node() or "yerel cihaz"))
+
     def capabilities(self) -> str:
         checks = (
             ("Bildirim", "termux-notification"),
