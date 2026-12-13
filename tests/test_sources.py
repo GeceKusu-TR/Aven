@@ -387,7 +387,7 @@ def test_wikipedia_search_skips_invalid_rows_and_empty_summaries_and_uses_fallba
     docs = WikipediaSource(fetch_json=fetch_json, max_results=10).search("Ankara")
     assert len(docs) == 1
     assert docs[0].title == "Ankara / Tarih"
-    assert docs[0].url.endswith("Ankara_%2F_Tarih")
+    assert docs[0].url.endswith("Ankara_/_Tarih")
     assert docs[0].text == "Türkiye için kısa bilgi."
 
 
