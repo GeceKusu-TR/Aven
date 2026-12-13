@@ -1,3 +1,7 @@
+import sqlite3
+
+import pytest
+
 from aven.memory import MemoryStore
 from aven.sources import SourceDocument
 
@@ -53,6 +57,24 @@ def test_memory_can_count_and_forget_a_question(tmp_path):
     assert store.forget("silinecek konu?") is True
     assert store.count() == 0
     assert store.forget("silinecek konu?") is False
+
+
+def test_memory_store_closes_sqlite_connections(tmp_path, monkeypatch):
+    store = MemoryStore(tmp_path / "memory.db")
+    opened = []
+    original_connect = sqlite3.connect
+
+    def track_connect(*args, **kwargs):
+        connection = original_connect(*args, **kwargs)
+        opened.append(connection)
+        return connection
+
+    monkeypatch.setattr(sqlite3, "connect", track_connect)
+
+    assert store.count() == 0
+    assert len(opened) == 1
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        opened[0].execute("SELECT 1")
 
 
 def test_different_questions_keep_distinct_memory_keys(tmp_path):
