@@ -15,8 +15,6 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    env:
-      GRADLE_USER_HOME: ${{runner.temp}}/gradle-home
     steps:
       - name: Checkout with full history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
@@ -53,6 +51,8 @@ jobs:
 
       - name: Compile and test Android sources
         working-directory: android/aven-link
+        env:
+          GRADLE_USER_HOME: ${{ runner.temp }}/gradle-home
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon :app:test
@@ -75,5 +75,5 @@ jobs:
             -Dsonar.python.coverage.reportPaths=coverage.xml
             -Dsonar.java.binaries=android/aven-link/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes
             -Dsonar.java.test.binaries=android/aven-link/app/build/intermediates/javac/debugUnitTest/compileDebugUnitTestJavaWithJavac/classes
-            -Dsonar.java.libraries=/usr/local/lib/android/sdk/platforms/android-35/android.jar,${{runner.temp}}/gradle-home/caches/modules-2/files-2.1/**/*.jar,${{runner.temp}}/gradle-home/caches/transforms-*/**/jars/classes.jar
-            -Dsonar.java.test.libraries=/usr/local/lib/android/sdk/platforms/android-35/android.jar,${{runner.temp}}/gradle-home/caches/modules-2/files-2.1/**/*.jar,${{runner.temp}}/gradle-home/caches/transforms-*/**/jars/classes.jar
+            -Dsonar.java.libraries=/usr/local/lib/android/sdk/platforms/android-35/android.jar,${{ runner.temp }}/gradle-home/caches/modules-2/files-2.1/**/*.jar,${{ runner.temp }}/gradle-home/caches/transforms-*/**/jars/classes.jar
+            -Dsonar.java.test.libraries=/usr/local/lib/android/sdk/platforms/android-35/android.jar,${{ runner.temp }}/gradle-home/caches/modules-2/files-2.1/**/*.jar,${{ runner.temp }}/gradle-home/caches/transforms-*/**/jars/classes.jar
