@@ -30,7 +30,7 @@
   <a href="https://codecov.io/gh/GeceKusu-TR/Aven"><img alt="Canlı Codecov kapsamı" src="https://codecov.io/gh/GeceKusu-TR/Aven/branch/main/graph/badge.svg"></a>
   <a href="https://sonarcloud.io/"><img alt="SonarQube Cloud bağlantısı bekleniyor" src="https://img.shields.io/badge/SonarQube-connect%20project-f0ad4e?style=flat-square"></a>
   <a href="https://github.com/ossf/criticality_score#public-data"><img alt="Criticality Score için güncel veri yok" src="https://img.shields.io/badge/Criticality-data%20paused-f0ad4e?style=flat-square"></a>
-  <a href="https://www.bestpractices.dev/"><img alt="OpenSSF Best Practices değerlendirmesi bekliyor" src="https://img.shields.io/badge/Best%20Practices-assessment%20pending-f0ad4e?style=flat-square"></a>
+  <a href="https://www.bestpractices.dev/en/projects/18111/baseline-1"><img alt="OpenSSF Baseline Level 1: 100% achieved" src="https://www.bestpractices.dev/projects/18111/baseline"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/blob/main/.github/workflows/release.yml"><img alt="SLSA seviyesi henüz doğrulanmadı" src="https://img.shields.io/badge/SLSA-level%20not%20verified-4aa3a1?style=flat-square"></a>
 </p>
 
