@@ -191,6 +191,8 @@ def test_audio_track_scan_skips_inaccessible_paths_and_duplicate_files(monkeypat
     second = tmp_path / "two"
     first.mkdir()
     second.mkdir()
+    broken = tmp_path / "broken"
+    broken.mkdir()
     shared = tmp_path / "shared.mp3"
     shared.write_bytes(b"x")
     original_rglob = Path.rglob
