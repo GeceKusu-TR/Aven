@@ -235,10 +235,12 @@ def test_configure_console_reconfigures_streams_and_sets_ansi(monkeypatch):
     class Stream:
         def reconfigure(self, **kwargs):
             calls.append(kwargs)
+    enabled = []
     monkeypatch.setattr(aven_main, "_enable_windows_ansi", lambda: True)
+    monkeypatch.setattr(aven_main, "set_ansi_enabled", enabled.append)
     aven_main.configure_console([Stream()])
     assert calls == [{"encoding": "utf-8", "errors": "replace"}]
-    assert aven_main.ansi_enabled() is True
+    assert enabled == [True]
 
 
 def test_serve_web_runs_and_closes_server_on_keyboard_interrupt(monkeypatch, capsys):
@@ -274,7 +276,8 @@ def test_serve_web_restarts_when_server_requests_restart(monkeypatch, capsys):
             self.restart_requested = SimpleNamespace(is_set=lambda: restart)
             self.closed = False
         def serve_forever(self):
-            raise KeyboardInterrupt
+            if not self.restart_requested.is_set():
+                raise KeyboardInterrupt
         def server_close(self):
             self.closed = True
     servers = iter([Server(True), Server(False)])
@@ -367,6 +370,8 @@ def test_train_local_reports_progress_and_keyboard_interrupt(monkeypatch, capsys
 
 def test_rebuild_mode_confirmation_path(monkeypatch, capsys):
     class App:
+        def __init__(self, **_kwargs):
+            pass
         def confirm_rebuild_mode(self):
             return "Onay bekleniyor."
     monkeypatch.setattr(aven_main, "_load_app_class", lambda: App)
@@ -395,6 +400,8 @@ def test_main_dispatches_recovery_core_serve_train_rebuild_and_token(monkeypatch
 
 def test_main_interactive_chat_and_eof_goodbye(monkeypatch, capsys):
     class App:
+        def __init__(self, **_kwargs):
+            pass
         engine_name = "Aven"
         mode_label = "VERIFIED MODE"
         device_name = None
