@@ -9,33 +9,32 @@ permissions:
   contents: read
 
 jobs:
-  release:
+  build:
+    uses: ./.github/workflows/release-build.yml
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+
+  publish:
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
+      actions: read
       contents: write
-      id-token: write
-      attestations: write
     steps:
-      - name: Checkout tagged source
+      - name: Check out tagged source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
         with:
           persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - name: Download release files
+        uses: actions/download-artifact@c850b930e6ba138125429b7e5c93fc707a7f8427 # v4.1.4
         with:
-          python-version: "3.13"
-
-      - name: Install locked build tools
-        run: >-
-          python -m pip install --disable-pip-version-check --require-hashes
-          --only-binary :all: -r packaging/build-requirements.txt
-
-      - name: Build Python distributions
-        run: |
-          python -m build --no-isolation
-          sha256sum dist/* > dist/SHA256SUMS
+          name: aven-release-assets
+          path: dist
 
       - name: Extract versioned release notes
         env:
@@ -45,20 +44,6 @@ jobs:
           python scripts/extract_release_notes.py \
             --tag "$RELEASE_TAG" \
             --output "$NOTES_FILE"
-
-      - name: Generate signed build provenance
-        id: attest
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with:
-          subject-path: "dist/*"
-
-      - name: Include provenance with release assets
-        env:
-          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          safe_tag="${RELEASE_TAG//\//-}"
-          cp "$BUNDLE_PATH" "dist/Aven-${safe_tag}.intoto.jsonl"
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
