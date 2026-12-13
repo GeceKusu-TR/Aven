@@ -8,8 +8,8 @@ version = "7.0.0"
 description = "A small Turkish web research assistant with local memory."
 requires-python = ">=3.10"
 dependencies = [
-    "requests>=2.31",
-    "beautifulsoup4>=4.12",
+    "requests==2.34.2",
+    "beautifulsoup4==4.15.0",
 ]
 
 [project.scripts]

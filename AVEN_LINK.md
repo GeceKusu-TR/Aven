@@ -29,7 +29,7 @@ Python 3.10 veya daha yenisini kur. Python ortamini ve cekirdegi hazirla:
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
 ```
 
 Link kimligi icin bir token uret ve ekrana yalnizca sen istediginde cikar:

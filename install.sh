@@ -146,10 +146,10 @@ install_packages() {
 install_selected_dependencies() {
     cd "$INSTALL_DIR"
     if [ "$WEB_SELECTED" -eq 1 ]; then
-        python -m pip install --progress-bar off -r requirements.txt
+        python -m pip install --progress-bar off --require-hashes -r requirements.txt
     fi
     if [ "$DEV_SELECTED" -eq 1 ]; then
-        python -m pip install --progress-bar off -r requirements-dev.txt
+        python -m pip install --progress-bar off --require-hashes -r requirements-dev.txt
     fi
 }
 

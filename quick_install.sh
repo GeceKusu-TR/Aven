@@ -138,11 +138,11 @@ install_optional_components() {
     fi
     if [ "$web_selected" -eq 1 ]; then
         python -m pip install --progress-bar off \
-            -r "$PREFIX/share/aven/requirements.txt"
+            --require-hashes -r "$PREFIX/share/aven/requirements.txt"
     fi
     if [ "$dev_selected" -eq 1 ]; then
         python -m pip install --progress-bar off \
-            -r "$PREFIX/share/aven/requirements-dev.txt"
+            --require-hashes -r "$PREFIX/share/aven/requirements-dev.txt"
     fi
 }
 
