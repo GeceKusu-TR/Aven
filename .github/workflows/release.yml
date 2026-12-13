@@ -35,6 +35,15 @@ jobs:
           python -m build --no-isolation
           sha256sum dist/* > dist/SHA256SUMS
 
+      - name: Extract versioned release notes
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          NOTES_FILE: ${{ runner.temp }}/aven-release-notes.md
+        run: |
+          python scripts/extract_release_notes.py \
+            --tag "$RELEASE_TAG" \
+            --output "$NOTES_FILE"
+
       - name: Generate signed build provenance
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -56,4 +65,5 @@ jobs:
           files: dist/*
           fail_on_unmatched_files: true
           generate_release_notes: true
+          body_path: ${{ runner.temp }}/aven-release-notes.md
           prerelease: ${{ contains(github.ref_name, '-') }}
