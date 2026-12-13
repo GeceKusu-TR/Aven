@@ -448,6 +448,9 @@ def test_loopback_allowlist_and_remote_token_authorization():
         client_address = ("192.0.2.1", 1234)
         headers = {}
         path = "/"
+        @property
+        def aven_server(self):
+            return self.server
     handler = Handler()
     assert not _RequestHandler._authorized(handler)
     handler.headers = {"X-Aven-Token": "secret"}
@@ -471,7 +474,7 @@ def test_server_creation_validates_binding_root_and_port(tmp_path):
             web_root=Path(__file__).resolve().parents[1] / "web",
         )
     server = create_server(
-        app, host="0.0.0.0", port=0, token="  allowed  ",
+        app, host="127.0.0.1", port=0, token="  allowed  ",
         web_root=Path(__file__).resolve().parents[1] / "web",
         control_path=tmp_path / "control.json",
     )
@@ -497,7 +500,11 @@ def test_get_routes_cover_link_status_commands_activity_doctor_capabilities(tmp_
         ):
             status, payload = _api_call(server, path)
             assert status == 200, (path, payload)
-            assert isinstance(payload, dict) and payload.get("ok") is True
+            assert isinstance(payload, dict)
+            if path == "/api/link/status":
+                assert payload.get("protocol") == 1
+            else:
+                assert payload.get("ok") is True
 
         status, payload = _api_call(server, "/api/link/commands?device_id=unknown")
         assert status == 400 and payload["ok"] is False
@@ -740,7 +747,6 @@ def test_netops_payload_returns_blocked_and_masked_guard_results(tmp_path, monke
             app.guard, "inspect",
             lambda _text: GuardDecision(ContentAction.BLOCK, "", "blocked"),
         )
-        assert server.RequestHandlerClass if hasattr(server, "RequestHandlerClass") else True
         # Exercise the response builder directly without opening an external network connection.
         from aven.web_server import _RequestHandler
         handler = object.__new__(_RequestHandler)
