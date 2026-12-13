@@ -380,7 +380,7 @@ def test_wikipedia_search_skips_invalid_rows_and_empty_summaries_and_uses_fallba
                     ]
                 }
             }
-        if "Boş" in url:
+        if "Bo%C5%9F" in url:
             return {"extract": ""}
         return {"description": "<p>Türkiye için kısa bilgi.</p>", "content_urls": []}
 
