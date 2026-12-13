@@ -9,13 +9,13 @@ permissions:
   contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
-      contents: write
-      id-token: write
-      attestations: write
+      contents: read
+    outputs:
+      hashes: \${{ steps.hash.outputs.hashes }}
     steps:
       - name: Checkout tagged source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
@@ -34,38 +34,77 @@ jobs:
 
       - name: Build Python distributions
         run: |
+          set -euo pipefail
           python -m build --no-isolation
           sha256sum dist/* > dist/SHA256SUMS
 
+      - name: Hash release subjects
+        id: hash
+        run: |
+          set -euo pipefail
+          echo "hashes=$(sha256sum dist/* | base64 -w0)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release subjects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: aven-distributions
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 5
+
+  provenance:
+    needs: build
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: \${{ needs.build.outputs.hashes }}
+      provenance-name: Aven-\${{ github.ref_name }}.intoto.jsonl
+
+  publish:
+    needs: [build, provenance]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Checkout tagged source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Download release subjects
+        uses: actions/download-artifact@c850b930e6ba138125429b7e5c93fc707a7f8427 # v4.1.4
+        with:
+          name: aven-distributions
+          path: dist
+
+      - name: Download signed SLSA provenance
+        uses: actions/download-artifact@c850b930e6ba138125429b7e5c93fc707a7f8427 # v4.1.4
+        with:
+          name: \${{ needs.provenance.outputs.provenance-name }}
+          path: provenance
+
       - name: Extract versioned release notes
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
-          NOTES_FILE: ${{ runner.temp }}/aven-release-notes.md
+          RELEASE_TAG: \${{ github.ref_name }}
+          NOTES_FILE: \${{ runner.temp }}/aven-release-notes.md
         run: |
           python scripts/extract_release_notes.py \
             --tag "$RELEASE_TAG" \
             --output "$NOTES_FILE"
 
-      - name: Generate signed build provenance
-        id: attest
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with:
-          subject-path: "dist/*"
-
-      - name: Include provenance with release assets
-        env:
-          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          safe_tag="${RELEASE_TAG//\//-}"
-          cp "$BUNDLE_PATH" "dist/Aven-${safe_tag}.intoto.jsonl"
-
-      - name: Publish GitHub release
+      - name: Publish GitHub release with provenance
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
-          tag_name: ${{ github.ref_name }}
-          files: dist/*
+          tag_name: \${{ github.ref_name }}
+          files: |
+            dist/*
+            provenance/*
           fail_on_unmatched_files: true
           generate_release_notes: true
-          body_path: ${{ runner.temp }}/aven-release-notes.md
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          body_path: \${{ runner.temp }}/aven-release-notes.md
+          prerelease: \${{ contains(github.ref_name, '-') }}
