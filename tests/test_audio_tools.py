@@ -185,6 +185,33 @@ import subprocess
 import pytest
 
 
+def test_audio_track_scan_skips_inaccessible_paths_and_duplicate_files(monkeypatch, tmp_path):
+    from pathlib import Path
+    first = tmp_path / "one"
+    second = tmp_path / "two"
+    first.mkdir()
+    second.mkdir()
+    shared = tmp_path / "shared.mp3"
+    shared.write_bytes(b"x")
+    original_rglob = Path.rglob
+    original_is_file = Path.is_file
+    def duplicate_rglob(self, pattern):
+        if self in {first, second}:
+            return iter([shared])
+        if self == tmp_path / "broken":
+            raise OSError("permission denied")
+        return original_rglob(self, pattern)
+    def sometimes_inaccessible(self):
+        if self == shared:
+            raise OSError("permission denied")
+        return original_is_file(self)
+    monkeypatch.setattr(Path, "rglob", duplicate_rglob)
+    assert len(AudioTools(which=lambda _: False, music_roots=[first, second])._tracks()) == 1
+    monkeypatch.setattr(Path, "is_file", sometimes_inaccessible)
+    assert AudioTools(which=lambda _: False, music_roots=[first])._tracks() == []
+    assert AudioTools(which=lambda _: False, music_roots=[tmp_path / "broken"])._tracks() == []
+
+
 def test_audio_default_runner_passes_safe_subprocess_options(monkeypatch):
     import aven.audio_tools as audio
 
@@ -378,11 +405,14 @@ def test_audio_action_dispatches_info_aliases_and_unknown_commands():
     assert tools.action("info") == "playing"
     assert tools.action("bilgi") == "playing"
     assert calls == [["termux-media-player", "info"], ["termux-media-player", "info"]]
-    assert "Müzik bilgisi alınamadı" == AudioTools(
+    assert "Müzik bilgisi alınamadı." == AudioTools(
         runner=lambda a, **k: CompletedProcess(a, 0, "", ""), which=lambda _: True
     ).action("bilgi")
     assert "Ses komutları" in tools.action("unknown")
     assert "Müzik bilgisi" in AudioTools(which=lambda _: False).action("info")
+    assert "Aven ses durumu" in AudioTools(which=lambda _: False).action("status")
+    assert "Termux:API" in AudioTools(which=lambda _: False).action("durdur")
+    assert "Termux:API" in AudioTools(which=lambda _: False).action("dinle")
 
 
 def test_audio_natural_action_handles_status_aliases_and_nonplay_music_verbs():
