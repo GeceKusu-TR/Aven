@@ -29,9 +29,10 @@ cp -R "$ROOT/data" "$FILES_DIR/data"
 cp -R "$ROOT/web" "$FILES_DIR/web"
 cp "$ROOT/packaging/termux/aven-package-launcher.sh" "$FILES_DIR/aven-package-launcher"
 
-if [ -z "$TERMUX_CREATE_PACKAGE_BIN" ] || [ -z "$TERMUX_APT_REPO_BIN" ]; then
+if { [ -z "$TERMUX_CREATE_PACKAGE_BIN" ] && ! command -v termux-create-package >/dev/null 2>&1; } \
+    || { [ -z "$TERMUX_APT_REPO_BIN" ] && ! command -v termux-apt-repo >/dev/null 2>&1; }; then
     "$PYTHON_BIN" -m pip install --disable-pip-version-check --quiet \
-        termux-create-package termux-apt-repo
+        --require-hashes -r "$ROOT/packaging/termux-repo-requirements.txt"
 fi
 
 if [ -z "$TERMUX_CREATE_PACKAGE_BIN" ]; then

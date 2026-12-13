@@ -1,6 +1,6 @@
 # Aven 7.0
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1)](https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven&commit=477e4c35fd87cfd1007d0c491de9b854d9507b67)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1)](https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven)
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
@@ -20,11 +20,11 @@ genişletir, internetten gelen cevapların yerine geçmez.
 ## Kurulum
 
     py -3.14 -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
 
 Test ve geliştirme araçları için:
 
-    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+    .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements-dev.txt
 
 ## Çalıştırma
 
