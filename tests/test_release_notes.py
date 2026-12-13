@@ -45,8 +45,14 @@ def test_release_notes_reject_missing_or_empty_version_section():
 
 
 def test_release_notes_reject_missing_version():
+    changelog = """# Changelog
+
+## [Unreleased]
+- Work in progress.
+"""
+
     try:
-        extract_release_notes("# Changelog\\n\\n## [Unreleased]\\n- Work", "v7.1.0")
+        extract_release_notes(changelog, "v7.1.0")
     except ValueError as exc:
         assert "no section" in str(exc)
     else:
