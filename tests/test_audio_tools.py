@@ -214,7 +214,7 @@ def test_audio_track_roots_are_deduplicated_and_tracks_are_filtered_sorted_and_b
     tools = AudioTools(which=lambda _: False, music_roots=[music, str(music), music])
     assert len(tools._music_roots) == 1
     assert [p.name for p in tools._tracks()] == ["a.wav", "z.MP3"]
-    assert "Müzik listesi boş" in AudioTools(which=lambda _: False, music_roots=[]).list_tracks()
+    assert "Müzik listesi boş" in AudioTools(which=lambda _: False, music_roots=[tmp_path / "missing"]).list_tracks()
 
     for i in range(55):
         (music / f"track-{i:02}.mp3").write_bytes(b"x")
