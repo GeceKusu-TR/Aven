@@ -1,12 +1,12 @@
 {
   "algorithm": "OpenSSF Criticality Score CLI v2.0.4",
-  "score": 0.1349,
+  "score": 0.135,
   "score_basis": "Live GitHub signals only; deps.dev dependent-count signal disabled",
   "signals": {
-    "default_score": "0.13490",
+    "default_score": "0.13500",
     "legacy": {
       "closed_issues_count": 0,
-      "commit_frequency": 1.79,
+      "commit_frequency": 1.81,
       "contributor_count": 1,
       "created_since": 0,
       "github_mention_count": 0,
@@ -21,7 +21,7 @@
       "language": "Python",
       "license": "MIT License",
       "star_count": 1,
-      "updated_at": "2026-12-13T19:39:23Z",
+      "updated_at": "2026-12-13T19:49:41Z",
       "url": "https://github.com/GeceKusu-TR/Aven"
     }
   }
