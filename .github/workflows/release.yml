@@ -28,7 +28,9 @@ jobs:
           python-version: "3.13"
 
       - name: Install locked build tools
-        run: python -m pip install --disable-pip-version-check --require-hashes --only-binary :all: -r packaging/build-requirements.txt
+        run: >-
+          python -m pip install --disable-pip-version-check --require-hashes
+          --only-binary :all: -r packaging/build-requirements.txt
 
       - name: Build Python distributions
         run: |
