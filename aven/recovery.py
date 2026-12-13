@@ -260,7 +260,9 @@ def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
         destination = destination_dir / "incoming.avn"
         request = Request(value, headers={"User-Agent": "Aven-Recovery/7.0"})
         try:
-            with build_opener(_AllowlistedRedirectHandler()).open(request, timeout=20) as response:
+            with build_opener(_AllowlistedRedirectHandler()).open(
+                request, timeout=20
+            ) as response:
                 final_url = response.geturl()
                 if not _allowed_remote_url(final_url):
                     raise RecoveryError("İndirme izinli GitHub adresi dışına yönlendirildi.")
