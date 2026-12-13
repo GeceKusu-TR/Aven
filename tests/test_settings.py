@@ -270,3 +270,15 @@ def test_settings_menu_toggle_localhost_and_update_confirmation_interrupt(tmp_pa
         output_fn=lambda _line: None,
     )
     assert cancelled._confirm_update() is False
+
+
+def test_settings_status_choice_displays_installation_report(tmp_path):
+    shown = []
+    answers = iter(["2", "0"])
+    app = AvenApp(
+        memory_path=tmp_path / "memory.db",
+        settings_input=lambda _prompt: next(answers),
+        settings_output=shown.append,
+    )
+    app.handle("/ayarlar")
+    assert any("Uygulama yolu" in item for item in shown)
