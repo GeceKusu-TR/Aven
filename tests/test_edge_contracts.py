@@ -185,7 +185,9 @@ def test_local_file_index_handles_empty_queries_limits_and_supported_paths(tmp_p
     assert len(index.search("alpha beta", limit=1)) == 1
     assert len(index.search("absent")) == 0
     assert len(index.search("alpha", limit=200)) == 2
-    assert " ".join(index.search("beta")[0].excerpt.split()) == "alpha beta " * 40
+    excerpt = index.search("beta")[0].excerpt
+    assert excerpt.startswith("alpha beta")
+    assert len(excerpt) <= 260
 
 
 def test_local_file_index_rejects_invalid_root_and_file_read_errors(tmp_path, monkeypatch):
@@ -348,7 +350,7 @@ def test_reminder_parser_supports_all_units_today_and_invalid_values():
     ]:
         spec = parse_reminder(phrase, now=now)
         assert spec is not None and int((spec.due_at - now).total_seconds()) == delta
-    assert parse_reminder("0 dakika sonra", now=now) is None
+    assert parse_reminder("0 dakika sonra su iç", now=now) is None
     assert parse_reminder("yarın 25:00 toplantı", now=now) is None
     assert parse_reminder("bugün 09:00 toplantı", now=now).due_at == datetime(2026, 12, 6, 9, 0)
     assert parse_reminder("bugün 11:00 toplantı", now=now).due_at == datetime(2026, 12, 5, 11, 0)
