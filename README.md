@@ -17,6 +17,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ossf/criticality_score#public-data"><img alt="Criticality Score: güncel veri yok" src="https://img.shields.io/badge/Criticality-g%C3%BCncel%20veri%20yok-707780?style=flat-square"></a>
+  <a href="https://sonarcloud.io/"><img alt="SonarQube Cloud: proje kurulumu gerekli" src="https://img.shields.io/badge/SonarQube-kurulum%20gerekli-707780?style=flat-square"></a>
+  <a href="https://codecov.io/gh/GeceKusu-TR/Aven"><img alt="Codecov: kapsam aktarımı bekleniyor" src="https://img.shields.io/badge/Codecov-aktar%C4%B1m%20bekleniyor-707780?style=flat-square"></a>
+  <a href="https://www.bestpractices.dev/"><img alt="OpenSSF Best Practices: değerlendirme bekleniyor" src="https://img.shields.io/badge/OpenSSF%20Best%20Practices-de%C4%9Ferlendirme%20bekleniyor-707780?style=flat-square"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/blob/main/.github/workflows/release.yml"><img alt="SLSA: provenance iş akışı var, seviye doğrulanmadı" src="https://img.shields.io/badge/SLSA-provenance%20var%2C%20seviye%20do%C4%9Frulanmad%C4%B1-707780?style=flat-square"></a>
+  <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="CHAOSS: model seçimi gerekli" src="https://img.shields.io/badge/CHAOSS-model%20se%C3%A7imi%20gerekli-707780?style=flat-square"></a>
+</p>
+
+<p align="center">
   <img alt="Python çekirdeği" src="https://img.shields.io/badge/core-Python%203.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
   <img alt="Android eşlikçi uygulaması" src="https://img.shields.io/badge/companion-Android-3DDC84?style=flat-square&amp;logo=android&amp;logoColor=white">
   <img alt="Termux desteği" src="https://img.shields.io/badge/mobile-Termux-222222?style=flat-square">
