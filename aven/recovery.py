@@ -231,8 +231,17 @@ def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
 
 
 def _allowed_remote_url(source: str) -> bool:
-    parsed = urlparse(source)
-    return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
+    try:
+        parsed = urlparse(source)
+        return (
+            parsed.scheme == "https"
+            and parsed.hostname in ALLOWED_HOSTS
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.port in {None, 443}
+        )
+    except ValueError:
+        return False
 
 
 class _AllowlistedRedirectHandler(HTTPRedirectHandler):
