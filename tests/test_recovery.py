@@ -1,10 +1,17 @@
 import json
 from pathlib import Path
 import zipfile
+from urllib.request import Request
 
 import pytest
 
-from aven.recovery import RecoveryError, _read_bundle, create_bundle, install_bundle
+from aven.recovery import (
+    RecoveryError,
+    _AllowlistedRedirectHandler,
+    _read_bundle,
+    create_bundle,
+    install_bundle,
+)
 
 
 def make_core(root: Path, version: str = "old") -> None:
@@ -63,3 +70,38 @@ def test_recovery_rejects_manifest_path_traversal(tmp_path):
 def test_recovery_source_does_not_allow_arbitrary_remote_urls(tmp_path):
     with pytest.raises(RecoveryError):
         install_bundle("https://example.com/aven.avn", target_root=tmp_path)
+
+
+
+def test_recovery_rejects_unsafe_redirect_before_following_it():
+    handler = _AllowlistedRedirectHandler()
+    request = Request("https://github.com/GeceKusu-TR/Aven/releases/latest")
+
+    with pytest.raises(RecoveryError, match="izinli GitHub adresi dışına"):
+        handler.redirect_request(
+            request,
+            None,
+            302,
+            "Found",
+            {},
+            "http://127.0.0.1:8080/private",
+        )
+
+
+def test_recovery_allows_redirect_between_allowlisted_hosts():
+    handler = _AllowlistedRedirectHandler()
+    request = Request("https://github.com/GeceKusu-TR/Aven/releases/latest")
+
+    redirected = handler.redirect_request(
+        request,
+        None,
+        302,
+        "Found",
+        {},
+        "https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/recovery.avn",
+    )
+
+    assert redirected is not None
+    assert redirected.full_url == (
+        "https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/recovery.avn"
+    )
