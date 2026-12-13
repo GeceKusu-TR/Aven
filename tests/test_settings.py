@@ -200,11 +200,12 @@ def test_non_package_update_validates_termux_prerequisites(tmp_path, monkeypatch
 
     installer = tmp_path / "install.sh"
     installer.write_text("exit 0\n", encoding="utf-8")
+    original_name = os.name
     monkeypatch.setattr("aven.settings.os.name", "nt")
     try:
         assert "Termux" in update_application(tmp_path)
     finally:
-        monkeypatch.setattr("aven.settings.os.name", os.name)
+        monkeypatch.setattr("aven.settings.os.name", original_name)
 
 
 def test_non_package_update_handles_missing_bash_and_process_errors(tmp_path, monkeypatch):
@@ -217,7 +218,7 @@ def test_non_package_update_handles_missing_bash_and_process_errors(tmp_path, mo
     assert "bash bulunamadı" in update_application(tmp_path)
 
     monkeypatch.setattr("aven.settings.shutil.which", lambda _name: "/bin/bash")
-    monkeypatch.setattr("aven.settings.subprocess.run", lambda *_a, **_kw: (_ for _ in ()).throw(TimeoutError("late")))
+    monkeypatch.setattr("aven.settings.subprocess.run", lambda *_a, **_kw: (_ for _ in ()).throw(__import__("subprocess").TimeoutExpired("bash", 180)))
     assert "çalıştırılamadı" in update_application(tmp_path)
 
     class Failed:
@@ -259,7 +260,7 @@ def test_settings_menu_toggle_localhost_and_update_confirmation_interrupt(tmp_pa
     assert any("Cihaz profili" in line for line in shown)
 
     interrupted_confirmation = SettingsMenu(
-        input_fn=lambda _prompt: next(iter(["1", ""])) if False else "1",
+        input_fn=lambda _prompt: "yes",
         output_fn=lambda _line: None,
     )
     # Exercise the affirmative aliases directly without starting a subprocess.
