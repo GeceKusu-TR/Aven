@@ -3,25 +3,25 @@ Version: 1
 Architectures: all
 Description: stable repository
 Suite: stable
-Date: Sun, 13 Dec 2026 11:53:29 UTC
+Date: Sun, 13 Dec 2026 11:54:34 UTC
 Components: main
 MD5Sum:
- b202e927f0687d7cd294b4532694c552 790 main/binary-all/Packages
- 90549a89ff8b5628ae7ef1025f72014d 648 main/binary-all/Packages.xz
+ d8fc6d09bf13cd25313672d0e59a26ff 790 main/binary-all/Packages
+ 0f5806aeb572f8ce34ea07f45289276b 648 main/binary-all/Packages.xz
  b926955488c1ca0a66b8bf5cf879b024 588 main/Contents-all.xz
  dba57161d232cdb5e403f4a04fd45559 4300 main/Contents-all
 SHA1:
- ef3444b42df2f3efa644dbc1a28e18d1e12d6b9c 790 main/binary-all/Packages
- b9d9165daba1447f77db7cb595e0793968a9db2c 648 main/binary-all/Packages.xz
+ c837f868d717eef67b512d72de689f58f227aae7 790 main/binary-all/Packages
+ 40466cd9df5a09c1eea47f285a11c62b153efcb4 648 main/binary-all/Packages.xz
  361741c2bf4b919c25e513859a212df489267cad 588 main/Contents-all.xz
  2e8eb54382f9baa04a36822d9d721893c3ceb1b9 4300 main/Contents-all
 SHA256:
- 7b2d4717a514f5ac295beab3fa14fe58e1c3809a47c374b4d212c00a5c6d49ca 790 main/binary-all/Packages
- eceeffe1f508960d7e6a1e301bdda9140f38f45448ae4a8f716394a37419ec00 648 main/binary-all/Packages.xz
+ 23f1f80b379c2a76b7d33e03bbfa0bed197693c0976b35ab81b92462f0dcc133 790 main/binary-all/Packages
+ 10e71ea1660ffa484ddad31e48035da76e0de49a97f08a8b6e35f19cb599b9a9 648 main/binary-all/Packages.xz
  4a21a713d7db879cdce1b767eaec7207313559b154418e504b545ac4e0323133 588 main/Contents-all.xz
  081430eb6d2cb9b0f80757c77787fe3af0f881eee9d96e76fb3fd41eb2ffce8f 4300 main/Contents-all
 SHA512:
- 85650fd175ed0e2ba64e02f022afe863cfc7b0a16033a104f63967de951dd3b4240b222d82c4b66f78767de9095f898496589e29c98c6b31ae01398b15194fd4 790 main/binary-all/Packages
- c15ed361f201d4f3bfed5544e2203bbd69cc000959543850f1c57e0fe27cf625968f778c45d646513c8116d6675804843407ed454be38df48411d61e7330338c 648 main/binary-all/Packages.xz
+ 51a44d08d4dab8b8d71001f6c4814be366242be1f4d374513c3ac6500bc3559297aeb1c30be788b7b328356802926044be7b18770f2f6f369d79883ddc690702 790 main/binary-all/Packages
+ 5158ea9874c9cae8246dcd62a22010b24cd2851f12fa187e792e2d7dd2cb209756e4074e37c14e50ac47b4c7ef09f21644ec597660e70542665c0488c428fd11 648 main/binary-all/Packages.xz
  bb7e45fdebb2ae79f61f7258d0b4feb4a8fad6140cb1068e3a1f5cc5ff43fd2a3a1b93b53cf469040c822743ff9b5cb79989461281ccb0bece56dcfea0e85de3 588 main/Contents-all.xz
  4d02fab15b3a84cc39b626bbad45cd271e838da0531063096cefed031466c0e5f3f6bb7d55db7deb6e6e2ec8dd03560d7e99876c907db294398383815d848617 4300 main/Contents-all
