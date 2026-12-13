@@ -3,25 +3,25 @@ Version: 1
 Architectures: all
 Description: stable repository
 Suite: stable
-Date: Sun, 13 Dec 2026 11:23:54 UTC
+Date: Sun, 13 Dec 2026 11:36:59 UTC
 Components: main
 MD5Sum:
- a653ae300495128e32722a4da3f658a9 790 main/binary-all/Packages
- d3dc822d501e05cff81b803be5b8e8db 648 main/binary-all/Packages.xz
+ d99a98ded0961f25497c2a1e07a2f009 790 main/binary-all/Packages
+ 707ca1bc3360fe6a2aa4b5f204ccbed3 648 main/binary-all/Packages.xz
  b926955488c1ca0a66b8bf5cf879b024 588 main/Contents-all.xz
  dba57161d232cdb5e403f4a04fd45559 4300 main/Contents-all
 SHA1:
- b51bbba3ff2a6a8003af9e4dea42ff9b97f3fbbb 790 main/binary-all/Packages
- 904d07018e5c393d0ebc509f4fd32652846d6e86 648 main/binary-all/Packages.xz
+ 1a49128dd3be9ec90b6ec69d3ede0316639f78e8 790 main/binary-all/Packages
+ 94ddfda6af653925f5a9c93f5c417e3a59ab288c 648 main/binary-all/Packages.xz
  361741c2bf4b919c25e513859a212df489267cad 588 main/Contents-all.xz
  2e8eb54382f9baa04a36822d9d721893c3ceb1b9 4300 main/Contents-all
 SHA256:
- 266b378b4506502bfe1d79df60fb58bb936d63770f051be105aeb454949a697b 790 main/binary-all/Packages
- 61b96461948d5c44f0ed43a2dce3b4c9f38ca9ef2b57caf2e90b1326b2d6b0b5 648 main/binary-all/Packages.xz
+ 200c0cfdc71f924a53b34c6d95a706c82f8b4391a693e0f553e42a4ad6c05eb4 790 main/binary-all/Packages
+ cc020f2f1a96d696051fd5adbdee8ef537b13a105ed683c5c7e9075eeeaf7a1b 648 main/binary-all/Packages.xz
  4a21a713d7db879cdce1b767eaec7207313559b154418e504b545ac4e0323133 588 main/Contents-all.xz
  081430eb6d2cb9b0f80757c77787fe3af0f881eee9d96e76fb3fd41eb2ffce8f 4300 main/Contents-all
 SHA512:
- ae31abab2c7245614e94368dd9b2d9da65d3c68dc70d68f8b09999f66c45048457bf1c2f381fbdabea8d5a6d911f134df6969760a3f9296688f7ab6b50023465 790 main/binary-all/Packages
- 2b9f4f86649409091f4377372849582405689737e31e43d4d9d834d6e9204b11166ac0402fe6407c467709efafff415e1945bd372894c010dd20a4adc3fe1b07 648 main/binary-all/Packages.xz
+ 31de929ee14a615ce3f3436d104a3587f911c505158aadab9f471053d2afc5898c6bb4e502d03002eae5fecc358f77f9e69b39aa14c544e4e8cb50510d1db256 790 main/binary-all/Packages
+ 6efcd43278dff1c9d6d8f63ce653e3728da0ae34ee27490d494be3b0a774faf79ba90fbcdd749c43a3ca089411c3df833b3e91cc313d85f4c8570663caabcb03 648 main/binary-all/Packages.xz
  bb7e45fdebb2ae79f61f7258d0b4feb4a8fad6140cb1068e3a1f5cc5ff43fd2a3a1b93b53cf469040c822743ff9b5cb79989461281ccb0bece56dcfea0e85de3 588 main/Contents-all.xz
  4d02fab15b3a84cc39b626bbad45cd271e838da0531063096cefed031466c0e5f3f6bb7d55db7deb6e6e2ec8dd03560d7e99876c907db294398383815d848617 4300 main/Contents-all
