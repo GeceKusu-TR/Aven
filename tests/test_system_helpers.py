@@ -303,6 +303,7 @@ def test_collect_system_info_and_startup_capabilities(monkeypatch, tmp_path):
     caps = collect_startup_capabilities(command_finder=lambda name: name if name.startswith("termux-") else None)
     assert [c.state for c in caps] == ["HAZIR", "HAZIR", "HAZIR", "AKTİF"]
 
+    (tmp_path / ".aven").rmdir()
     monkeypatch.setattr(module, "web_dependencies_available", lambda: False)
     monkeypatch.setattr(module.os, "access", lambda *_: False)
     missing = collect_startup_capabilities(command_finder=lambda _: None)
