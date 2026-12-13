@@ -11,7 +11,9 @@ for fuzzer in "$SRC"/fuzz/*_fuzzer.py; do
     cat > "$OUT/$fuzzer_name" <<EOF
 #!/bin/sh
 this_dir=\$(dirname "\$0")
-"\$this_dir/$package_name" "\$@"
+LD_PRELOAD="\$this_dir/sanitizer_with_fuzzer.so" \
+ASAN_OPTIONS="\${ASAN_OPTIONS:-}:symbolize=1:external_symbolizer_path=\$this_dir/llvm-symbolizer:detect_leaks=0" \
+    "\$this_dir/$package_name" "\$@"
 EOF
     chmod +x "$OUT/$fuzzer_name"
 done
