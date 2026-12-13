@@ -82,6 +82,14 @@ def _is_loopback(host: str) -> bool:
     return host in {"127.0.0.1", "localhost", "::1"}
 
 
+def _encode_json(payload: dict[str, Any]) -> bytes:
+    serialized = json.dumps(payload, ensure_ascii=False)
+    # Keep JSON safe when it is inspected or embedded by browser tooling.
+    serialized = serialized.replace("&", r"\u0026")
+    serialized = serialized.replace("<", r"\u003c").replace(">", r"\u003e")
+    return serialized.encode("utf-8")
+
+
 class AvenWebServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
@@ -175,11 +183,12 @@ class _RequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(body)
 
     def _send_json(self, payload: dict[str, Any], status: int = 200) -> None:
-        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        body = _encode_json(payload)
         self._send_bytes(body, "application/json; charset=utf-8", status)
 
     def _send_error_json(self, message: str, status: int = 400) -> None:
