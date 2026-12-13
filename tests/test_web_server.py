@@ -9,7 +9,7 @@ import pytest
 from aven.cli import AvenApp
 from aven.netops import NetOpsEngine
 from aven.sources import SourceDocument
-from aven.web_server import create_server
+from aven.web_server import _encode_json, create_server
 
 
 class FakeSource:
@@ -377,6 +377,28 @@ def test_link_update_endpoint_uses_the_core_update_runner(tmp_path):
         assert payload["status"] == "updated"
         assert "Güncelleme tamamlandı" in payload["message"]
         assert payload["restart_required"] is True
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+
+def test_api_responses_prevent_mime_sniffing_and_json_html_embedding(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        with urlopen(
+            f"http://127.0.0.1:{server.server_port}/api/health", timeout=2
+        ) as response:
+            assert response.headers["X-Content-Type-Options"] == "nosniff"
+
+        payload = {"message": "</script><img src=x onerror=alert(1)>&"}
+        encoded = _encode_json(payload)
+
+        assert b"<" not in encoded
+        assert b">" not in encoded
+        assert b"&" not in encoded
+        assert json.loads(encoded.decode("utf-8")) == payload
     finally:
         server.shutdown()
         server.server_close()

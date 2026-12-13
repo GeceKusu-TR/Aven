@@ -5,7 +5,8 @@ on:
     tags:
       - "v*"
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   release:
@@ -27,12 +28,23 @@ jobs:
           python-version: "3.13"
 
       - name: Install locked build tools
-        run: python -m pip install --disable-pip-version-check --require-hashes -r packaging/build-requirements.txt
+        run: >-
+          python -m pip install --disable-pip-version-check --require-hashes
+          --only-binary :all: -r packaging/build-requirements.txt
 
       - name: Build Python distributions
         run: |
           python -m build --no-isolation
           sha256sum dist/* > dist/SHA256SUMS
+
+      - name: Extract versioned release notes
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          NOTES_FILE: ${{ runner.temp }}/aven-release-notes.md
+        run: |
+          python scripts/extract_release_notes.py \
+            --tag "$RELEASE_TAG" \
+            --output "$NOTES_FILE"
 
       - name: Generate signed build provenance
         id: attest
@@ -55,4 +67,5 @@ jobs:
           files: dist/*
           fail_on_unmatched_files: true
           generate_release_notes: true
+          body_path: ${{ runner.temp }}/aven-release-notes.md
           prerelease: ${{ contains(github.ref_name, '-') }}

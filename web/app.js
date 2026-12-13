@@ -23,8 +23,12 @@
   };
 
   function apiUrl(path) {
-    if (!token) return path;
-    return path + (path.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(token);
+    const url = new URL(path, window.location.origin);
+    if (url.origin !== window.location.origin || !url.pathname.startsWith("/api/")) {
+      throw new Error("Aven API yalnızca aynı kaynaktan çağrılabilir.");
+    }
+    if (token) url.searchParams.set("token", token);
+    return url.pathname + url.search;
   }
 
   async function request(path, options) {
@@ -43,10 +47,10 @@
     title.textContent = label;
     pageTitle.textContent = label;
     navItems.forEach((item) => item.classList.toggle("active", item.dataset.view === view));
-    if (view === "doctor") loadDoctor();
-    if (view === "android") loadCapabilities();
-    if (view === "plugins") loadPlugins();
-    if (view === "memory") loadStatus();
+    if (view === "doctor") void loadDoctor();
+    if (view === "android") void loadCapabilities();
+    if (view === "plugins") void loadPlugins();
+    if (view === "memory") void loadStatus();
     if (view === "chat") document.getElementById("chat-input").focus();
     if (scroll) workspace.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -165,7 +169,7 @@
     target.textContent = "Tanılama çalışıyor...";
     try { target.textContent = (await request("/api/doctor")).text; }
     catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   }
 
   async function loadCapabilities() {
@@ -173,7 +177,7 @@
     target.textContent = "Cihaz yetenekleri okunuyor...";
     try { target.textContent = (await request("/api/capabilities")).text; }
     catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   }
 
   async function loadPlugins() {
@@ -194,14 +198,14 @@
         target.appendChild(item);
       });
     } catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   }
 
   document.querySelectorAll("[data-view]").forEach((element) => {
     element.addEventListener("click", () => setPanel(element.dataset.view));
   });
   document.getElementById("close-workspace").addEventListener("click", () => workspace.classList.remove("visible"));
-  document.getElementById("refresh-status").addEventListener("click", () => { loadStatus(); loadActivity(); });
+  document.getElementById("refresh-status").addEventListener("click", () => { void loadStatus(); void loadActivity(); });
   document.getElementById("open-console").addEventListener("click", () => setPanel("chat"));
 
   const netAction = document.getElementById("net-action");
@@ -223,7 +227,7 @@
     try {
       target.textContent = (await request("/api/netops", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ request: command }) })).text;
     } catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   });
 
   document.getElementById("chat-form").addEventListener("submit", async (event) => {
@@ -249,8 +253,8 @@
       }
     }
     catch (error) { addChatMessage("assistant", "Bağlantı hatası: " + error.message); }
-    loadStatus();
-    loadActivity();
+    void loadStatus();
+    void loadActivity();
   });
 
   document.getElementById("web-form").addEventListener("submit", async (event) => {
@@ -260,7 +264,7 @@
     result.textContent = "Sayfa okunuyor...";
     try { result.textContent = (await request("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "/oku " + url }) })).reply; }
     catch (error) { result.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   });
 
   document.getElementById("profile-form").addEventListener("submit", async (event) => {
@@ -287,7 +291,7 @@
     }
   });
 
-  loadStatus();
-  loadActivity();
+  void loadStatus();
+  void loadActivity();
   window.setInterval(loadActivity, 2000);
 })();
