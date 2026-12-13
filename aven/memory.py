@@ -13,6 +13,14 @@ import time
 from .sources import SourceDocument, normalize_text
 
 
+class _ClosingConnection(sqlite3.Connection):
+    def __exit__(self, exc_type, exc_value, traceback):
+        try:
+            return super().__exit__(exc_type, exc_value, traceback)
+        finally:
+            self.close()
+
+
 @dataclass(frozen=True)
 class CachedAnswer:
     id: int
@@ -68,7 +76,7 @@ class MemoryStore:
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self.path)
+        connection = sqlite3.connect(self.path, factory=_ClosingConnection)
         connection.row_factory = sqlite3.Row
         return connection
 

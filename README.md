@@ -1,37 +1,48 @@
-<h1 align="center">Aven</h1>
+<h1 align="center">AVEN <sup>7.0</sup></h1>
 
-<p align="center"><strong>NetOps çekirdeği · Terminal + Android eşlikçisi</strong></p>
+<p align="center"><strong>LOCAL-FIRST NETOPS</strong><br>Terminal çekirdeği · Android eşlikçisi · Termux</p>
 
 <p align="center">
-  <img alt="Kaynak sürümü 7.0.0" src="https://img.shields.io/badge/kaynak-7.0.0-087f8c?style=flat-square">
+  <img alt="Kaynak sürümü 7.0.0" src="https://img.shields.io/badge/source-7.0.0-087f8c?style=flat-square">
   <a href="https://github.com/GeceKusu-TR/Aven/releases"><img alt="Son GitHub yayını" src="https://img.shields.io/github/v/release/GeceKusu-TR/Aven?display_name=tag&amp;style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/blob/main/LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/github/license/GeceKusu-TR/Aven?style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/GeceKusu-TR/Aven?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/tests.yml"><img alt="Python testleri" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/tests.yml?branch=main&amp;label=Python%20tests&amp;style=flat-square"></a>
-  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/aven-link.yml"><img alt="Aven Link Android derlemesi" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/aven-link.yml?branch=main&amp;label=Aven%20Link&amp;style=flat-square"></a>
-  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/codeql.yml?branch=main&amp;label=CodeQL&amp;style=flat-square"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ossf/criticality_score#public-data"><img alt="Criticality Score: güncel veri yok" src="https://img.shields.io/badge/Criticality-g%C3%BCncel%20veri%20yok-707780?style=flat-square"></a>
-  <a href="https://sonarcloud.io/"><img alt="SonarQube Cloud: proje kurulumu gerekli" src="https://img.shields.io/badge/SonarQube-kurulum%20gerekli-707780?style=flat-square"></a>
-  <a href="https://codecov.io/gh/GeceKusu-TR/Aven"><img alt="Codecov: kapsam aktarımı bekleniyor" src="https://img.shields.io/badge/Codecov-aktar%C4%B1m%20bekleniyor-707780?style=flat-square"></a>
-  <a href="https://www.bestpractices.dev/"><img alt="OpenSSF Best Practices: değerlendirme bekleniyor" src="https://img.shields.io/badge/OpenSSF%20Best%20Practices-de%C4%9Ferlendirme%20bekleniyor-707780?style=flat-square"></a>
-  <a href="https://github.com/GeceKusu-TR/Aven/blob/main/.github/workflows/release.yml"><img alt="SLSA: provenance iş akışı var, seviye doğrulanmadı" src="https://img.shields.io/badge/SLSA-provenance%20var%2C%20seviye%20do%C4%9Frulanmad%C4%B1-707780?style=flat-square"></a>
-  <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="CHAOSS: model seçimi gerekli" src="https://img.shields.io/badge/CHAOSS-model%20se%C3%A7imi%20gerekli-707780?style=flat-square"></a>
-</p>
-
-<p align="center">
-  <img alt="Python çekirdeği" src="https://img.shields.io/badge/core-Python%203.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
-  <img alt="Android eşlikçi uygulaması" src="https://img.shields.io/badge/companion-Android-3DDC84?style=flat-square&amp;logo=android&amp;logoColor=white">
-  <img alt="Termux desteği" src="https://img.shields.io/badge/mobile-Termux-222222?style=flat-square">
-  <img alt="NetOps araçları" src="https://img.shields.io/badge/tools-NetOps-087f8c?style=flat-square">
+  <img alt="Python çekirdeği" src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square">
+  <img alt="Android eşlikçisi" src="https://img.shields.io/badge/Android-companion-3ddc84?style=flat-square">
+  <img alt="Termux desteği" src="https://img.shields.io/badge/Termux-supported-222222?style=flat-square">
+  <img alt="NetOps araçları" src="https://img.shields.io/badge/NetOps-network%20tools-087f8c?style=flat-square">
   <img alt="Yerel hafıza" src="https://img.shields.io/badge/memory-local-59636e?style=flat-square">
 </p>
+
+<p align="center"><sub>BUILD / DELIVERY</sub></p>
+<p align="center">
+  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/tests.yml"><img alt="Paket derleme ve Python testleri" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/tests.yml?branch=main&amp;label=build%20%2B%20tests&amp;style=flat-square&amp;color=087f8c"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/aven-link.yml"><img alt="Aven Link Android derlemesi" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/aven-link.yml?branch=main&amp;label=Android%20build&amp;style=flat-square&amp;color=087f8c"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/codeql.yml"><img alt="CodeQL güvenlik analizi" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/codeql.yml?branch=main&amp;label=CodeQL&amp;style=flat-square&amp;color=087f8c"></a>
+</p>
+
+<p align="center"><sub>SECURITY / QUALITY / SUPPLY CHAIN</sub></p>
+<p align="center">
+  <a href="https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven"><img alt="Canlı OpenSSF Scorecard puanı" src="https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1"></a>
+  <a href="https://codecov.io/gh/GeceKusu-TR/Aven"><img alt="Canlı Codecov kapsamı" src="https://codecov.io/gh/GeceKusu-TR/Aven/branch/main/graph/badge.svg"></a>
+  <a href="https://sonarcloud.io/"><img alt="SonarQube Cloud bağlantısı bekleniyor" src="https://img.shields.io/badge/SonarQube-connect%20project-f0ad4e?style=flat-square"></a>
+  <a href="https://github.com/ossf/criticality_score#public-data"><img alt="Criticality Score için güncel veri yok" src="https://img.shields.io/badge/Criticality-data%20paused-f0ad4e?style=flat-square"></a>
+  <a href="https://www.bestpractices.dev/"><img alt="OpenSSF Best Practices değerlendirmesi bekliyor" src="https://img.shields.io/badge/Best%20Practices-assessment%20pending-f0ad4e?style=flat-square"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/blob/main/.github/workflows/release.yml"><img alt="SLSA seviyesi henüz doğrulanmadı" src="https://img.shields.io/badge/SLSA-level%20not%20verified-4aa3a1?style=flat-square"></a>
+</p>
+
+<p align="center"><sub>COMMUNITY PULSE / CHAOSS-INSPIRED REPOSITORY SIGNALS</sub></p>
+<p align="center">
+  <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="GitHub katkıcıları" src="https://img.shields.io/github/contributors/GeceKusu-TR/Aven?label=contributors&amp;style=flat-square&amp;color=59636e"></a>
+  <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="Son bir aydaki commit etkinliği" src="https://img.shields.io/github/commit-activity/m/GeceKusu-TR/Aven?label=commits%20%2F%20month&amp;style=flat-square&amp;color=59636e"></a>
+  <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="Kapatılan issue sayısı" src="https://img.shields.io/github/issues-closed/GeceKusu-TR/Aven?label=issues%20closed&amp;style=flat-square&amp;color=59636e"></a>
+  <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="Son yayın tarihi" src="https://img.shields.io/github/release-date/GeceKusu-TR/Aven?label=last%20release&amp;style=flat-square&amp;color=59636e"></a>
+</p>
+
+<p align="center"><sub>Gerçek puanlar sağlayıcıların analizinden sonra görünür. CHAOSS rozetleri ham GitHub sinyalleridir; tek bir sağlık puanı değildir.</sub></p>
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
