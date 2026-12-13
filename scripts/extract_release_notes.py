@@ -9,7 +9,7 @@ import re
 
 def extract_release_notes(changelog: str, tag: str) -> str:
     version = tag.removeprefix("v")
-    heading = re.compile(rf"^## \\[{re.escape(version)}\\](?:\\s|$)")
+    heading = re.compile(rf"^## \[{re.escape(version)}\](?:\s|$)")
     lines = changelog.splitlines()
     start = next((index for index, line in enumerate(lines) if heading.match(line)), None)
     if start is None:
@@ -19,11 +19,11 @@ def extract_release_notes(changelog: str, tag: str) -> str:
         (
             index
             for index in range(start + 1, len(lines))
-            if re.match(r"^## \\[", lines[index])
+            if re.match(r"^## \[", lines[index])
         ),
         len(lines),
     )
-    notes = "\\n".join(lines[start:end]).strip()
+    notes = "\n".join(lines[start:end]).strip()
     if len(notes.splitlines()) < 3:
         raise ValueError(f"Release notes for {version} are too short.")
     return notes
@@ -45,7 +45,7 @@ def main() -> None:
         parser.error(str(exc))
 
     options.output.parent.mkdir(parents=True, exist_ok=True)
-    options.output.write_text(notes + "\\n", encoding="utf-8")
+    options.output.write_text(notes + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
