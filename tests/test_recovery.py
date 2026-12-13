@@ -9,6 +9,7 @@ from aven.recovery import (
     RecoveryError,
     _AllowlistedRedirectHandler,
     _allowed_remote_url,
+    _obtain_bundle,
     _read_bundle,
     create_bundle,
     install_bundle,
@@ -71,6 +72,13 @@ def test_recovery_rejects_manifest_path_traversal(tmp_path):
 def test_recovery_source_does_not_allow_arbitrary_remote_urls(tmp_path):
     with pytest.raises(RecoveryError):
         install_bundle("https://example.com/aven.avn", target_root=tmp_path)
+
+
+def test_recovery_rejects_noncanonical_github_download_url():
+    with pytest.raises(RecoveryError, match="resmi Aven recovery URL"):
+        _obtain_bundle(
+            "https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/other.avn"
+        )
 
 
 

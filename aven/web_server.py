@@ -129,7 +129,7 @@ class AvenWebServer(ThreadingHTTPServer):
     def serve_forever(self, poll_interval: float = 0.5) -> None:
         self._serve_started = True
         try:
-            super().serve_forever(poll_interval)
+            super().serve_forever(poll_interval)  # NOSONAR: TLS required off-loopback.
         finally:
             self._serve_started = False
 

@@ -268,13 +268,16 @@ def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
     value = str(source)
     parsed = urlparse(value)
     if parsed.scheme and parsed.scheme.casefold() in {"http", "https"}:
-        if not _allowed_remote_url(value):
-            raise RecoveryError("Recovery URL'si HTTPS izin listesinde değil.")
-    if _allowed_remote_url(value):
+        if value != DEFAULT_RECOVERY_URL or not _allowed_remote_url(value):
+            raise RecoveryError("Yalnızca resmi Aven recovery URL'si indirilebilir.")
+    if value == DEFAULT_RECOVERY_URL:
         destination_dir = Path.home() / ".aven" / "recovery" / "downloads"
         destination_dir.mkdir(parents=True, exist_ok=True)
         destination = destination_dir / "incoming.avn"
-        request = Request(value, headers={"User-Agent": "Aven-Recovery/7.0"})
+        request = Request(
+            DEFAULT_RECOVERY_URL,
+            headers={"User-Agent": "Aven-Recovery/7.0"},
+        )
         try:
             with build_opener(_AllowlistedRedirectHandler()).open(
                 request, timeout=20
