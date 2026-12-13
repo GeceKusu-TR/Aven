@@ -242,6 +242,7 @@ def render_startup_dashboard(
     engine_name: str = "Aven",
     mode_label: str = "VERIFIED MODE",
     device_name: str | None = None,
+    user_name: str | None = None,
     color: bool = True,
     terminal_width: int | None = None,
 ) -> str:
@@ -261,7 +262,7 @@ def render_startup_dashboard(
             "",
             "ÇEKİRDEK DURUMU  [==========] 100% // HAZIR",
             f"MOD: {mode_label}",
-            f"{engine_name} {version} - TERMINAL HUB | Kullanıcı: {_user_name()} | RAM: {info.memory}",
+            f"{engine_name} {version} - TERMINAL HUB | Kullanıcı: {user_name or _user_name()} | RAM: {info.memory}",
             f"Web: {info.web}",
         ]
     )

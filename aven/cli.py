@@ -162,6 +162,10 @@ class AvenApp:
         return self.android_tools.device_name()
 
     @property
+    def user_name(self) -> str:
+        return self.profile.name.strip() or "yerel"
+
+    @property
     def mode(self) -> str:
         return self.rebuild_mode_state.mode
 

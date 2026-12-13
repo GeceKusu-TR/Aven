@@ -100,6 +100,31 @@ def test_status_reports_local_cpu_generation_runtime(tmp_path):
         thread.join(timeout=2)
 
 
+def test_profile_name_is_exposed_and_persisted_through_chat_api(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        request = Request(
+            f"http://127.0.0.1:{server.server_port}/api/chat",
+            data=json.dumps({"message": "/ad Deniz"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=2) as response:
+            chat = json.loads(response.read().decode("utf-8"))
+
+        with urlopen(
+            f"http://127.0.0.1:{server.server_port}/api/status", timeout=2
+        ) as response:
+            status = json.loads(response.read().decode("utf-8"))
+
+        assert chat["user_name"] == "Deniz"
+        assert status["user_name"] == "Deniz"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
 def test_status_syncs_shared_topic_and_source_snapshot(tmp_path):
     app, server, thread = run_server(tmp_path)
     app.memory.save_session_snapshot(

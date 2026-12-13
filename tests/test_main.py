@@ -43,6 +43,12 @@ def test_rebuild_banner_shows_installed_device_name():
     assert "Cihaz: RMX3890" in banner
 
 
+def test_terminal_banner_uses_profile_user_name_when_available():
+    banner = build_banner("Aven", "VERIFIED MODE", None, "Deniz")
+
+    assert "Kullanıcı: Deniz" in banner
+
+
 def test_startup_panel_is_a_compact_text_only_dashboard():
     panel = render_startup_panel(version="6.0", color=False, terminal_width=100)
 

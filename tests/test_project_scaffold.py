@@ -424,8 +424,16 @@ def test_aven_link_uses_core_profile_name_for_chat_labels():
     ).read_text(encoding="utf-8")
 
     assert 'private String assistantName = "Aven";' in activity
+    assert 'private String userName = "Sen";' in activity
     assert 'health.optString("assistant_name", "Aven")' in activity
     assert 'response.optString("assistant_name", assistantName)' in activity
+    assert 'field("Kullanıcı adı", "Telefon adı", false)' in activity
+    assert "connectionNameInput" in activity
+    assert "hasRemoteUserName" in activity
+    assert 'Settings.Global.DEVICE_NAME' in activity
+    assert "saveUserName" in activity
+    assert "phoneIdentityName" in activity
+    assert "appendChatBubble(userName, text, true)" in activity
     assert 'appendChatBubble(assistantName, reply, false)' in activity
 
 

@@ -8,6 +8,7 @@
   const navItems = Array.from(document.querySelectorAll(".side-nav, .mobile-nav-item"));
   const token = new URLSearchParams(window.location.search).get("token") || "";
   let assistantName = "AVEN / LOCAL";
+  let userName = "USER";
   let modeLabel = "VERIFIED MODE";
   const pageTitles = {
     home: "Genel bakış",
@@ -55,7 +56,7 @@
     const item = document.createElement("div");
     item.className = "chat-message " + role;
     const label = document.createElement("span");
-    label.textContent = role === "user" ? "USER" : assistantName + " / LOCAL";
+    label.textContent = role === "user" ? userName : assistantName + " / LOCAL";
     const body = document.createElement("p");
     body.textContent = text;
     item.append(label, body);
@@ -129,6 +130,10 @@
         document.title = data.engine_name + " / Local operator";
       }
       if (data.assistant_name) assistantName = data.assistant_name.toUpperCase();
+      if (data.user_name) {
+        userName = data.user_name;
+        document.getElementById("profile-name").value = data.user_name === "yerel" ? "" : data.user_name;
+      }
       renderModeLabel(data.mode_label);
       document.getElementById("version").textContent = "v" + data.version;
       document.getElementById("runtime").textContent = data.platform;
@@ -234,6 +239,7 @@
         body: JSON.stringify({ message }),
       });
       if (payload.assistant_name) assistantName = payload.assistant_name.toUpperCase();
+      if (payload.user_name) userName = payload.user_name;
       renderModeLabel(payload.mode_label);
       addChatMessage("assistant", payload.reply);
       if (payload.should_exit) {
@@ -255,6 +261,30 @@
     try { result.textContent = (await request("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "/oku " + url }) })).reply; }
     catch (error) { result.textContent = error.message; }
     loadActivity();
+  });
+
+  document.getElementById("profile-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input = document.getElementById("profile-name");
+    const status = document.getElementById("profile-status");
+    const name = input.value.trim();
+    if (!name) {
+      status.textContent = "Kullanıcı adı boş bırakılamaz.";
+      return;
+    }
+    status.textContent = "Kullanıcı adı kaydediliyor...";
+    try {
+      const payload = await request("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "/ad " + name }),
+      });
+      userName = payload.user_name || name;
+      input.value = userName;
+      status.textContent = "Kullanıcı adı kaydedildi.";
+    } catch (error) {
+      status.textContent = "Kullanıcı adı kaydedilemedi: " + error.message;
+    }
   });
 
   loadStatus();

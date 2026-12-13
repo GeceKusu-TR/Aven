@@ -24,6 +24,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -87,6 +88,8 @@ public final class MainActivity extends Activity {
     private static final String PREF_TRAINING_LIMIT = "training_limit";
     private static final String PREF_TRAINING_DELAY = "training_delay_ms";
     private static final String PREF_TRAINING_BUDGET = "training_budget_ms";
+    private static final String PREF_USER_NAME = "user_name";
+    private static final String PREF_DEVICE_NAME = "device_name";
 
     private int background;
     private int surface;
@@ -103,6 +106,8 @@ public final class MainActivity extends Activity {
 
     private EditText urlInput;
     private EditText nameInput;
+    private EditText connectionNameInput;
+    private EditText userNameInput;
     private EditText messageInput;
     private TextView statusText;
     private TextView toolsStatusText;
@@ -153,6 +158,7 @@ public final class MainActivity extends Activity {
     private String pendingTermuxPath;
     private String[] pendingTermuxArguments;
     private String assistantName = "Aven";
+    private String userName = "Sen";
     private String modeLabel = "VERIFIED MODE";
     private int activeTabIndex;
     private int lastVolumeKeyCode = KeyEvent.KEYCODE_UNKNOWN;
@@ -509,8 +515,9 @@ public final class MainActivity extends Activity {
         panel.addView(urlField, fullWidthParams());
         addGap(panel, 10);
 
-        TextInputLayout nameField = field("Cihaz adı", "Aven Telefon", false);
-        nameInput = nameField.getEditText();
+        TextInputLayout nameField = field("Cihaz adı", "Telefon adı", false);
+        connectionNameInput = nameField.getEditText();
+        connectionNameInput.setText(phoneIdentityName());
         panel.addView(nameField, fullWidthParams());
         addGap(panel, 14);
 
@@ -816,8 +823,23 @@ public final class MainActivity extends Activity {
         content.addView(sectionLabel("Genel"));
         addGap(content, 8);
 
+        TextInputLayout userNameField = field("Kullanıcı adı", "Telefon adı", false);
+        userNameInput = userNameField.getEditText();
+        content.addView(userNameField, fullWidthParams());
+        content.addView(body(
+                "Varsayılan olarak telefonun Android cihaz adı kullanılır; istediğinde değiştirebilirsin.",
+                12
+        ), fullWidthParams());
+        addGap(content, 8);
+        MaterialButton saveUserName = actionButton(
+                "Kullanıcı adını kaydet", false, R.drawable.ic_settings
+        );
+        content.addView(saveUserName, fullWidthParams());
+        addGap(content, 14);
+
         TextInputLayout nameField = field("Cihaz adı", "Aven Core", false);
         nameInput = nameField.getEditText();
+        nameInput.setText(phoneIdentityName());
         content.addView(nameField, fullWidthParams());
         content.addView(divider());
 
@@ -999,6 +1021,7 @@ public final class MainActivity extends Activity {
         ));
 
         saveControl.setOnClickListener(view -> saveCoreControl());
+        saveUserName.setOnClickListener(view -> saveUserName());
         refreshControl.setOnClickListener(view -> refreshCoreControl());
         startTraining.setOnClickListener(view -> startCoreTraining());
         stopTraining.setOnClickListener(view -> stopCoreTraining());
@@ -1560,7 +1583,15 @@ public final class MainActivity extends Activity {
     private void connect() {
         requestNotificationPermission();
         final String url = urlInput.getText().toString().trim();
-        final String name = LinkClient.normalizeName(nameInput.getText().toString());
+        EditText activeNameInput = activeTabIndex == 2 ? nameInput : connectionNameInput;
+        String rawDeviceName = activeNameInput == null
+                ? ""
+                : activeNameInput.getText().toString().trim();
+        if (rawDeviceName.length() == 0) {
+            rawDeviceName = phoneIdentityName();
+        }
+        final String name = LinkClient.normalizeName(rawDeviceName);
+        coreSettingsPreferences.edit().putString(PREF_DEVICE_NAME, rawDeviceName).apply();
         if (url.length() == 0) {
             statusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
             return;
@@ -1575,6 +1606,9 @@ public final class MainActivity extends Activity {
                 LinkService.start(this, url, "", name);
                 runOnUiThread(() -> {
                     assistantName = remoteAssistantName;
+                    if (hasRemoteUserName(health)) {
+                        applyUserName(health);
+                    }
                     applyMode(health);
                     setConnectionState("BAĞLI", primary, primaryContainer);
                     statusText.setText(
@@ -1588,6 +1622,9 @@ public final class MainActivity extends Activity {
                         messageStatusText.setText("Aven Core hazır. Mesajını yazabilirsin.");
                     }
                     refreshCoreControl();
+                    if (!hasRemoteUserName(health)) {
+                        syncStoredUserName(client);
+                    }
                 });
             } catch (Exception error) {
                 runOnUiThread(() -> {
@@ -1629,7 +1666,7 @@ public final class MainActivity extends Activity {
         if (chatSuggestionsContainer != null) {
             chatSuggestionsContainer.setVisibility(View.GONE);
         }
-        appendChatBubble("Sen", text, true);
+        appendChatBubble(userName, text, true);
         messageInput.setText("");
         typingBubble = appendChatBubble(assistantName, "Yazıyor...", false);
         startTypingAnimation(typingBubble);
@@ -1638,6 +1675,7 @@ public final class MainActivity extends Activity {
                 JSONObject response = client.message(LinkService.deviceId(this), text);
                 runOnUiThread(() -> {
                     assistantName = response.optString("assistant_name", assistantName);
+                    applyUserName(response);
                     applyMode(response);
                     removeTypingBubble();
                     String reply = response.optString("reply", "Yanıt yok.");
@@ -2005,6 +2043,150 @@ public final class MainActivity extends Activity {
                     PREF_TRAINING_BUDGET, "2"
             ));
         }
+        if (userNameInput != null) {
+            String savedUserName = coreSettingsPreferences.getString(
+                    PREF_USER_NAME, ""
+            ).trim();
+            if (savedUserName.length() == 0) {
+                savedUserName = phoneIdentityName();
+                coreSettingsPreferences.edit()
+                        .putString(PREF_USER_NAME, savedUserName)
+                        .apply();
+            }
+            userNameInput.setText(savedUserName);
+            if (savedUserName.length() > 0) {
+                userName = savedUserName;
+            }
+        }
+        if (nameInput != null) {
+            String savedDeviceName = coreSettingsPreferences.getString(
+                    PREF_DEVICE_NAME, ""
+            ).trim();
+            if (savedDeviceName.length() == 0) {
+                savedDeviceName = phoneIdentityName();
+                coreSettingsPreferences.edit()
+                        .putString(PREF_DEVICE_NAME, savedDeviceName)
+                        .apply();
+            }
+            nameInput.setText(savedDeviceName);
+            if (connectionNameInput != null) {
+                connectionNameInput.setText(savedDeviceName);
+            }
+        }
+    }
+
+    private String phoneIdentityName() {
+        String[] candidates = new String[]{
+                Settings.Global.getString(getContentResolver(), Settings.Global.DEVICE_NAME),
+                Settings.Secure.getString(getContentResolver(), "bluetooth_name"),
+                Build.MODEL
+        };
+        for (String candidate : candidates) {
+            if (candidate == null) {
+                continue;
+            }
+            String clean = candidate.trim();
+            if (clean.length() > 0
+                    && !"unknown".equalsIgnoreCase(clean)
+                    && !"null".equalsIgnoreCase(clean)) {
+                return clean.length() > 80 ? clean.substring(0, 80) : clean;
+            }
+        }
+        return "Aven Telefon";
+    }
+
+    private String storedUserName() {
+        if (coreSettingsPreferences == null) {
+            return "";
+        }
+        return coreSettingsPreferences.getString(PREF_USER_NAME, "").trim();
+    }
+
+    private void applyUserName(JSONObject payload) {
+        if (payload == null) {
+            return;
+        }
+        String name = payload.optString("user_name", "").trim();
+        if (name.length() > 0 && !"yerel".equalsIgnoreCase(name)) {
+            userName = name;
+            if (userNameInput != null) {
+                userNameInput.setText(name);
+            }
+            if (coreSettingsPreferences != null) {
+                coreSettingsPreferences.edit().putString(PREF_USER_NAME, name).apply();
+            }
+        }
+    }
+
+    private boolean hasRemoteUserName(JSONObject payload) {
+        if (payload == null) {
+            return false;
+        }
+        String name = payload.optString("user_name", "").trim();
+        return name.length() > 0 && !"yerel".equalsIgnoreCase(name);
+    }
+
+    private void syncStoredUserName(LinkClient client) {
+        String name = storedUserName();
+        if (name.length() == 0) {
+            name = phoneIdentityName();
+            userName = name;
+            if (coreSettingsPreferences != null) {
+                coreSettingsPreferences.edit().putString(PREF_USER_NAME, name).apply();
+            }
+        }
+        if (client == null || name.length() == 0) {
+            return;
+        }
+        final String userNameToSync = name;
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.message(
+                        LinkService.deviceId(this), "/ad " + userNameToSync
+                );
+                runOnUiThread(() -> applyUserName(response));
+            } catch (Exception ignored) {
+                // Keep the local value and retry on the next connection.
+            }
+        });
+    }
+
+    private void saveUserName() {
+        if (userNameInput == null) {
+            return;
+        }
+        String name = userNameInput.getText().toString().trim();
+        if (name.length() == 0) {
+            coreControlStatusText.setText("Kullanıcı adı boş bırakılamaz.");
+            return;
+        }
+        if (name.length() > 80) {
+            coreControlStatusText.setText("Kullanıcı adı 80 karakteri geçemez.");
+            return;
+        }
+        userName = name;
+        coreSettingsPreferences.edit().putString(PREF_USER_NAME, name).apply();
+        LinkClient client = coreClient();
+        if (client == null) {
+            coreControlStatusText.setText(
+                    "Kullanıcı adı cihazda kaydedildi. Core bağlanınca gönderilecek."
+            );
+            return;
+        }
+        coreControlStatusText.setText("Kullanıcı adı Core'a kaydediliyor...");
+        executor.execute(() -> {
+            try {
+                JSONObject response = client.message(
+                        LinkService.deviceId(this), "/ad " + name
+                );
+                runOnUiThread(() -> {
+                    applyUserName(response);
+                    coreControlStatusText.setText("Kullanıcı adı kaydedildi: " + name);
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> coreControlStatusText.setText(connectionError(error)));
+            }
+        });
     }
 
     private int trainingTotal(JSONObject training) {
@@ -2174,6 +2356,9 @@ public final class MainActivity extends Activity {
                     JSONObject health = existing.health();
                     runOnUiThread(() -> {
                         assistantName = health.optString("assistant_name", assistantName);
+                        if (hasRemoteUserName(health)) {
+                            applyUserName(health);
+                        }
                         applyMode(health);
                         setConnectionState("BAĞLI", primary, primaryContainer);
                         statusText.setText(
@@ -2187,6 +2372,9 @@ public final class MainActivity extends Activity {
                         }
                         if (toolsStatusText != null) {
                             setToolsStatus(true, "Cihaz araçları hazır.");
+                        }
+                        if (!hasRemoteUserName(health)) {
+                            syncStoredUserName(existing);
                         }
                     });
                 } catch (Exception ignored) {

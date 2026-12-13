@@ -155,6 +155,12 @@
             <div class="view-panel hidden" data-panel="memory"><pre class="result-box" id="memory-result">Yerel hafıza okunuyor.</pre></div>
 
             <div class="view-panel hidden" data-panel="settings">
+              <form class="tool-form" id="profile-form">
+                <label for="profile-name">Kullanıcı adı</label>
+                <input id="profile-name" placeholder="Adın" autocomplete="name" maxlength="80">
+                <button class="primary-button" type="submit">Kullanıcı adını kaydet</button>
+                <small id="profile-status">Bu ad Aven'in sana hitap etmesinde kullanılır.</small>
+              </form>
               <div class="settings-row"><div><b>Çalışma alanı</b><span>Yalnızca localhost, dışarıya açık değil.</span></div><strong>LOCAL</strong></div>
               <div class="settings-row"><div><b>Üretim motoru</b><span>Harici model/API yok. Yerel Python cümle kurucusu ve oturum belleği kullanılır.</span></div><strong>CPU</strong></div>
               <div class="settings-row"><div><b>Kademeli öğrenme</b><span>Her cevap sonrası tek sınırlı istatistik adımı uygulanır; model dosyası indirilmez.</span></div><strong>ON-DEVICE</strong></div>
