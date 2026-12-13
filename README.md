@@ -1,6 +1,6 @@
 # Aven 7.0
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1)](https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1)](https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven&refresh=1)
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
