@@ -1,0 +1,123 @@
+name: Criticality Score (GitHub-only)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: \${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # v6.0.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Calculate score from live GitHub signals
+        env:
+          GITHUB_AUTH_TOKEN: \${{ github.token }}
+          OUTPUT_DIR: \${{ runner.temp }}/criticality
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUTPUT_DIR"
+          go run github.com/ossf/criticality_score/v2/cmd/criticality_score@v2.0.4 \
+            -depsdev-disable \
+            -format=json \
+            https://github.com/GeceKusu-TR/Aven \
+            > "$OUTPUT_DIR/signals.json"
+
+          python3 - "$OUTPUT_DIR/signals.json" "$OUTPUT_DIR/criticality.json" "$OUTPUT_DIR/criticality-badge.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as source_file:
+              signals = json.load(source_file)
+
+          score = float(signals["default_score"])
+          if not 0.0 <= score <= 1.0:
+              raise ValueError("Criticality score must be between 0 and 1")
+
+          record = {
+              "algorithm": "OpenSSF Criticality Score CLI v2.0.4",
+              "score_basis": "Live GitHub signals only; deps.dev dependent-count signal disabled",
+              "score": score,
+              "signals": signals,
+          }
+          with open(sys.argv[2], "w", encoding="utf-8") as record_file:
+              json.dump(record, record_file, ensure_ascii=False, indent=2, sort_keys=True)
+              record_file.write("\n")
+
+          badge = {
+              "schemaVersion": 1,
+              "label": "Criticality GH-only",
+              "message": f"{score:.5f}",
+              "color": "4c9a2a",
+          }
+          with open(sys.argv[3], "w", encoding="utf-8") as badge_file:
+              json.dump(badge, badge_file, ensure_ascii=False, indent=2)
+              badge_file.write("\n")
+          PY
+
+      - name: Upload calculated score
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: criticality-result
+          path: \${{ runner.temp }}/criticality/
+          if-no-files-found: error
+          retention-days: 5
+
+  publish:
+    needs: collect
+    if: \${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Check out generated-data branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          ref: criticality-data
+          path: criticality-data
+          persist-credentials: true
+          token: \${{ github.token }}
+
+      - name: Download calculated score
+        uses: actions/download-artifact@c850b930e6ba138125429b7e5c93fc707a7f8427 # v4.1.4
+        with:
+          name: criticality-result
+          path: \${{ runner.temp }}/criticality-result
+
+      - name: Publish badge data
+        env:
+          GENERATED_DIR: \${{ runner.temp }}/criticality-result
+        run: |
+          set -euo pipefail
+          cp "$GENERATED_DIR/criticality.json" criticality-data/criticality.json
+          cp "$GENERATED_DIR/criticality-badge.json" criticality-data/criticality-badge.json
+          git -C criticality-data config user.name "github-actions[bot]"
+          git -C criticality-data config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C criticality-data add criticality.json criticality-badge.json
+          if git -C criticality-data diff --cached --quiet; then
+            echo "Criticality score is unchanged."
+            exit 0
+          fi
+          git -C criticality-data commit -m "chore: refresh GitHub-only Criticality score"
+          git -C criticality-data push origin HEAD:criticality-data
