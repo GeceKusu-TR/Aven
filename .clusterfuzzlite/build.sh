@@ -3,7 +3,7 @@
 export PYTHONPATH="$SRC"
 
 for fuzzer in "$SRC"/fuzz/*_fuzzer.py; do
-    [ -f "$fuzzer" ] || continue
+    [[ -f "$fuzzer" ]] || continue
     fuzzer_name="$(basename "$fuzzer" .py)"
     package_name="${fuzzer_name}.pkg"
     pyinstaller --distpath "$OUT" --onefile --name "$package_name" "$fuzzer"

@@ -27,11 +27,11 @@ done
 say() { printf '%s\n' "$*"; }
 fail() { say "Hata: $*" >&2; exit 1; }
 
-[ -n "${PREFIX:-}" ] || fail "Bu paket Termux için hazırlanmıştır."
+[[ -n "${PREFIX:-}" ]] || fail "Bu paket Termux için hazırlanmıştır."
 command -v pkg >/dev/null 2>&1 || fail "Termux pkg komutu bulunamadı."
 
 INTERACTIVE=0
-if [ "${AVEN_NONINTERACTIVE:-0}" != "1" ] && [ -r /dev/tty ]; then
+if [[ "${AVEN_NONINTERACTIVE:-0}" != "1" && -r /dev/tty ]]; then
     exec 3</dev/tty
     INTERACTIVE=1
 fi
@@ -39,11 +39,11 @@ fi
 ask_yes_no() {
     label="$1"
     default="$2"
-    if [ "$INTERACTIVE" -eq 0 ]; then
-        [ "$default" = "y" ]
+    if [[ "$INTERACTIVE" -eq 0 ]]; then
+        [[ "$default" = "y" ]]
         return
     fi
-    if [ "$default" = "y" ]; then
+    if [[ "$default" = "y" ]]; then
         suffix="Y/n"
     else
         suffix="y/N"
@@ -62,7 +62,7 @@ prepare_termux_restart() {
     termux_dir="$HOME/.termux"
     properties_file="$termux_dir/termux.properties"
     mkdir -p "$termux_dir"
-    if [ -f "$properties_file" ] && grep -Eq '^[[:space:]]*allow-external-apps[[:space:]]*=' "$properties_file"; then
+    if [[ -f "$properties_file" ]] && grep -Eq '^[[:space:]]*allow-external-apps[[:space:]]*=' "$properties_file"; then
         sed -i -E 's/^[[:space:]]*allow-external-apps[[:space:]]*=.*/allow-external-apps = true/' "$properties_file"
     else
         printf '%s\n' 'allow-external-apps = true' >> "$properties_file"
@@ -70,7 +70,7 @@ prepare_termux_restart() {
 }
 
 restart_termux_session() {
-    [ "${AVEN_NO_RESTART:-0}" = "1" ] && return 1
+    [[ "${AVEN_NO_RESTART:-0}" = "1" ]] && return 1
     prepare_termux_restart || true
     if command -v am >/dev/null 2>&1 && am startservice --user 0 \
         -n com.termux/com.termux.app.RunCommandService \
@@ -92,17 +92,17 @@ restart_termux_session() {
 copy_project() {
     source_dir="$1"
     include_git="$2"
-    if [ "$(CDPATH= cd -- "$source_dir" && pwd)" = "$(CDPATH= cd -- "$INSTALL_DIR" && pwd)" ]; then
+    if [[ "$(CDPATH= cd -- "$source_dir" && pwd)" = "$(CDPATH= cd -- "$INSTALL_DIR" && pwd)" ]]; then
         return
     fi
     mkdir -p "$INSTALL_DIR"
     for item in "$source_dir"/* "$source_dir"/.[!.]* "$source_dir"/..?*; do
-        [ -e "$item" ] || continue
+        [[ -e "$item" ]] || continue
         name="${item##*/}"
         case "$name" in
             .venv|.pytest_cache|__pycache__) continue ;;
             .git)
-                [ "$include_git" -eq 1 ] || continue
+                [[ "$include_git" -eq 1 ]] || continue
                 ;;
         esac
         cp -R "$item" "$INSTALL_DIR/"
@@ -113,7 +113,7 @@ download_project() {
     temp_dir="$(mktemp -d)"
     trap 'rm -rf "$temp_dir"' EXIT
     mkdir -p "$temp_dir/repo"
-    if [ "$GIT_SELECTED" -eq 1 ] && command -v git >/dev/null 2>&1; then
+    if [[ "$GIT_SELECTED" -eq 1 ]] && command -v git >/dev/null 2>&1; then
         git clone --depth 1 "$REPO_URL" "$temp_dir/repo" >/dev/null
         copy_project "$temp_dir/repo" 1
     else
@@ -123,13 +123,13 @@ download_project() {
 }
 
 acquire_project() {
-    if [ "$MODE" = "update" ]; then
-        if [ -d "$INSTALL_DIR/.git" ] && command -v git >/dev/null 2>&1; then
+    if [[ "$MODE" = "update" ]]; then
+        if [[ -d "$INSTALL_DIR/.git" ]] && command -v git >/dev/null 2>&1; then
             git -C "$INSTALL_DIR" pull --ff-only
         else
             download_project
         fi
-    elif [ -f "$SCRIPT_DIR/pyproject.toml" ] && [ -f "$SCRIPT_DIR/aven/__main__.py" ]; then
+    elif [[ -f "$SCRIPT_DIR/pyproject.toml" && -f "$SCRIPT_DIR/aven/__main__.py" ]]; then
         copy_project "$SCRIPT_DIR" "$GIT_SELECTED"
     else
         download_project
@@ -138,18 +138,18 @@ acquire_project() {
 
 install_packages() {
     packages="python python-pip curl tar"
-    if [ "$GIT_SELECTED" -eq 1 ]; then packages="$packages git"; fi
-    if [ "$API_SELECTED" -eq 1 ]; then packages="$packages termux-api"; fi
+    if [[ "$GIT_SELECTED" -eq 1 ]]; then packages="$packages git"; fi
+    if [[ "$API_SELECTED" -eq 1 ]]; then packages="$packages termux-api"; fi
     pkg install -y $packages
 }
 
 install_selected_dependencies() {
     cd "$INSTALL_DIR"
-    if [ "$WEB_SELECTED" -eq 1 ]; then
+    if [[ "$WEB_SELECTED" -eq 1 ]]; then
         python -m pip install --progress-bar off --require-hashes --only-binary :all: -r requirements.txt
     fi
-    if [ "$DEV_SELECTED" -eq 1 ]; then
-        python -m pip install --progress-bar off --require-hashes -r requirements-dev.txt
+    if [[ "$DEV_SELECTED" -eq 1 ]]; then
+        python -m pip install --progress-bar off --require-hashes --only-binary :all: -r requirements-dev.txt
     fi
 }
 
@@ -170,8 +170,8 @@ create_launcher() {
     chmod +x "$LAUNCHER_PATH"
 }
 
-if [ "$MODE" = "update" ]; then
-    [ -f "$CONFIG_FILE" ] && . "$CONFIG_FILE" || true
+if [[ "$MODE" = "update" ]]; then
+    [[ -f "$CONFIG_FILE" ]] && . "$CONFIG_FILE" || true
     WEB_SELECTED="${web:-1}"
     GIT_SELECTED="${git:-1}"
     DEV_SELECTED="${dev:-0}"
@@ -183,7 +183,7 @@ else
     say "Aven yerel çalışan, model ve sunucu gerektirmeyen terminal asistanıdır."
     say ""
     say "Temel Python motoru her zaman kurulur."
-    if [ "${AVEN_SELECTIONS_PRESET:-0}" = "1" ]; then
+    if [[ "${AVEN_SELECTIONS_PRESET:-0}" = "1" ]]; then
         WEB_SELECTED="${AVEN_WEB_SELECTED:-1}"
         GIT_SELECTED="${AVEN_GIT_SELECTED:-1}"
         DEV_SELECTED="${AVEN_DEV_SELECTED:-0}"
@@ -208,7 +208,7 @@ say ""
 say "Kurulum tamamlandı. Artık yalnızca 'aven' yazman yeterli."
 say "Ayarlar: /ayarlar | Güncelle: /güncelle | Çıkış: /çık"
 
-if [ "$LAUNCH" -eq 1 ] && [ "$MODE" = "install" ]; then
+if [[ "$LAUNCH" -eq 1 && "$MODE" = "install" ]]; then
     if ! restart_termux_session; then
         exec "$LAUNCHER_PATH"
     fi

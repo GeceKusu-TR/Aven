@@ -9,7 +9,7 @@ say() { printf '%s\n' "$*"; }
 fail() { say "Hata: $*" >&2; exit 1; }
 
 INTERACTIVE=0
-if [ "${AVEN_NONINTERACTIVE:-0}" != "1" ] && [ -r /dev/tty ]; then
+if [[ "${AVEN_NONINTERACTIVE:-0}" != "1" && -r /dev/tty ]]; then
     exec 3</dev/tty
     INTERACTIVE=1
 fi
@@ -17,11 +17,11 @@ fi
 ask_yes_no() {
     label="$1"
     default="$2"
-    if [ "$INTERACTIVE" -eq 0 ]; then
-        [ "$default" = "y" ]
+    if [[ "$INTERACTIVE" -eq 0 ]]; then
+        [[ "$default" = "y" ]]
         return
     fi
-    if [ "$default" = "y" ]; then suffix="Y/n"; else suffix="y/N"; fi
+    if [[ "$default" = "y" ]]; then suffix="Y/n"; else suffix="y/N"; fi
     printf '%s [%s]: ' "$label" "$suffix"
     answer=""
     IFS= read -r answer <&3 || answer=""
@@ -32,7 +32,7 @@ ask_yes_no() {
     esac
 }
 
-[ -n "${PREFIX:-}" ] || fail "Bu kurulum Termux içinde çalıştırılmalıdır."
+[[ -n "${PREFIX:-}" ]] || fail "Bu kurulum Termux içinde çalıştırılmalıdır."
 command -v pkg >/dev/null 2>&1 || fail "Termux pkg komutu bulunamadı."
 
 say "NetoApps Aven Sihirbazı hazırlanıyor..."
@@ -58,7 +58,7 @@ select_components() {
 }
 
 restart_termux_session() {
-    [ "${AVEN_NO_RESTART:-0}" = "1" ] && return 0
+    [[ "${AVEN_NO_RESTART:-0}" = "1" ]] && return 0
     prepare_termux_restart || true
     if command -v am >/dev/null 2>&1 && am startservice --user 0 \
         -n com.termux/com.termux.app.RunCommandService \
@@ -82,7 +82,7 @@ prepare_termux_restart() {
     termux_dir="$HOME/.termux"
     properties_file="$termux_dir/termux.properties"
     mkdir -p "$termux_dir"
-    if [ -f "$properties_file" ] && grep -Eq '^[[:space:]]*allow-external-apps[[:space:]]*=' "$properties_file"; then
+    if [[ -f "$properties_file" ]] && grep -Eq '^[[:space:]]*allow-external-apps[[:space:]]*=' "$properties_file"; then
         sed -i -E 's/^[[:space:]]*allow-external-apps[[:space:]]*=.*/allow-external-apps = true/' "$properties_file"
     else
         printf '%s\n' 'allow-external-apps = true' >> "$properties_file"
@@ -99,7 +99,7 @@ fi
 
 package_has_link_api() {
     link_module="${PREFIX}/share/aven/aven/web_server.py"
-    [ -f "$link_module" ] || return 1
+    [[ -f "$link_module" ]] || return 1
     grep -Fq "/api/link/health" "$link_module"
 }
 
@@ -127,26 +127,26 @@ install_from_package_repo() {
 
 install_optional_components() {
     optional_packages=""
-    if [ "$web_selected" -eq 1 ] || [ "$dev_selected" -eq 1 ]; then
+    if [[ "$web_selected" -eq 1 || "$dev_selected" -eq 1 ]]; then
         optional_packages="$optional_packages python-pip"
     fi
-    if [ "$api_selected" -eq 1 ]; then
+    if [[ "$api_selected" -eq 1 ]]; then
         optional_packages="$optional_packages termux-api"
     fi
-    if [ -n "$optional_packages" ]; then
+    if [[ -n "$optional_packages" ]]; then
         pkg install -y $optional_packages
     fi
-    if [ "$web_selected" -eq 1 ]; then
+    if [[ "$web_selected" -eq 1 ]]; then
         python -m pip install --progress-bar off \
-            --require-hashes -r "$PREFIX/share/aven/requirements.txt"
+            --require-hashes --only-binary :all: -r "$PREFIX/share/aven/requirements.txt"
     fi
-    if [ "$dev_selected" -eq 1 ]; then
+    if [[ "$dev_selected" -eq 1 ]]; then
         python -m pip install --progress-bar off \
-            --require-hashes -r "$PREFIX/share/aven/requirements-dev.txt"
+            --require-hashes --only-binary :all: -r "$PREFIX/share/aven/requirements-dev.txt"
     fi
 }
 
-if [ "${AVEN_SKIP_PACKAGE:-0}" != "1" ] && install_from_package_repo; then
+if [[ "${AVEN_SKIP_PACKAGE:-0}" != "1" ]] && install_from_package_repo; then
     install_optional_components
     if restart_termux_session; then
         exit 0

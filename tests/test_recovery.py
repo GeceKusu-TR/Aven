@@ -8,6 +8,7 @@ import pytest
 from aven.recovery import (
     RecoveryError,
     _AllowlistedRedirectHandler,
+    _allowed_remote_url,
     _read_bundle,
     create_bundle,
     install_bundle,
@@ -105,3 +106,16 @@ def test_recovery_allows_redirect_between_allowlisted_hosts():
     assert redirected.full_url == (
         "https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/recovery.avn"
     )
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://attacker@github.com/GeceKusu-TR/Aven/archive.avn",
+        "https://github.com:444/GeceKusu-TR/Aven/archive.avn",
+        "https://github.com.evil.example/GeceKusu-TR/Aven/archive.avn",
+        "http://127.0.0.1/private",
+    ],
+)
+def test_recovery_rejects_ambiguous_or_untrusted_remote_urls(url):
+    assert not _allowed_remote_url(url)

@@ -23,6 +23,7 @@ jobs:
         env:
           AVEN_PACKAGE_VERSION: 7.0.0-${{ github.run_number }}
         run: |
+          # termux-apt-repo 0.5 is source-only on PyPI; requirements are SHA-256 pinned.
           python -m pip install --disable-pip-version-check --require-hashes \
             -r packaging/termux-repo-requirements.txt
           bash scripts/build_termux_repo.sh "$RUNNER_TEMP/termux-repo"

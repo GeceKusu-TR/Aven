@@ -29,24 +29,25 @@ cp -R "$ROOT/data" "$FILES_DIR/data"
 cp -R "$ROOT/web" "$FILES_DIR/web"
 cp "$ROOT/packaging/termux/aven-package-launcher.sh" "$FILES_DIR/aven-package-launcher"
 
-if { [ -z "$TERMUX_CREATE_PACKAGE_BIN" ] && ! command -v termux-create-package >/dev/null 2>&1; } \
-    || { [ -z "$TERMUX_APT_REPO_BIN" ] && ! command -v termux-apt-repo >/dev/null 2>&1; }; then
+if { [[ -z "$TERMUX_CREATE_PACKAGE_BIN" ]] && ! command -v termux-create-package >/dev/null 2>&1; } \
+    || { [[ -z "$TERMUX_APT_REPO_BIN" ]] && ! command -v termux-apt-repo >/dev/null 2>&1; }; then
+    # termux-apt-repo 0.5 is source-only on PyPI; requirements are SHA-256 pinned.
     "$PYTHON_BIN" -m pip install --disable-pip-version-check --quiet \
         --require-hashes -r "$ROOT/packaging/termux-repo-requirements.txt"
 fi
 
-if [ -z "$TERMUX_CREATE_PACKAGE_BIN" ]; then
+if [[ -z "$TERMUX_CREATE_PACKAGE_BIN" ]]; then
     TERMUX_CREATE_PACKAGE_BIN="$(command -v termux-create-package || true)"
 fi
-if [ -z "$TERMUX_APT_REPO_BIN" ]; then
+if [[ -z "$TERMUX_APT_REPO_BIN" ]]; then
     TERMUX_APT_REPO_BIN="$(command -v termux-apt-repo || true)"
 fi
 
-[ -n "$TERMUX_CREATE_PACKAGE_BIN" ] || {
+[[ -n "$TERMUX_CREATE_PACKAGE_BIN" ]] || {
     echo "termux-create-package komutu bulunamadı." >&2
     exit 1
 }
-[ -n "$TERMUX_APT_REPO_BIN" ] || {
+[[ -n "$TERMUX_APT_REPO_BIN" ]] || {
     echo "termux-apt-repo komutu bulunamadı." >&2
     exit 1
 }
