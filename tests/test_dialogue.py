@@ -1,4 +1,5 @@
 from aven.cli import AvenApp
+from aven.dialogue import DialogueEngine
 from aven.sources import SourceDocument
 
 
@@ -23,6 +24,12 @@ def make_app(tmp_path):
         memory_path=tmp_path / "memory.db",
         profile_path=tmp_path / "profile.json",
     )
+
+
+def test_direct_phrase_parser_keeps_supported_turkish_forms():
+    assert DialogueEngine._direct_phrase("Bana merhaba de") == "merhaba"
+    assert DialogueEngine._direct_phrase("şunu güzel bir gün söyle") == "güzel bir gün"
+    assert DialogueEngine._direct_phrase("düz bir cümle") is None
 
 
 def test_thanks_gets_natural_local_replies_without_web_search(tmp_path):

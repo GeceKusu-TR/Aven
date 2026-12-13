@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import threading
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import pytest
@@ -55,6 +56,19 @@ def test_localhost_dashboard_and_health_endpoint(tmp_path):
         assert 'id="metric-learning"' in html
         assert health["ok"] is True
         assert health["version"].startswith("7.")
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_static_server_only_exposes_known_web_assets(tmp_path):
+    _, server, thread = run_server(tmp_path)
+    try:
+        with pytest.raises(HTTPError) as error:
+            urlopen(f"http://127.0.0.1:{server.server_port}/__init__.py", timeout=2)
+
+        assert error.value.code == 404
     finally:
         server.shutdown()
         server.server_close()
@@ -241,6 +255,19 @@ def test_network_binding_requires_an_access_token(tmp_path):
         create_server(app, host="0.0.0.0", port=0, web_root=Path("web"))
 
 
+def test_network_binding_requires_tls_even_with_token(tmp_path):
+    app = AvenApp(memory_path=tmp_path / "memory.db")
+
+    with pytest.raises(ValueError, match="TLS"):
+        create_server(
+            app,
+            host="0.0.0.0",
+            port=0,
+            web_root=Path("web"),
+            token="test-token",
+        )
+
+
 def test_link_control_reports_and_updates_memory_training_settings(tmp_path):
     _, server, thread = run_server(tmp_path)
     try:
@@ -391,6 +418,11 @@ def test_api_responses_prevent_mime_sniffing_and_json_html_embedding(tmp_path):
             f"http://127.0.0.1:{server.server_port}/api/health", timeout=2
         ) as response:
             assert response.headers["X-Content-Type-Options"] == "nosniff"
+            assert response.headers["Content-Security-Policy"] == (
+                "default-src 'self'; script-src 'self'; style-src 'self'; "
+                "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+                "base-uri 'self'; frame-ancestors 'none'"
+            )
 
         payload = {"message": "</script><img src=x onerror=alert(1)>&"}
         encoded = _encode_json(payload)

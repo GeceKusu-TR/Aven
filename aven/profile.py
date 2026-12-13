@@ -88,27 +88,40 @@ class PersonalResponseEngine:
 
     @staticmethod
     def extract_name(text: str) -> str | None:
-        match = re.match(
-            r"^\s*(?:benim\s+)?ad[ıi]m\s+(.+?)\s*[.!?]?\s*$",
-            text,
-            flags=re.IGNORECASE,
-        )
-        if not match:
+        parts = " ".join(text.split()).split()
+        normalized = [normalize_text(part) for part in parts]
+        start = 0
+        if normalized[:2] == ["benim", "adım"] or normalized[:2] == ["benim", "adim"]:
+            start = 2
+        elif normalized and normalized[0] in {"adım", "adim"}:
+            start = 1
+        else:
             return None
-        name = match.group(1).strip(" .,!?:;")
+        name = " ".join(parts[start:]).strip(" .,!?:;")
         return name[:80] or None
 
     @staticmethod
     def extract_reaction_instruction(text: str) -> tuple[str, str] | None:
-        match = re.match(
-            r"^\s*(.+?)\s+(?:deyince|dediğimde|olunca)\s+(.+?)\s+de\s*[.!?]?\s*$",
-            text,
-            flags=re.IGNORECASE,
-        )
-        if not match:
+        parts = " ".join(text.split()).split()
+        if len(parts) < 4:
             return None
-        trigger = normalize_trigger(match.group(1))
-        reply = match.group(2).strip()
+        ending = parts[-1]
+        if ending.endswith((".", "!", "?")):
+            ending = ending[:-1]
+        if normalize_text(ending) != "de":
+            return None
+        marker_index = next(
+            (
+                index
+                for index in range(1, len(parts) - 2)
+                if normalize_text(parts[index]) in {"deyince", "dediğimde", "olunca"}
+            ),
+            None,
+        )
+        if marker_index is None:
+            return None
+        trigger = normalize_trigger(" ".join(parts[:marker_index]))
+        reply = " ".join(parts[marker_index + 1 : -1]).strip()
         if not trigger or not reply:
             return None
         return trigger, reply[:500]

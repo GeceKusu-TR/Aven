@@ -232,7 +232,19 @@ def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
 
 def _allowed_remote_url(source: str) -> bool:
     parsed = urlparse(source)
-    return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    return (
+        parsed.scheme.casefold() == "https"
+        and parsed.hostname in ALLOWED_HOSTS
+        and parsed.username is None
+        and parsed.password is None
+        and port in {None, 443}
+        and not parsed.fragment
+        and bool(parsed.path)
+    )
 
 
 class _AllowlistedRedirectHandler(HTTPRedirectHandler):
@@ -254,6 +266,10 @@ class _AllowlistedRedirectHandler(HTTPRedirectHandler):
 
 def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
     value = str(source)
+    parsed = urlparse(value)
+    if parsed.scheme and parsed.scheme.casefold() in {"http", "https"}:
+        if not _allowed_remote_url(value):
+            raise RecoveryError("Recovery URL'si HTTPS izin listesinde değil.")
     if _allowed_remote_url(value):
         destination_dir = Path.home() / ".aven" / "recovery" / "downloads"
         destination_dir.mkdir(parents=True, exist_ok=True)

@@ -23,6 +23,15 @@ public class LinkJsonTest {
     public void loopbackTermuxUrlDoesNotNeedToken() {
         assertTrue(LinkClient.isLoopbackUrl("http://127.0.0.1:8765"));
         assertTrue(LinkClient.isLoopbackUrl("http://localhost:8765"));
-        assertTrue(!LinkClient.isLoopbackUrl("http://192.168.1.20:8765"));
+        assertTrue(!LinkClient.isLoopbackUrl("http://aven.example.test:8765"));
+        assertTrue(!LinkClient.isLoopbackUrl("http://[::1]:8765"));
+    }
+
+    @Test
+    public void remoteConnectionsRequireHttps() {
+        assertTrue(LinkClient.isAllowedServerUrl("http://127.0.0.1:8765"));
+        assertTrue(LinkClient.isAllowedServerUrl("https://aven.example.test:8765"));
+        assertTrue(!LinkClient.isAllowedServerUrl("http://aven.example.test:8765"));
+        assertTrue(!LinkClient.isAllowedServerUrl("https://user@aven.example.test"));
     }
 }
