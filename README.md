@@ -1,6 +1,28 @@
-# Aven 7.0
+<h1 align="center">Aven</h1>
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1)](https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven)
+<p align="center"><strong>NetOps çekirdeği · Terminal + Android eşlikçisi</strong></p>
+
+<p align="center">
+  <img alt="Kaynak sürümü 7.0.0" src="https://img.shields.io/badge/kaynak-7.0.0-087f8c?style=flat-square">
+  <a href="https://github.com/GeceKusu-TR/Aven/releases"><img alt="Son GitHub yayını" src="https://img.shields.io/github/v/release/GeceKusu-TR/Aven?display_name=tag&amp;style=flat-square"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/blob/main/LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/github/license/GeceKusu-TR/Aven?style=flat-square"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/GeceKusu-TR/Aven?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/tests.yml"><img alt="Python testleri" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/tests.yml?branch=main&amp;label=Python%20tests&amp;style=flat-square"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/aven-link.yml"><img alt="Aven Link Android derlemesi" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/aven-link.yml?branch=main&amp;label=Aven%20Link&amp;style=flat-square"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/GeceKusu-TR/Aven/codeql.yml?branch=main&amp;label=CodeQL&amp;style=flat-square"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1"></a>
+</p>
+
+<p align="center">
+  <img alt="Python çekirdeği" src="https://img.shields.io/badge/core-Python%203.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="Android eşlikçi uygulaması" src="https://img.shields.io/badge/companion-Android-3DDC84?style=flat-square&amp;logo=android&amp;logoColor=white">
+  <img alt="Termux desteği" src="https://img.shields.io/badge/mobile-Termux-222222?style=flat-square">
+  <img alt="NetOps araçları" src="https://img.shields.io/badge/tools-NetOps-087f8c?style=flat-square">
+  <img alt="Yerel hafıza" src="https://img.shields.io/badge/memory-local-59636e?style=flat-square">
+</p>
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz
