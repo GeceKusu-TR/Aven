@@ -66,7 +66,8 @@ def test_remote_profile_accepts_nested_schema_and_lists_all_blocked_fields():
     assert profile.engine_name == "Aven Core"
     assert profile.language == "en"
     assert profile.features == {"voice": False, "music": True}
-    assert blocked == ("allow_shell", "critical.token", "memory_path")
+    assert blocked == ("allow_shell", "critical", "critical.token", "memory_path")
+    assert not {"allow_shell", "critical", "memory_path"} & profile.as_dict().keys()
 
 
 def test_remote_profile_rejects_invalid_feature_mapping_and_language_values():
@@ -132,11 +133,12 @@ def test_remote_profile_sync_handles_disabled_unsafe_cooldown_and_unchanged_stat
     store.set_enabled(True)
     assert "izinli HTTPS" in store.sync(force=True).message
 
-    valid = {"schema": 1, "profile_version": "1"}
+    valid = {"schema": 1, "profile_version": "1", "assistant_label": "Neto"}
     store = RemoteProfileStore(tmp_path / "valid.json", fetcher=lambda _: valid)
     store.set_enabled(True)
     applied = store.sync(force=True)
     assert applied.ok and applied.changed
+    assert store.load().active.assistant_label == "Neto"
     monkeypatch.setattr(remote_profile.time, "time", lambda: applied.state.synced_at + 1)
     cooldown = store.sync()
     assert cooldown.ok and not cooldown.changed
