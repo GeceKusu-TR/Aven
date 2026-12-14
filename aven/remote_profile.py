@@ -232,6 +232,8 @@ class RemoteProfileStore:
             return RemoteProfileState(source_url=self.default_url)
         try:
             payload = json.loads(self.path.read_text(encoding="utf-8"))
+            if not isinstance(payload, Mapping):
+                return RemoteProfileState(source_url=self.default_url)
             active, blocked = parse_remote_profile(payload.get("active", {}))
             return RemoteProfileState(
                 enabled=bool(payload.get("enabled", False)),
