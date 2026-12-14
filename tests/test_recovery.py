@@ -1,9 +1,13 @@
+from datetime import datetime
 import json
+import stat
 from pathlib import Path
 import zipfile
 from urllib.request import Request
 
 import pytest
+
+import aven.recovery as recovery
 
 from aven.recovery import (
     RecoveryError,
@@ -127,3 +131,344 @@ def test_recovery_allows_redirect_between_allowlisted_hosts():
 )
 def test_recovery_rejects_ambiguous_or_untrusted_remote_urls(url):
     assert not _allowed_remote_url(url)
+
+
+def _manifest(entries, version="7.0.0"):
+    return {"schema": 1, "kind": "aven-core-recovery", "product": "Aven", "version": version, "files": entries}
+
+
+def _entry(path, data=b"x"):
+    import hashlib
+    return {"path": path, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+@pytest.mark.parametrize("value", [None, "", "   ", "../escape", "/absolute", "aven/../escape", "web/a.pyc", "aven/__pycache__/x.py"])
+def test_recovery_safe_path_rejects_invalid_paths(value):
+    with pytest.raises(RecoveryError):
+        recovery._safe_path(value)
+
+
+@pytest.mark.parametrize("raw", [
+    None,
+    [],
+    {"schema": 2, "kind": "aven-core-recovery", "version": "7.0", "files": [{"path": "aven/a.py", "size": 0, "sha256": "0" * 64}]},
+    _manifest([]),
+    _manifest(["not-an-object"]),
+    _manifest([{"path": "aven/a.py", "size": -1, "sha256": "0" * 64}]),
+    _manifest([{"path": "aven/a.py", "size": 0, "sha256": "z" * 64}]),
+    _manifest([_entry("aven/a.py"), _entry("aven/a.py")]),
+    _manifest([_entry("aven/a.py")], version=" "),
+])
+def test_recovery_manifest_rejects_invalid_metadata(raw):
+    with pytest.raises(RecoveryError):
+        recovery._validate_manifest(raw)
+
+
+def test_recovery_manifest_normalizes_digest_and_limits_total_size():
+    entry = _entry("aven/a.py")
+    entry["sha256"] = entry["sha256"].upper()
+    _, checked = recovery._validate_manifest(_manifest([entry]))
+    assert checked[0]["sha256"] == entry["sha256"].lower()
+
+    entries = [
+        {"path": f"aven/{index}.py", "size": recovery.MAX_FILE_BYTES, "sha256": "0" * 64}
+        for index in range(recovery.MAX_BUNDLE_BYTES // recovery.MAX_FILE_BYTES + 1)
+    ]
+    with pytest.raises(RecoveryError, match="toplam boyut"):
+        recovery._validate_manifest(_manifest(entries))
+
+
+def test_recovery_version_and_bundle_file_iteration_handle_missing_and_filtered_files(tmp_path):
+    assert recovery._version_from_root(tmp_path) == "unknown"
+    (tmp_path / "aven").mkdir()
+    (tmp_path / "aven" / "__init__.py").write_text("no version here", encoding="utf-8")
+    assert recovery._version_from_root(tmp_path) == "unknown"
+    (tmp_path / "aven" / "module.py").write_text("x = 1", encoding="utf-8")
+    (tmp_path / "aven" / "ignored.pyc").write_bytes(b"compiled")
+    try:
+        (tmp_path / "aven" / "linked.py").symlink_to(tmp_path / "aven" / "module.py")
+    except (OSError, NotImplementedError):
+        pass
+    found = {name for name, _ in recovery._iter_bundle_files(tmp_path)}
+    assert "aven/module.py" in found
+    assert "aven/ignored.pyc" not in found
+    assert "aven/linked.py" not in found
+
+
+def test_create_bundle_rejects_missing_empty_oversized_and_excessive_core(tmp_path, monkeypatch):
+    with pytest.raises(RecoveryError, match="kökü bulunamadı"):
+        create_bundle(tmp_path / "missing", tmp_path / "missing.avn")
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with pytest.raises(RecoveryError, match="dosyası bulunamadı"):
+        create_bundle(empty, tmp_path / "empty.avn")
+
+    oversized = tmp_path / "oversized"
+    (oversized / "aven").mkdir(parents=True)
+    (oversized / "aven" / "large.py").write_bytes(b"123")
+    monkeypatch.setattr(recovery, "MAX_FILE_BYTES", 2)
+    with pytest.raises(RecoveryError, match="çok büyük"):
+        create_bundle(oversized, tmp_path / "large.avn")
+
+    monkeypatch.setattr(recovery, "MAX_FILE_BYTES", 100)
+    monkeypatch.setattr(recovery, "MAX_FILE_COUNT", 1)
+    (oversized / "aven" / "second.py").write_text("x", encoding="utf-8")
+    with pytest.raises(RecoveryError, match="dosya sayısı"):
+        create_bundle(oversized, tmp_path / "many.avn")
+
+
+def _write_zip(path, manifest_bytes, payloads=(), extra=()):
+    with zipfile.ZipFile(path, "w") as archive:
+        if manifest_bytes is not None:
+            archive.writestr("manifest.json", manifest_bytes)
+        for name, data in payloads:
+            archive.writestr(name, data)
+        for info, data in extra:
+            archive.writestr(info, data)
+
+
+def test_read_bundle_rejects_missing_oversized_and_non_zip_files(tmp_path, monkeypatch):
+    with pytest.raises(RecoveryError, match="bulunamadı"):
+        _read_bundle(tmp_path / "absent.avn")
+
+    broken = tmp_path / "broken.avn"
+    broken.write_bytes(b"not zip")
+    with pytest.raises(RecoveryError, match="Geçerli"):
+        _read_bundle(broken)
+
+    monkeypatch.setattr(recovery, "MAX_BUNDLE_BYTES", 1)
+    with pytest.raises(RecoveryError, match="çok büyük"):
+        _read_bundle(broken)
+
+
+def test_read_bundle_rejects_duplicate_manifest_unexpected_entries_and_symlinks(tmp_path):
+    duplicate = tmp_path / "duplicate.avn"
+    with zipfile.ZipFile(duplicate, "w") as archive:
+        archive.writestr("manifest.json", b"{}")
+        archive.writestr("manifest.json", b"{}")
+    with pytest.raises(RecoveryError, match="tekrarlı"):
+        _read_bundle(duplicate)
+
+    unexpected = tmp_path / "unexpected.avn"
+    _write_zip(unexpected, b"{}", extra=[("outside.txt", b"x")])
+    with pytest.raises(RecoveryError, match="izin verilmeyen"):
+        _read_bundle(unexpected)
+
+    bad_path = tmp_path / "bad-path.avn"
+    _write_zip(bad_path, b"{}", extra=[("payload/../escape.py", b"x")])
+    with pytest.raises(RecoveryError):
+        _read_bundle(bad_path)
+
+    linked = tmp_path / "linked.avn"
+    info = zipfile.ZipInfo("payload/aven/link.py")
+    info.external_attr = (stat.S_IFLNK | 0o777) << 16
+    _write_zip(linked, b"{}", extra=[(info, b"target")])
+    with pytest.raises(RecoveryError, match="sembolik bağ"):
+        _read_bundle(linked)
+
+
+@pytest.mark.parametrize("manifest_bytes", [b"not-json", b"\xff"])
+def test_read_bundle_rejects_unreadable_manifest(tmp_path, manifest_bytes):
+    bundle = tmp_path / "bad-manifest.avn"
+    _write_zip(bundle, manifest_bytes)
+    with pytest.raises(RecoveryError, match="manifesti okunamadı"):
+        _read_bundle(bundle)
+
+
+def test_read_bundle_rejects_missing_tampered_and_unlisted_payload(tmp_path):
+    manifest = _manifest([_entry("aven/a.py", b"expected")])
+    missing = tmp_path / "missing-payload.avn"
+    _write_zip(missing, json.dumps(manifest).encode())
+    with pytest.raises(RecoveryError, match="dosyası eksik"):
+        _read_bundle(missing)
+
+    tampered = tmp_path / "tampered.avn"
+    _write_zip(tampered, json.dumps(manifest).encode(), [("payload/aven/a.py", b"changed")])
+    with pytest.raises(RecoveryError, match="eşleşmiyor"):
+        _read_bundle(tampered)
+
+    extra = tmp_path / "extra-payload.avn"
+    _write_zip(extra, json.dumps(manifest).encode(), [
+        ("payload/aven/a.py", b"expected"), ("payload/aven/extra.py", b"x")
+    ])
+    with pytest.raises(RecoveryError, match="manifest dışı"):
+        _read_bundle(extra)
+
+
+def test_remote_url_allowlist_requires_https_and_exact_hosts():
+    assert recovery._allowed_remote_url("https://github.com/owner/repo/file")
+    assert recovery._allowed_remote_url("https://raw.githubusercontent.com/a/b/c")
+    for value in (
+        "http://github.com/a", "https://example.com/a",
+        "https://github.com.evil.example/a", "https://user@github.com/a",
+    ):
+        assert not recovery._allowed_remote_url(value)
+
+
+def test_obtain_bundle_returns_resolved_local_path_without_download(tmp_path):
+    bundle = tmp_path / "local.avn"
+    bundle.touch()
+    path, downloaded = recovery._obtain_bundle(bundle)
+    assert path == bundle.resolve()
+    assert downloaded is False
+
+
+def test_obtain_remote_bundle_streams_from_allowlisted_host(tmp_path, monkeypatch):
+    monkeypatch.setattr(recovery.Path, "home", lambda: tmp_path)
+    class Response:
+        headers = {"Content-Length": "3"}
+        def __init__(self):
+            self.chunks = iter([b"ab", b"c", b""])
+        def __enter__(self):
+            return self
+        def __exit__(self, *_args):
+            return None
+        def geturl(self):
+            return "https://raw.githubusercontent.com/owner/repo/bundle.avn"
+        def read(self, _size):
+            return next(self.chunks)
+    class Opener:
+        def open(self, request, timeout):
+            assert request.full_url == recovery.DEFAULT_RECOVERY_URL
+            assert timeout == 20
+            return Response()
+    monkeypatch.setattr(recovery, "build_opener", lambda handler: Opener())
+    path, downloaded = recovery._obtain_bundle(recovery.DEFAULT_RECOVERY_URL)
+    assert downloaded is True
+    assert path.read_bytes() == b"abc"
+
+
+def test_obtain_remote_bundle_rejects_bad_redirect_size_and_network_errors(tmp_path, monkeypatch):
+    monkeypatch.setattr(recovery.Path, "home", lambda: tmp_path)
+
+    class Response:
+        headers = {"Content-Length": "0"}
+        def __init__(self, final_url, chunks=()):
+            self.final_url = final_url
+            self.chunks = iter([*chunks, b""])
+        def __enter__(self):
+            return self
+        def __exit__(self, *_args):
+            return None
+        def geturl(self):
+            return self.final_url
+        def read(self, _size):
+            return next(self.chunks)
+
+    class Opener:
+        response = None
+        error = None
+        def open(self, *_args, **_kwargs):
+            if self.error:
+                raise self.error
+            return self.response
+    opener = Opener()
+    monkeypatch.setattr(recovery, "build_opener", lambda _handler: opener)
+
+    opener.response = Response("https://example.com/bundle")
+    with pytest.raises(RecoveryError, match="dışına"):
+        recovery._obtain_bundle(recovery.DEFAULT_RECOVERY_URL)
+
+    monkeypatch.setattr(recovery, "MAX_BUNDLE_BYTES", 2)
+    opener.response = Response("https://github.com/owner/repo/bundle")
+    opener.response.headers = {"Content-Length": "3"}
+    with pytest.raises(RecoveryError, match="çok büyük"):
+        recovery._obtain_bundle(recovery.DEFAULT_RECOVERY_URL)
+
+    opener.response = Response("https://github.com/owner/repo/bundle", [b"abc"])
+    with pytest.raises(RecoveryError, match="çok büyük"):
+        recovery._obtain_bundle(recovery.DEFAULT_RECOVERY_URL)
+
+    opener.error = RuntimeError("offline")
+    with pytest.raises(RecoveryError, match="indirilemedi"):
+        recovery._obtain_bundle(recovery.DEFAULT_RECOVERY_URL)
+
+
+def test_install_bundle_checks_root_and_restores_files_after_partial_failure(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    make_core(source, "7.0.0")
+    make_core(target, "6.0.0")
+    bundle = tmp_path / "update.avn"
+    create_bundle(source, bundle, version="7.0.0")
+
+    with pytest.raises(RecoveryError, match="Core kökü"):
+        install_bundle(bundle, target_root=tmp_path / "absent", backup_dir=tmp_path / "backup")
+    wrong_root = tmp_path / "not-core"
+    wrong_root.mkdir()
+    with pytest.raises(RecoveryError, match="Core kökü değil"):
+        install_bundle(bundle, target_root=wrong_root, backup_dir=tmp_path / "backup")
+
+    real_replace = recovery.os.replace
+    failed = False
+    def fail_once(src, dst):
+        nonlocal failed
+        if not failed and str(dst).endswith("profile.json"):
+            failed = True
+            raise OSError("disk full")
+        return real_replace(src, dst)
+    monkeypatch.setattr(recovery.os, "replace", fail_once)
+    with pytest.raises(RecoveryError, match="geri alındı"):
+        install_bundle(bundle, target_root=target, backup_dir=tmp_path / "backup")
+    assert '__version__ = "6.0.0"' in (target / "aven" / "__init__.py").read_text(encoding="utf-8")
+    assert (target / "data" / "profile.json").read_text(encoding="utf-8") == "{}\n"
+
+
+def test_install_bundle_rejects_symlink_target_and_reports_download_source(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    make_core(source, "7.0.0")
+    make_core(target, "6.0.0")
+    bundle = tmp_path / "update.avn"
+    create_bundle(source, bundle)
+    linked_target = target / "aven" / "old.py"
+    linked_target.unlink()
+    outside = tmp_path / "outside.py"
+    outside.write_text("keep", encoding="utf-8")
+    try:
+        linked_target.symlink_to(outside)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlink creation is unavailable")
+    with pytest.raises(RecoveryError, match="sembolik bağ"):
+        install_bundle(bundle, target_root=target, backup_dir=tmp_path / "backup")
+
+    linked_target.unlink()
+    linked_target.write_text("old = True\n", encoding="utf-8")
+    monkeypatch.setattr(recovery, "_obtain_bundle", lambda _source: (bundle, True))
+    message = install_bundle("https://github.com/owner/repo/update.avn", target_root=target, backup_dir=tmp_path / "backup")
+    assert "GitHub'dan indirildi" in message
+    assert "push yapılmadı" in message
+
+
+def test_recovery_defaults_backups_help_and_commands(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(recovery.Path, "home", lambda: tmp_path)
+    monkeypatch.setenv("AVEN_INSTALL_DIR", str(tmp_path / "installed"))
+    assert recovery._default_install_root() == (tmp_path / "installed").resolve()
+    default_backup = recovery._backup_root()
+    assert default_backup.is_dir()
+    (default_backup / "one.avn").touch()
+    assert recovery.list_backups() == [default_backup / "one.avn"]
+    help_text = recovery.recovery_help()
+    assert "aven core backups" in help_text
+    assert "Yerel yedek sayısı: 1" in help_text
+
+    monkeypatch.setattr(recovery, "install_bundle", lambda *_a, **_kw: "installed")
+    recovery.recovery_command(["--latest"])
+    assert "installed" in capsys.readouterr().out
+    monkeypatch.setattr(recovery, "recovery_help", lambda: "help output")
+    recovery.recovery_command([])
+    assert "help output" in capsys.readouterr().out
+
+    recovery.core_command(["backups"])
+    assert "help output" in capsys.readouterr().out
+    recovery.core_command(["install", "bundle.avn", "--root", str(tmp_path)])
+    assert "installed" in capsys.readouterr().out
+
+    with pytest.raises(SystemExit):
+        recovery.core_command([])
+    monkeypatch.setattr(recovery, "install_bundle", lambda *_a, **_kw: (_ for _ in ()).throw(RecoveryError("bad bundle")))
+    with pytest.raises(SystemExit):
+        recovery.core_command(["install", "bad.avn"])
+    with pytest.raises(SystemExit):
+        recovery.recovery_command(["--latest"])

@@ -178,3 +178,255 @@ def test_rebuild_mode_command_supports_explicit_yes(monkeypatch, capsys):
     rebuild_mode(["--yes"])
 
     assert "REBUILD MODE etkin" in capsys.readouterr().out
+
+
+import builtins
+import ctypes
+from types import SimpleNamespace
+
+import aven.__main__ as aven_main
+from aven.__main__ import main, train_local
+
+
+def test_enable_windows_ansi_returns_true_on_non_windows(monkeypatch):
+    monkeypatch.setattr(aven_main.os, "name", "posix")
+    assert aven_main._enable_windows_ansi() is True
+
+
+def test_enable_windows_ansi_handles_console_api_success_and_failures(monkeypatch):
+    class Kernel:
+        def __init__(self, get_ok=True, set_ok=True):
+            self.get_ok = get_ok
+            self.set_ok = set_ok
+            self.code_page = None
+        def GetStdHandle(self, _handle):
+            return 17
+        def GetConsoleMode(self, _handle, pointer):
+            if self.get_ok:
+                ctypes.cast(pointer, ctypes.POINTER(ctypes.c_uint32)).contents.value = 1
+                return 1
+            return 0
+        def SetConsoleMode(self, _handle, _mode):
+            return int(self.set_ok)
+        def SetConsoleOutputCP(self, code_page):
+            self.code_page = code_page
+            return 1
+
+    kernel = Kernel()
+    monkeypatch.setattr(aven_main.os, "name", "nt")
+    monkeypatch.setattr(aven_main.ctypes, "windll", SimpleNamespace(kernel32=kernel), raising=False)
+    assert aven_main._enable_windows_ansi() is True
+    assert kernel.code_page == 65001
+
+    monkeypatch.setattr(aven_main.ctypes, "windll", SimpleNamespace(kernel32=Kernel(get_ok=False)), raising=False)
+    assert aven_main._enable_windows_ansi() is False
+    monkeypatch.setattr(aven_main.ctypes, "windll", SimpleNamespace(kernel32=Kernel(set_ok=False)), raising=False)
+    assert aven_main._enable_windows_ansi() is False
+
+
+def test_enable_windows_ansi_handles_missing_or_incompatible_api(monkeypatch):
+    monkeypatch.setattr(aven_main.os, "name", "nt")
+    monkeypatch.setattr(aven_main.ctypes, "windll", SimpleNamespace(), raising=False)
+    assert aven_main._enable_windows_ansi() is False
+
+
+def test_configure_console_reconfigures_streams_and_sets_ansi(monkeypatch):
+    calls = []
+    class Stream:
+        def reconfigure(self, **kwargs):
+            calls.append(kwargs)
+    enabled = []
+    monkeypatch.setattr(aven_main, "_enable_windows_ansi", lambda: True)
+    monkeypatch.setattr(aven_main, "set_ansi_enabled", enabled.append)
+    aven_main.configure_console([Stream()])
+    assert calls == [{"encoding": "utf-8", "errors": "replace"}]
+    assert enabled == [True]
+
+
+def test_serve_web_runs_and_closes_server_on_keyboard_interrupt(monkeypatch, capsys):
+    class Server:
+        server_port = 18765
+        restart_requested = SimpleNamespace(is_set=lambda: False)
+        closed = False
+        def serve_forever(self):
+            raise KeyboardInterrupt
+        def server_close(self):
+            self.closed = True
+    server = Server()
+    class App:
+        device_profile = _profile(localhost_enabled=True)
+        engine_name = "Aven"
+        mode_label = "VERIFIED MODE"
+        device_name = "test-device"
+        user_name = None
+    monkeypatch.setattr(aven_main, "_load_app_class", lambda: App)
+    monkeypatch.setattr(aven_main, "configure_console", lambda: None)
+    monkeypatch.setattr("aven.web_server.create_server", lambda *_a, **_kw: server)
+    serve_web(["--host", "0.0.0.0", "--port", "18765"])
+    output = capsys.readouterr().out
+    assert "127.0.0.1:18765" in output
+    assert "localhost kapatıldı" in output
+    assert server.closed
+
+
+def test_serve_web_restarts_when_server_requests_restart(monkeypatch, capsys):
+    class Server:
+        server_port = 8765
+        def __init__(self, restart):
+            self.restart_requested = SimpleNamespace(is_set=lambda: restart)
+            self.closed = False
+        def serve_forever(self):
+            if not self.restart_requested.is_set():
+                raise KeyboardInterrupt
+        def server_close(self):
+            self.closed = True
+    servers = iter([Server(True), Server(False)])
+    class App:
+        device_profile = _profile(localhost_enabled=True)
+        engine_name = "Aven"
+        mode_label = "VERIFIED MODE"
+        device_name = None
+        user_name = None
+    monkeypatch.setattr(aven_main, "_load_app_class", lambda: App)
+    monkeypatch.setattr(aven_main, "configure_console", lambda: None)
+    monkeypatch.setattr("aven.web_server.create_server", lambda *_a, **_kw: next(servers))
+    serve_web(["--port", "8765"])
+    output = capsys.readouterr().out
+    assert "Aven yeniden başladı." in output
+    assert output.count("Aven localhost hazır") == 2
+
+
+def test_serve_web_rethrows_non_port_os_errors(monkeypatch):
+    class App:
+        device_profile = _profile(localhost_enabled=True)
+    monkeypatch.setattr(aven_main, "_load_app_class", lambda: App)
+    monkeypatch.setattr(aven_main, "configure_console", lambda: None)
+    monkeypatch.setattr("aven.web_server.create_server", lambda *_a, **_kw: (_ for _ in ()).throw(OSError(13, "Permission denied")))
+    import pytest
+    with pytest.raises(OSError, match="Permission denied"):
+        serve_web(["--host", "127.0.0.1"])
+
+
+def test_serve_web_uses_environment_defaults(monkeypatch):
+    captured = []
+    class Server:
+        server_port = 9000
+        restart_requested = SimpleNamespace(is_set=lambda: False)
+        def serve_forever(self):
+            raise KeyboardInterrupt
+        def server_close(self):
+            pass
+    class App:
+        device_profile = _profile(localhost_enabled=True)
+        engine_name = "Aven"
+        mode_label = "VERIFIED MODE"
+        device_name = None
+        user_name = None
+    monkeypatch.setenv("AVEN_WEB_HOST", "127.0.0.1")
+    monkeypatch.setenv("AVEN_WEB_PORT", "9000")
+    monkeypatch.setenv("AVEN_WEB_TOKEN", "local-token")
+    monkeypatch.setattr(aven_main, "_load_app_class", lambda: App)
+    monkeypatch.setattr(aven_main, "configure_console", lambda: None)
+    monkeypatch.setattr("aven.web_server.create_server", lambda app, **kwargs: captured.append(kwargs) or Server())
+    serve_web([])
+    assert captured[0]["host"] == "127.0.0.1"
+    assert captured[0]["port"] == 9000
+    assert captured[0]["token"] == "local-token"
+
+
+def test_train_local_reports_progress_and_keyboard_interrupt(monkeypatch, capsys, tmp_path):
+    created = {}
+    class Learner:
+        def __init__(self, memory_path, *, step_budget_ms):
+            created["memory"] = memory_path
+            created["budget"] = step_budget_ms
+    class Trainer:
+        def __init__(self, learner, source, *, checkpoint_path, delay_ms, reset):
+            created.update(source=source, checkpoint=checkpoint_path, delay=delay_ms, reset=reset)
+            self.source_path = source
+            self.index = 2
+            self.records = [1, 2, 3]
+        def run(self, *, max_examples):
+            created["limit"] = max_examples
+            return SimpleNamespace(index=3, total=3, processed=1, completed=True)
+    monkeypatch.setattr(aven_main, "IncrementalLearner", Learner)
+    monkeypatch.setattr(aven_main, "LocalCorpusTrainer", Trainer)
+    monkeypatch.setattr(aven_main, "configure_console", lambda: None)
+    train_local(["--source", str(tmp_path / "corpus.json"), "--checkpoint", str(tmp_path / "state.json"), "--delay-ms", "7", "--budget-ms", "2", "--limit", "1", "--reset"])
+    output = capsys.readouterr().out
+    assert "Eğitim ilerlemesi: 3/3" in output
+    assert created["budget"] == 2
+    assert created["delay"] == 7
+    assert created["limit"] == 1
+    assert created["reset"] is True
+
+    class Interrupted(Trainer):
+        def run(self, *, max_examples):
+            raise KeyboardInterrupt
+    monkeypatch.setattr(aven_main, "LocalCorpusTrainer", Interrupted)
+    train_local(["--source", str(tmp_path / "corpus.json"), "--checkpoint", str(tmp_path / "state.json")])
+    assert "Eğitim durduruldu" in capsys.readouterr().out
+
+
+def test_rebuild_mode_confirmation_path(monkeypatch, capsys):
+    class App:
+        def __init__(self, **_kwargs):
+            pass
+        def confirm_rebuild_mode(self):
+            return "Onay bekleniyor."
+    monkeypatch.setattr(aven_main, "_load_app_class", lambda: App)
+    monkeypatch.setattr(aven_main, "configure_console", lambda: None)
+    rebuild_mode([])
+    assert "Onay bekleniyor" in capsys.readouterr().out
+
+
+def test_main_dispatches_recovery_core_serve_train_rebuild_and_token(monkeypatch):
+    from aven import recovery
+    calls = []
+    monkeypatch.setattr(recovery, "recovery_command", lambda args: calls.append(("recovery", args)))
+    monkeypatch.setattr(recovery, "core_command", lambda args: calls.append(("core", args)))
+    monkeypatch.setattr(aven_main, "serve_web", lambda args: calls.append(("serve", args)))
+    monkeypatch.setattr(aven_main, "train_local", lambda args: calls.append(("train", args)))
+    monkeypatch.setattr(aven_main, "rebuild_mode", lambda args: calls.append(("rebuild", args)))
+    monkeypatch.setattr(aven_main, "link_token", lambda args: calls.append(("token", args)))
+    for args in [
+        [".recovery", "--latest"], ["core", "backups"], ["serve", "--port", "7"],
+        ["eğit", "--limit", "3"], ["rebuild-mode", "--yes"], ["linktoken", "--show"],
+    ]:
+        main(args)
+    assert [row[0] for row in calls] == ["recovery", "core", "serve", "train", "rebuild", "token"]
+    assert calls[0][1] == ["--latest"]
+
+
+def test_main_interactive_chat_and_eof_goodbye(monkeypatch, capsys):
+    class App:
+        def __init__(self, **_kwargs):
+            pass
+        engine_name = "Aven"
+        mode_label = "VERIFIED MODE"
+        device_name = None
+        user_name = None
+        assistant_name = "Aven"
+        should_exit = False
+        def handle(self, message):
+            self.should_exit = True
+            return "Yanıt."
+    monkeypatch.setattr(aven_main, "configure_console", lambda: None)
+    monkeypatch.setattr(aven_main, "_load_app_class", lambda: App)
+    monkeypatch.setattr(aven_main, "build_banner", lambda *_args: "Aven banner")
+    monkeypatch.setattr(builtins, "input", lambda _prompt: "merhaba")
+    main([])
+    output = capsys.readouterr().out
+    assert "Aven banner" in output and "Aven: Yanıt." in output
+
+    monkeypatch.setattr(builtins, "input", lambda _prompt: (_ for _ in ()).throw(EOFError()))
+    main([])
+    assert "Görüşürüz" in capsys.readouterr().out
+
+
+def test_main_uses_sys_argv_when_arguments_are_omitted(monkeypatch):
+    calls = []
+    monkeypatch.setattr(aven_main.sys, "argv", ["aven", "serve", "--port", "7654"])
+    monkeypatch.setattr(aven_main, "serve_web", lambda args: calls.append(args))
+    main()
+    assert calls == [["--port", "7654"]]
