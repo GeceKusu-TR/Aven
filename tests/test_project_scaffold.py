@@ -401,6 +401,8 @@ def test_aven_link_chat_has_a_real_conversation_surface_and_progress_copy():
     assert "Mesaj gönderilemedi." in activity
     assert "scrollToChatBottom" in activity
     assert "setMaxLines(5)" in activity
+    assert "Aven Core tokenı" in activity
+    assert "PREF_CORE_TOKEN" in activity
     assert "kayıt işlendi." in activity
     assert "benzersiz" in activity
     assert "trainingTotal" in activity

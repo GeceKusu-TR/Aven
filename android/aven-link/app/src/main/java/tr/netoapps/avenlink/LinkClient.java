@@ -12,6 +12,7 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 public final class LinkClient {
     private static final int MAX_RESPONSE_BYTES = 32_000;
@@ -46,7 +47,7 @@ public final class LinkClient {
             return false;
         }
         for (String allowed : MEDIA_ACTIONS) {
-            if (allowed.equals(action.trim().toLowerCase())) {
+            if (allowed.equals(action.trim().toLowerCase(Locale.ROOT))) {
                 return true;
             }
         }
@@ -62,7 +63,7 @@ public final class LinkClient {
             if (host == null) {
                 return false;
             }
-            String normalized = host.toLowerCase();
+            String normalized = host.toLowerCase(Locale.ROOT);
             return normalized.equals("localhost")
                     || normalized.equals("127.0.0.1");
         } catch (Exception ignored) {
@@ -99,7 +100,7 @@ public final class LinkClient {
         if (capabilities != null) {
             for (String capability : capabilities) {
                 if (capability != null && capability.trim().length() > 0) {
-                    list.put(capability.trim().toLowerCase());
+                    list.put(capability.trim().toLowerCase(Locale.ROOT));
                 }
             }
         }

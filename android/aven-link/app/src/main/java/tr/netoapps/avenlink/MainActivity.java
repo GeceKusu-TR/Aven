@@ -89,6 +89,8 @@ public final class MainActivity extends Activity {
     private static final String PREF_TRAINING_BUDGET = "training_budget_ms";
     private static final String PREF_USER_NAME = "user_name";
     private static final String PREF_DEVICE_NAME = "device_name";
+    private static final String PREF_CORE_URL = "core_url";
+    private static final String PREF_CORE_TOKEN = "core_token";
 
     private int background;
     private int surface;
@@ -104,6 +106,9 @@ public final class MainActivity extends Activity {
     private int errorContainer;
 
     private EditText urlInput;
+    private EditText tokenInput;
+    private EditText setupUrlInput;
+    private EditText setupTokenInput;
     private EditText nameInput;
     private EditText connectionNameInput;
     private EditText userNameInput;
@@ -510,8 +515,17 @@ public final class MainActivity extends Activity {
         addGap(panel, 18);
 
         TextInputLayout urlField = field("Core adresi", "http://127.0.0.1:8765", false);
-        urlInput = urlField.getEditText();
+        setupUrlInput = urlField.getEditText();
         panel.addView(urlField, fullWidthParams());
+        addGap(panel, 10);
+        TextInputLayout tokenField = field("Aven Core tokenı", "Yerel bağlantıda boş", false);
+        setupTokenInput = tokenField.getEditText();
+        tokenField.setEndIconMode(TextInputLayout.END_ICON_PASSWORD_TOGGLE);
+        setupTokenInput.setInputType(
+                InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_VARIATION_PASSWORD
+        );
+        panel.addView(tokenField, fullWidthParams());
         addGap(panel, 10);
 
         TextInputLayout nameField = field("Cihaz adı", "Telefon adı", false);
@@ -847,6 +861,15 @@ public final class MainActivity extends Activity {
         TextInputLayout urlField = field("Sunucu URL'si", "http://127.0.0.1:8765", false);
         urlInput = urlField.getEditText();
         content.addView(urlField, fullWidthParams());
+        addGap(content, 12);
+        TextInputLayout tokenField = field("Aven Core erişim tokenı", "Yerel bağlantıda boş bırakın", false);
+        tokenInput = tokenField.getEditText();
+        tokenField.setEndIconMode(TextInputLayout.END_ICON_PASSWORD_TOGGLE);
+        tokenInput.setInputType(
+                InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_VARIATION_PASSWORD
+        );
+        content.addView(tokenField, fullWidthParams());
         addGap(content, 12);
 
         LinearLayout connectionRow = row();
@@ -1574,7 +1597,14 @@ public final class MainActivity extends Activity {
 
     private void connect() {
         requestNotificationPermission();
-        final String url = urlInput.getText().toString().trim();
+        EditText activeUrlInput = activeTabIndex == 0 ? setupUrlInput : urlInput;
+        EditText activeTokenInput = activeTabIndex == 0 ? setupTokenInput : tokenInput;
+        final String url = activeUrlInput == null
+                ? ""
+                : activeUrlInput.getText().toString().trim();
+        final String token = activeTokenInput == null
+                ? ""
+                : activeTokenInput.getText().toString().trim();
         EditText activeNameInput = activeTabIndex == 2 ? nameInput : connectionNameInput;
         String rawDeviceName = activeNameInput == null
                 ? ""
@@ -1583,7 +1613,11 @@ public final class MainActivity extends Activity {
             rawDeviceName = phoneIdentityName();
         }
         final String name = LinkClient.normalizeName(rawDeviceName);
-        coreSettingsPreferences.edit().putString(PREF_DEVICE_NAME, rawDeviceName).apply();
+        coreSettingsPreferences.edit()
+                .putString(PREF_DEVICE_NAME, rawDeviceName)
+                .putString(PREF_CORE_URL, url)
+                .putString(PREF_CORE_TOKEN, token)
+                .apply();
         if (url.length() == 0) {
             statusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
             return;
@@ -1592,10 +1626,10 @@ public final class MainActivity extends Activity {
         statusText.setText("Aven Core deneniyor...");
         executor.execute(() -> {
             try {
-                LinkClient client = new LinkClient(url, "");
+                LinkClient client = new LinkClient(url, token);
                 JSONObject health = client.health();
                 String remoteAssistantName = health.optString("assistant_name", "Aven");
-                LinkService.start(this, url, "", name);
+                LinkService.start(this, url, token, name);
                 runOnUiThread(() -> {
                     assistantName = remoteAssistantName;
                     if (hasRemoteUserName(health)) {
@@ -1953,11 +1987,22 @@ public final class MainActivity extends Activity {
     }
 
     private LinkClient coreClient() {
-        if (urlInput == null) {
+        EditText activeUrlInput = activeTabIndex == 0 ? setupUrlInput : urlInput;
+        EditText activeTokenInput = activeTabIndex == 0 ? setupTokenInput : tokenInput;
+        if (activeUrlInput == null) {
             return null;
         }
-        String url = urlInput.getText().toString().trim();
-        return url.length() == 0 ? null : new LinkClient(url, "");
+        String url = activeUrlInput.getText().toString().trim();
+        String token = activeTokenInput == null
+                ? coreSettingsPreferences.getString(PREF_CORE_TOKEN, "")
+                : activeTokenInput.getText().toString().trim();
+        if (url.length() > 0) {
+            coreSettingsPreferences.edit()
+                    .putString(PREF_CORE_URL, url)
+                    .putString(PREF_CORE_TOKEN, token)
+                    .apply();
+        }
+        return url.length() == 0 ? null : new LinkClient(url, token);
     }
 
     private String connectionError(Exception error) {
@@ -2014,6 +2059,24 @@ public final class MainActivity extends Activity {
     private void restoreLocalCoreSettings() {
         if (coreSettingsPreferences == null) {
             return;
+        }
+        if (urlInput != null) {
+            urlInput.setText(coreSettingsPreferences.getString(
+                    PREF_CORE_URL,
+                    "http://127.0.0.1:8765"
+            ));
+        }
+        if (setupUrlInput != null) {
+            setupUrlInput.setText(coreSettingsPreferences.getString(
+                    PREF_CORE_URL,
+                    "http://127.0.0.1:8765"
+            ));
+        }
+        if (tokenInput != null) {
+            tokenInput.setText(coreSettingsPreferences.getString(PREF_CORE_TOKEN, ""));
+        }
+        if (setupTokenInput != null) {
+            setupTokenInput.setText(coreSettingsPreferences.getString(PREF_CORE_TOKEN, ""));
         }
         if (memoryLimitInput != null) {
             memoryLimitInput.setText(coreSettingsPreferences.getString(
