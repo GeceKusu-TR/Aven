@@ -5,6 +5,7 @@ def make_app(tmp_path):
     return AvenApp(
         memory_path=tmp_path / "memory.db",
         profile_path=tmp_path / "profile.json",
+        remote_profile_path=tmp_path / "remote-profile.json",
     )
 
 
@@ -58,3 +59,22 @@ def test_help_teaches_natural_personalization_instead_of_commands(tmp_path):
 
     assert "Benim adım" in help_text
     assert "/ad <isim>" not in help_text
+
+
+def test_remote_profile_commands_apply_refresh_and_disable(tmp_path):
+    app = make_app(tmp_path)
+    payload = {"schema": 1, "engine_name": "Aven Core", "assistant_label": "Neto"}
+    app.remote_profile_store.fetcher = lambda _: payload.copy()
+
+    assert "kapalı" in app.handle("/githubprofil")
+    assert "uygulandı" in app.handle("/githubprofil aç")
+    assert app.remote_profile_state.active.assistant_label == "Neto"
+
+    payload["assistant_label"] = "Nora"
+    assert "uygulandı" in app.handle("/githubprofil yenile")
+    assert app.remote_profile_state.active.assistant_label == "Nora"
+    assert app.remote_profile_store.load().active.assistant_label == "Nora"
+
+    assert "Yerel profil korunuyor" in app.handle("/githubprofil kapat")
+    assert not app.remote_profile_store.load().enabled
+    assert "kapalı" in app.handle("/githubprofil")

@@ -131,15 +131,36 @@ class LocalCorpusTrainer:
         source_path: Path,
         *,
         checkpoint_path: Path,
+        checkpoint_roots: tuple[Path, ...] = (),
         delay_ms: int = 100,
         reset: bool = False,
     ) -> None:
         self.learner = learner
-        self.source_path = Path(source_path).resolve()
-        self.checkpoint_path = Path(checkpoint_path)
+        self.source_path = Path(source_path).expanduser().resolve()
+        self.checkpoint_path = Path(checkpoint_path).expanduser().resolve()
+        self.checkpoint_roots = tuple(
+            Path(root).expanduser().resolve() for root in checkpoint_roots
+        )
         self.delay_seconds = max(0, int(delay_ms)) / 1000
+        self._validate_checkpoint_path()
         self.records = self._load_records()
         self.index = 0 if reset else self._load_index()
+
+    def _validate_checkpoint_path(self) -> None:
+        allowed_roots = (
+            self.source_path.parent,
+            Path.home() / ".aven",
+            *self.checkpoint_roots,
+        )
+        for root in allowed_roots:
+            try:
+                self.checkpoint_path.relative_to(root.resolve())
+                return
+            except ValueError:
+                continue
+        raise ValueError(
+            "Eğitim checkpoint yolu kaynak klasörünün veya ~/.aven dizininin içinde olmalı."
+        )
 
     def _load_records(self) -> list[Any]:
         with self.source_path.open("r", encoding="utf-8") as source:
@@ -163,6 +184,7 @@ class LocalCorpusTrainer:
         return digest.hexdigest()
 
     def _load_index(self) -> int:
+        self._validate_checkpoint_path()
         try:
             payload = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         except (FileNotFoundError, OSError, json.JSONDecodeError):

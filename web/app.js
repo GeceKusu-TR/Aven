@@ -23,8 +23,12 @@
   };
 
   function apiUrl(path) {
-    if (!token) return path;
-    return path + (path.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(token);
+    const url = new URL(path, window.location.origin);
+    if (url.origin !== window.location.origin || !url.pathname.startsWith("/api/")) {
+      throw new Error("Aven API yalnızca aynı kaynaktan çağrılabilir.");
+    }
+    if (token) url.searchParams.set("token", token);
+    return url.pathname + url.search;
   }
 
   async function request(path, options) {
@@ -204,7 +208,7 @@
     target.textContent = "Tanılama çalışıyor...";
     try { target.textContent = (await request("/api/doctor")).text; }
     catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   }
 
   async function loadCapabilities() {
@@ -212,7 +216,7 @@
     target.textContent = "Cihaz yetenekleri okunuyor...";
     try { target.textContent = (await request("/api/capabilities")).text; }
     catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   }
 
   async function loadPlugins() {
@@ -233,14 +237,14 @@
         target.appendChild(item);
       });
     } catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   }
 
   document.querySelectorAll("[data-view]").forEach((element) => {
     element.addEventListener("click", () => setPanel(element.dataset.view));
   });
   document.getElementById("close-workspace").addEventListener("click", () => workspace.classList.remove("visible"));
-  document.getElementById("refresh-status").addEventListener("click", () => { loadStatus(); loadActivity(); });
+  document.getElementById("refresh-status").addEventListener("click", () => { void loadStatus(); void loadActivity(); });
   document.getElementById("open-console").addEventListener("click", () => setPanel("chat"));
 
   const netAction = document.getElementById("net-action");
@@ -262,7 +266,7 @@
     try {
       target.textContent = (await request("/api/netops", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ request: command }) })).text;
     } catch (error) { target.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   });
 
   document.querySelectorAll("[data-suggestion]").forEach((button) => {
@@ -342,7 +346,7 @@
     result.textContent = "Sayfa okunuyor...";
     try { result.textContent = (await request("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "/oku " + url }) })).reply; }
     catch (error) { result.textContent = error.message; }
-    loadActivity();
+    void loadActivity();
   });
 
   document.getElementById("profile-form").addEventListener("submit", async (event) => {
@@ -369,7 +373,7 @@
     }
   });
 
-  loadStatus();
-  loadActivity();
+  void loadStatus();
+  void loadActivity();
   window.setInterval(loadActivity, 2000);
 })();

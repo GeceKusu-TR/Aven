@@ -65,9 +65,24 @@ public final class LinkClient {
             }
             String normalized = host.toLowerCase(Locale.ROOT);
             return normalized.equals("localhost")
-                    || normalized.equals("127.0.0.1")
-                    || normalized.equals("::1")
-                    || normalized.equals("[::1]");
+                    || normalized.equals("127.0.0.1");
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    public static boolean isAllowedServerUrl(String value) {
+        if (value == null || value.trim().length() == 0) {
+            return false;
+        }
+        try {
+            URI uri = new URI(value.trim());
+            String scheme = uri.getScheme();
+            if (scheme == null || uri.getHost() == null || uri.getUserInfo() != null) {
+                return false;
+            }
+            return "https".equalsIgnoreCase(scheme)
+                    || ("http".equalsIgnoreCase(scheme) && isLoopbackUrl(value));
         } catch (Exception ignored) {
             return false;
         }
@@ -177,8 +192,12 @@ public final class LinkClient {
         if (baseUrl.length() == 0) {
             throw new IOException("Aven Core adresi boş.");
         }
+        if (!isAllowedServerUrl(baseUrl)) {
+            throw new IOException("Aven Core için HTTPS veya yerel HTTP adresi kullanın.");
+        }
         HttpURLConnection connection =
                 (HttpURLConnection) new URL(baseUrl + path).openConnection();
+        connection.setInstanceFollowRedirects(false);
         connection.setRequestMethod(method);
         connection.setConnectTimeout(5_000);
         connection.setReadTimeout(8_000);

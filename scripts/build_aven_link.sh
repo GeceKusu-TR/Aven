@@ -4,7 +4,7 @@ set -eu
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="$ROOT/android/aven-link"
 
-if [ ! -x "$PROJECT/gradlew" ]; then
+if [[ ! -x "$PROJECT/gradlew" ]]; then
     echo "Aven Link Gradle Wrapper bulunamadi: $PROJECT/gradlew" >&2
     exit 1
 fi

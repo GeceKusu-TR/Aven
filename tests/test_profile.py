@@ -1,4 +1,8 @@
-from aven.profile import PersonalResponseEngine, ProfileStore, UserProfile
+from aven.profile import (
+    PersonalResponseEngine,
+    ProfileStore,
+    UserProfile,
+)
 
 
 def test_profile_store_round_trips_name_and_custom_replies(tmp_path):
@@ -29,3 +33,10 @@ def test_personal_response_engine_uses_name_and_custom_trigger():
     assert engine.custom_reply("NABER?") == "İyiyim Deniz, sen nasılsın?"
     assert "Deniz" in engine.greeting(0)
     assert engine.custom_reply("başka") is None
+
+
+def test_profile_extractors_preserve_turkish_name_and_reaction_phrases():
+    assert PersonalResponseEngine.extract_name("Benim adım Deniz.") == "Deniz"
+    assert PersonalResponseEngine.extract_reaction_instruction(
+        "merhaba deyince hoş geldin de"
+    ) == ("merhaba", "hoş geldin")

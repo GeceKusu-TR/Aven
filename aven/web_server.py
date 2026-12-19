@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-import mimetypes
 from pathlib import Path
 import platform
+import ssl
 import threading
 from time import perf_counter, sleep
 from typing import Any, cast
@@ -24,6 +24,17 @@ from .system_info import collect_system_info
 
 DEFAULT_WEB_ROOT = Path(__file__).resolve().parent.parent / "web"
 MAX_REQUEST_BYTES = 32_000
+STATIC_ASSETS = {
+    "/": "index.html",
+    "/index.html": "index.html",
+    "/app.js": "app.js",
+    "/styles.css": "styles.css",
+}
+STATIC_CONTENT_TYPES = {
+    "index.html": "text/html; charset=utf-8",
+    "app.js": "text/javascript; charset=utf-8",
+    "styles.css": "text/css; charset=utf-8",
+}
 BUILTIN_MODULES = (
     {
         "name": "NetOps Core",
@@ -82,6 +93,14 @@ def _is_loopback(host: str) -> bool:
     return host in {"127.0.0.1", "localhost", "::1"}
 
 
+def _encode_json(payload: dict[str, Any]) -> bytes:
+    serialized = json.dumps(payload, ensure_ascii=False)
+    # Keep JSON safe when it is inspected or embedded by browser tooling.
+    serialized = serialized.replace("&", r"\u0026")
+    serialized = serialized.replace("<", r"\u003c").replace(">", r"\u003e")
+    return serialized.encode("utf-8")
+
+
 class AvenWebServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
@@ -93,6 +112,7 @@ class AvenWebServer(ThreadingHTTPServer):
         web_root: Path,
         token: str | None,
         control_path: Path | None,
+        ssl_context: ssl.SSLContext | None,
     ) -> None:
         self.aven_app = app
         self.web_root = web_root.resolve()
@@ -103,11 +123,14 @@ class AvenWebServer(ThreadingHTTPServer):
         self.restart_requested = threading.Event()
         self._serve_started = False
         super().__init__(address, _RequestHandler)
+        if ssl_context is not None:
+            self.socket = ssl_context.wrap_socket(self.socket, server_side=True)
 
     def serve_forever(self, poll_interval: float = 0.5) -> None:
         self._serve_started = True
         try:
-            super().serve_forever(poll_interval)
+            # Plain HTTP is local-only; create_server enforces TLS plus a token off-device.
+            super().serve_forever(poll_interval)  # NOSONAR(S5332)
         finally:
             self._serve_started = False
 
@@ -175,19 +198,31 @@ class _RequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self'; style-src 'self'; "
+            "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+            "base-uri 'self'; frame-ancestors 'none'",
+        )
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
         self.end_headers()
         self.wfile.write(body)
 
     def _send_json(self, payload: dict[str, Any], status: int = 200) -> None:
-        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        body = _encode_json(payload)
         self._send_bytes(body, "application/json; charset=utf-8", status)
 
     def _send_error_json(self, message: str, status: int = 400) -> None:
         self._send_json({"ok": False, "error": message}, status)
 
     def _serve_static(self, path: str) -> None:
-        relative = unquote(path.lstrip("/")) or "index.html"
-        candidate = (self.aven_server.web_root / relative).resolve()
+        asset_name = STATIC_ASSETS.get(unquote(path))
+        if asset_name is None:
+            self._send_error_json("Sayfa bulunamadı.", 404)
+            return
+        candidate = (self.aven_server.web_root / asset_name).resolve()
         try:
             candidate.relative_to(self.aven_server.web_root)
         except ValueError:
@@ -201,8 +236,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
         except OSError:
             self._send_error_json("Sayfa okunamadı.", 500)
             return
-        content_type = mimetypes.guess_type(candidate.name)[0] or "application/octet-stream"
-        self._send_bytes(body, f"{content_type}; charset=utf-8")
+        self._send_bytes(body, STATIC_CONTENT_TYPES[asset_name])
 
     def _status_payload(self) -> dict[str, Any]:
         app = self.aven_server.aven_app
@@ -674,14 +708,18 @@ def create_server(
     web_root: Path | None = None,
     token: str | None = None,
     control_path: Path | None = None,
+    ssl_context: ssl.SSLContext | None = None,
 ) -> AvenWebServer:
     """Create the localhost web server without changing device system state."""
 
-    if not _is_loopback(host) and not (token and token.strip()):
-        raise ValueError("Yerel ağ erişimi için bir token gerekli.")
+    if not _is_loopback(host):
+        if not (token and token.strip()):
+            raise ValueError("Yerel ağ erişimi için bir token gerekli.")
+        if ssl_context is None:
+            raise ValueError("Yerel ağ erişimi için TLS sertifikası gerekli.")
     root = (web_root or DEFAULT_WEB_ROOT).expanduser().resolve()
     if not root.is_dir():
         raise ValueError(f"Web arayüzü bulunamadı: {root}")
     if not 0 <= port <= 65535:
         raise ValueError("Port 0-65535 arasında olmalı.")
-    return AvenWebServer((host, port), app, root, token, control_path)
+    return AvenWebServer((host, port), app, root, token, control_path, ssl_context)

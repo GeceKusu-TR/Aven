@@ -177,6 +177,7 @@ class CoreControl:
                 learner,
                 self.source_path,
                 checkpoint_path=self.checkpoint_path,
+                checkpoint_roots=(self.settings_path.parent,),
                 delay_ms=int(self._settings["training_delay_ms"]),
                 reset=reset,
             )

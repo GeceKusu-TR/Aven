@@ -15,7 +15,7 @@ from pathlib import Path, PurePosixPath
 import re
 from typing import Any, Iterable
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import zipfile
 
 
@@ -232,18 +232,56 @@ def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
 
 def _allowed_remote_url(source: str) -> bool:
     parsed = urlparse(source)
-    return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    return (
+        parsed.scheme.casefold() == "https"
+        and parsed.hostname in ALLOWED_HOSTS
+        and parsed.username is None
+        and parsed.password is None
+        and port in {None, 443}
+        and not parsed.fragment
+        and bool(parsed.path)
+    )
+
+
+class _AllowlistedRedirectHandler(HTTPRedirectHandler):
+    """Reject unsafe redirect targets before urllib sends the redirected request."""
+
+    def redirect_request(
+        self,
+        req: Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> Request | None:
+        if not _allowed_remote_url(newurl):
+            raise RecoveryError("İndirme izinli GitHub adresi dışına yönlendirildi.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
     value = str(source)
-    if _allowed_remote_url(value):
+    parsed = urlparse(value)
+    if parsed.scheme and parsed.scheme.casefold() in {"http", "https"}:
+        if value != DEFAULT_RECOVERY_URL or not _allowed_remote_url(value):
+            raise RecoveryError("Yalnızca resmi Aven recovery URL'si indirilebilir.")
+    if value == DEFAULT_RECOVERY_URL:
         destination_dir = Path.home() / ".aven" / "recovery" / "downloads"
         destination_dir.mkdir(parents=True, exist_ok=True)
         destination = destination_dir / "incoming.avn"
-        request = Request(value, headers={"User-Agent": "Aven-Recovery/7.0"})
+        request = Request(
+            DEFAULT_RECOVERY_URL,
+            headers={"User-Agent": "Aven-Recovery/7.0"},
+        )
         try:
-            with urlopen(request, timeout=20) as response:
+            with build_opener(_AllowlistedRedirectHandler()).open(
+                request, timeout=20
+            ) as response:
                 final_url = response.geturl()
                 if not _allowed_remote_url(final_url):
                     raise RecoveryError("İndirme izinli GitHub adresi dışına yönlendirildi.")

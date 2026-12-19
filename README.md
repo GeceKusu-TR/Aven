@@ -28,10 +28,10 @@
 <p align="center">
   <a href="https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Aven"><img alt="Canlı OpenSSF Scorecard puanı" src="https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Aven/badge?refresh=1"></a>
   <a href="https://codecov.io/gh/GeceKusu-TR/Aven"><img alt="Canlı Codecov kapsamı" src="https://codecov.io/gh/GeceKusu-TR/Aven/branch/main/graph/badge.svg"></a>
-  <a href="https://sonarcloud.io/"><img alt="SonarQube Cloud bağlantısı bekleniyor" src="https://img.shields.io/badge/SonarQube-connect%20project-f0ad4e?style=flat-square"></a>
-  <a href="https://github.com/ossf/criticality_score#public-data"><img alt="Criticality Score için güncel veri yok" src="https://img.shields.io/badge/Criticality-data%20paused-f0ad4e?style=flat-square"></a>
-  <a href="https://www.bestpractices.dev/"><img alt="OpenSSF Best Practices değerlendirmesi bekliyor" src="https://img.shields.io/badge/Best%20Practices-assessment%20pending-f0ad4e?style=flat-square"></a>
-  <a href="https://github.com/GeceKusu-TR/Aven/blob/main/.github/workflows/release.yml"><img alt="SLSA seviyesi henüz doğrulanmadı" src="https://img.shields.io/badge/SLSA-level%20not%20verified-4aa3a1?style=flat-square"></a>
+  <a href="https://sonarcloud.io/project/overview?id=GeceKusu-TR_Aven"><img alt="SonarCloud kalite kapısı" src="https://sonarcloud.io/api/project_badges/measure?project=GeceKusu-TR_Aven&amp;metric=alert_status"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/blob/criticality-data/criticality.json"><img alt="OpenSSF Criticality Score, yalnızca GitHub sinyalleri; deps.dev hariç" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FGeceKusu-TR%2FAven%2Fcriticality-data%2Fcriticality-badge.json"></a>
+  <a href="https://www.bestpractices.dev/en/projects/18111/baseline-1"><img alt="OpenSSF Baseline Level 1: 100% achieved" src="https://www.bestpractices.dev/projects/18111/baseline"></a>
+  <a href="https://github.com/GeceKusu-TR/Aven/blob/main/.github/workflows/release.yml"><img alt="SLSA Build L3 workflow configured; first verified release pending" src="https://img.shields.io/badge/SLSA-Build%20L3%20configured-4aa3a1?style=flat-square"></a>
 </p>
 
 <p align="center"><sub>COMMUNITY PULSE / CHAOSS-INSPIRED REPOSITORY SIGNALS</sub></p>
@@ -41,8 +41,6 @@
   <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="Kapatılan issue sayısı" src="https://img.shields.io/github/issues-closed/GeceKusu-TR/Aven?label=issues%20closed&amp;style=flat-square&amp;color=59636e"></a>
   <a href="https://www.chaoss.community/kb-metrics-and-metrics-models/"><img alt="Son yayın tarihi" src="https://img.shields.io/github/release-date/GeceKusu-TR/Aven?label=last%20release&amp;style=flat-square&amp;color=59636e"></a>
 </p>
-
-<p align="center"><sub>Gerçek puanlar sağlayıcıların analizinden sonra görünür. CHAOSS rozetleri ham GitHub sinyalleridir; tek bir sağlık puanı değildir.</sub></p>
 
 Aven, harici yapay zeka modeli veya ücretli API kullanmadan çalışan,
 NetOps ölçümleri, Türkçe web araştırması, yerel hafıza ve güvenli cihaz

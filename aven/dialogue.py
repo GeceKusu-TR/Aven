@@ -346,14 +346,15 @@ class DialogueEngine:
 
     @staticmethod
     def _direct_phrase(message: str) -> str | None:
-        match = re.match(
-            r"^\s*(?:bana|şunu)\s+(.+?)\s+(?:de|söyle)\s*[.!?]?\s*$",
-            message,
-            flags=re.IGNORECASE,
-        )
-        if not match:
+        clean = " ".join(message.split())
+        if clean.endswith((".", "!", "?")):
+            clean = clean[:-1].rstrip()
+        parts = clean.split()
+        if len(parts) < 3 or parts[0].casefold() not in {"bana", "şunu"}:
             return None
-        phrase = match.group(1).strip()
+        if parts[-1].casefold() not in {"de", "söyle"}:
+            return None
+        phrase = " ".join(parts[1:-1]).strip()
         return phrase[:300] or None
 
     def is_direct_phrase(self, message: str) -> bool:

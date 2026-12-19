@@ -1,4 +1,5 @@
 import json
+import pytest
 
 from aven.incremental_learning import IncrementalLearner
 from aven.trainer import LocalCorpusTrainer
@@ -199,4 +200,20 @@ def test_local_corpus_trainer_continues_after_corpus_is_appended(tmp_path):
     assert second.processed == 1
     assert second.index == 2
     assert learner.snapshot().examples == 2
+
+
+def test_local_corpus_trainer_rejects_checkpoint_outside_trusted_state_roots(tmp_path):
+    source = tmp_path / "corpus" / "corpus.json"
+    source.parent.mkdir()
+    source.write_text(json.dumps([]), encoding="utf-8")
+    outside = tmp_path / "outside" / "checkpoint.json"
+    learner = IncrementalLearner(tmp_path / "memory.db", step_budget_ms=5)
+
+    with pytest.raises(ValueError, match="checkpoint"):
+        LocalCorpusTrainer(
+            learner,
+            source,
+            checkpoint_path=outside,
+            delay_ms=0,
+        )
 

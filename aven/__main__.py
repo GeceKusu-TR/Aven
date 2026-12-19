@@ -6,6 +6,7 @@ import argparse
 import ctypes
 import os
 from pathlib import Path
+import ssl
 import sys
 
 from . import __version__
@@ -140,7 +141,24 @@ def serve_web(argv: list[str] | None = None) -> None:
         default=os.getenv("AVEN_WEB_TOKEN"),
         help="Yerel ağ erişimi için erişim tokenı.",
     )
+    parser.add_argument(
+        "--tls-cert",
+        default=os.getenv("AVEN_WEB_TLS_CERT"),
+        help="Harici ağ erişimi için TLS sertifikası PEM dosyası.",
+    )
+    parser.add_argument(
+        "--tls-key",
+        default=os.getenv("AVEN_WEB_TLS_KEY"),
+        help="Harici ağ erişimi için TLS özel anahtarı PEM dosyası.",
+    )
     options = parser.parse_args(argv)
+    if bool(options.tls_cert) != bool(options.tls_key):
+        parser.error("--tls-cert ve --tls-key birlikte verilmelidir.")
+    tls_context = None
+    if options.tls_cert and options.tls_key:
+        tls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls_context.minimum_version = ssl.TLSVersion.TLSv1_2
+        tls_context.load_cert_chain(options.tls_cert, options.tls_key)
     configure_console()
     app_class = _load_app_class()
     profile_app = app_class()
@@ -163,6 +181,7 @@ def serve_web(argv: list[str] | None = None) -> None:
                 host=host,
                 port=port,
                 token=options.token,
+                ssl_context=tls_context,
             )
         except OSError as error:
             if not is_address_in_use_error(error):
@@ -174,7 +193,8 @@ def serve_web(argv: list[str] | None = None) -> None:
             )
             break
         print(build_banner(app.engine_name, app.mode_label, app.device_name, app.user_name))
-        print(f"\nAven localhost hazır: http://{display_host}:{server.server_port}")
+        scheme = "https" if tls_context is not None else "http"
+        print(f"\nAven localhost hazır: {scheme}://{display_host}:{server.server_port}")
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -7,7 +7,6 @@ import android.app.AlertDialog;
 import android.app.ActivityManager;
 import android.app.DownloadManager;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -19,7 +18,6 @@ import android.database.Cursor;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
-import android.os.BatteryManager;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -1208,16 +1206,7 @@ public final class MainActivity extends Activity {
     }
 
     private int batteryPercent() {
-        Intent battery = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        if (battery == null) {
-            return 0;
-        }
-        int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
-        int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
-        if (level < 0 || scale <= 0) {
-            return 0;
-        }
-        return Math.round(level * 100f / scale);
+        return DeviceSnapshot.batteryPercent(this);
     }
 
     private int memoryPercent() {
