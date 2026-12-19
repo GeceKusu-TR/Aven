@@ -149,7 +149,12 @@ public final class MediaLibrary {
         if (player == null) {
             return false;
         }
-        player.stop();
+        try {
+            player.stop();
+        } catch (IllegalStateException ignored) {
+            // The player may already have reached a terminal state.
+        }
+        releasePlayer();
         state = "stopped";
         return true;
     }

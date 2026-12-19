@@ -47,7 +47,10 @@
     if (view === "android") loadCapabilities();
     if (view === "plugins") loadPlugins();
     if (view === "memory") loadStatus();
-    if (view === "chat") document.getElementById("chat-input").focus();
+    if (view === "chat") {
+      loadConversation();
+      document.getElementById("chat-input").focus();
+    }
     if (scroll) workspace.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -62,6 +65,42 @@
     item.append(label, body);
     log.appendChild(item);
     log.scrollTop = log.scrollHeight;
+  }
+
+  function setChatStatus(text, busy = false) {
+    const target = document.getElementById("chat-status");
+    target.textContent = text;
+    target.classList.toggle("busy", busy);
+  }
+
+  let typingBubble = null;
+  function showTyping() {
+    if (typingBubble) return;
+    const log = document.getElementById("chat-log");
+    typingBubble = document.createElement("div");
+    typingBubble.className = "chat-message assistant typing-message";
+    typingBubble.innerHTML = "<span>" + assistantName + " / LOCAL</span><p><i></i><i></i><i></i></p>";
+    log.appendChild(typingBubble);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function hideTyping() {
+    if (typingBubble) typingBubble.remove();
+    typingBubble = null;
+  }
+
+  async function loadConversation() {
+    try {
+      const data = await request("/api/conversation?limit=12");
+      const log = document.getElementById("chat-log");
+      if (!data.turns || !data.turns.length) return;
+      log.replaceChildren();
+      data.turns.forEach((turn) => {
+        addChatMessage(turn.role === "user" ? "user" : "assistant", turn.text);
+      });
+    } catch (error) {
+      setChatStatus("Geçmiş yüklenemedi: " + error.message);
+    }
   }
 
   function formatTime(timestamp) {
@@ -226,29 +265,72 @@
     loadActivity();
   });
 
+  document.querySelectorAll("[data-suggestion]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById("chat-input");
+      input.value = button.dataset.suggestion || "";
+      input.dispatchEvent(new Event("input"));
+      input.focus();
+    });
+  });
+
+  const chatInput = document.getElementById("chat-input");
+  chatInput.addEventListener("input", () => {
+    chatInput.style.height = "auto";
+    chatInput.style.height = Math.min(chatInput.scrollHeight, 132) + "px";
+  });
+  chatInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      document.getElementById("chat-form").requestSubmit();
+    }
+  });
+
   document.getElementById("chat-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const input = document.getElementById("chat-input");
+    const sendButton = document.querySelector("#chat-form button");
     const message = input.value.trim();
     if (!message) return;
-    addChatMessage("user", message); input.value = "";
+    addChatMessage("user", message);
+    input.value = "";
+    input.style.height = "auto";
+    input.disabled = true;
+    sendButton.disabled = true;
+    showTyping();
+    setChatStatus("Yerel motor yanıt oluşturuyor...", true);
     try {
       const payload = await request("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),
       });
+      hideTyping();
       if (payload.assistant_name) assistantName = payload.assistant_name.toUpperCase();
       if (payload.user_name) userName = payload.user_name;
       renderModeLabel(payload.mode_label);
       addChatMessage("assistant", payload.reply);
       if (payload.should_exit) {
         input.disabled = true;
-        document.querySelector("#chat-form button").disabled = true;
+        sendButton.disabled = true;
         input.placeholder = "Aven kapatıldı; Termux'ta yeniden başlatabilirsin.";
+        setChatStatus("Oturum kapatıldı");
+      } else {
+        setChatStatus("Yanıt tamamlandı · yerel hafıza güncellendi");
       }
     }
-    catch (error) { addChatMessage("assistant", "Bağlantı hatası: " + error.message); }
+    catch (error) {
+      hideTyping();
+      addChatMessage("assistant", "Bağlantı hatası: " + error.message);
+      setChatStatus("Gönderilemedi · yeniden dene");
+    }
+    finally {
+      if (!input.disabled) {
+        input.disabled = false;
+        sendButton.disabled = false;
+        input.focus();
+      }
+    }
     loadStatus();
     loadActivity();
   });

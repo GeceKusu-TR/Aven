@@ -338,6 +338,27 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 }
             )
             return
+        if parsed.path == "/api/conversation":
+            raw_limit = parse_qs(parsed.query).get("limit", ["12"])[0]
+            try:
+                limit = max(1, min(int(raw_limit), 50))
+            except ValueError:
+                limit = 12
+            turns = self.aven_server.aven_app.memory.recent_conversation(limit)
+            self._send_json(
+                {
+                    "ok": True,
+                    "turns": [
+                        {
+                            "role": turn.role,
+                            "text": turn.text,
+                            "created_at": turn.created_at,
+                        }
+                        for turn in turns
+                    ],
+                }
+            )
+            return
         if parsed.path == "/api/doctor":
             self._activity_detail = "Tanılama çalıştırıldı"
             self._send_json({"ok": True, "text": self.aven_server.aven_app.doctor.run()})

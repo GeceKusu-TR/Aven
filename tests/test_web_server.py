@@ -53,6 +53,8 @@ def test_localhost_dashboard_and_health_endpoint(tmp_path):
 
         assert "LOCAL OPERATOR" in html
         assert 'id="metric-learning"' in html
+        assert 'id="chat-suggestions"' in html
+        assert 'id="chat-status"' in html
         assert health["ok"] is True
         assert health["version"].startswith("7.")
     finally:
@@ -119,6 +121,26 @@ def test_profile_name_is_exposed_and_persisted_through_chat_api(tmp_path):
 
         assert chat["user_name"] == "Deniz"
         assert status["user_name"] == "Deniz"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_conversation_api_returns_shared_chat_history(tmp_path):
+    app, server, thread = run_server(tmp_path)
+    app.handle("Merhaba")
+    try:
+        with urlopen(
+            f"http://127.0.0.1:{server.server_port}/api/conversation?limit=12",
+            timeout=2,
+        ) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        assert payload["ok"] is True
+        assert payload["turns"]
+        assert {turn["role"] for turn in payload["turns"]} >= {"user", "assistant"}
+        assert all(turn["text"] for turn in payload["turns"])
     finally:
         server.shutdown()
         server.server_close()

@@ -135,8 +135,16 @@
             </div>
 
             <div class="view-panel hidden" data-panel="chat">
-              <div class="chat-log" id="chat-log"><div class="chat-message assistant"><span>AVEN / LOCAL</span><p>Oturum hazır. Cümleni yaz; ağ araştırması için /ara komutunu açıkça kullan.</p></div></div>
-              <form class="chat-form" id="chat-form"><input id="chat-input" placeholder="Mesaj veya /komut yaz..." autocomplete="off"><button class="primary-button" type="submit">Gönder</button></form>
+              <div class="chat-log" id="chat-log">
+                <div class="chat-message assistant welcome-message"><span>AVEN / LOCAL</span><p>Merhaba. Ne üzerine konuşmak istersin?</p></div>
+              </div>
+              <div class="chat-suggestions" id="chat-suggestions" aria-label="Önerilen başlangıçlar">
+                <button type="button" data-suggestion="Aven ne yapabilir?">Aven ne yapabilir?</button>
+                <button type="button" data-suggestion="Cihazın durumunu göster">Cihazın durumunu göster</button>
+                <button type="button" data-suggestion="/ara Ankara">Ankara'yı araştır</button>
+              </div>
+              <form class="chat-form" id="chat-form"><textarea id="chat-input" rows="1" placeholder="Bir mesaj veya /komut yazın..." autocomplete="off"></textarea><button class="primary-button" type="submit">Gönder</button></form>
+              <div class="chat-status" id="chat-status" role="status" aria-live="polite">Yerel motor hazır</div>
             </div>
 
             <div class="view-panel hidden" data-panel="doctor"><pre class="result-box result-large" id="doctor-result">Tanılama bekleniyor.</pre></div>
