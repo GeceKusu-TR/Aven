@@ -108,9 +108,9 @@ def test_aven_70_installs_termux_api_as_a_required_audio_dependency():
     installer = (ROOT / "install.sh").read_text(encoding="utf-8")
     bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
 
-    assert "Aven 7.0 ses" in installer
+    assert "Aven 8.0 ses" in installer
     assert "API_SELECTED=1" in installer
-    assert "Aven 7.0 ses" in bootstrap
+    assert "Aven 8.0 ses" in bootstrap
     assert "api_selected=1" in bootstrap
 
 

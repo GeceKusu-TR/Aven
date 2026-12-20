@@ -1,4 +1,4 @@
-"""Terminal application for Aven 7.0."""
+"""Terminal application for Aven 8.0."""
 
 from __future__ import annotations
 

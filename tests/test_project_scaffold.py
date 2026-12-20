@@ -252,7 +252,7 @@ def test_aven_link_integrates_the_reference_screen_structure():
     assert "Mesaj yaz" in activity
     assert "Arka planda bağlantı" in activity
     assert "Bildirimler" in activity
-    assert 'CORE_VERSION = "7.0.0"' in activity
+    assert 'CORE_VERSION = "8.0.0"' in activity
 
 
 def test_aven_link_exposes_real_core_memory_training_and_restart_controls():
