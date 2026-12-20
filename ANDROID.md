@@ -50,6 +50,24 @@ Aven'i daha sonra her yerden şu komutla başlat:
 aven
 ```
 
+## Aven 8.0: birleşik NetOps
+
+Termux'ta NetOps için ayrı sunucu gerekmez. Aven sohbetinin kullandığı aynı
+tanılama motorunu terminalden çalıştır:
+
+```sh
+aven net
+aven net durum
+aven net kontrol example.com
+aven net dns example.com
+aven net ping example.com
+aven net port example.com 443
+aven net web https://example.com
+```
+
+`kontrol` tek hostta DNS ve HTTPS/443 denetler. Port aralığı taramaz veya sistem
+kabuk komutu çalıştırmaz. Sohbet oturumunda `/net kontrol example.com` yazılabilir.
+
 Yerel eğitim profilini cihazda yavaşça işlemek için:
 
 ```sh

@@ -13,6 +13,7 @@ from . import __version__
 from .banner import ansi_enabled, colorize, render_startup_panel, set_ansi_enabled
 from .incremental_learning import IncrementalLearner
 from .link_identity import load_or_create
+from .netops import NetOpsEngine
 from .trainer import LocalCorpusTrainer
 
 
@@ -280,6 +281,15 @@ def rebuild_mode(argv: list[str] | None = None) -> None:
         print(app.confirm_rebuild_mode())
 
 
+def netops_command(argv: list[str] | None = None, *, engine: NetOpsEngine | None = None) -> int:
+    """Run the same bounded NetOps engine from Termux or a desktop terminal."""
+
+    request = " ".join(argv or [])
+    result = (engine or NetOpsEngine()).execute(request)
+    print(result.text)
+    return 0 if result.ok else 2
+
+
 def main(argv: list[str] | None = None) -> None:
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments and arguments[0].casefold() in {".recovery", "recovery"}:
@@ -295,6 +305,8 @@ def main(argv: list[str] | None = None) -> None:
     if arguments and arguments[0].casefold() in {"serve", "web"}:
         serve_web(arguments[1:])
         return
+    if arguments and arguments[0].casefold() in {"net", "netops", "network"}:
+        raise SystemExit(netops_command(arguments[1:]))
     if arguments and arguments[0].casefold() in {"train", "egit", "eğit"}:
         train_local(arguments[1:])
         return

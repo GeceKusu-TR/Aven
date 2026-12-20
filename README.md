@@ -1,9 +1,9 @@
-<h1 align="center">AVEN <sup>7.0</sup></h1>
+<h1 align="center">AVEN <sup>8.0</sup></h1>
 
 <p align="center"><strong>LOCAL-FIRST NETOPS</strong><br>Terminal çekirdeği · Android eşlikçisi · Termux</p>
 
 <p align="center">
-  <img alt="Kaynak sürümü 7.0.0" src="https://img.shields.io/badge/source-7.0.0-087f8c?style=flat-square">
+  <img alt="Kaynak sürümü 8.0.0" src="https://img.shields.io/badge/source-8.0.0-087f8c?style=flat-square">
   <a href="https://github.com/GeceKusu-TR/Aven/releases"><img alt="Son GitHub yayını" src="https://img.shields.io/github/v/release/GeceKusu-TR/Aven?display_name=tag&amp;style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/blob/main/LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/github/license/GeceKusu-TR/Aven?style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/GeceKusu-TR/Aven?style=flat-square"></a>
@@ -166,9 +166,9 @@ girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşi
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
-## 7.0 Gerçek özellikler
+## 8.0 Gerçek özellikler
 
-Aven 7.0; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
+Aven 8.0; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
 ve terminal-localhost ortak oturumuyla çalışır. Harici LLM, ücretli API, root veya
 Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek için
 `/ayarlar` menüsündeki `Localhost erişimini aç/kapat` seçeneğini kullanabilirsin.
@@ -177,7 +177,7 @@ Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek i
 - Modüller yalnızca açıkça bildirilmiş komut/sağlayıcı sözleşmesiyle router'a bağlanır; manifest eklentileri kod çalıştırmaz.
 - Terminal ve localhost aynı SQLite konuşma geçmişi, son konu ve kaynak snapshot'ını kullanır.
 
-- `/net dns`, `/net ping`, `/net port`, `/net http`, `/net durum`: salt-okuma NetOps ölçümleri.
+- `/net kontrol`, `/net dns`, `/net ping`, `/net port`, `/net web`, `/net durum`: salt-okuma NetOps ölçümleri.
 - `/oku <url>`: script ve stil temizlenmiş tam HTML sayfası okuma.
 - `/hafıza ara <metin>`: SQLite FTS5 veya güvenli LIKE yedeğiyle yerel arama.
 - `/hatırlat 10 dakika sonra <metin>` ve `/hatırlat yarın 09:30 <metin>`: kalıcı hatırlatıcılar.
@@ -196,7 +196,7 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven 7.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
+Aven 8.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
 
 ```sh
 aven train
@@ -225,8 +225,8 @@ oluşturur.
     /ara <konu>       Konuyu internetten araştırır
     /karşılaştır <konu>  Birden fazla kaynağı yan yana özetler
     /oku <url>       Bir web sayfasını temizleyerek okur
-    /net dns <host>  /net ping <host>  /net port <host> <port>
-    /net http <url>  /net durum
+    /net kontrol <host>  /net dns <host>  /net ping <host>
+    /net port <host> <port>  /net web <url>  /net durum
     /yenile <konu>    Önbelleği atlayıp yeniden araştırır
     /kaynaklar        Son araştırmanın kaynaklarını listeler
     /aç <no>          Kaynaklardan birini tarayıcıda açar
@@ -282,6 +282,12 @@ sonra klasöre girmen veya `bash` komutu yazman gerekmez; Termux yeni bir oturum
 açıp Aven'i başlatır ve doğrudan `aven` yazman yeterlidir. Android'in arka plan
 izni yeni oturumu engellerse Aven mevcut oturumda otomatik açılır; paket kurulumu
 tekrar başlamaz.
+
+Termux'ta sohbet ve NetOps aynı kurulumda bulunur. `aven net` ile komut yardımını,
+`aven net kontrol example.com` ile tek host için DNS ve HTTPS/443 durumunu gör.
+`aven net dns`, `ping`, `port` ve `web` komutları ile aynı tanılamaları ayrı ayrı
+çalıştırabilirsin; sohbet içinde `/net ...` karşılıkları vardır. Kontroller hedef
+başına sınırlıdır, geniş tarama veya keyfi kabuk komutu çalıştırmaz.
 
 `Aven 7.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
 ses seviyesi ve TTS için Termux:API Android yardımcı uygulamasının da Termux ile

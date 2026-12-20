@@ -36,7 +36,7 @@ def _connect(address: tuple[str, int], timeout: float) -> object:
 def _fetch_http(url: str) -> tuple[int, str, str, str]:
     request = Request(
         url,
-        headers={"User-Agent": "Aven-NetOps/7.0", "Accept": "text/plain,text/html"},
+        headers={"User-Agent": "Aven-NetOps/8.0", "Accept": "text/plain,text/html"},
     )
     with urlopen(request, timeout=5) as response:
         content_type = response.headers.get_content_type()
@@ -68,10 +68,28 @@ class NetOpsEngine:
     def execute(self, request: str) -> NetOpsResult:
         parts = (request or "").strip().split()
         if not parts:
-            return NetOpsResult("help", False, self.help_text())
+            return NetOpsResult("help", True, self.help_text())
         action = parts[0].casefold()
+        action = {
+            "yardim": "help",
+            "yardım": "help",
+            "help": "help",
+            "özet": "summary",
+            "ozet": "summary",
+            "kontrol": "check",
+            "test": "check",
+            "web": "http",
+            "dns-ara": "dns",
+            "ping-at": "ping",
+        }.get(action, action)
+        if action == "help":
+            return NetOpsResult("help", True, self.help_text())
         if action in {"durum", "status", "summary"}:
             return NetOpsResult("summary", True, self.summary())
+        if action == "check":
+            if len(parts) != 2 or not self._valid_host(parts[1]):
+                return NetOpsResult(action, False, "Kullanım: aven net kontrol <host>")
+            return self.check(parts[1])
         if action in {"dns", "ping"}:
             if len(parts) != 2 or not self._valid_host(parts[1]):
                 return NetOpsResult(action, False, "Geçersiz host adı.")
@@ -89,6 +107,34 @@ class NetOpsEngine:
                 return NetOpsResult(action, False, "HTTP adresi eksik.")
             return self.http(parts[1])
         return NetOpsResult("help", False, self.help_text())
+
+    def check(self, host: str) -> NetOpsResult:
+        """Run one bounded DNS + HTTPS-port check against a single host."""
+        if not self._valid_host(host):
+            return NetOpsResult("check", False, "Geçersiz host adı.")
+        try:
+            addresses = self._resolver(host)
+        except (OSError, socket.gaierror):
+            return NetOpsResult("check", False, f"DNS çözülemedi: {host}")
+        if not addresses:
+            return NetOpsResult("check", False, f"DNS kaydı bulunamadı: {host}")
+
+        connection = None
+        try:
+            connection = self._connector((addresses[0], 443), 2.0)
+        except (OSError, socket.timeout):
+            return NetOpsResult(
+                "check", False,
+                f"DNS çalışıyor: {', '.join(addresses)}\nHTTPS portu erişilemiyor: {host}:443",
+            )
+        finally:
+            close = getattr(connection, "close", None)
+            if close is not None:
+                close()
+        return NetOpsResult(
+            "check", True,
+            f"Ağ kontrolü başarılı: {host}\nDNS: {', '.join(addresses)}\nHTTPS: açık (443)",
+        )
 
     def dns(self, host: str) -> NetOpsResult:
         if not self._valid_host(host):
@@ -164,10 +210,12 @@ class NetOpsEngine:
     @staticmethod
     def help_text() -> str:
         return (
-            "NetOps komutları:\n"
-            "/net dns <host>      DNS adreslerini çöz\n"
-            "/net ping <host>     tek ping denemesi yap\n"
-            "/net port <host> <port>  TCP portu kontrol et\n"
-            "/net http <url>      HTTP durumunu ölç\n"
-            "/net durum           yerel ağ özetini göster"
+            "Aven 8.0 NetOps | Yerel ve sınırlı ağ tanılama\n"
+            "aven net durum                         cihazın ağ özetini göster\n"
+            "aven net kontrol <host>                DNS + HTTPS portunu denetle\n"
+            "aven net dns <host>                    DNS adreslerini çöz\n"
+            "aven net ping <host>                   tek ping denemesi yap\n"
+            "aven net port <host> <port>            tek TCP portunu denetle\n"
+            "aven net web <http(s)://adres>         HTTP durumunu ölç\n"
+            "Sohbette aynı komutlar /net <komut> ... biçiminde kullanılabilir."
         )

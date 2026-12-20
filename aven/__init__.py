@@ -1,3 +1,3 @@
-"""Aven 7.0: a deterministic Turkish web research assistant."""
+"""Aven 8.0: a local assistant with an integrated NetOps command engine."""
 
-__version__ = "7.0.0"
+__version__ = "8.0.0"

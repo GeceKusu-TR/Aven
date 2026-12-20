@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aven"
-version = "7.0.0"
-description = "A small Turkish web research assistant with local memory."
+version = "8.0.0"
+description = "A local Turkish assistant with integrated NetOps diagnostics and memory."
 requires-python = ">=3.10"
 dependencies = [
     "requests==2.34.2",
