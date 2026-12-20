@@ -108,9 +108,9 @@ def test_aven_70_installs_termux_api_as_a_required_audio_dependency():
     installer = (ROOT / "install.sh").read_text(encoding="utf-8")
     bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
 
-    assert "Aven 7.0 ses" in installer
+    assert "Aven 8.0 ses" in installer
     assert "API_SELECTED=1" in installer
-    assert "Aven 7.0 ses" in bootstrap
+    assert "Aven 8.0 ses" in bootstrap
     assert "api_selected=1" in bootstrap
 
 
@@ -167,7 +167,7 @@ def test_termux_package_build_and_publish_workflow_are_present():
     assert "share/aven/web" in manifest["data_files"]
     assert 'cp -R "$ROOT/data" "$FILES_DIR/data"' in builder
     assert 'cp -R "$ROOT/web" "$FILES_DIR/web"' in builder
-    assert "AVEN_PACKAGE_VERSION: 7.0.0-${{ github.run_number }}" in workflow_text
+    assert "AVEN_PACKAGE_VERSION: 8.0.0-${{ github.run_number }}" in workflow_text
     assert "stable main" in builder
     assert "termux-repo" in workflow
     assert "contents: write" in workflow

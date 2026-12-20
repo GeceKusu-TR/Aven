@@ -119,7 +119,7 @@ yerel profili kullanmaya devam eder.
 
 ## Verified ve Rebuild Mode
 
-Aven 7.0 normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
+Aven 8.0 normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
 ses açma ve ses kısma tuşlarına aynı anda veya 1,5 saniye içinde sırayla basınca
 önce açık bir uyarı gösterilir;
 onaydan sonra Core'a `REBUILD MODE` isteği gönderilir ve giriş sesi çalınır.
@@ -289,7 +289,7 @@ Termux'ta sohbet ve NetOps aynı kurulumda bulunur. `aven net` ile komut yardım
 çalıştırabilirsin; sohbet içinde `/net ...` karşılıkları vardır. Kontroller hedef
 başına sınırlıdır, geniş tarama veya keyfi kabuk komutu çalıştırmaz.
 
-`Aven 7.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
+`Aven 8.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
 ses seviyesi ve TTS için Termux:API Android yardımcı uygulamasının da Termux ile
 aynı kaynaktan ayrıca kurulması ve izinlerinin verilmesi gerekir; Android bunu
 normal bir Termux betiğinin sessizce kurmasına izin vermez.

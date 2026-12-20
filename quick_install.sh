@@ -51,7 +51,7 @@ select_components() {
         web_selected=0
     fi
     api_selected=1
-    say "Aven 7.0 ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
+    say "Aven 8.0 ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
     if ask_yes_no "Geliştirici araçları (pytest)" "n"; then
         dev_selected=1
     fi
