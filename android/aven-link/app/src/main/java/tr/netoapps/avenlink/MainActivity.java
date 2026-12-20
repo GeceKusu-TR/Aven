@@ -113,7 +113,7 @@ public final class MainActivity extends Activity {
     private static final String PREF_USER_NAME = "user_name";
     private static final String PREF_DEVICE_NAME = "device_name";
     private static final String PREF_HEY_AVEN_ENABLED = "hey_aven_enabled";
-    private static final String PREF_SHIZUKU_TOOLS_ENABLED = "shizuku_tools_enabled";
+    private static final String PREF_SHIZUKU_TOOLS_ENABLED = "shizuku_tools_unlocked_7tap_v2";
     private static final long PROCESS_STARTED_AT = SystemClock.elapsedRealtime();
 
     private int background;
