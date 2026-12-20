@@ -9,6 +9,8 @@ public final class AvnPackageSourceTest {
     @Test
     public void onlyAcceptsHttpsAvnFilesFromTheOfficialRepository() {
         assertTrue(AvnPackageSource.isTrustedUrl(AvnPackageSource.DEFAULT_INSTALL_URL));
+        assertTrue(AvnPackageSource.DEFAULT_INSTALL_URL.endsWith(
+                "/downloads/aven-7.0.0-recovery.avn"));
         assertFalse(AvnPackageSource.isTrustedUrl(
                 "http://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/install.avn"));
         assertFalse(AvnPackageSource.isTrustedUrl(

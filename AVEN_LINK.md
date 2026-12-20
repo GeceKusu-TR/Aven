@@ -92,25 +92,17 @@ aginda oldugundan emin ol.
 
 ### Aven Link icinden baslatma ve guncelleme
 
-Uygulamanin `Ayarlar` sekmesinde:
+Android surumunde Core uygulamanin kendi Python calisma ortami icinde baslar;
+Termux'ta `aven serve` acmak gerekmez. Ilk acilista dogrulanmis Core paketi
+uygulamanin icindeki `assets/install.avn` dosyasindan kurulur. Sonradan Core
+baglantisi koparsa uygulama bir kez otomatik yeniden baslatmayi dener.
 
-- `Core'u Termux'ta baslat`, Termux RunCommandService ile `aven serve`
-  komutunu gonderir. Termux dis uygulama komutu izni kapaliysa uygulama
-  Termux'u acip hangi iznin verilmesi gerektigini gosterir.
-- `GitHub'dan guncelle`, Termux kurulumundaki `install.sh --update` akisini
-  Core API'si uzerinden calistirir. Eski Core API'si bu yolu tanimiyorsa
-  uygulama ayni guncellemeyi Termux RunCommandService ile baslatir. Guncelleme
-  tamamlaninca Core yeniden baslatilir.
-- `Aven Core'u yeniden baslat`, cevap donmeden soket kapansa bile uygulamanin
-  yeniden saglik kontrolu yapmasini bekler.
-- `Aven Link APK'sini indir`, GitHub'daki guncel Android APK'sini telefonun
-  `Downloads` klasorune indirir ve indirme bitince Android paket kurucusunu
-  acar. Termux gerekmez; Android, "bu kaynaktan yuklemeye izin ver"
-  uyarisi gosterirse bu izni Aven Link icin acman gerekir.
-- `Aven kaynak paketini indir`, Python Core kaynak ZIP'ini `Downloads` klasorune
-  indirir. Bu ZIP Android'de kendi basina calisan bir APK degildir; Core'u
-  telefonda calistirmak icin Termux, bilgisayarda calistirmak icin Python
-  gerekir.
+`Ayarlar` sekmesindeki `GitHub'dan Aven'i guncelle` dugmesi `downloads/Aven.apk`
+dosyasini GitHub LFS medya adresinden indirir ve Android paket kurucusunu acar.
+Android bilinmeyen kaynak iznini isterse Aven icin izni acip dugmeye yeniden
+bas. Android kurulum onayi cihazda kullanici tarafindan verilir; uygulama sessiz
+kurulum yapmaz. Diger cihazlarin bu dugmeyi alabilmesi icin ilgili surumun
+GitHub dalindan kurulmasi gerekir.
 
 `aven serve` komutu acik ama `8765` portu zaten doluysa Python traceback
 gostermez. Mevcut Aven Core'un kullanilabilecegini bildirir; baska bir servis

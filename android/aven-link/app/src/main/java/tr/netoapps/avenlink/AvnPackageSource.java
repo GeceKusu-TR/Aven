@@ -6,7 +6,8 @@ import java.util.Locale;
 /** Trusted locations for Aven's downloadable .avn package. */
 public final class AvnPackageSource {
     public static final String DEFAULT_INSTALL_URL =
-            "https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/install.avn";
+            "https://raw.githubusercontent.com/GeceKusu-TR/Aven/"
+                    + "codex/aven-link-hidden-shizuku/downloads/aven-7.0.0-recovery.avn";
 
     private AvnPackageSource() {
     }

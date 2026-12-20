@@ -102,7 +102,8 @@ public final class MainActivity extends Activity {
     private static final String CORE_VERSION = "7.0.0";
     private static final String CORE_URL = "http://127.0.0.1:8765";
     private static final String GITHUB_APK_URL =
-            "https://github.com/GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk";
+            "https://media.githubusercontent.com/media/GeceKusu-TR/Aven/refs/heads/"
+                    + "codex/aven-link-hidden-shizuku/downloads/Aven.apk";
     private static final String GITHUB_CORE_URL =
             "https://github.com/GeceKusu-TR/Aven/archive/refs/heads/main.zip";
     private static final String CORE_SETTINGS_PREFERENCES = "aven_link_settings";
@@ -195,6 +196,7 @@ public final class MainActivity extends Activity {
     private boolean speechOutputReady;
     private boolean activityVisible;
     private boolean embeddedCoreStarting;
+    private boolean coreAutoRecoveryAttempted;
     private ExecutorService executor;
     private Handler mainHandler;
     private SharedPreferences coreSettingsPreferences;
@@ -712,7 +714,10 @@ public final class MainActivity extends Activity {
         statusText.setPadding(0, dp(14), 0, 0);
         panel.addView(statusText);
 
-        connect.setOnClickListener(view -> connect());
+        connect.setOnClickListener(view -> {
+            coreAutoRecoveryAttempted = false;
+            connect();
+        });
         disconnect.setOnClickListener(view -> {
             LinkService.stop(this);
             setConnectionState("KAPALI", onSurfaceVariant, surfaceVariant);
@@ -1358,6 +1363,21 @@ public final class MainActivity extends Activity {
         });
         content.addView(platformRow, fullWidthParams());
         updateUptimeDisplay();
+
+        addGap(content, 18);
+        content.addView(heading("Uygulama güncellemesi", 18));
+        addGap(content, 4);
+        content.addView(body(
+                "GitHub'daki Aven APK'sini indir. Kurulumu Android onayıyla tamamlanır.", 12
+        ), fullWidthParams());
+        packageDownloadStatusText = body("GitHub sürümü denetlenmeye hazır.", 12);
+        packageDownloadStatusText.setTextColor(onSurfaceVariant);
+        content.addView(packageDownloadStatusText, fullWidthParams());
+        MaterialButton updateAven = actionButton(
+                "GitHub'dan Aven'i güncelle", false, R.drawable.ic_add
+        );
+        updateAven.setOnClickListener(view -> downloadGithubApk());
+        content.addView(updateAven, fullWidthParams());
 
         scroll.addView(content, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT,
@@ -2217,6 +2237,7 @@ public final class MainActivity extends Activity {
                 JSONObject health = client.health();
                 String remoteAssistantName = health.optString("assistant_name", "Aven");
                 runOnUiThread(() -> {
+                    coreAutoRecoveryAttempted = false;
                     boolean serviceStarted = activityVisible
                             && !isFinishing()
                             && !isDestroyed()
@@ -2248,12 +2269,24 @@ public final class MainActivity extends Activity {
             } catch (Exception error) {
                 runOnUiThread(() -> {
                     setConnectionState("HATA", MainActivity.this.error, errorContainer);
-                    statusText.setText(connectionError(error));
                     if (coreControlStatusText != null) {
                         coreControlStatusText.setText(connectionError(error));
                     }
-                    if (toolsStatusText != null) {
-                        setToolsStatus(false, "Aven Core başlatılamadı. Yeniden başlatmayı dene.");
+                    if (!coreAutoRecoveryAttempted && !embeddedCoreStarting) {
+                        coreAutoRecoveryAttempted = true;
+                        statusText.setText(
+                                "Aven Core bağlantısı koptu; uygulama içindeki Core yeniden deneniyor."
+                        );
+                        if (toolsStatusText != null) {
+                            setToolsStatus(false, "Aven Core yeniden başlatılıyor.");
+                        }
+                        startEmbeddedCore();
+                    } else {
+                        statusText.setText(connectionError(error));
+                        if (toolsStatusText != null) {
+                            setToolsStatus(false,
+                                    "Aven Core yeniden bağlanamadı. Bağlan düğmesine dokunup tekrar dene.");
+                        }
                     }
                 });
             }
@@ -3226,7 +3259,7 @@ public final class MainActivity extends Activity {
     private void downloadGithubApk() {
         enqueueGithubDownload(
                 GITHUB_APK_URL,
-                "Aven-Link-update",
+                "Aven-update",
                 ".apk",
                 "application/vnd.android.package-archive",
                 true
@@ -3361,8 +3394,27 @@ public final class MainActivity extends Activity {
             );
             return;
         }
-        Intent install = new Intent(Intent.ACTION_VIEW);
-        install.setDataAndType(uri, mimeType);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && !getPackageManager().canRequestPackageInstalls()) {
+            packageDownloadStatusText.setText(
+                    "Ayarlar'da Aven için bilinmeyen uygulama kurulumuna izin ver, "
+                            + "sonra GitHub güncellemesini yeniden başlat."
+            );
+            try {
+                startActivity(new Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName())
+                ));
+            } catch (Exception error) {
+                packageDownloadStatusText.setText(
+                        "Android ayarlarından Aven'in uygulama kurma iznini aç."
+                );
+            }
+            return;
+        }
+        Intent install = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+        install.setData(uri);
+        install.putExtra(Intent.EXTRA_RETURN_RESULT, true);
         install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {
             startActivity(install);
