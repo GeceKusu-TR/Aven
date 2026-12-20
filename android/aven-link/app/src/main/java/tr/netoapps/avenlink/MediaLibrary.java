@@ -16,6 +16,7 @@ import android.database.Cursor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public final class MediaLibrary {
     public static final class Track {
@@ -127,6 +128,40 @@ public final class MediaLibrary {
         return true;
     }
 
+    public synchronized boolean playMatching(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return false;
+        }
+        String normalizedQuery = normalize(query);
+        try {
+            int index = Integer.parseInt(normalizedQuery) - 1;
+            List<Track> available = tracks();
+            return index >= 0 && index < available.size() && play(available.get(index).id);
+        } catch (NumberFormatException ignored) {
+            // Non-numeric input is matched against track names below.
+        }
+        for (Track track : tracks()) {
+            String title = normalize(track.title);
+            String artist = normalize(track.artist);
+            if (title.equals(normalizedQuery) || title.contains(normalizedQuery)
+                    || (!artist.isEmpty() && (artist.equals(normalizedQuery)
+                    || artist.contains(normalizedQuery)))) {
+                return play(track.id);
+            }
+        }
+        return false;
+    }
+
+    public synchronized String currentTitle() {
+        return current == null ? "" : current.title;
+    }
+
+    private static String normalize(String value) {
+        return value == null ? "" : value.toLowerCase(new Locale("tr", "TR")).trim()
+                .replace('ı', 'i').replace('ş', 's').replace('ğ', 'g')
+                .replace('ü', 'u').replace('ö', 'o').replace('ç', 'c');
+    }
+
     public synchronized boolean pause() {
         if (player == null || !player.isPlaying()) {
             return false;
@@ -137,7 +172,7 @@ public final class MediaLibrary {
     }
 
     public synchronized boolean resume() {
-        if (player == null) {
+        if (player == null || !"paused".equals(state)) {
             return false;
         }
         player.start();
@@ -146,7 +181,7 @@ public final class MediaLibrary {
     }
 
     public synchronized boolean stop() {
-        if (player == null) {
+        if (player == null || "stopped".equals(state)) {
             return false;
         }
         player.stop();
@@ -212,7 +247,8 @@ public final class MediaLibrary {
             result.put("title", current.title);
             result.put("artist", current.artist);
             result.put("duration_ms", current.durationMs);
-            result.put("position_ms", player == null ? 0 : player.getCurrentPosition());
+            result.put("position_ms", player == null || "stopped".equals(state)
+                    ? 0 : player.getCurrentPosition());
         }
         return result;
     }

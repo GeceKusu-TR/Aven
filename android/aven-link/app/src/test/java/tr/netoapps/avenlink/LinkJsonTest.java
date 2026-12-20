@@ -13,6 +13,15 @@ public class LinkJsonTest {
     }
 
     @Test
+    public void deviceNameUsesAndroidNameThenModelThenSafeFallback() {
+        assertTrue("Kullanıcının Telefonu".equals(
+                DeviceNameResolver.resolve(" Kullanıcının Telefonu ", "RMX3890")
+        ));
+        assertTrue("RMX3890".equals(DeviceNameResolver.resolve(" ", "RMX3890")));
+        assertTrue("Aven Telefon".equals(DeviceNameResolver.resolve("unknown", "null")));
+    }
+
+    @Test
     public void mediaCommandsOnlyAcceptAllowlistedActions() throws Exception {
         assertTrue(LinkClient.isAllowedMediaAction("play"));
         assertTrue(LinkClient.isAllowedMediaAction("previous"));

@@ -10,4 +10,5 @@
     <color name="aven_outline">#727974</color>
     <color name="aven_error">#BA1A1A</color>
     <color name="aven_error_container">#FFDAD6</color>
+    <color name="aven_launcher_background">#0A0D0C</color>
 </resources>

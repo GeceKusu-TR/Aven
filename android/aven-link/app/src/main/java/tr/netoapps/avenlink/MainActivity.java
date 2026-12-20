@@ -6,7 +6,9 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ActivityManager;
 import android.app.DownloadManager;
+import android.app.role.RoleManager;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -16,12 +18,18 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.database.Cursor;
 import android.media.MediaPlayer;
+import android.media.session.MediaController;
+import android.provider.Settings;
 import android.net.Uri;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.os.Build;
+import android.os.BatteryManager;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
@@ -30,6 +38,7 @@ import android.speech.tts.TextToSpeech;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,6 +63,12 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import rikka.shizuku.Shizuku;
+import tr.netoapps.avenlink.shizuku.IShizukuCommandService;
+import tr.netoapps.avenlink.shizuku.ShizukuCommandService;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
 
 import org.json.JSONObject;
 
@@ -62,22 +77,30 @@ import java.util.List;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
     private static final int AUDIO_PERMISSION_REQUEST = 100;
     private static final int NOTIFICATION_PERMISSION_REQUEST = 101;
-    private static final int TERMUX_COMMAND_PERMISSION_REQUEST = 102;
     private static final int VOICE_PERMISSION_REQUEST = 103;
+    private static final int ASSISTANT_ROLE_REQUEST = 104;
+    private static final int AVN_FILE_REQUEST = 105;
+    private static final int SHIZUKU_PERMISSION_REQUEST = 106;
+    private static final int HEY_AVEN_MIC_PERMISSION_REQUEST = 107;
+    private static final int HEY_AVEN_NOTIFICATION_PERMISSION_REQUEST = 108;
     private static final long REBUILD_GESTURE_WINDOW_MS = 1_500L;
-    private static final String TERMUX_RUN_COMMAND_PERMISSION =
-            "com.termux.permission.RUN_COMMAND";
     private static final int TAB_TOOLS = 1;
     private static final int TAB_CHAT = 2;
     private static final int TAB_SETTINGS = 3;
-    private static final int TRAINING_SOURCE_FALLBACK_TOTAL = 4200;
+    private static final int TAB_SHIZUKU = 4;
+    private static final int MENU_INSTALL_AVEN = 9001;
+    private static final int TRAINING_SOURCE_FALLBACK_TOTAL = 10000;
     private static final String CORE_VERSION = "7.0.0";
+    private static final String CORE_URL = "http://127.0.0.1:8765";
     private static final String GITHUB_APK_URL =
             "https://github.com/GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk";
     private static final String GITHUB_CORE_URL =
@@ -89,6 +112,9 @@ public final class MainActivity extends Activity {
     private static final String PREF_TRAINING_BUDGET = "training_budget_ms";
     private static final String PREF_USER_NAME = "user_name";
     private static final String PREF_DEVICE_NAME = "device_name";
+    private static final String PREF_HEY_AVEN_ENABLED = "hey_aven_enabled";
+    private static final String PREF_SHIZUKU_TOOLS_ENABLED = "shizuku_tools_enabled";
+    private static final long PROCESS_STARTED_AT = SystemClock.elapsedRealtime();
 
     private int background;
     private int surface;
@@ -103,17 +129,30 @@ public final class MainActivity extends Activity {
     private int error;
     private int errorContainer;
 
-    private EditText urlInput;
     private EditText nameInput;
     private EditText connectionNameInput;
     private EditText userNameInput;
     private EditText messageInput;
     private TextView statusText;
     private TextView toolsStatusText;
+    private TextView netOpsNetworkText;
+    private TextView netOpsMusicText;
+    private TextView nowPlayingArtist;
+    private ImageView nowPlayingArtwork;
+    private MaterialButton nowPlayingToggle;
+    private View nowPlayingAccess;
+    private MediaController activeMediaController;
     private TextView messageStatusText;
     private TextView voiceCaptionText;
     private TextView coreControlStatusText;
     private TextView packageDownloadStatusText;
+    private TextView shizukuTabStatusText;
+    private TextView heyAvenStatusText;
+    private TextView appUptimeText;
+    private MaterialSwitch heyAvenSwitch;
+    private boolean updatingHeyAvenSwitch;
+    private boolean heyAvenEnablePending;
+    private boolean awaitingOverlayPermission;
     private Chip connectionBadge;
     private LinearLayout toolsStatusPill;
     private View toolsStatusDot;
@@ -126,21 +165,26 @@ public final class MainActivity extends Activity {
     private View chatTab;
     private View settingsTab;
     private View deviceDashboard;
-    private View musicPanel;
     private FrameLayout toolsContent;
     private LinearLayout chatThread;
     private LinearLayout chatSuggestions;
     private View chatSuggestionsContainer;
-    private LinearLayout musicQueue;
-    private TextView musicTrackTitle;
-    private TextView musicTrackArtist;
     private LinearLayout toolsNavItem;
     private LinearLayout chatNavItem;
     private LinearLayout settingsNavItem;
+    private LinearLayout shizukuNavItem;
+    private View shizukuTab;
+    private TextView shizukuOutputText;
+    private int platformTapCount;
+    private IShizukuCommandService shizukuCommandService;
+    private Shizuku.UserServiceArgs shizukuServiceArgs;
+    private ServiceConnection shizukuServiceConnection;
+    private boolean shizukuServiceBinding;
     private EditText memoryLimitInput;
     private EditText trainingLimitInput;
     private EditText trainingDelayInput;
     private EditText trainingBudgetInput;
+    private TextView assistantRoleStatusText;
     private ScrollView chatScroll;
     private View typingBubble;
     private ObjectAnimator typingPulse;
@@ -149,19 +193,45 @@ public final class MainActivity extends Activity {
     private MaterialButton voiceButton;
     private boolean voiceListening;
     private boolean speechOutputReady;
+    private boolean activityVisible;
+    private boolean embeddedCoreStarting;
     private ExecutorService executor;
     private Handler mainHandler;
     private SharedPreferences coreSettingsPreferences;
-    private int restartAttempts;
     private MediaLibrary media;
-    private String pendingTermuxPath;
-    private String[] pendingTermuxArguments;
+    private MediaPlayer quickChatPlayer;
     private String assistantName = "Aven";
     private String userName = "Sen";
     private String modeLabel = "VERIFIED MODE";
     private int activeTabIndex;
+    private int brandTapCount;
+    private long brandTapWindowStarted;
     private int lastVolumeKeyCode = KeyEvent.KEYCODE_UNKNOWN;
     private long lastVolumeKeyAt;
+    private final Runnable uptimeTicker = new Runnable() {
+        @Override
+        public void run() {
+            updateUptimeDisplay();
+            if (activityVisible && mainHandler != null) {
+                mainHandler.postDelayed(this, 1_000L);
+            }
+        }
+    };
+    private final Runnable nowPlayingTicker = new Runnable() {
+        @Override
+        public void run() {
+            updateNowPlaying();
+            if (activityVisible && mainHandler != null) {
+                mainHandler.postDelayed(this, 1_500L);
+            }
+        }
+    };
+    private final Shizuku.OnRequestPermissionResultListener shizukuPermissionListener =
+            (requestCode, grantResult) -> {
+                if (requestCode == SHIZUKU_PERMISSION_REQUEST) {
+                    updateShizukuStatus();
+                }
+            };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -180,14 +250,64 @@ public final class MainActivity extends Activity {
         getWindow().setNavigationBarColor(surface);
         executor = Executors.newSingleThreadExecutor();
         mainHandler = new Handler(Looper.getMainLooper());
+        Shizuku.addRequestPermissionResultListener(shizukuPermissionListener);
         media = new MediaLibrary(this);
         initializeSpeechOutput();
         setContentView(buildSplashView());
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             if (!isFinishing()) {
                 setContentView(buildView());
+                startEmbeddedCore();
             }
         }, 600);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        activityVisible = true;
+        if (mainHandler != null) mainHandler.post(nowPlayingTicker);
+    }
+
+    @Override
+    protected void onStop() {
+        activityVisible = false;
+        if (mainHandler != null) {
+            mainHandler.removeCallbacks(uptimeTicker);
+            mainHandler.removeCallbacks(nowPlayingTicker);
+        }
+        super.onStop();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateUptimeDisplay();
+        if (mainHandler != null) {
+            mainHandler.removeCallbacks(uptimeTicker);
+            mainHandler.postDelayed(uptimeTicker, 1_000L);
+        }
+        updateShizukuStatus();
+        if (awaitingOverlayPermission) {
+            awaitingOverlayPermission = false;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) {
+                continueHeyAvenEnable();
+            } else {
+                heyAvenEnablePending = false;
+                setHeyAvenDisabled("Yüzen sohbet için diğer uygulamaların üstünde görünme izni gerekli.");
+            }
+        }
+        if (coreSettingsPreferences.getBoolean(PREF_HEY_AVEN_ENABLED, false)
+                && !WakeWordService.isRunning(this) && !heyAvenEnablePending) {
+            coreSettingsPreferences.edit().putBoolean(PREF_HEY_AVEN_ENABLED, false).apply();
+        }
+        updateHeyAvenStatus();
     }
 
     private void resolveThemeColors() {
@@ -267,28 +387,15 @@ public final class MainActivity extends Activity {
         root.setBackgroundColor(Color.BLACK);
 
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.aven_link_logo);
-        logo.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        logo.setImageResource(R.drawable.aven_mark);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         logo.setAlpha(0f);
         FrameLayout.LayoutParams logoParams = new FrameLayout.LayoutParams(
                 dp(250), dp(250), Gravity.CENTER
         );
-        logoParams.bottomMargin = dp(42);
         root.addView(logo, logoParams);
 
-        TextView label = heading("AVEN LINK", 15);
-        label.setTextColor(Color.WHITE);
-        label.setGravity(Gravity.CENTER);
-        label.setLetterSpacing(0.18f);
-        label.setAlpha(0f);
-        FrameLayout.LayoutParams labelParams = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, dp(40), Gravity.BOTTOM
-        );
-        labelParams.bottomMargin = dp(38);
-        root.addView(label, labelParams);
-
         logo.animate().alpha(1f).setDuration(360).start();
-        label.animate().alpha(1f).setStartDelay(140).setDuration(360).start();
         return root;
     }
 
@@ -335,10 +442,7 @@ public final class MainActivity extends Activity {
     private View buildToolsTab() {
         toolsContent = new FrameLayout(this);
         deviceDashboard = buildDeviceDashboard();
-        musicPanel = buildMusicPanel();
-        musicPanel.setVisibility(View.GONE);
         toolsContent.addView(deviceDashboard, frameMatchParams());
-        toolsContent.addView(musicPanel, frameMatchParams());
         return toolsContent;
     }
 
@@ -370,14 +474,26 @@ public final class MainActivity extends Activity {
         navigation.setPadding(dp(12), dp(6), dp(12), dp(6));
 
         toolsNavItem = navigationItem(
-                TAB_TOOLS, "Cihaz araçları", R.drawable.ic_device_link
+                TAB_TOOLS, "NetOps", R.drawable.ic_wifi
         );
         chatNavItem = navigationItem(TAB_CHAT, "Sohbet", R.drawable.ic_chat_bubble);
         settingsNavItem = navigationItem(TAB_SETTINGS, "Ayarlar", R.drawable.ic_settings);
+        toolsNavItem.setContentDescription("NetOps");
+        toolsNavItem.getChildAt(1).setContentDescription("NetOps");
         navigation.addView(toolsNavItem, new LinearLayout.LayoutParams(0, dp(72), 1f));
         navigation.addView(chatNavItem, new LinearLayout.LayoutParams(0, dp(72), 1f));
         navigation.addView(settingsNavItem, new LinearLayout.LayoutParams(0, dp(72), 1f));
+        if (coreSettingsPreferences.getBoolean(PREF_SHIZUKU_TOOLS_ENABLED, false)) {
+            addShizukuNavigation(navigation);
+        }
         return navigation;
+    }
+
+    private void addShizukuNavigation(LinearLayout navigation) {
+        if (shizukuNavItem != null) return;
+        shizukuTab = buildShizukuToolsTab();
+        shizukuNavItem = navigationItem(TAB_SHIZUKU, "Shizuku", R.drawable.ic_settings);
+        navigation.addView(shizukuNavItem, new LinearLayout.LayoutParams(0, dp(72), 1f));
     }
 
     private LinearLayout navigationItem(int itemId, String label, int iconResource) {
@@ -407,6 +523,7 @@ public final class MainActivity extends Activity {
         updateNavigationItem(toolsNavItem, selectedId == TAB_TOOLS);
         updateNavigationItem(chatNavItem, selectedId == TAB_CHAT);
         updateNavigationItem(settingsNavItem, selectedId == TAB_SETTINGS);
+        updateNavigationItem(shizukuNavItem, selectedId == TAB_SHIZUKU);
     }
 
     private void updateNavigationItem(View item, boolean selected) {
@@ -435,10 +552,13 @@ public final class MainActivity extends Activity {
         if (tabContent == null) {
             return;
         }
-        View selected = index == 1 ? chatTab : index == 2 ? settingsTab : toolsTab;
+        View selected = index == 1 ? chatTab : index == 2 ? settingsTab
+                : index == 3 ? shizukuTab : toolsTab;
         if (selected == null) {
             return;
         }
+        boolean enteringChat = index == 1 && activeTabIndex != 1;
+        boolean enteringNetOps = index == 0 && activeTabIndex != 0;
         if (index != 1) {
             hideChatKeyboard();
         }
@@ -450,22 +570,84 @@ public final class MainActivity extends Activity {
         if (index == 1) {
             requestChatSurfaceFocus();
             animateChatTab(selected);
+            if (enteringChat) {
+                playQuickChatSound();
+            }
         }
+        if (enteringNetOps) playNetOpsOpenSound();
         if (topBar != null) {
             activeTabIndex = index;
+            View brand = topBar.getChildAt(0);
+            if (brand instanceof ImageView) {
+                int brandSize = dp(index == 0 ? 50 : 40);
+                androidx.appcompat.widget.Toolbar.LayoutParams brandParams =
+                        (androidx.appcompat.widget.Toolbar.LayoutParams) brand.getLayoutParams();
+                brandParams.width = brandSize;
+                brandParams.height = brandSize;
+                brand.setLayoutParams(brandParams);
+                ((ImageView) brand).setImageResource(
+                        index == 0 ? R.drawable.netops_logo : R.drawable.aven_mark
+                );
+                ((ImageView) brand).setContentDescription(
+                        index == 0 ? "NetOps logosu" : "Aven logosu"
+                );
+            }
             updateTopBarSubtitle();
         }
-        updateNavigationSelection(index == 0 ? TAB_TOOLS : index == 1 ? TAB_CHAT : TAB_SETTINGS);
+        updateNavigationSelection(index == 0 ? TAB_TOOLS
+                : index == 1 ? TAB_CHAT : index == 2 ? TAB_SETTINGS : TAB_SHIZUKU);
     }
 
     private MaterialToolbar buildTopBar() {
         topBar = new MaterialToolbar(this);
-        topBar.setTitle("Aven Link");
+        topBar.setTitle("");
         topBar.setSubtitle("");
         topBar.setTitleTextColor(onSurface);
         topBar.setSubtitleTextColor(onSurfaceVariant);
         topBar.setBackgroundColor(background);
         topBar.setContentInsetsRelative(dp(16), dp(16));
+        ImageView brand = new ImageView(this);
+        brand.setImageResource(R.drawable.aven_mark);
+        brand.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        brand.setContentDescription("Aven logosu");
+        brand.setOnClickListener(view -> {
+            long now = SystemClock.elapsedRealtime();
+            if (now - brandTapWindowStarted > 2_500L) {
+                brandTapCount = 0;
+            }
+            if (brandTapCount == 0) {
+                brandTapWindowStarted = now;
+            }
+            brandTapCount++;
+            if (brandTapCount >= 5) {
+                brandTapCount = 0;
+                String[] notes = {
+                        "Gizli selam bulundu. Aven burada.",
+                        "Beş dokunuş, bir küçük sürpriz. İyi yakaladın.",
+                        "Aven’in gizli kapısını buldun. Devam et, merak güzel şey."
+                };
+                int note = (int) ((now / 2_500L) % notes.length);
+                brand.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
+                brand.animate().scaleX(1.08f).scaleY(1.08f).setDuration(110L)
+                        .withEndAction(() -> brand.animate().scaleX(1f).scaleY(1f)
+                                .setDuration(150L).start()).start();
+                android.widget.Toast.makeText(this, notes[note],
+                        android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+        topBar.addView(brand, new androidx.appcompat.widget.Toolbar.LayoutParams(
+                dp(40), dp(40), Gravity.START | Gravity.CENTER_VERTICAL));
+        MenuItem installItem = topBar.getMenu().add(0, MENU_INSTALL_AVEN, 0, "Aven kur");
+        installItem.setIcon(R.drawable.ic_add);
+        installItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        installItem.setContentDescription("GitHub .avn paketini indir veya dosyadan kur");
+        topBar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == MENU_INSTALL_AVEN) {
+                showAvnInstallOptions();
+                return true;
+            }
+            return false;
+        });
         return topBar;
     }
 
@@ -473,7 +655,7 @@ public final class MainActivity extends Activity {
         if (topBar == null) {
             return;
         }
-        String base = activeTabIndex == 0 ? "" : activeTabIndex == 1 ? "Sohbet" : "Ayarlar";
+        String base = "";
         if ("REBUILD MODE".equalsIgnoreCase(modeLabel)) {
             base = base.length() == 0 ? "REBUILD MODE" : base + " · REBUILD MODE";
         }
@@ -498,8 +680,8 @@ public final class MainActivity extends Activity {
         LinearLayout titleRow = row();
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout titleStack = column();
-        titleStack.addView(heading("Termux bağlantısı", 20));
-        titleStack.addView(body("Aven Core aynı cihazda çalışır.", 13));
+        titleStack.addView(heading("Aven Core", 20));
+        titleStack.addView(body("Çekirdek bu uygulamanın içinde çalışır.", 13));
         titleRow.addView(titleStack, new LinearLayout.LayoutParams(0, -2, 1f));
 
         connectionBadge = badge("KAPALI", onSurfaceVariant, surfaceVariant);
@@ -509,9 +691,7 @@ public final class MainActivity extends Activity {
         panel.addView(titleRow);
         addGap(panel, 18);
 
-        TextInputLayout urlField = field("Core adresi", "http://127.0.0.1:8765", false);
-        urlInput = urlField.getEditText();
-        panel.addView(urlField, fullWidthParams());
+        panel.addView(body("Bu telefondaki Aven Core'a yerel bağlantı.", 13));
         addGap(panel, 10);
 
         TextInputLayout nameField = field("Cihaz adı", "Telefon adı", false);
@@ -527,7 +707,7 @@ public final class MainActivity extends Activity {
         buttons.addView(disconnect, weightedButtonParams(0));
         panel.addView(buttons);
 
-        statusText = body("Bağlantı kapalı. Termux'ta önce aven serve çalışmalı.", 13);
+        statusText = body("Aven Core uygulama içinde başlatılıyor...", 13);
         statusText.setTextColor(onSurfaceVariant);
         statusText.setPadding(0, dp(14), 0, 0);
         panel.addView(statusText);
@@ -547,30 +727,11 @@ public final class MainActivity extends Activity {
     private View buildSetupPanel() {
         MaterialCardView card = panelCard();
         LinearLayout panel = cardContent(card);
-        panel.addView(heading("Ayarlar / Aven kurulum ipucu", 18));
-        panel.addView(body("Aven Link, Termux içindeki Aven Core'a bağlanır.", 13));
-        addGap(panel, 12);
-
-        MaterialButton setup = actionButton("Aven'i Termux'a kurma ipucu", false);
-        panel.addView(setup, fullWidthParams());
-        addGap(panel, 10);
-
-        MaterialCardView hintCard = panelCard();
-        LinearLayout hintContent = cardContent(hintCard);
-        TextView setupHint = body(
-                "Termux'u aç ve şu sırayla çalıştır:\n\n"
-                        + "pkg update -y && pkg install -y curl\n"
-                        + "curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash\n\n"
-                        + "Kurulum bitince: aven serve\n"
-                        + "Sonra bu ekrana dönüp Bağlan'a bas.",
+        panel.addView(heading("Aven kurulumu", 18));
+        panel.addView(body(
+                "Aven Core ve Python çalışma zamanı uygulamanın içindedir. "
+                        + "Kurulum ve başlatma Aven içinden yapılır.",
                 13
-        );
-        setupHint.setTextColor(onSurface);
-        hintContent.addView(setupHint);
-        hintCard.setVisibility(View.GONE);
-        panel.addView(hintCard, fullWidthParams());
-        setup.setOnClickListener(view -> hintCard.setVisibility(
-                hintCard.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
         ));
         return card;
     }
@@ -583,8 +744,8 @@ public final class MainActivity extends Activity {
 
         LinearLayout content = column();
         content.setPadding(dp(16), dp(16), dp(16), dp(28));
-        content.addView(heading("Cihaz araçları", 25));
-        addGap(content, 18);
+        content.addView(body("Ağ, cihaz ve medya araçları", 13));
+        addGap(content, 16);
 
         MaterialCardView coreCard = panelCard();
         coreCard.setOnClickListener(view -> selectTab(TAB_SETTINGS));
@@ -632,43 +793,329 @@ public final class MainActivity extends Activity {
                 "Bellek", memoryDetail(), memory, R.drawable.ic_memory, true
         ));
         metrics.addView(divider());
-        metrics.addView(metricRow(
-                "Ağ", "Yerel kanal · 127.0.0.1", 0, R.drawable.ic_wifi, false
-        ));
         content.addView(metricsCard, fullWidthParams());
         addGap(content, 18);
 
+        MaterialCardView networkCard = panelCard();
+        LinearLayout network = cardContent(networkCard);
+        network.addView(heading("Ağ durumu", 18));
+        netOpsNetworkText = body(NetOpsDeviceTools.connectionSummary(this), 13);
+        netOpsNetworkText.setTextColor(onSurfaceVariant);
+        netOpsNetworkText.setPadding(0, dp(6), 0, dp(12));
+        network.addView(netOpsNetworkText, fullWidthParams());
+        LinearLayout networkActions = row();
+        MaterialButton refreshNetwork = actionButton("Yenile", false, R.drawable.ic_wifi);
+        MaterialButton testHttps = actionButton("HTTPS testi", true, R.drawable.ic_terminal);
+        networkActions.addView(refreshNetwork, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        LinearLayout.LayoutParams httpsParams = new LinearLayout.LayoutParams(0, dp(48), 1f);
+        httpsParams.leftMargin = dp(8);
+        networkActions.addView(testHttps, httpsParams);
+        network.addView(networkActions, fullWidthParams());
+        LinearLayout.LayoutParams dnsParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
+        dnsParams.topMargin = dp(8);
+        MaterialButton dnsTest = actionButton("Tek alan adında DNS testi", false, R.drawable.ic_wifi);
+        network.addView(dnsTest, dnsParams);
+        MaterialButton shareNetOps = actionButton(
+                "NetOps sonucunu sohbete aktar", false, R.drawable.ic_chat_bubble);
+        LinearLayout.LayoutParams shareParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
+        shareParams.topMargin = dp(8);
+        network.addView(shareNetOps, shareParams);
+        refreshNetwork.setOnClickListener(view -> refreshNetOpsSummary());
+        testHttps.setOnClickListener(view -> runNetOpsCheck("HTTPS testi", NetOpsDeviceTools::checkInternet));
+        dnsTest.setOnClickListener(view -> showDnsCheckDialog());
+        shareNetOps.setOnClickListener(view -> shareNetOpsToChat());
+        content.addView(networkCard, fullWidthParams());
+        addGap(content, 18);
+
         MaterialCardView musicCard = panelCard();
-        musicCard.setOnClickListener(view -> {
-            showMusicPanel();
-            listMusic();
-        });
-        LinearLayout musicContent = row();
-        musicContent.setGravity(Gravity.CENTER_VERTICAL);
-        musicContent.setPadding(dp(16), dp(12), dp(14), dp(12));
-        musicContent.addView(iconView(
-                R.drawable.ic_music_note, dp(44), surfaceVariant, dp(10)
-        ), new LinearLayout.LayoutParams(dp(44), dp(44)));
-        LinearLayout musicStack = column();
-        musicStack.setPadding(dp(14), 0, dp(8), 0);
-        musicStack.addView(heading("Müzik", 17));
-        musicStack.addView(body("Listeyi görüntüle ve kontrol et", 13));
-        musicContent.addView(musicStack, new LinearLayout.LayoutParams(0, -2, 1f));
-        ImageView musicChevron = iconView(
-                R.drawable.ic_chevron_right, dp(28), Color.TRANSPARENT, dp(3)
-        );
-        musicChevron.setImageTintList(ColorStateList.valueOf(onSurfaceVariant));
-        musicContent.addView(musicChevron, new LinearLayout.LayoutParams(dp(28), dp(28)));
-        musicCard.addView(musicContent, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(70)
-        ));
+        LinearLayout music = cardContent(musicCard);
+        LinearLayout musicTitle = row();
+        musicTitle.setGravity(Gravity.CENTER_VERTICAL);
+        musicTitle.addView(heading("Now Playing", 18),
+                new LinearLayout.LayoutParams(0, -2, 1f));
+        MaterialButton refreshMedia = actionButton("Yenile", false);
+        refreshMedia.setMinHeight(dp(38));
+        musicTitle.addView(refreshMedia, new LinearLayout.LayoutParams(dp(92), dp(40)));
+        music.addView(musicTitle, fullWidthParams());
+        LinearLayout nowPlayingRow = row();
+        nowPlayingRow.setGravity(Gravity.CENTER_VERTICAL);
+        nowPlayingArtwork = new ImageView(this);
+        nowPlayingArtwork.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        nowPlayingArtwork.setBackground(roundBackground(surfaceVariant, 0, 14));
+        nowPlayingArtwork.setImageResource(R.drawable.ic_music_note);
+        nowPlayingArtwork.setContentDescription("Albüm kapağı");
+        nowPlayingRow.addView(nowPlayingArtwork, new LinearLayout.LayoutParams(dp(76), dp(76)));
+        LinearLayout nowPlayingDetails = column();
+        nowPlayingDetails.setPadding(dp(14), 0, 0, 0);
+        netOpsMusicText = heading("Şu an çalan parça yok", 16);
+        netOpsMusicText.setMaxLines(2);
+        TextView musicArtist = body("Bir müzik uygulamasında parça başlat", 12);
+        musicArtist.setTextColor(onSurfaceVariant);
+        musicArtist.setTag("now_playing_artist");
+        nowPlayingArtist = musicArtist;
+        nowPlayingDetails.addView(netOpsMusicText);
+        nowPlayingDetails.addView(musicArtist);
+        nowPlayingRow.addView(nowPlayingDetails, new LinearLayout.LayoutParams(0, -2, 1f));
+        music.addView(nowPlayingRow, fullWidthParams());
+        if (!media.hasPermission()) {
+            MaterialButton grantMusic = actionButton(
+                    "Müzik kitaplığı izni ver", false, R.drawable.ic_music_note);
+            LinearLayout.LayoutParams permissionParams = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
+            permissionParams.bottomMargin = dp(8);
+            music.addView(grantMusic, permissionParams);
+            grantMusic.setOnClickListener(view -> requestAudioPermission());
+        }
+        LinearLayout musicActions = row();
+        MaterialButton previousTrack = actionButton("Önceki", false, R.drawable.ic_music_note);
+        nowPlayingToggle = actionButton("Oynat", true, R.drawable.ic_send);
+        MaterialButton nextTrack = actionButton("Sonraki", false, R.drawable.ic_chevron_right);
+        musicActions.addView(previousTrack, new LinearLayout.LayoutParams(0, dp(46), 1f));
+        LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(0, dp(46), 1.2f);
+        toggleParams.leftMargin = dp(6);
+        toggleParams.rightMargin = dp(6);
+        musicActions.addView(nowPlayingToggle, toggleParams);
+        musicActions.addView(nextTrack, new LinearLayout.LayoutParams(0, dp(46), 1f));
+        previousTrack.setOnClickListener(view -> controlNowPlaying("previous"));
+        nowPlayingToggle.setOnClickListener(view -> controlNowPlaying("toggle"));
+        nextTrack.setOnClickListener(view -> controlNowPlaying("next"));
+        refreshMedia.setOnClickListener(view -> updateNowPlaying());
+        music.addView(musicActions, fullWidthParams());
+        MaterialButton notificationAccess = actionButton(
+                "Medya oturumu erişimini aç", false, R.drawable.ic_settings);
+        notificationAccess.setTag("netops_media_access");
+        nowPlayingAccess = notificationAccess;
+        LinearLayout.LayoutParams accessParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
+        accessParams.topMargin = dp(8);
+        music.addView(notificationAccess, accessParams);
+        notificationAccess.setOnClickListener(view -> startActivity(
+                new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)));
+        TextView localTracksHeading = heading("Telefonundaki şarkılar", 16);
+        localTracksHeading.setPadding(0, dp(16), 0, dp(8));
+        music.addView(localTracksHeading);
+        LinearLayout localTracks = column();
+        localTracks.setTag("netops_local_tracks");
+        music.addView(localTracks, fullWidthParams());
+        populateLocalTracks(localTracks);
         content.addView(musicCard, fullWidthParams());
+        updateNowPlaying();
 
         scroll.addView(content, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT,
                 ScrollView.LayoutParams.WRAP_CONTENT
         ));
         return scroll;
+    }
+
+    private interface NetOpsCheck {
+        String run() throws Exception;
+    }
+
+    private void addMediaAction(LinearLayout parent, String label, int icon, Runnable action) {
+        MaterialButton button = actionButton(label, false, icon);
+        button.setTextSize(11);
+        button.setMinWidth(0);
+        button.setPadding(dp(4), 0, dp(4), 0);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(46), 1f);
+        params.leftMargin = dp(3);
+        params.rightMargin = dp(3);
+        parent.addView(button, params);
+        button.setOnClickListener(view -> {
+            action.run();
+            updateNowPlaying();
+        });
+    }
+
+    private String currentTrackSummary() {
+        try {
+            JSONObject snapshot = media.snapshot();
+            return snapshot.has("title")
+                    ? snapshot.optString("title") : "Şu an çalan parça yok";
+        } catch (Exception ignored) {
+            return "Çalma durumu okunamadı.";
+        }
+    }
+
+    private void updateNowPlaying() {
+        if (netOpsMusicText == null) return;
+        NowPlayingBridge.TrackState active = NowPlayingBridge.current(this);
+        if (nowPlayingAccess != null) nowPlayingAccess.setVisibility(
+                NowPlayingBridge.hasAccess(this) ? View.GONE : View.VISIBLE);
+        if (active != null) {
+            activeMediaController = active.controller;
+            netOpsMusicText.setText(active.title);
+            if (nowPlayingArtist != null) nowPlayingArtist.setText(active.artist + " · " + active.app);
+            if (active.artwork != null && nowPlayingArtwork != null) {
+                nowPlayingArtwork.setImageBitmap(active.artwork);
+            } else if (nowPlayingArtwork != null) {
+                nowPlayingArtwork.setImageResource(R.drawable.ic_music_note);
+            }
+            if (nowPlayingToggle != null) nowPlayingToggle.setText(active.playing ? "Duraklat" : "Devam et");
+            return;
+        }
+        activeMediaController = null;
+        try {
+            JSONObject snapshot = media.snapshot();
+            boolean hasLocalTrack = snapshot.has("title");
+            netOpsMusicText.setText(hasLocalTrack ? snapshot.optString("title")
+                    : "Şu an çalan parça yok");
+            if (nowPlayingArtist != null) {
+                nowPlayingArtist.setText(hasLocalTrack
+                        ? snapshot.optString("artist", "Bilinmeyen sanatçı") + " · Aven yerel oynatıcı"
+                        : NowPlayingBridge.hasAccess(this)
+                        ? "Müzik uygulamasında bir parça başlat"
+                        : "Diğer uygulamalardaki parçaları görmek için medya erişimini aç");
+            }
+            if (nowPlayingArtwork != null) nowPlayingArtwork.setImageResource(R.drawable.ic_music_note);
+            if (nowPlayingToggle != null) {
+                nowPlayingToggle.setText(hasLocalTrack ? "Duraklat" : "Oynat");
+            }
+        } catch (Exception ignored) {
+            netOpsMusicText.setText("Çalma durumu okunamadı.");
+        }
+    }
+
+    private void controlNowPlaying(String command) {
+        NowPlayingBridge.TrackState current = NowPlayingBridge.current(this);
+        if (current != null) {
+            MediaController.TransportControls controls = current.controller.getTransportControls();
+            if ("previous".equals(command)) controls.skipToPrevious();
+            else if ("next".equals(command)) controls.skipToNext();
+            else if (current.playing) controls.pause();
+            else controls.play();
+        } else if ("previous".equals(command)) {
+            media.previous();
+        } else if ("next".equals(command)) {
+            media.next();
+        } else {
+            try {
+                JSONObject local = media.snapshot();
+                if (local.has("title") && "playing".equals(local.optString("state"))) media.pause();
+                else if (local.has("title")) media.resume();
+                else {
+                    android.widget.Toast.makeText(this,
+                            "Önce bir müzik uygulamasında parça başlat.",
+                            android.widget.Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception ignored) {
+                // The next refresh will show the current player state.
+            }
+        }
+        mainHandler.postDelayed(this::updateNowPlaying, 250L);
+    }
+
+    private void populateLocalTracks(LinearLayout list) {
+        list.removeAllViews();
+        if (!media.hasPermission()) {
+            list.addView(body("Müzik kitaplığı izni verilince telefondaki parçalar burada listelenir.", 12));
+            return;
+        }
+        List<MediaLibrary.Track> tracks = media.tracks();
+        if (tracks.isEmpty()) {
+            list.addView(body("Telefonda yerel müzik bulunamadı.", 12));
+            return;
+        }
+        int count = Math.min(12, tracks.size());
+        for (int i = 0; i < count; i++) {
+            MediaLibrary.Track track = tracks.get(i);
+            LinearLayout item = row();
+            item.setGravity(Gravity.CENTER_VERTICAL);
+            item.setMinimumHeight(dp(48));
+            TextView number = body(String.format(Locale.ROOT, "%02d", i + 1), 12);
+            number.setTextColor(primary);
+            item.addView(number, new LinearLayout.LayoutParams(dp(34), -2));
+            LinearLayout labels = column();
+            TextView title = body(track.title, 14);
+            title.setMaxLines(1);
+            TextView subtitle = body(track.artist, 11);
+            subtitle.setTextColor(onSurfaceVariant);
+            labels.addView(title);
+            labels.addView(subtitle);
+            item.addView(labels, new LinearLayout.LayoutParams(0, -2, 1f));
+            item.addView(iconView(R.drawable.ic_send, dp(26), Color.TRANSPARENT, dp(2)),
+                    new LinearLayout.LayoutParams(dp(26), dp(26)));
+            item.setClickable(true);
+            item.setFocusable(true);
+            item.setOnClickListener(view -> {
+                if (media.play(track.id)) updateNowPlaying();
+            });
+            list.addView(item, fullWidthParams());
+            if (i + 1 < count) list.addView(divider());
+        }
+    }
+
+    private void refreshNetOpsSummary() {
+        if (netOpsNetworkText != null) netOpsNetworkText.setText(
+                NetOpsDeviceTools.connectionSummary(this));
+        updateNowPlaying();
+    }
+
+    private void shareNetOpsToChat() {
+        if (chatThread == null) return;
+        String report = netOpsNetworkText == null
+                ? NetOpsDeviceTools.connectionSummary(this)
+                : netOpsNetworkText.getText().toString();
+        showTab(1);
+        appendChatBubble(assistantName, "NetOps ölçüm sonucu\n" + report, false);
+        if (messageStatusText != null) messageStatusText.setText("NetOps sonucu sohbete aktarıldı.");
+    }
+
+    private String handleLocalNetOpsCommand(String input) {
+        String command = normalizeMusicText(input);
+        if (!(command.equals("netops ozeti") || command.equals("netops durumu")
+                || command.equals("ag durumu") || command.equals("cihaz durumu"))) {
+            return null;
+        }
+        StringBuilder result = new StringBuilder("NetOps cihaz özeti\n")
+                .append(NetOpsDeviceTools.connectionSummary(this))
+                .append("\nPil: %").append(batteryPercent())
+                .append("\nBellek: ").append(memoryDetail());
+        NowPlayingBridge.TrackState current = NowPlayingBridge.current(this);
+        if (current != null) {
+            result.append("\nÇalan: ").append(current.title).append(" — ").append(current.artist);
+        } else {
+            result.append("\nÇalan: ").append(currentTrackSummary());
+        }
+        return result.toString();
+    }
+
+    private void runNetOpsCheck(String label, NetOpsCheck check) {
+        if (netOpsNetworkText != null) netOpsNetworkText.setText(label + " sürüyor…");
+        executor.execute(() -> {
+            String result;
+            try {
+                result = check.run();
+            } catch (Exception exception) {
+                result = label + " başarısız: " + (exception.getMessage() == null
+                        ? "ağ yanıt vermedi" : exception.getMessage());
+            }
+            String finalResult = result;
+            mainHandler.post(() -> {
+                if (netOpsNetworkText != null) netOpsNetworkText.setText(
+                        NetOpsDeviceTools.connectionSummary(this) + "\n\n" + finalResult);
+            });
+        });
+    }
+
+    private void showDnsCheckDialog() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("example.com");
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        LinearLayout wrapper = column();
+        wrapper.setPadding(dp(20), dp(8), dp(20), 0);
+        wrapper.addView(input, fullWidthParams());
+        new AlertDialog.Builder(this)
+                .setTitle("DNS çözümlemesi")
+                .setMessage("Yalnızca girdiğin tek alan adı sorgulanır; ağ taraması yapılmaz.")
+                .setView(wrapper)
+                .setNegativeButton("İptal", null)
+                .setPositiveButton("Sorgula", (dialog, which) -> runNetOpsCheck(
+                        "DNS testi", () -> NetOpsDeviceTools.resolve(input.getText().toString())))
+                .show();
     }
 
     private View buildReferenceChat() {
@@ -743,6 +1190,8 @@ public final class MainActivity extends Activity {
         chatSuggestions.setGravity(Gravity.CENTER_VERTICAL);
         MaterialButton deviceSuggestion = chatSuggestion("Cihaz durumunu göster");
         MaterialButton capabilitySuggestion = chatSuggestion("Aven ne yapabilir?");
+        MaterialButton musicSuggestion = chatSuggestion("Müzik listesi");
+        MaterialButton netOpsSuggestion = chatSuggestion("NetOps özeti");
         chatSuggestions.addView(deviceSuggestion, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(38)
         ));
@@ -751,6 +1200,23 @@ public final class MainActivity extends Activity {
         );
         capabilityParams.leftMargin = dp(8);
         chatSuggestions.addView(capabilitySuggestion, capabilityParams);
+        LinearLayout.LayoutParams musicParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(38)
+        );
+        musicParams.leftMargin = dp(8);
+        chatSuggestions.addView(musicSuggestion, musicParams);
+        LinearLayout.LayoutParams netOpsParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(38));
+        netOpsParams.leftMargin = dp(8);
+        chatSuggestions.addView(netOpsSuggestion, netOpsParams);
+        musicSuggestion.setOnClickListener(view -> {
+            messageInput.setText("Müzik listesi");
+            sendMessage();
+        });
+        netOpsSuggestion.setOnClickListener(view -> {
+            messageInput.setText("NetOps özeti");
+            sendMessage();
+        });
         suggestionsScroll.addView(chatSuggestions, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(42)
         ));
@@ -819,219 +1285,79 @@ public final class MainActivity extends Activity {
 
         LinearLayout content = column();
         content.setPadding(dp(16), dp(16), dp(16), dp(28));
-        content.addView(sectionLabel("Genel"));
-        addGap(content, 8);
-
-        TextInputLayout userNameField = field("Kullanıcı adı", "Telefon adı", false);
-        userNameInput = userNameField.getEditText();
-        content.addView(userNameField, fullWidthParams());
-        content.addView(body(
-                "Varsayılan olarak telefonun Android cihaz adı kullanılır; istediğinde değiştirebilirsin.",
-                12
-        ), fullWidthParams());
-        addGap(content, 8);
-        MaterialButton saveUserName = actionButton(
-                "Kullanıcı adını kaydet", false, R.drawable.ic_settings
-        );
-        content.addView(saveUserName, fullWidthParams());
-        addGap(content, 14);
-
+        content.addView(heading("Ayarlar", 24));
+        addGap(content, 16);
         TextInputLayout nameField = field("Cihaz adı", "Aven Core", false);
         nameInput = nameField.getEditText();
         nameInput.setText(phoneIdentityName());
         content.addView(nameField, fullWidthParams());
-        content.addView(divider());
-
-        content.addView(sectionLabel("Bağlantı"));
         addGap(content, 8);
-        TextInputLayout urlField = field("Sunucu URL'si", "http://127.0.0.1:8765", false);
-        urlInput = urlField.getEditText();
-        content.addView(urlField, fullWidthParams());
-        addGap(content, 12);
-
-        LinearLayout connectionRow = row();
-        connectionRow.setGravity(Gravity.CENTER_VERTICAL);
-        connectionBadge = badge("KAPALI", onSurfaceVariant, surfaceVariant);
-        connectionRow.addView(connectionBadge, new LinearLayout.LayoutParams(0, dp(32), 1f));
-        MaterialButton connect = actionButton("Bağlan", true, R.drawable.ic_device_link);
-        connectionRow.addView(connect, new LinearLayout.LayoutParams(dp(128), dp(48)));
-        content.addView(connectionRow, fullWidthParams());
-        addGap(content, 8);
-
-        statusText = body("Bağlantı kapalı. Termux'ta önce aven serve çalışmalı.", 13);
-        statusText.setTextColor(onSurfaceVariant);
-        content.addView(statusText, fullWidthParams());
-        addGap(content, 8);
-        MaterialButton startTermux = actionButton("Core'u Termux'ta başlat", false, R.drawable.ic_device_link);
-        content.addView(startTermux, fullWidthParams());
-        content.addView(divider());
-
-        content.addView(sectionLabel("Aven hafızası ve eğitim"));
-        addGap(content, 6);
-        content.addView(body(
-                "Bu ayarlar telefondan Aven Core'a gönderilir. Kayıtlar cihazdaki SQLite hafızasında kalır.",
-                13
-        ), fullWidthParams());
-        addGap(content, 10);
-
-        TextInputLayout memoryField = field("Öğrenme kayıt limiti", "100000", false);
-        memoryLimitInput = memoryField.getEditText();
-        memoryLimitInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-        content.addView(memoryField, fullWidthParams());
-        addGap(content, 8);
-
-        TextInputLayout trainingLimitField = field("Eğitim kayıt limiti", "4200", false);
-        trainingLimitInput = trainingLimitField.getEditText();
-        trainingLimitInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-        content.addView(trainingLimitField, fullWidthParams());
-        addGap(content, 8);
-
-        LinearLayout trainingTiming = row();
-        TextInputLayout delayField = field("Gecikme (ms)", "250", false);
-        trainingDelayInput = delayField.getEditText();
-        trainingDelayInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-        trainingTiming.addView(delayField, new LinearLayout.LayoutParams(0, -2, 1f));
-        addHorizontalGap(trainingTiming, 8);
-        TextInputLayout budgetField = field("CPU bütçesi (ms)", "2", false);
-        trainingBudgetInput = budgetField.getEditText();
-        trainingBudgetInput.setInputType(
-                InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL
+        MaterialButton saveDeviceName = actionButton(
+                "Cihaz adını kaydet", true, R.drawable.ic_device_link
         );
-        trainingTiming.addView(budgetField, new LinearLayout.LayoutParams(0, -2, 1f));
-        content.addView(trainingTiming, fullWidthParams());
-        addGap(content, 10);
-
-        coreControlStatusText = body("Core ayarları henüz okunmadı.", 13);
-        coreControlStatusText.setTextColor(onSurfaceVariant);
-        content.addView(coreControlStatusText, fullWidthParams());
-        addGap(content, 10);
-
-        LinearLayout controlActions = row();
-        MaterialButton saveControl = actionButton("Kaydet", false, R.drawable.ic_settings);
-        MaterialButton refreshControl = actionButton("Durumu yenile", false);
-        controlActions.addView(saveControl, new LinearLayout.LayoutParams(0, dp(48), 1f));
-        addHorizontalGap(controlActions, 8);
-        controlActions.addView(refreshControl, new LinearLayout.LayoutParams(0, dp(48), 1f));
-        content.addView(controlActions, fullWidthParams());
-        addGap(content, 8);
-
-        LinearLayout trainingActions = row();
-        MaterialButton startTraining = actionButton("Eğitimi başlat", true);
-        MaterialButton stopTraining = actionButton("Durdur", false);
-        trainingActions.addView(startTraining, new LinearLayout.LayoutParams(0, dp(48), 1f));
-        addHorizontalGap(trainingActions, 8);
-        trainingActions.addView(stopTraining, new LinearLayout.LayoutParams(0, dp(48), 1f));
-        content.addView(trainingActions, fullWidthParams());
-        addGap(content, 8);
-
-        MaterialButton restartCore = actionButton("Aven Core'u yeniden başlat", false);
-        content.addView(restartCore, fullWidthParams());
-        addGap(content, 8);
-        MaterialButton updateCore = actionButton("GitHub'dan güncelle", false, R.drawable.ic_settings);
-        content.addView(updateCore, fullWidthParams());
+        content.addView(saveDeviceName, fullWidthParams());
+        saveDeviceName.setOnClickListener(view -> saveDeviceName());
+        addGap(content, 20);
+        boolean heyAvenEnabled = coreSettingsPreferences.getBoolean(PREF_HEY_AVEN_ENABLED, false);
+        if (!coreSettingsPreferences.contains(PREF_HEY_AVEN_ENABLED)) {
+            coreSettingsPreferences.edit()
+                    .putBoolean(PREF_HEY_AVEN_ENABLED, heyAvenEnabled).apply();
+        }
+        MaterialSwitch heyAven = settingSwitch(
+                "Hey Aven",
+                "Varsayılan asistan paneli açılınca sesli komutu dinle",
+                R.drawable.ic_mic,
+                heyAvenEnabled
+        );
+        heyAvenSwitch = heyAven;
+        heyAven.setOnCheckedChangeListener((button, enabled) -> {
+            if (updatingHeyAvenSwitch) {
+                return;
+            }
+            if (enabled) {
+                setHeyAvenSwitchChecked(false);
+                requestHeyAvenEnable();
+                return;
+            }
+            heyAvenEnablePending = false;
+            coreSettingsPreferences.edit().putBoolean(PREF_HEY_AVEN_ENABLED, false).apply();
+            WakeWordService.stop(this);
+            updateHeyAvenStatus();
+        });
+        content.addView(heyAven.getTag() instanceof View
+                ? (View) heyAven.getTag() : heyAven, fullWidthParams());
+        heyAvenStatusText = body("Sesli komut durumu denetleniyor...", 12);
+        content.addView(heyAvenStatusText, fullWidthParams());
+        updateHeyAvenStatus();
+        MaterialButton heyAvenTest = actionButton(
+                "Yüzen sohbeti aç", false, R.drawable.ic_mic
+        );
+        heyAvenTest.setOnClickListener(view -> testHeyAven());
+        content.addView(heyAvenTest, fullWidthParams());
         addGap(content, 18);
 
-        content.addView(sectionLabel("GitHub paket merkezi"));
-        addGap(content, 6);
-        TextView packageInfo = body(
-                "Aven Link, GitHub'dan doğrudan APK veya kaynak paketi indirebilir. "
-                        + "APK, Android'in kendi kurucusunu açar. Kaynak paket Python Core'dur; "
-                        + "Android'de çalıştırmak için Termux veya PC gerekir.",
-                13
+        View uptimeRow = settingRow(
+                "Açık kalma süresi", "hesaplanıyor...", R.drawable.ic_device_link
         );
-        packageInfo.setTextColor(onSurfaceVariant);
-        content.addView(packageInfo, fullWidthParams());
-        addGap(content, 10);
-
-        MaterialButton downloadApk = actionButton(
-                "Aven Link APK'sını indir",
-                true,
-                R.drawable.ic_device_link
-        );
-        content.addView(downloadApk, fullWidthParams());
-        addGap(content, 8);
-
-        MaterialButton downloadCore = actionButton(
-                "Aven kaynak paketini indir",
-                false,
-                R.drawable.ic_settings
-        );
-        content.addView(downloadCore, fullWidthParams());
-        addGap(content, 8);
-
-        packageDownloadStatusText = body("GitHub indirme durumu hazır.", 13);
-        packageDownloadStatusText.setTextColor(onSurfaceVariant);
-        content.addView(packageDownloadStatusText, fullWidthParams());
-        addGap(content, 12);
-        content.addView(divider());
-
-        MaterialSwitch backgroundSwitch = settingSwitch(
-                "Arka planda bağlantı",
-                "Uygulama kapalıyken de bağlı kalır",
-                R.drawable.ic_device_link,
-                false
-        );
-        backgroundSwitch.setOnCheckedChangeListener((button, checked) -> {
-            if (checked) {
-                connect();
-            } else {
-                LinkService.stop(this);
+        appUptimeText = (TextView) ((ViewGroup) uptimeRow).getChildAt(2);
+        appUptimeText.setMaxWidth(dp(168));
+        appUptimeText.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        content.addView(uptimeRow, fullWidthParams());
+        View platformRow = settingRow("Platform", platformDescription(), R.drawable.ic_settings);
+        platformRow.setClickable(true);
+        platformRow.setFocusable(true);
+        platformRow.setOnClickListener(view -> {
+            platformTapCount++;
+            if (platformTapCount >= 7) {
+                platformTapCount = 0;
+                coreSettingsPreferences.edit().putBoolean(PREF_SHIZUKU_TOOLS_ENABLED, true).apply();
+                addShizukuNavigation(bottomNavigation);
+                android.widget.Toast.makeText(this, "Shizuku sekmesi etkinleştirildi.",
+                        android.widget.Toast.LENGTH_SHORT).show();
             }
         });
-        content.addView(backgroundSwitch.getTag() instanceof View
-                ? (View) backgroundSwitch.getTag() : backgroundSwitch, fullWidthParams());
-        content.addView(divider());
-
-        MaterialSwitch notificationsSwitch = settingSwitch(
-                "Bildirimler",
-                "Bağlantı, cihaz durumu ve müzik bildirimleri",
-                R.drawable.ic_settings,
-                false
-        );
-        notificationsSwitch.setOnCheckedChangeListener((button, checked) -> {
-            if (checked) {
-                requestNotificationPermission();
-            }
-        });
-        content.addView(notificationsSwitch.getTag() instanceof View
-                ? (View) notificationsSwitch.getTag() : notificationsSwitch, fullWidthParams());
-        content.addView(divider());
-
-        content.addView(settingRow(
-                "Aven Core sürümü", CORE_VERSION, R.drawable.ic_device_link
-        ), fullWidthParams());
-        addGap(content, 18);
-        content.addView(sectionLabel("Ayarlar / Aven kurulum ipucu"));
-        addGap(content, 8);
-        MaterialButton setup = actionButton("Kurulum yönergesini göster", false);
-        content.addView(setup, fullWidthParams());
-        TextView setupHint = body(
-                "Termux'u aç ve şu sırayla çalıştır:\n\n"
-                        + "pkg update -y && pkg install -y curl\n"
-                        + "curl -fsSL https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/quick_install.sh | bash\n\n"
-                        + "Kurulum bitince: aven serve",
-                13
-        );
-        setupHint.setTextColor(onSurface);
-        setupHint.setPadding(dp(14), dp(14), dp(14), dp(14));
-        setupHint.setBackground(roundBackground(surfaceVariant, outline, 16));
-        setupHint.setVisibility(View.GONE);
-        content.addView(setupHint, fullWidthParams());
-        setup.setOnClickListener(view -> setupHint.setVisibility(
-                setupHint.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
-        ));
-
-        saveControl.setOnClickListener(view -> saveCoreControl());
-        saveUserName.setOnClickListener(view -> saveUserName());
-        refreshControl.setOnClickListener(view -> refreshCoreControl());
-        startTraining.setOnClickListener(view -> startCoreTraining());
-        stopTraining.setOnClickListener(view -> stopCoreTraining());
-        restartCore.setOnClickListener(view -> restartCore());
-        startTermux.setOnClickListener(view -> startCoreInTermux());
-        updateCore.setOnClickListener(view -> updateCoreFromGithub());
-        downloadApk.setOnClickListener(view -> downloadGithubApk());
-        downloadCore.setOnClickListener(view -> downloadGithubCore());
-        restoreLocalCoreSettings();
+        content.addView(platformRow, fullWidthParams());
+        updateUptimeDisplay();
 
         scroll.addView(content, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT,
@@ -1040,87 +1366,253 @@ public final class MainActivity extends Activity {
         return scroll;
     }
 
-    private View buildMusicPanel() {
+    private View buildShizukuToolsTab() {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        scroll.setClipToPadding(false);
         scroll.setBackgroundColor(background);
-
         LinearLayout content = column();
         content.setPadding(dp(16), dp(16), dp(16), dp(28));
-        LinearLayout titleRow = row();
-        titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        titleRow.addView(heading("Müzik", 25), new LinearLayout.LayoutParams(0, -2, 1f));
-        MaterialButton back = actionButton("Cihaz araçları", false, R.drawable.ic_chevron_right);
-        back.setRotation(180f);
-        titleRow.addView(back, new LinearLayout.LayoutParams(dp(170), dp(48)));
-        content.addView(titleRow, fullWidthParams());
-        addGap(content, 18);
 
-        ImageView artwork = iconView(R.drawable.ic_music_note, dp(148), surfaceVariant, dp(48));
-        artwork.setImageTintList(ColorStateList.valueOf(onSurface));
-        LinearLayout artworkRow = row();
-        artworkRow.setGravity(Gravity.CENTER);
-        artworkRow.addView(artwork, new LinearLayout.LayoutParams(dp(148), dp(148)));
-        content.addView(artworkRow, fullWidthParams());
-        addGap(content, 16);
-
-        musicTrackTitle = heading("Müzik bekleniyor", 20);
-        musicTrackTitle.setGravity(Gravity.CENTER);
-        content.addView(musicTrackTitle, fullWidthParams());
-        musicTrackArtist = body("Aven", 14);
-        musicTrackArtist.setGravity(Gravity.CENTER);
-        content.addView(musicTrackArtist, fullWidthParams());
-        addGap(content, 16);
-
-        ProgressBar progress = progressBar(0);
-        content.addView(progress, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(6)
-        ));
+        MaterialButton back = actionButton("‹  Ayarlara dön", false);
+        back.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        back.setOnClickListener(view -> selectTab(TAB_SETTINGS));
+        content.addView(back, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+        addGap(content, 14);
+        content.addView(heading("Shizuku", 24));
+        content.addView(body("İzinli cihaz tanılama araçları", 13), fullWidthParams());
         addGap(content, 12);
 
-        LinearLayout controls = row();
-        controls.setGravity(Gravity.CENTER);
-        controls.addView(iconButton(android.R.drawable.ic_media_previous, false),
-                new LinearLayout.LayoutParams(dp(56), dp(56)));
-        addHorizontalGap(controls, 14);
-        controls.addView(iconButton(android.R.drawable.ic_media_play, true),
-                new LinearLayout.LayoutParams(dp(64), dp(64)));
-        addHorizontalGap(controls, 14);
-        controls.addView(iconButton(android.R.drawable.ic_media_next, false),
-                new LinearLayout.LayoutParams(dp(56), dp(56)));
-        content.addView(controls, fullWidthParams());
-        addGap(content, 24);
+        MaterialCardView statusCard = panelCard();
+        LinearLayout statusContent = cardContent(statusCard);
+        shizukuTabStatusText = body("Shizuku bağlantı durumu denetleniyor...", 13);
+        statusContent.addView(shizukuTabStatusText, fullWidthParams());
+        MaterialButton grant = actionButton("Shizuku iznini denetle", false);
+        LinearLayout.LayoutParams grantParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
+        grantParams.topMargin = dp(10);
+        statusContent.addView(grant, grantParams);
+        grant.setOnClickListener(view -> requestShizukuAccess());
+        content.addView(statusCard, fullWidthParams());
+        addGap(content, 14);
 
-        content.addView(sectionLabel("Sıradaki"));
-        addGap(content, 8);
-        musicQueue = column();
-        musicQueue.addView(body("Müzik listesi yüklendiğinde burada görünür.", 13));
-        content.addView(musicQueue, fullWidthParams());
-
+        MaterialCardView commandsCard = panelCard();
+        LinearLayout commands = cardContent(commandsCard);
+        commands.addView(heading("Cihaz komutları", 18));
+        commands.addView(body("Yalnızca aşağıdaki sabit tanılama komutları çalışır. Serbest shell girişi yoktur.", 12),
+                fullWidthParams());
+        addGap(commands, 10);
+        addShizukuCommandButton(commands, "Cihaz ve Android bilgisini oku", "device");
+        addShizukuCommandButton(commands, "Pil servis raporunu oku", "battery");
+        addShizukuCommandButton(commands, "Kullanıcı uygulamalarını listele", "packages");
+        shizukuOutputText = body("Komut sonucu burada görünecek.", 12);
+        shizukuOutputText.setTextColor(onSurfaceVariant);
+        shizukuOutputText.setTextIsSelectable(true);
+        shizukuOutputText.setPadding(dp(12), dp(12), dp(12), dp(12));
+        shizukuOutputText.setBackground(roundBackground(surfaceVariant, 0, 12));
+        LinearLayout.LayoutParams outputParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        outputParams.topMargin = dp(12);
+        commands.addView(shizukuOutputText, outputParams);
+        content.addView(commandsCard, fullWidthParams());
+        updateShizukuStatus();
         scroll.addView(content, new ScrollView.LayoutParams(
-                ScrollView.LayoutParams.MATCH_PARENT,
-                ScrollView.LayoutParams.WRAP_CONTENT
-        ));
+                ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
         return scroll;
     }
 
-    private void showMusicPanel() {
-        if (deviceDashboard != null) {
-            deviceDashboard.setVisibility(View.GONE);
+    private void addShizukuCommandButton(LinearLayout parent, String label, String commandId) {
+        MaterialButton button = actionButton(label, false);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
+        params.topMargin = dp(7);
+        parent.addView(button, params);
+        button.setOnClickListener(view -> runShizukuCommand(label, commandId));
+    }
+
+    private void runShizukuCommand(String label, String commandId) {
+        if (shizukuOutputText == null) return;
+        if (!Shizuku.pingBinder()
+                || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
+            shizukuOutputText.setText("Önce Shizuku servisini başlatıp Aven için izni onayla.");
+            requestShizukuAccess();
+            return;
         }
-        if (musicPanel != null) {
-            musicPanel.setVisibility(View.VISIBLE);
+        if (shizukuCommandService == null) {
+            bindShizukuCommandService(label, commandId);
+            return;
+        }
+        shizukuOutputText.setText(label + " çalışıyor...");
+        executor.execute(() -> {
+            String result;
+            try {
+                result = shizukuCommandService.runCommand(commandId);
+            } catch (Exception exception) {
+                result = "Komut çalıştırılamadı: " + (exception.getMessage() == null
+                        ? exception.getClass().getSimpleName() : exception.getMessage());
+            }
+            String finalResult = result;
+            mainHandler.post(() -> {
+                if (shizukuOutputText != null) shizukuOutputText.setText(finalResult);
+            });
+        });
+    }
+
+    private void bindShizukuCommandService(String label, String commandId) {
+        if (shizukuServiceBinding) return;
+        shizukuOutputText.setText("Shizuku kullanıcı servisine bağlanıyor...");
+        shizukuServiceArgs = new Shizuku.UserServiceArgs(
+                new ComponentName(this, ShizukuCommandService.class))
+                .daemon(false)
+                .processNameSuffix("aven_shizuku")
+                .tag("aven-shizuku-tools")
+                .version(1);
+        shizukuServiceConnection = new ServiceConnection() {
+            @Override
+            public void onServiceConnected(ComponentName name, IBinder service) {
+                shizukuCommandService = IShizukuCommandService.Stub.asInterface(service);
+                shizukuServiceBinding = false;
+                runShizukuCommand(label, commandId);
+            }
+
+            @Override
+            public void onServiceDisconnected(ComponentName name) {
+                shizukuCommandService = null;
+                shizukuServiceBinding = false;
+            }
+        };
+        try {
+            Shizuku.bindUserService(shizukuServiceArgs, shizukuServiceConnection);
+            shizukuServiceBinding = true;
+        } catch (RuntimeException error) {
+            shizukuServiceBinding = false;
+            shizukuOutputText.setText("Shizuku servisine bağlanılamadı. Servisi başlatıp tekrar dene.");
         }
     }
 
-    private void showDeviceDashboard() {
-        if (musicPanel != null) {
-            musicPanel.setVisibility(View.GONE);
+    private void updateHeyAvenStatus() {
+        if (heyAvenStatusText == null) {
+            return;
         }
-        if (deviceDashboard != null) {
-            deviceDashboard.setVisibility(View.VISIBLE);
+        boolean enabled = coreSettingsPreferences.getBoolean(PREF_HEY_AVEN_ENABLED, false);
+        if (heyAvenSwitch != null && heyAvenSwitch.isChecked() != enabled) {
+            setHeyAvenSwitchChecked(enabled);
         }
+        if (!isDefaultAssistant()) {
+            heyAvenStatusText.setText("Aven varsayılan asistan değil. Anahtarı açıp Android seçim ekranında Aven'i seç.");
+        } else if (!enabled) {
+            heyAvenStatusText.setText("Kapalı. Açınca cihaz içi dinleme, kalıcı bildirim ve yüzen Aven düğmesi etkinleşir.");
+        } else if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                != PackageManager.PERMISSION_GRANTED) {
+            heyAvenStatusText.setText("Mikrofon izni bekleniyor.");
+        } else if (!WakeWordService.isRunning(this)) {
+            heyAvenStatusText.setText("Açık seçilmiş, fakat dinleme servisi çalışmıyor. Anahtarı kapatıp yeniden aç.");
+        } else {
+            heyAvenStatusText.setText(
+                    "Dinliyor: Türkçe yerel tanıyıcı ve yüzen Aven düğmesi. "
+                            + "Dinlemeyi kapatmak için anahtarı veya bildirimi kullan."
+            );
+        }
+    }
+
+    private void testHeyAven() {
+        if (!isDefaultAssistant()) {
+            requestDefaultAssistantRole();
+            return;
+        }
+        if (!WakeWordService.isRunning(this)) {
+            requestHeyAvenEnable();
+            return;
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_ASSIST));
+        } catch (RuntimeException error) {
+            if (heyAvenStatusText != null) {
+                heyAvenStatusText.setText("Asistan paneli açılamadı: " + safeError(error));
+            }
+        }
+    }
+
+    private void requestHeyAvenEnable() {
+        heyAvenEnablePending = true;
+        if (!isDefaultAssistant()) {
+            requestDefaultAssistantRole();
+            return;
+        }
+        continueHeyAvenEnable();
+    }
+
+    private void continueHeyAvenEnable() {
+        if (!heyAvenEnablePending || !isDefaultAssistant()) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+                || !SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+            heyAvenEnablePending = false;
+            setHeyAvenDisabled("Bu Android sürümünde cihaz içi konuşma tanıyıcısı yok; güvenli yerel dinleme açılamadı.");
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(
+                    new String[]{Manifest.permission.RECORD_AUDIO},
+                    HEY_AVEN_MIC_PERMISSION_REQUEST
+            );
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
+            awaitingOverlayPermission = true;
+            if (heyAvenStatusText != null) {
+                heyAvenStatusText.setText("Diğer uygulamaların üstünde görünme izni ekranı açılıyor...");
+            }
+            try {
+                Intent overlaySettings = new Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + getPackageName())
+                );
+                startActivity(overlaySettings);
+            } catch (RuntimeException exception) {
+                awaitingOverlayPermission = false;
+                heyAvenEnablePending = false;
+                setHeyAvenDisabled("Yüzen sohbet izni ekranı açılamadı.");
+            }
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    HEY_AVEN_NOTIFICATION_PERMISSION_REQUEST
+            );
+            return;
+        }
+        if (!WakeWordService.start(this)) {
+            heyAvenEnablePending = false;
+            setHeyAvenDisabled("Android Hey Aven dinleme servisini başlatmadı. Tekrar deneyebilirsin.");
+            return;
+        }
+        heyAvenEnablePending = false;
+        coreSettingsPreferences.edit().putBoolean(PREF_HEY_AVEN_ENABLED, true).apply();
+        setHeyAvenSwitchChecked(true);
+        updateHeyAvenStatus();
+    }
+
+    private void setHeyAvenDisabled(String message) {
+        coreSettingsPreferences.edit().putBoolean(PREF_HEY_AVEN_ENABLED, false).apply();
+        setHeyAvenSwitchChecked(false);
+        if (heyAvenStatusText != null) {
+            heyAvenStatusText.setText(message);
+        }
+    }
+
+    private void setHeyAvenSwitchChecked(boolean checked) {
+        if (heyAvenSwitch == null) {
+            return;
+        }
+        updatingHeyAvenSwitch = true;
+        heyAvenSwitch.setChecked(checked);
+        updatingHeyAvenSwitch = false;
     }
 
     private FrameLayout.LayoutParams frameMatchParams() {
@@ -1183,7 +1675,16 @@ public final class MainActivity extends Activity {
     }
 
     private int batteryPercent() {
-        return DeviceSnapshot.batteryPercent(this);
+        Intent battery = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (battery == null) {
+            return 0;
+        }
+        int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+        int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+        if (level < 0 || scale <= 0) {
+            return 0;
+        }
+        return Math.round(level * 100f / scale);
     }
 
     private int memoryPercent() {
@@ -1420,47 +1921,13 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void renderMusicQueue(List<MediaLibrary.Track> tracks) {
-        if (musicQueue == null) {
-            return;
-        }
-        musicQueue.removeAllViews();
-        if (tracks.isEmpty()) {
-            musicQueue.addView(body("Okunabilir müzik bulunamadı.", 13));
-            return;
-        }
-        for (int index = 0; index < tracks.size() && index < 8; index++) {
-            MediaLibrary.Track track = tracks.get(index);
-            LinearLayout row = row();
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, dp(8), 0, dp(8));
-            row.addView(iconView(R.drawable.ic_music_note, dp(38), surfaceVariant, dp(8)),
-                    new LinearLayout.LayoutParams(dp(38), dp(38)));
-            LinearLayout stack = column();
-            stack.setPadding(dp(12), 0, 0, 0);
-            stack.addView(heading(track.title, 15));
-            stack.addView(body(track.artist, 12));
-            row.addView(stack, new LinearLayout.LayoutParams(0, -2, 1f));
-            row.setOnClickListener(view -> {
-                if (media.play(track.id)) {
-                    musicTrackTitle.setText(track.title);
-                    musicTrackArtist.setText(track.artist);
-                }
-            });
-            musicQueue.addView(row, fullWidthParams());
-            if (index < tracks.size() - 1 && index < 7) {
-                musicQueue.addView(divider());
-            }
-        }
-    }
-
     private View buildToolsPanel() {
         MaterialCardView card = panelCard();
         LinearLayout panel = cardContent(card);
         LinearLayout titleRow = iconTitleRow(
                 R.drawable.ic_device_link,
                 "Cihaz araçları",
-                "Telefonundaki medya ve Aven Core bağlantısı."
+                "Telefon durumu ve Aven Core bağlantısı."
         );
         toolsStatusPill = statusPill("KAPALI", false);
         titleRow.addView(toolsStatusPill, new LinearLayout.LayoutParams(
@@ -1478,13 +1945,9 @@ public final class MainActivity extends Activity {
         addGap(panel, 18);
 
         LinearLayout buttons = row();
-        MaterialButton music = actionButton(
-                "Müzikleri listele", true, R.drawable.ic_music_note
-        );
         MaterialButton message = actionButton(
                 "Sohbete geç", false, R.drawable.ic_chat_bubble
         );
-        buttons.addView(music, weightedButtonParams(8));
         buttons.addView(message, weightedButtonParams(0));
         panel.addView(buttons);
 
@@ -1492,7 +1955,6 @@ public final class MainActivity extends Activity {
         toolsStatusText.setTextColor(onSurfaceVariant);
         toolsStatusText.setPadding(0, dp(16), 0, 0);
         panel.addView(toolsStatusText);
-        music.setOnClickListener(view -> listMusic());
         message.setOnClickListener(view -> selectTab(TAB_CHAT));
         return card;
     }
@@ -1531,9 +1993,173 @@ public final class MainActivity extends Activity {
             showTab(1);
         } else if (itemId == TAB_SETTINGS) {
             showTab(2);
+        } else if (itemId == TAB_SHIZUKU) {
+            showTab(3);
         } else {
             showTab(0);
         }
+    }
+
+    private void showAvnInstallOptions() {
+        new AlertDialog.Builder(this)
+                .setTitle("Aven Core paketi")
+                .setItems(new String[]{
+                        "Bu Aven ile gelen install.avn'i kur",
+                        "GitHub'da ara; yoksa uygulamadaki paketi kur",
+                        "Telefondaki .avn dosyasını seç"
+                }, (dialog, which) -> {
+                    if (which == 0) {
+                        installBundledAvnPackage();
+                    } else if (which == 1) {
+                        installAvnPackage(AvnPackageSource.DEFAULT_INSTALL_URL);
+                    } else {
+                        Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                        picker.addCategory(Intent.CATEGORY_OPENABLE);
+                        picker.setType("*/*");
+                        startActivityForResult(picker, AVN_FILE_REQUEST);
+                    }
+                })
+                .setNegativeButton("İptal", null)
+                .show();
+    }
+
+    private void installBundledAvnPackage() {
+        runAvnInstall("Aven içindeki paket kuruluyor...", listener ->
+                NativeAvnInstaller.installBundledAsset(getApplicationContext(), listener));
+    }
+
+    private void installAvnPackage(String sourceUrl) {
+        runAvnInstall(".avn paketi doğrulanıyor...", listener ->
+                NativeAvnInstaller.downloadLatestOrBundled(
+                        getApplicationContext(), sourceUrl, listener));
+    }
+
+    private void runAvnInstall(String initialMessage, AvnInstallTask task) {
+        AlertDialog progress = new AlertDialog.Builder(this)
+                .setTitle("Aven paketi kuruluyor")
+                .setMessage(initialMessage)
+                .setCancelable(false)
+                .create();
+        progress.show();
+        executor.execute(() -> {
+            try {
+                String result = task.install(
+                        status -> runOnUiThread(() -> {
+                            if (!isFinishing()) {
+                                progress.setMessage(status);
+                            }
+                        })
+                );
+                runOnUiThread(() -> {
+                    if (isFinishing()) return;
+                    progress.dismiss();
+                    new AlertDialog.Builder(this)
+                            .setTitle("Paket kuruldu")
+                            .setMessage(result)
+                            .setPositiveButton("Başlat", (dialog, which) -> startEmbeddedCore())
+                            .show();
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    if (isFinishing()) return;
+                    progress.dismiss();
+                    new AlertDialog.Builder(this)
+                            .setTitle("Kurulum tamamlanamadı")
+                            .setMessage(safeError(error))
+                            .setPositiveButton("Kapat", null)
+                            .show();
+                });
+            }
+        });
+    }
+
+    private interface AvnInstallTask {
+        String install(NativeAvnInstaller.StatusListener listener) throws Exception;
+    }
+
+    private void requestDefaultAssistantRole() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            RoleManager roleManager = getSystemService(RoleManager.class);
+            if (roleManager == null
+                    || !roleManager.isRoleAvailable(RoleManager.ROLE_ASSISTANT)) {
+                android.widget.Toast.makeText(this,
+                        "Bu Android sürümü asistan uygulama rolünü sunmuyor.",
+                        android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            if (roleManager.isRoleHeld(RoleManager.ROLE_ASSISTANT)) {
+                if (heyAvenEnablePending) {
+                    continueHeyAvenEnable();
+                }
+                return;
+            }
+            startActivityForResult(
+                    roleManager.createRequestRoleIntent(RoleManager.ROLE_ASSISTANT),
+                    ASSISTANT_ROLE_REQUEST
+            );
+            return;
+        }
+        try {
+            startActivity(new Intent(Settings.ACTION_VOICE_INPUT_SETTINGS));
+        } catch (Exception error) {
+            android.widget.Toast.makeText(this,
+                    "Asistan seçici açılamadı: " + safeError(error),
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private boolean isDefaultAssistant() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return false;
+        }
+        RoleManager roleManager = getSystemService(RoleManager.class);
+        return roleManager != null
+                && roleManager.isRoleAvailable(RoleManager.ROLE_ASSISTANT)
+                && roleManager.isRoleHeld(RoleManager.ROLE_ASSISTANT);
+    }
+
+    private String assistantRoleStatus() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            RoleManager roleManager = getSystemService(RoleManager.class);
+            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_ASSISTANT)
+                    && roleManager.isRoleHeld(RoleManager.ROLE_ASSISTANT)) {
+                return "Aven varsayılan asistan olarak seçili.";
+            }
+        }
+        return "Aven Android asistan seçicisinde kullanılabilir.";
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == AVN_FILE_REQUEST) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                installAvnFile(data.getData());
+            }
+            return;
+        }
+        if (requestCode != ASSISTANT_ROLE_REQUEST) {
+            return;
+        }
+        boolean selected = isDefaultAssistant();
+        coreSettingsPreferences.edit().putBoolean(PREF_HEY_AVEN_ENABLED, false).apply();
+        setHeyAvenSwitchChecked(false);
+        if (selected && heyAvenEnablePending) {
+            continueHeyAvenEnable();
+        } else if (!selected) {
+            heyAvenEnablePending = false;
+        }
+        updateHeyAvenStatus();
+        if (!selected) {
+            android.widget.Toast.makeText(this,
+                    "Hey Aven için Aven'i varsayılan asistan olarak seçmelisin.",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void installAvnFile(Uri source) {
+        runAvnInstall(".avn dosyası doğrulanıyor...", listener ->
+                NativeAvnInstaller.installFromUri(getApplicationContext(), source, listener));
     }
 
     private void hideChatKeyboard() {
@@ -1573,8 +2199,7 @@ public final class MainActivity extends Activity {
     }
 
     private void connect() {
-        requestNotificationPermission();
-        final String url = urlInput.getText().toString().trim();
+        final String url = CORE_URL;
         EditText activeNameInput = activeTabIndex == 2 ? nameInput : connectionNameInput;
         String rawDeviceName = activeNameInput == null
                 ? ""
@@ -1584,10 +2209,6 @@ public final class MainActivity extends Activity {
         }
         final String name = LinkClient.normalizeName(rawDeviceName);
         coreSettingsPreferences.edit().putString(PREF_DEVICE_NAME, rawDeviceName).apply();
-        if (url.length() == 0) {
-            statusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
-            return;
-        }
         setConnectionState("BAĞLANIYOR", primary, primaryContainer);
         statusText.setText("Aven Core deneniyor...");
         executor.execute(() -> {
@@ -1595,18 +2216,24 @@ public final class MainActivity extends Activity {
                 LinkClient client = new LinkClient(url, "");
                 JSONObject health = client.health();
                 String remoteAssistantName = health.optString("assistant_name", "Aven");
-                LinkService.start(this, url, "", name);
                 runOnUiThread(() -> {
+                    boolean serviceStarted = activityVisible
+                            && !isFinishing()
+                            && !isDestroyed()
+                            && LinkService.start(MainActivity.this, url, "", name);
                     assistantName = remoteAssistantName;
                     if (hasRemoteUserName(health)) {
                         applyUserName(health);
                     }
                     applyMode(health);
                     setConnectionState("BAĞLI", primary, primaryContainer);
-                    statusText.setText(
-                            "Bağlandı: " + health.optString("name", "Aven Core")
-                                    + " · " + modeLabel
-                    );
+                    String connectionStatus = "Bağlandı: "
+                            + health.optString("name", "Aven Core") + " · " + modeLabel;
+                    if (!serviceStarted) {
+                        connectionStatus += "\nArka plan cihaz bağlantısı başlatılamadı. "
+                                + "Aven'i açıkken yeniden bağlan.";
+                    }
+                    statusText.setText(connectionStatus);
                     if (toolsStatusText != null) {
                         setToolsStatus(true, "Cihaz araçları hazır.");
                     }
@@ -1626,7 +2253,7 @@ public final class MainActivity extends Activity {
                         coreControlStatusText.setText(connectionError(error));
                     }
                     if (toolsStatusText != null) {
-                        setToolsStatus(false, "Aven Core'a erişilemedi. Adresi ve aven serve durumunu kontrol et.");
+                        setToolsStatus(false, "Aven Core başlatılamadı. Yeniden başlatmayı dene.");
                     }
                 });
             }
@@ -1645,6 +2272,36 @@ public final class MainActivity extends Activity {
         if (text.length() == 0) {
             if (messageStatusText != null) {
                 messageStatusText.setText("Mesaj boş bırakılamaz.");
+            }
+            return;
+        }
+        String localNetOpsReply = handleLocalNetOpsCommand(text);
+        if (localNetOpsReply != null) {
+            if (chatSuggestionsContainer != null) chatSuggestionsContainer.setVisibility(View.GONE);
+            appendChatBubble(userName, text, true);
+            messageInput.setText("");
+            appendChatBubble(assistantName, localNetOpsReply, false);
+            if (messageStatusText != null) messageStatusText.setText("NetOps cihaz durumunu okudu.");
+            if (speakReply) {
+                setVoiceCaption("Altyazı: " + localNetOpsReply);
+                speakResponse(localNetOpsReply);
+            }
+            return;
+        }
+        String localMusicReply = handleLocalMusicCommand(text);
+        if (localMusicReply != null) {
+            if (chatSuggestionsContainer != null) {
+                chatSuggestionsContainer.setVisibility(View.GONE);
+            }
+            appendChatBubble(userName, text, true);
+            messageInput.setText("");
+            appendChatBubble(assistantName, localMusicReply, false);
+            if (messageStatusText != null) {
+                messageStatusText.setText("Aven cihazdaki müziği kontrol etti.");
+            }
+            if (speakReply) {
+                setVoiceCaption("Altyazı: " + localMusicReply);
+                speakResponse(localMusicReply);
             }
             return;
         }
@@ -1696,6 +2353,197 @@ public final class MainActivity extends Activity {
                 });
             }
         });
+    }
+
+    private String handleLocalMusicCommand(String input) {
+        String command = normalizeMusicText(input);
+        boolean list = command.contains("muzik listesi") || command.contains("sarki listesi")
+                || command.equals("muzikleri listele") || command.equals("sarkilari listele")
+                || command.equals("sarki cal") || command.equals("muzik cal")
+                || command.equals("sarkilari goster");
+        boolean pause = command.equals("duraklat") || command.contains("muzigi duraklat")
+                || command.contains("muzik duraklat") || command.contains("sarkiyi duraklat");
+        boolean resume = command.equals("devam") || command.equals("devam et")
+                || command.contains("muzigi devam ettir") || command.contains("muzik devam et");
+        boolean stop = command.contains("muzigi durdur") || command.contains("muzik durdur")
+                || command.contains("sarkiyi durdur");
+        boolean next = command.equals("sonraki") || command.contains("sonraki sarki")
+                || command.contains("sonraki parca");
+        boolean previous = command.equals("onceki") || command.contains("onceki sarki")
+                || command.contains("onceki parca");
+        boolean nowPlaying = command.equals("ne caliyor") || command.equals("calan sarki")
+                || command.equals("hangi sarki caliyor");
+        boolean playByName = command.startsWith("sarki cal ") || command.startsWith("muzik cal ")
+                || command.startsWith("cal ") || command.matches("[0-9]+\\.? sarkiyi cal")
+                || command.matches("[0-9]+\\.? sarki cal");
+        if (!(list || pause || resume || stop || next || previous || nowPlaying || playByName)) {
+            return null;
+        }
+        if (!media.hasPermission()) {
+            requestAudioPermission();
+            return "Telefondaki şarkı listesine erişmem için ses izni gerekiyor. İzni verince komutu tekrar yaz.";
+        }
+        if (list) {
+            List<MediaLibrary.Track> tracks = media.tracks();
+            if (tracks.isEmpty()) {
+                return "Telefonda okunabilir müzik bulamadım.";
+            }
+            StringBuilder reply = new StringBuilder("Telefondaki şarkılar:\n");
+            for (int index = 0; index < tracks.size() && index < 12; index++) {
+                MediaLibrary.Track track = tracks.get(index);
+                reply.append(index + 1).append(". ").append(track.title);
+                if (track.artist != null && !track.artist.trim().isEmpty()
+                        && !"<unknown>".equalsIgnoreCase(track.artist)) {
+                    reply.append(" — ").append(track.artist);
+                }
+                reply.append('\n');
+            }
+            reply.append("Çalmak için ‘1. şarkıyı çal’ ya da şarkı adını yaz.");
+            return reply.toString();
+        }
+        if (pause) {
+            return media.pause() ? "Müziği duraklattım." : "Şu an duraklatılabilecek bir şarkı çalmıyor.";
+        }
+        if (resume) {
+            return media.resume() ? "Müziğe devam ediyorum." : "Devam ettirecek bir şarkı yok. Önce bir şarkı seç.";
+        }
+        if (stop) {
+            return media.stop() ? "Müziği durdurdum." : "Şu an çalan bir şarkı yok.";
+        }
+        if (next || previous) {
+            boolean changed = next ? media.next() : media.previous();
+            if (!changed) {
+                return "Sırada geçilecek başka şarkı yok.";
+            }
+            try {
+                JSONObject current = media.snapshot();
+                return "Şimdi çalıyor: " + current.optString("title", "Bilinmeyen şarkı")
+                        + " — " + current.optString("artist", "Bilinmeyen sanatçı");
+            } catch (Exception ignored) {
+                return "Şarkıyı değiştirdim.";
+            }
+        }
+        if (nowPlaying) {
+            try {
+                JSONObject current = media.snapshot();
+                if (!current.has("title")) {
+                    return "Şu an Aven üzerinden başlatılmış bir şarkı çalmıyor.";
+                }
+                return "Şimdi çalıyor: " + current.optString("title") + " — "
+                        + current.optString("artist", "Bilinmeyen sanatçı") + ". Durum: "
+                        + current.optString("state", "bilinmiyor") + ".";
+            } catch (Exception ignored) {
+                return "Çalma durumu okunamadı.";
+            }
+        }
+        String query = command;
+        if (query.startsWith("sarki cal ")) {
+            query = query.substring("sarki cal ".length()).trim();
+        } else if (query.startsWith("muzik cal ")) {
+            query = query.substring("muzik cal ".length()).trim();
+        } else if (query.startsWith("cal ")) {
+            query = query.substring("cal ".length()).trim();
+        } else if (query.matches("[0-9]+\\.? sarkiyi cal")) {
+            query = query.replaceAll("^([0-9]+).*", "$1");
+        } else if (query.matches("[0-9]+\\.? sarki cal")) {
+            query = query.replaceAll("^([0-9]+).*", "$1");
+        }
+        return media.playMatching(query)
+                ? "Çalıyorum: " + media.currentTitle() + "."
+                : "Bu adla telefonda bir şarkı bulamadım. ‘Müzik listesi’ yazarak seçenekleri görebilirsin.";
+    }
+
+    private String normalizeMusicText(String input) {
+        return input.toLowerCase(new Locale("tr", "TR")).trim()
+                .replace('ı', 'i').replace('ş', 's').replace('ğ', 'g')
+                .replace('ü', 'u').replace('ö', 'o').replace('ç', 'c');
+    }
+
+    private void updateShizukuStatus() {
+        String status;
+        try {
+            if (!Shizuku.pingBinder()) {
+                status = "Shizuku çalışmıyor. Shizuku uygulamasını başlat, sonra yeniden denetle.";
+            } else if (Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
+                status = "Shizuku bulundu; Aven için kullanıcı izni bekleniyor.";
+            } else {
+                status = "Shizuku bağlı ve Aven yetkili. Servis UID: "
+                        + Shizuku.getUid() + ". Yetkiyi Shizuku uygulamasından istediğin zaman kaldırabilirsin.";
+            }
+        } catch (RuntimeException error) {
+            status = "Shizuku yanıt vermedi. Servisi yeniden başlatıp tekrar dene.";
+        }
+        if (shizukuTabStatusText != null) shizukuTabStatusText.setText(status);
+    }
+
+    private void updateUptimeDisplay() {
+        if (appUptimeText == null) {
+            return;
+        }
+        long elapsedSeconds = Math.max(0L,
+                (SystemClock.elapsedRealtime() - PROCESS_STARTED_AT) / 1_000L);
+        long hours = elapsedSeconds / 3_600L;
+        long minutes = (elapsedSeconds % 3_600L) / 60L;
+        long seconds = elapsedSeconds % 60L;
+        String value = hours > 0
+                ? String.format(Locale.ROOT, "%d sa %02d dk", hours, minutes)
+                : minutes > 0
+                ? String.format(Locale.ROOT, "%d dk %02d sn", minutes, seconds)
+                : String.format(Locale.ROOT, "%d sn", seconds);
+        appUptimeText.setText(value);
+    }
+
+    private String platformDescription() {
+        return "Android " + Build.VERSION.RELEASE + " · API " + Build.VERSION.SDK_INT;
+    }
+
+    private void saveDeviceName() {
+        if (nameInput == null) {
+            return;
+        }
+        String deviceName = nameInput.getText().toString().trim();
+        if (deviceName.isEmpty()) {
+            nameInput.setError("Cihaz adı boş bırakılamaz.");
+            return;
+        }
+        if (deviceName.length() > 80) {
+            nameInput.setError("Cihaz adı 80 karakteri geçemez.");
+            return;
+        }
+        coreSettingsPreferences.edit().putString(PREF_DEVICE_NAME, deviceName).apply();
+        if (connectionNameInput != null) {
+            connectionNameInput.setText(deviceName);
+        }
+        nameInput.setError(null);
+        android.widget.Toast.makeText(this, "Cihaz adı kaydedildi.",
+                android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    private void requestShizukuAccess() {
+        try {
+            if (!Shizuku.pingBinder()) {
+                Intent launch = getPackageManager().getLaunchIntentForPackage(
+                        "moe.shizuku.privileged.api"
+                );
+                if (launch != null) {
+                    startActivity(launch);
+                } else {
+                    if (shizukuTabStatusText != null) shizukuTabStatusText.setText(
+                            "Önce Shizuku uygulamasını kur. Android 11+ cihazlarda kablosuz hata ayıklamayla başlatabilirsin."
+                    );
+                }
+                return;
+            }
+            if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
+                updateShizukuStatus();
+            } else {
+                Shizuku.requestPermission(SHIZUKU_PERMISSION_REQUEST);
+            }
+        } catch (RuntimeException error) {
+            if (shizukuTabStatusText != null) {
+                shizukuTabStatusText.setText("Shizuku izni istenemedi. Servis durumunu denetle.");
+            }
+        }
     }
 
     private void initializeSpeechOutput() {
@@ -1914,50 +2762,12 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void listMusic() {
-        if (!media.hasPermission()) {
-            toolsStatusText.setText("Müzik listesi için ses izni bekleniyor...");
-            requestAudioPermission();
-            return;
-        }
-        toolsStatusText.setText("Müzik listesi okunuyor...");
-        executor.execute(() -> {
-            List<MediaLibrary.Track> tracks = media.tracks();
-            StringBuilder text = new StringBuilder("Aven müzikleri:\n");
-            if (tracks.isEmpty()) {
-                text.append("Okunabilir müzik bulunamadı.");
-            } else {
-                for (int i = 0; i < tracks.size(); i++) {
-                    MediaLibrary.Track track = tracks.get(i);
-                    text.append(i + 1).append(". ").append(track.title)
-                            .append(" - ").append(track.artist).append('\n');
-                }
-            }
-            runOnUiThread(() -> {
-                renderMusicQueue(tracks);
-                if (!tracks.isEmpty()) {
-                    musicTrackTitle.setText(tracks.get(0).title);
-                    musicTrackArtist.setText(tracks.get(0).artist);
-                }
-                toolsStatusText.setText(text.toString());
-            });
-        });
-    }
-
     private LinkClient clientFromFields() {
-        LinkClient client = coreClient();
-        if (client == null && messageStatusText != null) {
-            messageStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
-        }
-        return client;
+        return coreClient();
     }
 
     private LinkClient coreClient() {
-        if (urlInput == null) {
-            return null;
-        }
-        String url = urlInput.getText().toString().trim();
-        return url.length() == 0 ? null : new LinkClient(url, "");
+        return new LinkClient(CORE_URL, "");
     }
 
     private String connectionError(Exception error) {
@@ -1965,8 +2775,7 @@ public final class MainActivity extends Activity {
         if (detail == null || detail.trim().length() == 0) {
             detail = error.getClass().getSimpleName();
         }
-        return "Ağ bağlantısı kurulamadı. Termux'ta Aven Core açık mı?\n"
-                + "Adres: " + urlInput.getText().toString().trim() + "\n"
+        return "Aven Core'a bağlanılamadı. Uygulama içi Core başlatılıyor mu?\n"
                 + detail;
     }
 
@@ -2069,7 +2878,6 @@ public final class MainActivity extends Activity {
 
     private String phoneIdentityName() {
         String deviceName = null;
-        String bluetoothName = null;
         try {
             deviceName = Settings.Global.getString(
                     getContentResolver(), Settings.Global.DEVICE_NAME
@@ -2077,26 +2885,7 @@ public final class MainActivity extends Activity {
         } catch (RuntimeException ignored) {
             // Some vendor builds restrict direct access to the global device name.
         }
-        try {
-            bluetoothName = Settings.Secure.getString(
-                    getContentResolver(), "bluetooth_name"
-            );
-        } catch (RuntimeException ignored) {
-            // Fall back to the model when the secure setting is unavailable.
-        }
-        String[] candidates = new String[]{deviceName, bluetoothName, Build.MODEL};
-        for (String candidate : candidates) {
-            if (candidate == null) {
-                continue;
-            }
-            String clean = candidate.trim();
-            if (clean.length() > 0
-                    && !"unknown".equalsIgnoreCase(clean)
-                    && !"null".equalsIgnoreCase(clean)) {
-                return clean.length() > 80 ? clean.substring(0, 80) : clean;
-            }
-        }
-        return "Aven Telefon";
+        return DeviceNameResolver.resolve(deviceName, Build.MODEL);
     }
 
     private String storedUserName() {
@@ -2335,7 +3124,8 @@ public final class MainActivity extends Activity {
     private void stopCoreTraining() {
         LinkClient client = coreClient();
         if (client == null) {
-            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
+            coreControlStatusText.setText("Aven Core henüz hazır değil.");
+            startEmbeddedCore();
             return;
         }
         coreControlStatusText.setText("Aven eğitimi durduruluyor...");
@@ -2349,162 +3139,86 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private void startCoreInTermux() {
-        LinkClient existing = coreClient();
-        if (existing != null) {
-            if (coreControlStatusText != null) {
-                coreControlStatusText.setText("Aven Core durumu kontrol ediliyor...");
-            }
-            executor.execute(() -> {
-                try {
-                    JSONObject health = existing.health();
-                    runOnUiThread(() -> {
-                        assistantName = health.optString("assistant_name", assistantName);
-                        if (hasRemoteUserName(health)) {
-                            applyUserName(health);
-                        }
-                        applyMode(health);
-                        setConnectionState("BAĞLI", primary, primaryContainer);
-                        statusText.setText(
-                                "Aven Core zaten çalışıyor: "
-                                        + health.optString("name", "Aven Core")
-                        );
-                        if (coreControlStatusText != null) {
-                            coreControlStatusText.setText(
-                                    "Core zaten açık; Termux'ta ikinci bir serve başlatılmadı."
-                            );
-                        }
-                        if (toolsStatusText != null) {
-                            setToolsStatus(true, "Cihaz araçları hazır.");
-                        }
-                        if (!hasRemoteUserName(health)) {
-                            syncStoredUserName(existing);
-                        }
-                    });
-                } catch (Exception ignored) {
-                    runOnUiThread(this::dispatchCoreToTermux);
-                }
-            });
+    private void startEmbeddedCore() {
+        if (embeddedCoreStarting || executor == null || executor.isShutdown()) {
             return;
         }
-        dispatchCoreToTermux();
-    }
-
-    private void dispatchCoreToTermux() {
-        if (coreControlStatusText != null) {
-            coreControlStatusText.setText("Termux'ta Aven Core başlatılıyor...");
-        }
-        statusText.setText("Termux'a Aven serve komutu gönderiliyor...");
-        try {
-            dispatchTermuxCommand(
-                    "/data/data/com.termux/files/usr/bin/aven",
-                    new String[]{"serve"}
-            );
-            restartAttempts = 0;
-            LinkClient client = coreClient();
-            if (client != null) {
-                mainHandler.postDelayed(() -> pollCoreRestart(client), 1000);
-            }
-        } catch (Exception error) {
-            showTermuxCommandPermissionHelp();
-        }
-    }
-
-    private void dispatchTermuxCommand(String path, String[] arguments) {
-        if (checkSelfPermission(TERMUX_RUN_COMMAND_PERMISSION)
-                != PackageManager.PERMISSION_GRANTED) {
-            pendingTermuxPath = path;
-            pendingTermuxArguments = arguments == null ? new String[0] : arguments.clone();
-            requestPermissions(
-                    new String[]{TERMUX_RUN_COMMAND_PERMISSION},
-                    TERMUX_COMMAND_PERMISSION_REQUEST
-            );
-            return;
-        }
-        sendTermuxCommand(path, arguments);
-    }
-
-    private void sendTermuxCommand(String path, String[] arguments) {
-        Intent command = new Intent("com.termux.RUN_COMMAND");
-        command.setClassName("com.termux", "com.termux.app.RunCommandService");
-        command.putExtra("com.termux.RUN_COMMAND_PATH", path);
-        command.putExtra("com.termux.RUN_COMMAND_ARGUMENTS", arguments);
-        command.putExtra(
-                "com.termux.RUN_COMMAND_WORKDIR",
-                "/data/data/com.termux/files/home"
-        );
-        command.putExtra("com.termux.RUN_COMMAND_BACKGROUND", false);
-        command.putExtra("com.termux.RUN_COMMAND_SESSION_ACTION", 0);
-        startService(command);
-    }
-
-    private void showTermuxCommandPermissionHelp() {
-        Intent termux = getPackageManager().getLaunchIntentForPackage("com.termux");
-        String message;
-        if (termux != null) {
-            startActivity(termux);
-            message = "Termux açıldı. Aven Link'in Termux komutu iznini ver, "
-                    + "sonra Core'u yeniden başlat.";
-        } else {
-            message = "Termux bulunamadı. Önce Termux'u kurmalısın.";
-        }
+        embeddedCoreStarting = true;
         if (statusText != null) {
-            statusText.setText(message);
+            statusText.setText("Aven Core uygulama içinde başlatılıyor...");
         }
         if (coreControlStatusText != null) {
-            coreControlStatusText.setText(message);
+            coreControlStatusText.setText("Aven Core yerel Python motoru başlatılıyor...");
         }
-    }
-
-    private void updateTermuxAndRestartCore() {
-        String updateScript =
-                "set -e; "
-                        + "if [ -f \"$HOME/.aven/app/install.sh\" ]; then "
-                        + "bash \"$HOME/.aven/app/install.sh\" --update; "
-                        + "else pkg update -y && pkg upgrade -y aven; fi; "
-                        + "pkill -f '[p]ython -m aven serve' 2>/dev/null || true; "
-                        + "exec /data/data/com.termux/files/usr/bin/aven serve";
-        dispatchTermuxCommand(
-                "/data/data/com.termux/files/usr/bin/bash",
-                new String[]{"-lc", updateScript}
-        );
+        executor.execute(() -> {
+            try {
+                Path coreRoot = getFilesDir().toPath().resolve("aven-core/current");
+                if (!Files.isRegularFile(coreRoot.resolve(".aven-version"))) {
+                    NativeAvnInstaller.installBundledAsset(
+                            getApplicationContext(), null
+                    );
+                }
+                Path home = getFilesDir().toPath().resolve("aven-home");
+                String result = AvenCoreRuntime.start(
+                        getApplicationContext(), coreRoot, home
+                );
+                runOnUiThread(() -> {
+                    embeddedCoreStarting = false;
+                    if (isFinishing() || statusText == null) return;
+                    if (statusText != null) {
+                        statusText.setText(result + " · Uygulama içi Core hazır.");
+                    }
+                    if (coreControlStatusText != null) {
+                        coreControlStatusText.setText("Aven Core bu cihazda çalışıyor.");
+                    }
+                    connect();
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    embeddedCoreStarting = false;
+                    String message = "Aven Core uygulama içinde başlatılamadı: "
+                            + safeError(error);
+                    if (statusText != null) statusText.setText(message);
+                    if (coreControlStatusText != null) {
+                        coreControlStatusText.setText(message);
+                    }
+                    if (toolsStatusText != null) setToolsStatus(false, message);
+                });
+            }
+        });
     }
 
     private void updateCoreFromGithub() {
-        LinkClient client = coreClient();
-        if (client == null) {
-            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
-            return;
+        if (coreControlStatusText != null) {
+            coreControlStatusText.setText("GitHub'dan Aven Core paketi indiriliyor...");
         }
-        coreControlStatusText.setText("GitHub güncellemesi denetleniyor...");
         executor.execute(() -> {
             try {
-                JSONObject response = client.updateCore();
-                boolean updated = "updated".equals(response.optString("status"));
+                AvenCoreRuntime.stop(getApplicationContext());
+                String result = NativeAvnInstaller.downloadLatestOrBundled(
+                        getApplicationContext(),
+                        AvnPackageSource.DEFAULT_INSTALL_URL,
+                        message -> runOnUiThread(() -> {
+                            if (coreControlStatusText != null) {
+                                coreControlStatusText.setText(message);
+                            }
+                        })
+                );
                 runOnUiThread(() -> {
-                    coreControlStatusText.setText(
-                            updated
-                                    ? "GitHub güncellemesi tamamlandı. Core yeniden başlatılıyor.\n"
-                                    + response.optString("message", "")
-                                    : response.optString("message", "Güncelleme başarısız.")
-                    );
-                    if (updated) {
-                        mainHandler.postDelayed(this::restartCore, 350);
+                    if (coreControlStatusText != null) {
+                        coreControlStatusText.setText(result + "\nCore yeniden başlatılıyor...");
                     }
+                    startEmbeddedCore();
                 });
             } catch (Exception error) {
-                try {
-                    updateTermuxAndRestartCore();
-                    runOnUiThread(() -> coreControlStatusText.setText(
-                            "Eski Core güncelleme API'sini desteklemiyor. "
-                                    + "GitHub güncellemesi Termux'ta başlatıldı; "
-                                    + "işlem bitince Aven yeniden açılacak."
-                    ));
-                } catch (Exception fallbackError) {
-                    runOnUiThread(() -> coreControlStatusText.setText(
-                            connectionError(fallbackError)
-                    ));
-                }
+                runOnUiThread(() -> {
+                    if (coreControlStatusText != null) {
+                        coreControlStatusText.setText(
+                                "Core güncellenemedi: " + safeError(error)
+                        );
+                    }
+                    startEmbeddedCore();
+                });
             }
         });
     }
@@ -2602,7 +3316,7 @@ public final class MainActivity extends Activity {
                     } else {
                         packageDownloadStatusText.setText(
                                 "Kaynak paket indirildi: Downloads/" + filename
-                                        + "\nPython Core'u çalıştırmak için Termux veya PC gerekir."
+                                        + "\nCore'u uygulama içindeki .avn kurulumuyla başlatabilirsin."
                         );
                     }
                     return;
@@ -2687,50 +3401,31 @@ public final class MainActivity extends Activity {
     }
 
     private void restartCore() {
-        LinkClient client = coreClient();
-        if (client == null) {
-            coreControlStatusText.setText("Core adresi gerekli: http://127.0.0.1:8765");
-            return;
-        }
-        restartAttempts = 0;
-        coreControlStatusText.setText("Aven yeniden başlıyor... Termux Core yeniden kuruluyor.");
-        executor.execute(() -> {
-            try {
-                client.restartCore();
-            } catch (Exception ignored) {
-                // The Core can close the socket immediately after sending the acknowledgement.
-            }
-            runOnUiThread(() -> pollCoreRestart(client));
-        });
-    }
-
-    private void pollCoreRestart(LinkClient client) {
-        if (restartAttempts == 5) {
-            startCoreInTermux();
-            return;
-        }
-        if (restartAttempts++ >= 15) {
-            coreControlStatusText.setText(
-                    "Core yeniden başlatılamadı. Termux'ta `aven serve` durumunu kontrol et."
-            );
-            return;
+        if (coreControlStatusText != null) {
+            coreControlStatusText.setText("Aven uygulama içi Core yeniden başlatılıyor...");
         }
         executor.execute(() -> {
             try {
-                JSONObject health = client.health();
+                AvenCoreRuntime.stop(getApplicationContext());
+                String result = AvenCoreRuntime.start(
+                        getApplicationContext(),
+                        getFilesDir().toPath().resolve("aven-core/current"),
+                        getFilesDir().toPath().resolve("aven-home")
+                );
                 runOnUiThread(() -> {
-                    assistantName = health.optString("assistant_name", assistantName);
-                    applyMode(health);
-                    setConnectionState("BAĞLI", primary, primaryContainer);
-                    statusText.setText(
-                            "Yeniden başladı: " + health.optString("name", "Aven Core")
-                                    + " · " + modeLabel
-                    );
-                    coreControlStatusText.setText("Aven Core yeniden başladı ve hazır.");
-                    setToolsStatus(true, "Cihaz araçları hazır.");
+                    if (coreControlStatusText != null) {
+                        coreControlStatusText.setText(result);
+                    }
+                    connect();
                 });
-            } catch (Exception ignored) {
-                mainHandler.postDelayed(() -> pollCoreRestart(client), 700);
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    if (coreControlStatusText != null) {
+                        coreControlStatusText.setText(
+                                "Core yeniden başlatılamadı: " + safeError(error)
+                        );
+                    }
+                });
             }
         });
     }
@@ -2738,7 +3433,8 @@ public final class MainActivity extends Activity {
     private void enterRebuildMode() {
         LinkClient client = coreClient();
         if (client == null) {
-            showRebuildStatus("Core adresi gerekli: http://127.0.0.1:8765");
+            showRebuildStatus("Aven Core henüz hazır değil.");
+            startEmbeddedCore();
             return;
         }
         showRebuildStatus("Rebuild Mode onayı Core'a gönderiliyor...");
@@ -2777,6 +3473,50 @@ public final class MainActivity extends Activity {
         }
         player.setOnCompletionListener(MediaPlayer::release);
         player.start();
+    }
+
+    private void playQuickChatSound() {
+        if (quickChatPlayer != null) {
+            quickChatPlayer.release();
+            quickChatPlayer = null;
+        }
+        quickChatPlayer = MediaPlayer.create(this, R.raw.quick_chat_open);
+        if (quickChatPlayer == null) {
+            return;
+        }
+        quickChatPlayer.setOnCompletionListener(player -> {
+            player.release();
+            if (quickChatPlayer == player) {
+                quickChatPlayer = null;
+            }
+        });
+        quickChatPlayer.setOnErrorListener((player, what, extra) -> {
+            player.release();
+            if (quickChatPlayer == player) {
+                quickChatPlayer = null;
+            }
+            return true;
+        });
+        quickChatPlayer.start();
+    }
+
+    private void playNetOpsOpenSound() {
+        if (quickChatPlayer != null) {
+            quickChatPlayer.release();
+            quickChatPlayer = null;
+        }
+        quickChatPlayer = MediaPlayer.create(this, R.raw.netops_open);
+        if (quickChatPlayer == null) return;
+        quickChatPlayer.setOnCompletionListener(player -> {
+            player.release();
+            if (quickChatPlayer == player) quickChatPlayer = null;
+        });
+        quickChatPlayer.setOnErrorListener((player, what, extra) -> {
+            player.release();
+            if (quickChatPlayer == player) quickChatPlayer = null;
+            return true;
+        });
+        quickChatPlayer.start();
     }
 
     private boolean registerRebuildGesture(int keyCode) {
@@ -2879,6 +3619,18 @@ public final class MainActivity extends Activity {
             int[] grantResults
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == AUDIO_PERMISSION_REQUEST) {
+            if (grantResults.length == 0 || grantResults[0] != PackageManager.PERMISSION_GRANTED) {
+                appendChatBubble(assistantName, "Müzik kontrolü için ses izni verilmedi.", false);
+            }
+            if (netOpsMusicText != null) {
+                updateNowPlaying();
+                View localTracks = deviceDashboard == null ? null
+                        : ((ViewGroup) deviceDashboard).findViewWithTag("netops_local_tracks");
+                if (localTracks instanceof LinearLayout) populateLocalTracks((LinearLayout) localTracks);
+            }
+            return;
+        }
         if (requestCode == VOICE_PERMISSION_REQUEST) {
             if (grantResults.length > 0
                     && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -2888,24 +3640,26 @@ public final class MainActivity extends Activity {
             }
             return;
         }
-        if (requestCode != TERMUX_COMMAND_PERMISSION_REQUEST) {
-            return;
-        }
-        String path = pendingTermuxPath;
-        String[] arguments = pendingTermuxArguments;
-        pendingTermuxPath = null;
-        pendingTermuxArguments = null;
-        if (grantResults.length > 0
-                && grantResults[0] == PackageManager.PERMISSION_GRANTED
-                && path != null) {
-            try {
-                dispatchTermuxCommand(path, arguments);
-            } catch (Exception error) {
-                showTermuxCommandPermissionHelp();
+        if (requestCode == HEY_AVEN_MIC_PERMISSION_REQUEST) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                continueHeyAvenEnable();
+            } else {
+                heyAvenEnablePending = false;
+                setHeyAvenDisabled("Hey Aven için mikrofon izni gerekli.");
             }
             return;
         }
-        showTermuxCommandPermissionHelp();
+        if (requestCode == HEY_AVEN_NOTIFICATION_PERMISSION_REQUEST) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                continueHeyAvenEnable();
+            } else {
+                heyAvenEnablePending = false;
+                setHeyAvenDisabled("Dinlemeyi görünür tutmak için bildirim izni gerekli.");
+            }
+            return;
+        }
     }
 
     private TextInputLayout field(String hint, String value, boolean password) {
@@ -3171,6 +3925,14 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        Shizuku.removeRequestPermissionResultListener(shizukuPermissionListener);
+        if (shizukuServiceArgs != null && shizukuServiceConnection != null) {
+            try {
+                Shizuku.unbindUserService(shizukuServiceArgs, shizukuServiceConnection, true);
+            } catch (RuntimeException ignored) {
+                // The Shizuku service may already have stopped.
+            }
+        }
         if (mainHandler != null) {
             mainHandler.removeCallbacksAndMessages(null);
         }
@@ -3180,6 +3942,10 @@ public final class MainActivity extends Activity {
         }
         if (media != null) {
             media.release();
+        }
+        if (quickChatPlayer != null) {
+            quickChatPlayer.release();
+            quickChatPlayer = null;
         }
         if (speechRecognizer != null) {
             speechRecognizer.cancel();

@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.IBinder;
+import android.util.Log;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -29,8 +30,9 @@ public final class LinkService extends Service {
 
     private ScheduledExecutorService executor;
     private MediaLibrary media;
+    private boolean foregroundStarted;
 
-    public static void start(Context context, String url, String token, String name) {
+    public static boolean start(Context context, String url, String token, String name) {
         Context app = context.getApplicationContext();
         app.getSharedPreferences(PREFS, MODE_PRIVATE)
                 .edit()
@@ -39,10 +41,16 @@ public final class LinkService extends Service {
                 .putString(KEY_NAME, LinkClient.normalizeName(name))
                 .apply();
         Intent intent = new Intent(app, LinkService.class);
-        if (Build.VERSION.SDK_INT >= 26) {
-            app.startForegroundService(intent);
-        } else {
-            app.startService(intent);
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                app.startForegroundService(intent);
+            } else {
+                app.startService(intent);
+            }
+            return true;
+        } catch (IllegalStateException | SecurityException error) {
+            Log.w("AvenLink", "Android denied the background connection service", error);
+            return false;
         }
     }
 
@@ -68,14 +76,21 @@ public final class LinkService extends Service {
         super.onCreate();
         media = new MediaLibrary(this);
         createNotificationChannel();
-        startForeground(NOTIFICATION_ID, notification());
+        try {
+            startForeground(NOTIFICATION_ID, notification());
+            foregroundStarted = true;
+        } catch (IllegalStateException | SecurityException error) {
+            Log.w("AvenLink", "Android denied foreground service promotion", error);
+            stopSelf();
+            return;
+        }
         executor = Executors.newSingleThreadScheduledExecutor();
         executor.scheduleWithFixedDelay(this::sync, 0, 10, TimeUnit.SECONDS);
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        return START_STICKY;
+        return foregroundStarted ? START_STICKY : START_NOT_STICKY;
     }
 
     private void sync() {
