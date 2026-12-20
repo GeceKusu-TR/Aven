@@ -266,7 +266,7 @@ class AvenApp:
             "/öğret <soru> => <cevap>  yalnızca senin verdiğin cevabı kaydeder.\n\n"
             "Terminal komutları:\n"
             "/ara <konu>  /karşılaştır <konu>  /yenile <konu>\n"
-            "/oku <url>  /net dns|ping|port|http|durum\n"
+            "/oku <url>  /net kontrol|dns|ping|port|web|durum\n"
             "/hafıza ara <metin>  /hatırlat <zaman> <metin>|kontrol\n"
             "/dosya indeksle|ara|oku <yol veya metin>\n"
             "/doctor  /cihaz yetkinlik\n"

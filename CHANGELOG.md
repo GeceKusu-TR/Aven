@@ -6,6 +6,10 @@ Notable user-facing changes are recorded here. Security fixes are listed with af
 
 ## [Unreleased]
 
+### Features
+- Add a unified `aven net` Termux command that shares the in-app `/net` engine.
+- Add Turkish command aliases and a bounded single-host DNS/HTTPS check.
+
 ### Security
 - Reject recovery download redirects unless each destination remains HTTPS on an explicitly trusted GitHub host.
 - Escape HTML-significant characters in API JSON and send `X-Content-Type-Options: nosniff`.
