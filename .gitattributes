@@ -4,4 +4,4 @@
 *.json text eol=lf
 *.ansi text eol=lf
 *.avn binary
-downloads/Aven-Link-debug.apk filter=lfs diff=lfs merge=lfs -text
+downloads/Aven.apk filter=lfs diff=lfs merge=lfs -text
