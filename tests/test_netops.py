@@ -200,5 +200,5 @@ def test_internal_http_fetch_sets_headers_decodes_and_returns_final_url(monkeypa
         202, "text/plain", "café", "https://example.com/final"
     )
     request, timeout = captured[0]
-    assert request.get_header("User-agent") == "Aven-NetOps/8.0"
+    assert request.get_header("User-agent") == "Aven-NetOps/9.0"
     assert timeout == 5

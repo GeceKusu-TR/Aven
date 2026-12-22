@@ -238,7 +238,7 @@ def render_startup_dashboard(
     info: SystemInfo,
     capabilities: tuple[StartupCapability, ...],
     *,
-    version: str = "8.0",
+    version: str = "9.0 Fast",
     engine_name: str = "Aven",
     mode_label: str = "VERIFIED MODE",
     device_name: str | None = None,
@@ -274,7 +274,7 @@ def render_startup_dashboard(
 def render_system_info(
     info: SystemInfo,
     *,
-    version: str = "8.0",
+    version: str = "9.0 Fast",
     color: bool = True,
 ) -> str:
     """Render the compact startup system-information block."""

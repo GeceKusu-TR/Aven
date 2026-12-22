@@ -1,3 +1,3 @@
-"""Aven 8.0: a local assistant with an integrated NetOps command engine."""
+"""Aven 9.0 Fast: a RiveScript-powered local assistant with NetOps tools."""
 
-__version__ = "8.0.0"
+__version__ = "9.0.0"

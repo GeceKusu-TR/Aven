@@ -15,7 +15,7 @@ from aven.device_profile import DeviceProfile
 def test_terminal_banner_mentions_power_commands():
     banner = build_banner()
 
-    assert "Aven 8.0" in banner
+    assert "Aven 9.0 Fast" in banner
     assert "/ara" in banner
     assert "/yardım" in banner
     assert "Web:" in banner

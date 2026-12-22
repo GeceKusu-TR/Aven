@@ -77,7 +77,7 @@ public final class MainActivity extends Activity {
     private static final int TAB_CHAT = 2;
     private static final int TAB_SETTINGS = 3;
     private static final int TRAINING_SOURCE_FALLBACK_TOTAL = 4200;
-    private static final String CORE_VERSION = "8.0.0";
+    private static final String CORE_VERSION = "9.0.0";
     private static final String GITHUB_APK_URL =
             "https://github.com/GeceKusu-TR/Aven/raw/main/downloads/Aven-Link-debug.apk";
     private static final String GITHUB_CORE_URL =

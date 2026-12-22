@@ -36,7 +36,7 @@ def _connect(address: tuple[str, int], timeout: float) -> object:
 def _fetch_http(url: str) -> tuple[int, str, str, str]:
     request = Request(
         url,
-        headers={"User-Agent": "Aven-NetOps/8.0", "Accept": "text/plain,text/html"},
+        headers={"User-Agent": "Aven-NetOps/9.0", "Accept": "text/plain,text/html"},
     )
     with urlopen(request, timeout=5) as response:
         content_type = response.headers.get_content_type()
@@ -210,7 +210,7 @@ class NetOpsEngine:
     @staticmethod
     def help_text() -> str:
         return (
-            "Aven 8.0 NetOps | Yerel ve sınırlı ağ tanılama\n"
+            "Aven 9.0 Fast NetOps | Yerel ve sınırlı ağ tanılama\n"
             "aven net durum                         cihazın ağ özetini göster\n"
             "aven net kontrol <host>                DNS + HTTPS portunu denetle\n"
             "aven net dns <host>                    DNS adreslerini çöz\n"

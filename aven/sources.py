@@ -482,7 +482,7 @@ class WebSearchSource:
             try:
                 response = requests.get(
                     final_url,
-                    headers={"User-Agent": "Aven/8.0 (local Turkish research assistant)"},
+                    headers={"User-Agent": "Aven/9.0 (local Turkish research assistant)"},
                     timeout=8,
                     allow_redirects=True,
                 )

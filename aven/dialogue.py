@@ -6,6 +6,7 @@ import re
 
 from .corpus import IntentClassifier, load_corpus
 from .profile import PersonalResponseEngine
+from .rivescript_engine import RiveScriptFastEngine
 from .router import RouteKind, route_message
 from .session import SessionState
 from .sources import normalize_text
@@ -200,6 +201,7 @@ class DialogueEngine:
     ) -> None:
         self.personal = personal
         self.classifier = classifier or IntentClassifier(load_corpus())
+        self.fast_engine = RiveScriptFastEngine()
 
     @staticmethod
     def _index(session: SessionState) -> int:
@@ -406,6 +408,14 @@ class DialogueEngine:
         direct_phrase = self._direct_phrase(message)
         if direct_phrase is not None:
             return direct_phrase
+
+        fast_reply = self.fast_engine.reply(
+            message,
+            session,
+            display_name=self.personal.display_name,
+        )
+        if fast_reply is not None:
+            return fast_reply
 
         route = route_message(message)
         if any(marker in normalized for marker in self.VOICE_PROBLEM_MARKERS):

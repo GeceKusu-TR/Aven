@@ -1,9 +1,9 @@
-<h1 align="center">AVEN <sup>8.0</sup></h1>
+<h1 align="center">AVEN <sup>9.0 Fast</sup></h1>
 
 <p align="center"><strong>LOCAL-FIRST NETOPS</strong><br>Terminal çekirdeği · Android eşlikçisi · Termux</p>
 
 <p align="center">
-  <img alt="Kaynak sürümü 8.0.0" src="https://img.shields.io/badge/source-8.0.0-087f8c?style=flat-square">
+  <img alt="Kaynak sürümü 9.0.0" src="https://img.shields.io/badge/source-9.0.0-087f8c?style=flat-square">
   <a href="https://github.com/GeceKusu-TR/Aven/releases"><img alt="Son GitHub yayını" src="https://img.shields.io/github/v/release/GeceKusu-TR/Aven?display_name=tag&amp;style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/blob/main/LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/github/license/GeceKusu-TR/Aven?style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/GeceKusu-TR/Aven?style=flat-square"></a>
@@ -119,7 +119,7 @@ yerel profili kullanmaya devam eder.
 
 ## Verified ve Rebuild Mode
 
-Aven 8.0 normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
+Aven 9.0 Fast normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
 ses açma ve ses kısma tuşlarına aynı anda veya 1,5 saniye içinde sırayla basınca
 önce açık bir uyarı gösterilir;
 onaydan sonra Core'a `REBUILD MODE` isteği gönderilir ve giriş sesi çalınır.
@@ -166,9 +166,30 @@ girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşi
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
-## 8.0 Gerçek özellikler
+## 9.0 Fast: RiveScript sohbet motoru
 
-Aven 8.0; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
+Aven'in yerel sohbet katmanı artık UTF-8 RiveScript kurallarını önce çalıştırır.
+Başlangıç kuralları `data/aven9_fast.rive` içindedir; yanıtlar ağ isteği veya
+model ağırlığı olmadan cihazda üretilir. Kural eşleşmezse mevcut konuşma ve
+araştırma yönlendirmesi devralır; NetOps ve cihaz komutları ayrı kalır.
+
+- RiveScript Python makroları kapalıdır; kural dosyaları yerel metin eşleştirme
+  ve yanıt şablonları için kullanılır.
+- Oturum adı ve son araştırma konusu yanıta aktarılır.
+- Kuralların yanıt bulamadığı mesajlar eski yerel diyalog/araştırma akışına düşer.
+
+Bu ilk 9.0 Fast altyapı adımıdır; yeni konuşma niyetleri ve testleri aynı
+`.rive` kural dosyasına eklenerek aşamalı taşınacaktır.
+
+Eski yerel diyalog fallback'ı ile RiveScript'i aynı 18 mesajlık çevrimdışı
+senaryoda karşılaştırmak için `python scripts/compare_dialogue_engines.py`
+çalıştır. Varsayılan 3 tur sonucu `reports/aven-9-fast-comparison.json`
+dosyasına yazar. Anahtar ifade kontrolü cevap kalitesinin nesnel puanı değildir;
+latans ve yerel yanıt kapsamı ayrı raporlanır.
+
+## NetOps ve cihaz özellikleri
+
+Aven 9.0 Fast; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
 ve terminal-localhost ortak oturumuyla çalışır. Harici LLM, ücretli API, root veya
 Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek için
 `/ayarlar` menüsündeki `Localhost erişimini aç/kapat` seçeneğini kullanabilirsin.
@@ -196,7 +217,9 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven 8.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
+Aven 9.0 Fast, yerel eğitim aracını RiveScript yanıt kurallarından ayrı tutar.
+Eğitim kayıtları mevcut kişiselleştirme katmanını besler; kendi başına RiveScript
+kuralı veya dil modeli ağırlığı üretmez:
 
 ```sh
 aven train
@@ -289,7 +312,7 @@ Termux'ta sohbet ve NetOps aynı kurulumda bulunur. `aven net` ile komut yardım
 çalıştırabilirsin; sohbet içinde `/net ...` karşılıkları vardır. Kontroller hedef
 başına sınırlıdır, geniş tarama veya keyfi kabuk komutu çalıştırmaz.
 
-`Aven 8.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
+`Aven 9.0 Fast` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
 ses seviyesi ve TTS için Termux:API Android yardımcı uygulamasının da Termux ile
 aynı kaynaktan ayrıca kurulması ve izinlerinin verilmesi gerekir; Android bunu
 normal bir Termux betiğinin sessizce kurmasına izin vermez.
