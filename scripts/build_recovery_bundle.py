@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 import sys
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from aven import __version__  # noqa: E402
-from aven.recovery import create_bundle  # noqa: E402
+from aven import __version__
+from aven.recovery import create_bundle
 
 
 def main() -> None:
@@ -24,8 +23,24 @@ def main() -> None:
         default=root / "downloads" / f"aven-{__version__}-recovery.avn",
     )
     parser.add_argument("--version", default=__version__)
+    parser.add_argument(
+        "--model-file",
+        type=Path,
+        help="Qwen3-0.6B Q4_K_M GGUF to embed as models/ in the .avn bundle.",
+    )
+    parser.add_argument(
+        "--model-license-file",
+        type=Path,
+        help="Upstream license text to include beside the embedded GGUF.",
+    )
     options = parser.parse_args()
-    output = create_bundle(options.root, options.output, version=options.version)
+    output = create_bundle(
+        options.root,
+        options.output,
+        version=options.version,
+        model_file=options.model_file,
+        model_license_file=options.model_license_file,
+    )
     print(f"Recovery bundle hazır: {output}")
 
 

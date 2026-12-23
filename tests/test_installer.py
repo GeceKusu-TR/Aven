@@ -11,8 +11,6 @@ def test_termux_installer_exposes_the_netoapps_wizard_and_component_choices():
     assert "Web araştırması" in installer
     assert "Güncelleme desteği" in installer
     assert "Geliştirici araçları" in installer
-    assert "GitHub'dan yaklaşık 484 MB indirir" in installer
-    assert "python -m aven.model_download" in installer
     assert "--update" in installer
     assert "AVEN_ROOT" in installer
     assert "INSTALL_DIR" in installer
@@ -75,8 +73,6 @@ def test_quick_installer_collects_choices_before_package_installation():
     assert "AVEN_WEB_SELECTED" in bootstrap
     assert "AVEN_DEV_SELECTED" in bootstrap
     assert "AVEN_API_SELECTED" in bootstrap
-    assert "AVEN_MODEL_SELECTED" in bootstrap
-    assert "GitHub'dan yaklaşık 484 MB indirir" in bootstrap
 
 
 def test_quick_installer_passes_choices_to_the_source_fallback():
@@ -190,12 +186,13 @@ def test_python_install_exposes_aven_command_and_bundles_web_panel():
     assert (ROOT / "web" / "__init__.py").exists()
 
 
-def test_flash_model_is_a_separate_optional_github_release_asset():
-    workflow = (ROOT / ".github/workflows/publish-flash-model.yml").read_text(
+def test_fast_model_is_published_inside_the_recovery_bundle():
+    workflow = (ROOT / ".github/workflows/publish-aven-fast-bundle.yml").read_text(
         encoding="utf-8"
     )
     assert "workflow_dispatch" in workflow
-    assert "aven-flash-model-v1" in workflow
+    assert "aven-9.0-fast.avn" in workflow
     assert "sha256sum --check" in workflow
     assert "Aven Link APK" in workflow
-    assert "dist/*" not in workflow
+    assert "--model-file" in workflow
+    assert "--model-license-file" in workflow

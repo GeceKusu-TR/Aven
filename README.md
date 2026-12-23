@@ -184,20 +184,21 @@ ayrı, kural tabanlı rotada kalır.
 - Kaynak model Qwen3-0.6B'dir. Uygulama adı Aven 9.0 Flash olsa da model kaynağı
   ve lisans bilgisi korunur.
 
-Kurulum sihirbazında isteğe bağlı model indirmesi seçilirse Qwen3-0.6B Q4_K_M GGUF
-modeli Aven GitHub Release asset'inden `~/.aven/models/qwen3-0.6b-q4_k_m.gguf`
-konumuna indirilir; SHA-256 doğrulaması yapılır. Yaklaşık 484 MB'lık dosya ayrı bir
-model yayınıdır; APK ve normal Python dağıtımı boyutunu artırmaz. Python çalışma
-zamanı `llama-cpp-python==0.3.38` ayrıca kurulmalıdır; modelin indirilmiş olması tek
-başına inference çalışma zamanını kurmaz. Model kullanılırken ağırlıkların dışında
-çalışma belleği de gerekir. Telefon
+Qwen3-0.6B Q4_K_M GGUF, model içeren tek parça `aven-9.0-fast.avn` Core paketine
+konur ve kurulumda `~/.aven/models/qwen3-0.6b-q4_k_m.gguf` konumuna çıkarılır.
+Yaklaşık 484 MB model Aven Link APK'sına veya normal Python dağıtımına girmez.
+`.avn` arşivi büyük dosyayı belleğe almadan doğrular ve yazar; model SHA-256 bilgisi
+manifestte tutulur. Python çalışma zamanı `llama-cpp-python==0.3.38` ayrıca
+kurulmalıdır; modelin bulunması tek başına inference çalışma zamanını kurmaz. Model
+kullanılırken ağırlıkların dışında çalışma belleği de gerekir. Telefon
 üzerindeki Termux derlemesi ve bellek/sıcaklık davranışı ayrıca doğrulanmadan bu
 özellik mobilde kararlı/yayına hazır sayılmaz. Modeli kapatmak için
 `AVEN_FLASH_ENABLED=0` kullanılabilir.
 
-İsteğe bağlı model asset'i `.github/workflows/publish-flash-model.yml` üzerinden
-manuel yayımlanır; Aven'in normal sürüm paketlerine eklenmez. Model dosyası upstream
-Qwen3-0.6B GGUF deposundan sabit revision ile alınır ve upstream lisansı korunur.
+Model içeren `.avn`, `.github/workflows/publish-aven-fast-bundle.yml` üzerinden
+manuel hazırlanır ve tek dosya olarak GitHub Release'e eklenir. Normal APK ve Python
+sürüm paketleri model ağırlığını içermez. Upstream Qwen3-0.6B lisans ve kaynak
+atıfları release notlarında belirtilir.
 
 Bu ilk 9.0 Flash altyapı adımıdır; yeni konuşma niyetleri ve testleri aynı
 `.rive` kural dosyasına eklenerek aşamalı taşınacaktır.
@@ -359,7 +360,7 @@ bir `.avn` yedeğine alınır.
 
 ```sh
 aven .recovery
-aven core install https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/aven-7.0.0-recovery.avn
+aven core install https://github.com/GeceKusu-TR/Aven/releases/download/aven-9.0-fast/aven-9.0-fast.avn
 ```
 
 Yalnızca HTTPS GitHub adresleri kabul edilir. Kurulum yereldir, GitHub'a push

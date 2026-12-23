@@ -41,7 +41,6 @@ select_components() {
     web_selected=1
     dev_selected=0
     api_selected=1
-    model_selected=0
 
     say ""
     say "Aven bileşenleri"
@@ -53,9 +52,6 @@ select_components() {
     fi
     api_selected=1
     say "Aven 9.0 Flash ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
-    if ask_yes_no "Aven 9.0 Flash sohbet modeli (GitHub'dan yaklaşık 484 MB indirir)" "n"; then
-        model_selected=1
-    fi
     if ask_yes_no "Geliştirici araçları (pytest)" "n"; then
         dev_selected=1
     fi
@@ -148,10 +144,6 @@ install_optional_components() {
         python -m pip install --progress-bar off \
             --require-hashes --only-binary :all: -r "$PREFIX/share/aven/requirements-dev.txt"
     fi
-    if [[ "$model_selected" -eq 1 ]]; then
-        say "Aven Flash modeli GitHub'dan indiriliyor ve SHA-256 ile doğrulanıyor..."
-        (cd "$PREFIX/share/aven" && python -m aven.model_download)
-    fi
 }
 
 if [[ "${AVEN_SKIP_PACKAGE:-0}" != "1" ]] && install_from_package_repo; then
@@ -178,5 +170,4 @@ AVEN_WEB_SELECTED="$web_selected" \
 AVEN_GIT_SELECTED=1 \
 AVEN_DEV_SELECTED="$dev_selected" \
 AVEN_API_SELECTED="$api_selected" \
-AVEN_MODEL_SELECTED="$model_selected" \
 bash "$installer_file" "$@"

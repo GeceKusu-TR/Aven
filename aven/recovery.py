@@ -7,26 +7,34 @@ files.  Recovery is local: no GitHub write operation is performed.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
 import re
-from typing import Any, Iterable
+import shutil
+import tempfile
+import zipfile
+from collections.abc import Iterable
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+from typing import Any
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-import zipfile
-
 
 SCHEMA_VERSION = 1
-MAX_BUNDLE_BYTES = 64 * 1024 * 1024
+MAX_BUNDLE_BYTES = 700 * 1024 * 1024
 MAX_FILE_BYTES = 8 * 1024 * 1024
+MAX_MODEL_BYTES = 650 * 1024 * 1024
 MAX_FILE_COUNT = 256
-ALLOWED_HOSTS = frozenset({"github.com", "raw.githubusercontent.com"})
+MODEL_BUNDLE_PATH = "models/qwen3-0.6b-q4_k_m.gguf"
+MODEL_LICENSE_BUNDLE_PATH = "models/QWEN3-0.6B-LICENSE.txt"
+MODEL_FILENAME = "qwen3-0.6b-q4_k_m.gguf"
+ALLOWED_HOSTS = frozenset(
+    {"github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com"}
+)
 DEFAULT_RECOVERY_URL = (
-    "https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/"
-    "downloads/aven-7.0.0-recovery.avn"
+    "https://github.com/GeceKusu-TR/Aven/releases/download/"
+    "aven-9.0-fast/aven-9.0-fast.avn"
 )
 TOP_LEVEL_FILES = frozenset(
     {
@@ -45,6 +53,12 @@ class RecoveryError(ValueError):
     """Raised when an Aven recovery bundle cannot be trusted or installed."""
 
 
+class _BundlePayload(dict[str, bytes | Path]):
+    def __init__(self) -> None:
+        super().__init__()
+        self.stage_dir: Path | None = None
+
+
 def _safe_path(value: object) -> str:
     if not isinstance(value, str) or not value.strip():
         raise RecoveryError("Arşiv yolu boş olamaz.")
@@ -53,7 +67,7 @@ def _safe_path(value: object) -> str:
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
         raise RecoveryError(f"Güvenli olmayan arşiv yolu: {value}")
     clean = path.as_posix()
-    if clean not in TOP_LEVEL_FILES and not any(
+    if clean not in {MODEL_BUNDLE_PATH, MODEL_LICENSE_BUNDLE_PATH} and clean not in TOP_LEVEL_FILES and not any(
         clean.startswith(f"{root}/") for root in ALLOWED_ROOTS
     ):
         raise RecoveryError(f"Core dışında dosya reddedildi: {clean}")
@@ -64,6 +78,16 @@ def _safe_path(value: object) -> str:
 
 def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _file_digest(path: Path) -> tuple[int, str]:
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            size += len(chunk)
+            digest.update(chunk)
+    return size, digest.hexdigest()
 
 
 def _version_from_root(root: Path) -> str:
@@ -104,23 +128,49 @@ def create_bundle(
     output: Path,
     *,
     version: str | None = None,
+    model_file: Path | None = None,
+    model_license_file: Path | None = None,
 ) -> Path:
-    """Create a deterministic data-only ``.avn`` recovery bundle."""
+    """Create a Core bundle and optionally include the large local model."""
 
     root = Path(root).expanduser().resolve()
     output = Path(output).expanduser().resolve()
     if not root.is_dir():
         raise RecoveryError(f"Core kökü bulunamadı: {root}")
-    files: list[tuple[str, bytes]] = []
+    files: list[tuple[str, Path, int, str]] = []
     for relative, candidate in sorted(_iter_bundle_files(root)):
-        data = candidate.read_bytes()
-        if len(data) > MAX_FILE_BYTES:
+        size, digest = _file_digest(candidate)
+        if size > MAX_FILE_BYTES:
             raise RecoveryError(f"Dosya çok büyük: {relative}")
-        files.append((relative, data))
+        files.append((relative, candidate, size, digest))
+    if model_file is not None:
+        model_source = Path(model_file).expanduser()
+        if model_source.is_symlink() or not model_source.is_file():
+            raise RecoveryError("Aven 9.0 Flash model dosyası bulunamadı veya güvenli değil.")
+        model_path = model_source.resolve()
+        model_size, model_digest = _file_digest(model_path)
+        if not model_size or model_size > MAX_MODEL_BYTES:
+            raise RecoveryError("Model dosyası boş veya izin verilen boyutu aşıyor.")
+        files.append((MODEL_BUNDLE_PATH, model_path, model_size, model_digest))
+    if model_license_file is not None:
+        if model_file is None:
+            raise RecoveryError("Model lisansı tek başına Core paketine eklenemez.")
+        license_source = Path(model_license_file).expanduser()
+        if license_source.is_symlink() or not license_source.is_file():
+            raise RecoveryError("Model lisans dosyası bulunamadı veya güvenli değil.")
+        license_path = license_source.resolve()
+        license_size, license_digest = _file_digest(license_path)
+        if not license_size or license_size > MAX_FILE_BYTES:
+            raise RecoveryError("Model lisans dosyası boş veya izin verilen boyutu aşıyor.")
+        files.append(
+            (MODEL_LICENSE_BUNDLE_PATH, license_path, license_size, license_digest)
+        )
     if not files:
         raise RecoveryError("Recovery için Core dosyası bulunamadı.")
     if len(files) > MAX_FILE_COUNT:
         raise RecoveryError("Recovery dosya sayısı sınırını aşıyor.")
+    if sum(size for _relative, _path, size, _digest in files) > MAX_BUNDLE_BYTES:
+        raise RecoveryError("Recovery toplam boyut sınırını aşıyor.")
 
     manifest: dict[str, Any] = {
         "schema": SCHEMA_VERSION,
@@ -129,24 +179,35 @@ def create_bundle(
         "version": version or _version_from_root(root),
         "created_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "files": [
-            {"path": relative, "size": len(data), "sha256": _sha256(data)}
-            for relative, data in files
+            {"path": relative, "size": size, "sha256": digest}
+            for relative, _path, size, digest in files
         ],
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(output.suffix + ".tmp")
-    with zipfile.ZipFile(
-        temporary,
-        mode="w",
-        compression=zipfile.ZIP_DEFLATED,
-        compresslevel=9,
-    ) as archive:
-        archive.writestr(
-            "manifest.json",
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        )
-        for relative, data in files:
-            archive.writestr(f"payload/{relative}", data)
+    try:
+        with zipfile.ZipFile(
+            temporary,
+            mode="w",
+            compression=zipfile.ZIP_DEFLATED,
+            compresslevel=9,
+        ) as archive:
+            archive.writestr(
+                "manifest.json",
+                json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+            )
+            for relative, source, _size, _digest in files:
+                info = zipfile.ZipInfo(f"payload/{relative}")
+                info.compress_type = (
+                    zipfile.ZIP_STORED
+                    if relative == MODEL_BUNDLE_PATH
+                    else zipfile.ZIP_DEFLATED
+                )
+                with source.open("rb") as source_stream, archive.open(info, "w") as output_stream:
+                    shutil.copyfileobj(source_stream, output_stream, length=1024 * 1024)
+    except Exception:
+        temporary.unlink(missing_ok=True)
+        raise
     temporary.replace(output)
     return output
 
@@ -171,7 +232,8 @@ def _validate_manifest(raw: object) -> tuple[dict[str, Any], list[dict[str, Any]
         seen.add(relative)
         size = entry.get("size")
         digest = entry.get("sha256")
-        if not isinstance(size, int) or size < 0 or size > MAX_FILE_BYTES:
+        max_size = MAX_MODEL_BYTES if relative == MODEL_BUNDLE_PATH else MAX_FILE_BYTES
+        if not isinstance(size, int) or size < 0 or size > max_size:
             raise RecoveryError(f"Recovery dosya boyutu geçersiz: {relative}")
         if not isinstance(digest, str) or len(digest) != 64 or any(
             char not in "0123456789abcdef" for char in digest.lower()
@@ -186,7 +248,7 @@ def _validate_manifest(raw: object) -> tuple[dict[str, Any], list[dict[str, Any]
     return raw, checked
 
 
-def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
+def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes | Path]]:
     if not bundle.is_file():
         raise RecoveryError(f"Recovery dosyası bulunamadı: {bundle}")
     if bundle.stat().st_size > MAX_BUNDLE_BYTES:
@@ -199,6 +261,8 @@ def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
         names = archive.namelist()
         if names.count("manifest.json") != 1:
             raise RecoveryError("Recovery manifesti eksik veya tekrarlı.")
+        if len(set(names)) != len(names):
+            raise RecoveryError("Recovery arşivinde tekrarlı giriş var.")
         for name in names:
             if name == "manifest.json":
                 continue
@@ -214,20 +278,65 @@ def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
         except (UnicodeDecodeError, json.JSONDecodeError, KeyError) as exc:
             raise RecoveryError("Recovery manifesti okunamadı.") from exc
         manifest, entries = _validate_manifest(manifest_raw)
-        payload: dict[str, bytes] = {}
+        payload = _BundlePayload()
         expected = {entry["path"]: entry for entry in entries}
-        for relative, entry in expected.items():
-            name = f"payload/{relative}"
-            try:
-                data = archive.read(name)
-            except KeyError as exc:
-                raise RecoveryError(f"Recovery dosyası eksik: {relative}") from exc
-            if len(data) != entry["size"] or _sha256(data) != entry["sha256"]:
-                raise RecoveryError(f"Recovery özeti eşleşmiyor: {relative}")
-            payload[relative] = data
-        if set(name[len("payload/"):] for name in names if name.startswith("payload/")) != set(expected):
-            raise RecoveryError("Recovery arşivinde manifest dışı payload bulundu.")
-        return manifest, payload
+        stage_dir: Path | None = None
+        try:
+            for relative, entry in expected.items():
+                name = f"payload/{relative}"
+                try:
+                    member = archive.getinfo(name)
+                    stream = archive.open(member, "r")
+                except KeyError as exc:
+                    raise RecoveryError(f"Recovery dosyası eksik: {relative}") from exc
+                if member.file_size != entry["size"]:
+                    raise RecoveryError(f"Recovery dosya boyutu eşleşmiyor: {relative}")
+                digest = hashlib.sha256()
+                total = 0
+                if relative == MODEL_BUNDLE_PATH:
+                    stage_root = Path.home() / ".aven" / "recovery" / "staging"
+                    stage_root.mkdir(parents=True, exist_ok=True)
+                    required_space = entry["size"] + 32 * 1024 * 1024
+                    if shutil.disk_usage(stage_root).free < required_space:
+                        raise RecoveryError(
+                            "Modeli açmak için boş alan yetersiz; .avn paketi değiştirilmedi."
+                        )
+                    stage_dir = Path(tempfile.mkdtemp(prefix="bundle-", dir=stage_root))
+                    payload.stage_dir = stage_dir
+                    staged_file = stage_dir / MODEL_FILENAME
+                    with stream, staged_file.open("wb") as output:
+                        while chunk := stream.read(1024 * 1024):
+                            total += len(chunk)
+                            if total > MAX_MODEL_BYTES:
+                                raise RecoveryError("Recovery model dosyası çok büyük.")
+                            digest.update(chunk)
+                            output.write(chunk)
+                    data: bytes | Path = staged_file
+                else:
+                    chunks: list[bytes] = []
+                    with stream:
+                        while chunk := stream.read(64 * 1024):
+                            total += len(chunk)
+                            if total > MAX_FILE_BYTES:
+                                raise RecoveryError(f"Recovery dosyası çok büyük: {relative}")
+                            digest.update(chunk)
+                            chunks.append(chunk)
+                    data = b"".join(chunks)
+                if total != entry["size"] or digest.hexdigest() != entry["sha256"]:
+                    raise RecoveryError(f"Recovery özeti eşleşmiyor: {relative}")
+                payload[relative] = data
+            listed_payload = {
+                name[len("payload/"):]
+                for name in names
+                if name.startswith("payload/")
+            }
+            if listed_payload != set(expected):
+                raise RecoveryError("Recovery arşivinde manifest dışı payload bulundu.")
+            return manifest, payload
+        except Exception:
+            if stage_dir is not None:
+                shutil.rmtree(stage_dir, ignore_errors=True)
+            raise
 
 
 def _allowed_remote_url(source: str) -> bool:
@@ -267,9 +376,12 @@ class _AllowlistedRedirectHandler(HTTPRedirectHandler):
 def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
     value = str(source)
     parsed = urlparse(value)
-    if parsed.scheme and parsed.scheme.casefold() in {"http", "https"}:
-        if value != DEFAULT_RECOVERY_URL or not _allowed_remote_url(value):
-            raise RecoveryError("Yalnızca resmi Aven recovery URL'si indirilebilir.")
+    if (
+        parsed.scheme
+        and parsed.scheme.casefold() in {"http", "https"}
+        and (value != DEFAULT_RECOVERY_URL or not _allowed_remote_url(value))
+    ):
+        raise RecoveryError("Yalnızca resmi Aven recovery URL'si indirilebilir.")
     if value == DEFAULT_RECOVERY_URL:
         destination_dir = Path.home() / ".aven" / "recovery" / "downloads"
         destination_dir.mkdir(parents=True, exist_ok=True)
@@ -279,6 +391,7 @@ def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
             headers={"User-Agent": "Aven-Recovery/7.0"},
         )
         try:
+            temporary_download = destination.with_suffix(".avn.tmp")
             with build_opener(_AllowlistedRedirectHandler()).open(
                 request, timeout=20
             ) as response:
@@ -288,7 +401,7 @@ def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
                 length = int(response.headers.get("Content-Length", "0") or 0)
                 if length > MAX_BUNDLE_BYTES:
                     raise RecoveryError("Uzak recovery arşivi çok büyük.")
-                with destination.open("wb") as stream:
+                with temporary_download.open("wb") as stream:
                     total = 0
                     while True:
                         chunk = response.read(64 * 1024)
@@ -298,9 +411,12 @@ def _obtain_bundle(source: str | Path) -> tuple[Path, bool]:
                         if total > MAX_BUNDLE_BYTES:
                             raise RecoveryError("Uzak recovery arşivi çok büyük.")
                         stream.write(chunk)
+            os.replace(temporary_download, destination)
         except RecoveryError:
+            temporary_download.unlink(missing_ok=True)
             raise
         except Exception as exc:
+            temporary_download.unlink(missing_ok=True)
             raise RecoveryError(f"Recovery GitHub'dan indirilemedi: {exc}") from exc
         return destination, True
     return Path(value).expanduser().resolve(), False
@@ -329,51 +445,100 @@ def install_bundle(
 
     bundle, downloaded = _obtain_bundle(source)
     manifest, payload = _read_bundle(bundle)
-    root = Path(target_root or _default_install_root()).expanduser().resolve()
-    if not root.is_dir():
-        raise RecoveryError(f"Aven Core kökü bulunamadı: {root}")
-    if not (root / "aven").is_dir():
-        raise RecoveryError(f"Bu klasör Aven Core kökü değil: {root}")
-
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    backup_root = Path(backup_dir).expanduser() if backup_dir else _backup_root()
-    backup_root.mkdir(parents=True, exist_ok=True)
-    backup = backup_root / f"aven-local-{timestamp}.avn"
-    create_bundle(root, backup, version=f"backup-{timestamp}")
-
-    old_files: dict[str, bytes | None] = {}
-    for relative in payload:
-        destination = root / relative
-        if destination.exists() and destination.is_symlink():
-            raise RecoveryError(f"Hedef sembolik bağ olduğu için reddedildi: {relative}")
-        old_files[relative] = destination.read_bytes() if destination.is_file() else None
-
+    stage_dir = payload.stage_dir
+    transaction_dir: Path | None = None
     try:
-        for relative, data in payload.items():
-            destination = root / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            temporary = destination.with_suffix(destination.suffix + ".avn.tmp")
-            temporary.write_bytes(data)
-            os.replace(temporary, destination)
-    except (OSError, ValueError) as exc:
-        for relative, previous in old_files.items():
-            destination = root / relative
-            try:
-                if previous is None:
-                    if destination.is_file():
-                        destination.unlink()
-                else:
-                    destination.write_bytes(previous)
-            except OSError:
-                pass
-        raise RecoveryError(f"Recovery kurulumu geri alındı: {exc}") from exc
+        root = Path(target_root or _default_install_root()).expanduser().resolve()
+        if not root.is_dir():
+            raise RecoveryError(f"Aven Core kökü bulunamadı: {root}")
+        if not (root / "aven").is_dir():
+            raise RecoveryError(f"Bu klasör Aven Core kökü değil: {root}")
 
-    source_note = "GitHub'dan indirildi" if downloaded else "yerel dosyadan alındı"
-    return (
-        f"Aven Core {manifest['version']} kuruldu ({source_note}).\n"
-        f"Önceki Core yedeği: {backup}\n"
-        "Aven'i yeniden başlatman gerekiyor. GitHub'a push yapılmadı."
-    )
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        backup_root = Path(backup_dir).expanduser() if backup_dir else _backup_root()
+        backup_root.mkdir(parents=True, exist_ok=True)
+        installed_model = Path.home() / ".aven" / "models" / MODEL_FILENAME
+        incoming_model = payload.get(MODEL_BUNDLE_PATH)
+        if isinstance(incoming_model, Path):
+            required = 32 * 1024 * 1024
+            if installed_model.is_file():
+                required += installed_model.stat().st_size * 2
+            available = shutil.disk_usage(Path.home() / ".aven").free
+            if available < required:
+                raise RecoveryError(
+                    "Boş disk alanı yetersiz; .avn kurulumu başlamadı. "
+                    f"Gerekli yaklaşık {required // (1024 * 1024)} MB."
+                )
+        backup = backup_root / f"aven-local-{timestamp}.avn"
+        create_bundle(
+            root,
+            backup,
+            version=f"backup-{timestamp}",
+            model_file=installed_model if installed_model.is_file() else None,
+        )
+
+        transaction_dir = Path(tempfile.mkdtemp(prefix="install-", dir=backup_root))
+        old_files: dict[str, Path | None] = {}
+        destinations: dict[str, Path] = {}
+        for relative in payload:
+            destination = _bundle_destination(root, relative)
+            _reject_symlink_parents(destination)
+            if destination.exists() and destination.is_symlink():
+                raise RecoveryError(f"Hedef sembolik bağ olduğu için reddedildi: {relative}")
+            destinations[relative] = destination
+            if destination.is_file():
+                previous = transaction_dir / f"{len(old_files)}.old"
+                shutil.copyfile(destination, previous)
+                old_files[relative] = previous
+            else:
+                old_files[relative] = None
+
+        try:
+            for index, (relative, data) in enumerate(payload.items()):
+                destination = destinations[relative]
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                temporary = destination.with_name(f".{destination.name}.{index}.avn.tmp")
+                if isinstance(data, Path):
+                    os.replace(data, destination)
+                else:
+                    temporary.write_bytes(data)
+                    os.replace(temporary, destination)
+        except (OSError, ValueError) as exc:
+            for relative, previous in old_files.items():
+                destination = destinations[relative]
+                try:
+                    if previous is None:
+                        if destination.is_file():
+                            destination.unlink()
+                    else:
+                        shutil.copyfile(previous, destination)
+                except OSError:
+                    pass
+            raise RecoveryError(f"Recovery kurulumu geri alındı: {exc}") from exc
+
+        source_note = "GitHub'dan indirildi" if downloaded else "yerel dosyadan alındı"
+        return (
+            f"Aven Core {manifest['version']} kuruldu ({source_note}).\n"
+            f"Önceki Core yedeği: {backup}\n"
+            "Aven'i yeniden başlatman gerekiyor. GitHub'a push yapılmadı."
+        )
+    finally:
+        if stage_dir is not None:
+            shutil.rmtree(stage_dir, ignore_errors=True)
+        if transaction_dir is not None:
+            shutil.rmtree(transaction_dir, ignore_errors=True)
+
+
+def _bundle_destination(root: Path, relative: str) -> Path:
+    if relative in {MODEL_BUNDLE_PATH, MODEL_LICENSE_BUNDLE_PATH}:
+        return Path.home() / ".aven" / "models" / Path(relative).name
+    return root / relative
+
+
+def _reject_symlink_parents(destination: Path) -> None:
+    for parent in destination.parents:
+        if parent.exists() and parent.is_symlink():
+            raise RecoveryError("Recovery hedef dizininde sembolik bağ reddedildi.")
 
 
 def list_backups() -> list[Path]:
@@ -388,7 +553,7 @@ def recovery_help() -> str:
         "",
         f"Güncel GitHub recovery: aven core install {DEFAULT_RECOVERY_URL}",
         "Güncel paketi otomatik kur: aven .recovery --latest",
-        "Yerel paket: aven core install ./aven-7.0.0-recovery.avn",
+        "Yerel paket: aven core install ./aven-9.0-fast.avn",
         "Yedekleri listele: aven core backups",
         "",
         f"Yerel yedek sayısı: {len(backups)}",
