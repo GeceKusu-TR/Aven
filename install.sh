@@ -153,6 +153,13 @@ install_selected_dependencies() {
     fi
 }
 
+install_flash_model() {
+    [[ "$MODEL_SELECTED" -eq 1 ]] || return 0
+    say "Aven 9.0 Flash modeli GitHub'dan indiriliyor (yaklaşık 484 MB)..."
+    cd "$INSTALL_DIR"
+    python -m aven.model_download
+}
+
 write_config() {
     mkdir -p "$AVEN_ROOT"
     {
@@ -160,6 +167,7 @@ write_config() {
         printf 'git=%s\n' "$GIT_SELECTED"
         printf 'dev=%s\n' "$DEV_SELECTED"
         printf 'api=%s\n' "$API_SELECTED"
+        printf 'model=%s\n' "$MODEL_SELECTED"
         printf 'install_dir=%s\n' "$INSTALL_DIR"
     } > "$CONFIG_FILE"
 }
@@ -176,6 +184,7 @@ if [[ "$MODE" = "update" ]]; then
     GIT_SELECTED="${git:-1}"
     DEV_SELECTED="${dev:-0}"
     API_SELECTED=1
+    MODEL_SELECTED="${model:-0}"
 else
     say ""
     say "NetoApps Aven Sihirbazı"
@@ -188,10 +197,18 @@ else
         GIT_SELECTED="${AVEN_GIT_SELECTED:-1}"
         DEV_SELECTED="${AVEN_DEV_SELECTED:-0}"
         API_SELECTED=1
+        if [[ -n "${AVEN_MODEL_SELECTED:-}" ]]; then
+            MODEL_SELECTED="$AVEN_MODEL_SELECTED"
+        elif ask_yes_no "Aven 9.0 Flash sohbet modeli (GitHub'dan yaklaşık 484 MB indirir)" "n"; then
+            MODEL_SELECTED=1
+        else
+            MODEL_SELECTED=0
+        fi
     else
         if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then WEB_SELECTED=1; else WEB_SELECTED=0; fi
         if ask_yes_no "Güncelleme desteği (Git)" "y"; then GIT_SELECTED=1; else GIT_SELECTED=0; fi
         API_SELECTED=1
+        if ask_yes_no "Aven 9.0 Flash sohbet modeli (GitHub'dan yaklaşık 484 MB indirir)" "n"; then MODEL_SELECTED=1; else MODEL_SELECTED=0; fi
         say "Aven 9.0 Flash ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
         if ask_yes_no "Geliştirici araçları (pytest)" "n"; then DEV_SELECTED=1; else DEV_SELECTED=0; fi
     fi
@@ -201,6 +218,7 @@ pkg update -y
 install_packages
 acquire_project
 install_selected_dependencies
+install_flash_model
 write_config
 create_launcher
 

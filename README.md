@@ -176,7 +176,7 @@ ayrı, kural tabanlı rotada kalır.
 - RiveScript Python makroları kapalıdır; kural dosyaları yerel metin eşleştirme
   ve yanıt şablonları için kullanılır.
 - Oturum adı ve son araştırma konusu yanıta aktarılır.
-- Model varsayılan kurulumun parçası değildir; ağırlık dosyası Git'e/APK'ya eklenmez.
+- Model varsayılan kurulumun parçası değildir; ağırlık dosyası Git'e veya Aven Link APK'sına eklenmez.
 - Model sohbet gerektiğinde yüklenir; 1.024 token bağlam, iki CPU iş parçacığı ve
   96 token yanıt sınırı kullanır. 60 saniye boşta kalınca kapatılır.
 - Android/Linux'ta kullanılabilir bellek 1 GiB altındaysa model yüklenmez; Aven'in
@@ -184,13 +184,20 @@ ayrı, kural tabanlı rotada kalır.
 - Kaynak model Qwen3-0.6B'dir. Uygulama adı Aven 9.0 Flash olsa da model kaynağı
   ve lisans bilgisi korunur.
 
-Model desteği isteğe bağlıdır. Python çalışma zamanına `llama-cpp-python==0.3.38`
-eklenmeli ve Qwen3-0.6B Q4_K_M GGUF dosyası
-`~/.aven/models/qwen3-0.6b-q4_k_m.gguf` konumuna indirilmelidir. Model yaklaşık
-484 MB'tır; kullanılırken ağırlıkların dışında çalışma belleği de gerekir. Telefon
+Kurulum sihirbazında isteğe bağlı model indirmesi seçilirse Qwen3-0.6B Q4_K_M GGUF
+modeli Aven GitHub Release asset'inden `~/.aven/models/qwen3-0.6b-q4_k_m.gguf`
+konumuna indirilir; SHA-256 doğrulaması yapılır. Yaklaşık 484 MB'lık dosya ayrı bir
+model yayınıdır; APK ve normal Python dağıtımı boyutunu artırmaz. Python çalışma
+zamanı `llama-cpp-python==0.3.38` ayrıca kurulmalıdır; modelin indirilmiş olması tek
+başına inference çalışma zamanını kurmaz. Model kullanılırken ağırlıkların dışında
+çalışma belleği de gerekir. Telefon
 üzerindeki Termux derlemesi ve bellek/sıcaklık davranışı ayrıca doğrulanmadan bu
 özellik mobilde kararlı/yayına hazır sayılmaz. Modeli kapatmak için
 `AVEN_FLASH_ENABLED=0` kullanılabilir.
+
+İsteğe bağlı model asset'i `.github/workflows/publish-flash-model.yml` üzerinden
+manuel yayımlanır; Aven'in normal sürüm paketlerine eklenmez. Model dosyası upstream
+Qwen3-0.6B GGUF deposundan sabit revision ile alınır ve upstream lisansı korunur.
 
 Bu ilk 9.0 Flash altyapı adımıdır; yeni konuşma niyetleri ve testleri aynı
 `.rive` kural dosyasına eklenerek aşamalı taşınacaktır.

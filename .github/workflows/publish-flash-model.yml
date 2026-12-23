@@ -1,0 +1,41 @@
+name: Publish Aven Flash model asset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Download pinned Qwen3-0.6B Q4_K_M model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://huggingface.co/lmstudio-community/Qwen3-0.6B-GGUF/resolve/3334d820ab76652cf6e242d7c6302b10f0951f23/Qwen3-0.6B-Q4_K_M.gguf' \
+            --output dist/qwen3-0.6b-q4_k_m.gguf
+          echo 'cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548  dist/qwen3-0.6b-q4_k_m.gguf' | sha256sum --check
+          (cd dist && sha256sum qwen3-0.6b-q4_k_m.gguf > qwen3-0.6b-q4_k_m.gguf.sha256)
+
+      - name: Publish model-only GitHub Release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          tag_name: aven-flash-model-v1
+          name: Aven 9.0 Flash model v1
+          body: >-
+            Optional Qwen3-0.6B Q4_K_M GGUF model for Aven Core. Source:
+            https://huggingface.co/lmstudio-community/Qwen3-0.6B-GGUF at revision
+            3334d820ab76652cf6e242d7c6302b10f0951f23. The model is licensed under
+            Apache-2.0; see the upstream model card and license. This asset is not
+            bundled into Aven Link APK or Python source distributions.
+          files: |
+            dist/qwen3-0.6b-q4_k_m.gguf
+            dist/qwen3-0.6b-q4_k_m.gguf.sha256
+          fail_on_unmatched_files: true
+          make_latest: false
+          overwrite_files: true
