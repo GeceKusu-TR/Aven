@@ -286,16 +286,34 @@ def test_unknown_everyday_messages_stay_local_instead_of_searching(tmp_path):
     assert all("Kaynak:" not in response for response in responses)
 
 
-def test_plain_topic_merges_web_sentences_without_links(tmp_path):
+def test_ambiguous_single_word_stays_in_conversation(tmp_path):
+    for index, message in enumerate(("Kış", "Sela")):
+        source = FakeSource(error=NetworkError("bağlantı yok"))
+        app = AvenApp(source=source, memory_path=tmp_path / f"memory-{index}.db")
+        app.handle("Merhaba")
+
+        response = app.handle(message)
+
+        assert source.calls == []
+        assert response.strip()
+
+
+def test_plain_single_word_topic_uses_qwen_without_implicit_web_search(tmp_path):
     app = make_app(tmp_path)
+    calls = []
+
+    class FakeModel:
+        def reply(self, message, session):
+            calls.append(message)
+            return "Qwen model yanıtı."
+
+    app.dialogue.local_model = FakeModel()
 
     answer = app.handle("Ankara")
 
-    assert app.source.calls == ["Ankara"]
-    assert "Kaynak:" not in answer
-    assert "http" not in answer.lower()
-    assert "başkentidir" in answer
-    assert "müzeler bulunur" in answer
+    assert app.source.calls == []
+    assert calls == ["Ankara"]
+    assert answer == "Qwen model yanıtı."
 
 
 def test_normal_question_merges_web_sentences_without_links(tmp_path):
@@ -309,7 +327,7 @@ def test_normal_question_merges_web_sentences_without_links(tmp_path):
     assert "başkentidir" in answer
 
 
-def test_web_failure_falls_back_to_a_local_paragraph_without_links(tmp_path):
+def test_web_failure_abstains_instead_of_guessing_a_local_paragraph(tmp_path):
     app = AvenApp(
         source=FakeSource(error=NetworkError("bağlantı yok")),
         memory_path=tmp_path / "memory.db",
@@ -320,10 +338,8 @@ def test_web_failure_falls_back_to_a_local_paragraph_without_links(tmp_path):
 
     assert "Kaynak:" not in answer
     assert "http" not in answer.lower()
-    assert answer.count(".") >= 3
-    assert app.last_local_generation is not None
-    assert app.last_local_generation.backend == "local-python"
-    assert app.last_local_generation.cpu_cores == 3
+    assert "uydurmayacağım" in answer.casefold()
+    assert app.last_local_generation is None
 
 
 def test_each_answer_updates_the_local_learning_profile(tmp_path):
@@ -335,7 +351,7 @@ def test_each_answer_updates_the_local_learning_profile(tmp_path):
     assert app.local_generator.runtime_info()["learning_queue"] == 0
 
 
-def test_web_chat_uses_a_trained_reply_before_fixed_dialogue_or_web(tmp_path):
+def test_web_chat_uses_qwen_instead_of_training_corpus_replies(tmp_path):
     learner = IncrementalLearner(tmp_path / "trained.db", step_budget_ms=5)
     learner.teach(
         "merhaba nasılsın",
@@ -348,10 +364,19 @@ def test_web_chat_uses_a_trained_reply_before_fixed_dialogue_or_web(tmp_path):
         memory_path=tmp_path / "memory.db",
         local_generator=generator,
     )
+    model_calls = []
+
+    class FakeModel:
+        def reply(self, message, session):
+            model_calls.append(message)
+            return "Qwen model yanıtı."
+
+    app.dialogue.local_model = FakeModel()
 
     response = app.handle("Merhaba, nasılsın?")
 
-    assert response == "Merhaba, iyiyim; sen nasılsın?"
+    assert response == "Qwen model yanıtı."
+    assert model_calls == ["Merhaba, nasılsın?"]
     assert source.calls == []
 
 
@@ -488,6 +513,39 @@ def test_local_fallback_does_not_set_a_research_topic(tmp_path):
     app.handle("aklıma rastgele bir cümle geldi")
 
     assert app.session.last_topic is None
+
+
+def test_factual_name_without_supporting_source_abstains_instead_of_generating(tmp_path):
+    app = make_app(tmp_path)
+
+    response = app.handle("Canan Karatay")
+
+    assert app.source.calls == ["Canan Karatay"]
+    assert "doğrulayamadım" in response.casefold()
+    assert "şarkıcı" not in response.casefold()
+
+
+def test_user_correction_is_saved_as_unverified_local_memory(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Canan Karatay")
+
+    response = app.handle("Canan Karatay şarkıcı değil")
+
+    notes = app.memory.list_notes()
+    assert "doğrulanmamış" in response.casefold()
+    assert any("Canan Karatay" in note.text and "şarkıcı değil" in note.text for note in notes)
+    assert app.source.calls == ["Canan Karatay"]
+
+
+def test_saved_correction_is_rechecked_on_the_next_matching_query(tmp_path):
+    app = make_app(tmp_path)
+    app.handle("Canan Karatay")
+    app.handle("Canan Karatay şarkıcı değil")
+
+    response = app.handle("Canan Karatay")
+
+    assert app.source.calls[-1] == "Canan Karatay şarkıcı değil"
+    assert "doğrulanmamış" in response.casefold()
 
 
 def test_default_app_uses_the_free_web_search_chain(tmp_path):

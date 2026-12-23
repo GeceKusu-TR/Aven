@@ -137,7 +137,7 @@ acquire_project() {
 }
 
 install_packages() {
-    packages="python python-pip curl tar"
+    packages="python python-pip curl tar llama-cpp"
     if [[ "$GIT_SELECTED" -eq 1 ]]; then packages="$packages git"; fi
     if [[ "$API_SELECTED" -eq 1 ]]; then packages="$packages termux-api"; fi
     pkg install -y $packages
@@ -180,9 +180,10 @@ else
     say ""
     say "NetoApps Aven Sihirbazı"
     say "──────────────────────"
-    say "Aven yerel çalışan, model ve sunucu gerektirmeyen terminal asistanıdır."
+    say "Aven yerel Qwen sohbeti için llama-cpp runtime'ını ve temel Python motorunu kurar."
     say ""
     say "Temel Python motoru her zaman kurulur."
+    say "Qwen sohbet çalışma zamanı (llama-cpp) zorunlu olarak kurulur."
     if [[ "${AVEN_SELECTIONS_PRESET:-0}" = "1" ]]; then
         WEB_SELECTED="${AVEN_WEB_SELECTED:-1}"
         GIT_SELECTED="${AVEN_GIT_SELECTED:-1}"
@@ -192,7 +193,7 @@ else
         if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then WEB_SELECTED=1; else WEB_SELECTED=0; fi
         if ask_yes_no "Güncelleme desteği (Git)" "y"; then GIT_SELECTED=1; else GIT_SELECTED=0; fi
         API_SELECTED=1
-        say "Aven 9.0 Flash ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
+        say "Aven 10.0 ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
         if ask_yes_no "Geliştirici araçları (pytest)" "n"; then DEV_SELECTED=1; else DEV_SELECTED=0; fi
     fi
 fi

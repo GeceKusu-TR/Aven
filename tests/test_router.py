@@ -65,8 +65,19 @@ def test_research_phrase_is_routed_to_web():
     assert route.kind is RouteKind.RESEARCH
 
 
+def test_short_person_or_place_name_is_routed_to_web():
+    for message in ("Canan Karatay", "cengiz kurtoğlu", "Ankara Türkiye"):
+        assert route_message(message).kind is RouteKind.RESEARCH
+
+
 def test_unknown_message_is_not_sent_to_web_implicitly():
     route = route_message("asdfgh zxcv")
+
+    assert route.kind is RouteKind.UNKNOWN
+
+
+def test_normal_conversation_question_is_not_routed_to_web_by_question_mark():
+    route = route_message("Bir işe başlamak için kısa öneri verir misin?")
 
     assert route.kind is RouteKind.UNKNOWN
 

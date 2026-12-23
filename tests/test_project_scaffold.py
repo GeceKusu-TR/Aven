@@ -1,7 +1,7 @@
 def test_aven_exposes_current_version():
     import aven
 
-    assert aven.__version__ == "9.0.0"
+    assert aven.__version__ == "10.0.0"
 
 
 def test_runtime_and_development_requirements_are_separate():
@@ -252,7 +252,7 @@ def test_aven_link_integrates_the_reference_screen_structure():
     assert "Mesaj yaz" in activity
     assert "Arka planda bağlantı" in activity
     assert "Bildirimler" in activity
-    assert 'CORE_VERSION = "9.0.0"' in activity
+    assert 'CORE_VERSION = "10.0.0"' in activity
 
 
 def test_aven_link_exposes_real_core_memory_training_and_restart_controls():

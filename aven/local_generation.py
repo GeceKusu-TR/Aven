@@ -451,3 +451,8 @@ class LocalSentenceEngine:
         if not self.learner:
             return None
         return self.learner.response_for(message)
+
+    def manually_taught_response(self, message: str) -> str | None:
+        if not self.learner:
+            return None
+        return self.learner.manual_response_for(message)

@@ -26,7 +26,14 @@ def main() -> None:
     parser.add_argument(
         "--model-file",
         type=Path,
-        help="Qwen3-0.6B Q4_K_M GGUF to embed as models/ in the .avn bundle.",
+        help="Legacy single-file Qwen GGUF to embed as models/ in the .avn bundle.",
+    )
+    parser.add_argument(
+        "--model-shards",
+        type=Path,
+        nargs=2,
+        metavar=("FIRST_GGUF", "SECOND_GGUF"),
+        help="Two Qwen3-1.7B Q4_K_M GGUF shards to embed in the .avn bundle.",
     )
     parser.add_argument(
         "--model-license-file",
@@ -39,6 +46,7 @@ def main() -> None:
         options.output,
         version=options.version,
         model_file=options.model_file,
+        model_files=options.model_shards,
         model_license_file=options.model_license_file,
     )
     print(f"Recovery bundle hazır: {output}")

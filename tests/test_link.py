@@ -16,12 +16,18 @@ class FakeSource:
         return []
 
 
+class FakeModel:
+    def reply(self, _message, _session):
+        return "Test yanıtı."
+
+
 def start_server(tmp_path, *, token=None, rebuild_mode_path=None):
     app = AvenApp(
         source=FakeSource(),
         memory_path=tmp_path / "memory.db",
         rebuild_mode_path=rebuild_mode_path,
     )
+    app.dialogue.local_model = FakeModel()
     server = create_server(
         app,
         host="127.0.0.1",

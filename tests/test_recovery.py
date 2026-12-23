@@ -59,22 +59,28 @@ def test_recovery_bundle_validates_hashes_and_installs_with_backup(tmp_path):
 def test_model_bundle_installs_model_without_loading_it_as_bytes(tmp_path, monkeypatch):
     source = tmp_path / "source"
     target = tmp_path / "target"
-    make_core(source, "9.0.0")
+    make_core(source, "10.0.0")
     make_core(target, "8.0.0")
+    (target / "aven" / "rivescript_engine.py").write_text("old core", encoding="utf-8")
+    (target / "data").mkdir(exist_ok=True)
+    (target / "data" / "aven9_fast.rive").write_text("old rules", encoding="utf-8")
     model = tmp_path / "qwen.gguf"
     model.write_bytes(b"small model fixture")
     license_file = tmp_path / "LICENSE"
     license_file.write_text("Apache License fixture\n", encoding="utf-8")
-    bundle = tmp_path / "aven-9.0-fast.avn"
+    bundle = tmp_path / "aven-10.0-fast.avn"
     home = tmp_path / "home"
     home.mkdir()
+    user_data = home / ".aven" / "profile.json"
+    user_data.parent.mkdir(parents=True)
+    user_data.write_text('{"name": "Deniz"}\n', encoding="utf-8")
     monkeypatch.setattr(recovery.Path, "home", lambda: home)
     monkeypatch.setattr(recovery, "MAX_MODEL_BYTES", 128)
 
     create_bundle(
         source,
         bundle,
-        version="9.0.0-fast",
+        version="10.0.0-fast",
         model_file=model,
         model_license_file=license_file,
     )
@@ -82,7 +88,7 @@ def test_model_bundle_installs_model_without_loading_it_as_bytes(tmp_path, monke
         assert archive.getinfo(f"payload/{recovery.MODEL_BUNDLE_PATH}").compress_type == zipfile.ZIP_STORED
     manifest, payload = _read_bundle(bundle)
     assert isinstance(payload[recovery.MODEL_BUNDLE_PATH], Path)
-    assert manifest["version"] == "9.0.0-fast"
+    assert manifest["version"] == "10.0.0-fast"
     assert payload.stage_dir is not None
     recovery.shutil.rmtree(payload.stage_dir)
     payload.stage_dir = None
@@ -94,7 +100,68 @@ def test_model_bundle_installs_model_without_loading_it_as_bytes(tmp_path, monke
     assert (
         home / ".aven" / "models" / Path(recovery.MODEL_LICENSE_BUNDLE_PATH).name
     ).read_text(encoding="utf-8") == "Apache License fixture\n"
-    assert "Aven Core 9.0.0-fast kuruldu" in message
+    assert "Aven Core 10.0.0-fast kuruldu" in message
+    assert not (target / "aven" / "rivescript_engine.py").exists()
+    assert not (target / "data" / "aven9_fast.rive").exists()
+    assert user_data.read_text(encoding="utf-8") == '{"name": "Deniz"}\n'
+
+
+def test_two_shard_model_bundle_verifies_and_installs_both_shards(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    make_core(source, "10.1.0")
+    make_core(target, "10.0.0")
+    shards = [tmp_path / f"qwen-part-{index}.gguf" for index in (1, 2)]
+    shards[0].write_bytes(b"first model shard")
+    shards[1].write_bytes(b"second model shard")
+    bundle = tmp_path / "aven-model.avn"
+    home = tmp_path / "home"
+    home.mkdir()
+    old_model = home / ".aven" / "models" / recovery.MODEL_FILENAME
+    old_model.parent.mkdir(parents=True)
+    old_model.write_bytes(b"old 0.6B model")
+    monkeypatch.setattr(recovery.Path, "home", lambda: home)
+
+    create_bundle(source, bundle, version="10.1.0", model_files=shards)
+    manifest, payload = _read_bundle(bundle)
+    assert set(recovery.MODEL_BUNDLE_PATHS).issubset(payload)
+    assert all(isinstance(payload[path], Path) for path in recovery.MODEL_BUNDLE_PATHS)
+    recovery.shutil.rmtree(payload.stage_dir)
+    payload.stage_dir = None
+
+    install_bundle(bundle, target_root=target, backup_dir=tmp_path / "backups")
+
+    model_dir = home / ".aven" / "models"
+    assert [
+        (model_dir / Path(path).name).read_bytes()
+        for path in recovery.MODEL_BUNDLE_PATHS
+    ] == [b"first model shard", b"second model shard"]
+    assert manifest["version"] == "10.1.0"
+    assert not old_model.exists()
+    backups = list((tmp_path / "backups").glob("*.avn"))
+    assert len(backups) == 1
+    _, backup_payload = _read_bundle(backups[0])
+    assert recovery.MODEL_BUNDLE_PATH in backup_payload
+    recovery.shutil.rmtree(backup_payload.stage_dir)
+
+
+def test_two_shard_bundle_rejects_a_missing_shard(tmp_path):
+    source = tmp_path / "source"
+    make_core(source)
+    shard = tmp_path / "qwen-part-1.gguf"
+    shard.write_bytes(b"only one shard")
+
+    with pytest.raises(RecoveryError, match="iki GGUF shard"):
+        create_bundle(source, tmp_path / "incomplete.avn", model_files=[shard])
+
+
+def test_model_manifest_rejects_a_partial_qwen_shard_set():
+    manifest = _manifest(
+        [_entry(recovery.MODEL_BUNDLE_PATHS[0], b"first model shard")]
+    )
+
+    with pytest.raises(RecoveryError, match="iki GGUF shard"):
+        recovery._validate_manifest(manifest)
 
 
 def test_recovery_model_payload_is_the_only_extra_allowed_path():
@@ -106,11 +173,11 @@ def test_recovery_model_payload_is_the_only_extra_allowed_path():
 def test_model_bundle_refuses_to_start_when_disk_space_is_low(tmp_path, monkeypatch):
     source = tmp_path / "source"
     target = tmp_path / "target"
-    make_core(source, "9.0.0")
+    make_core(source, "10.0.0")
     make_core(target, "8.0.0")
     model = tmp_path / "qwen.gguf"
     model.write_bytes(b"fixture")
-    bundle = tmp_path / "aven-9.0-fast.avn"
+    bundle = tmp_path / "aven-10.0-fast.avn"
     home = tmp_path / "home"
     home.mkdir()
     monkeypatch.setattr(recovery.Path, "home", lambda: home)

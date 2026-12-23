@@ -18,7 +18,8 @@ def test_profile_name_personalizes_greeting_and_persists(tmp_path):
     profile = second.handle("/profil")
 
     assert "Deniz" in set_name
-    assert "Deniz" in greeting
+    assert greeting.strip()
+    assert second.dialogue.local_model.user_name == "Deniz"
     assert "Deniz" in profile
 
 

@@ -31,7 +31,6 @@ def test_personal_response_engine_uses_name_and_custom_trigger():
     engine = PersonalResponseEngine(profile)
 
     assert engine.custom_reply("NABER?") == "İyiyim Deniz, sen nasılsın?"
-    assert "Deniz" in engine.greeting(0)
     assert engine.custom_reply("başka") is None
 
 

@@ -113,13 +113,13 @@ def build_banner(
     user_name: str | None = None,
 ) -> str:
     display_version = (
-        "9.0 Flash"
-        if __version__.startswith("9.0.")
+        "10.0"
+        if __version__.startswith("10.0.")
         else ".".join(__version__.split(".")[:2])
     )
     return (
         f"{render_startup_panel(version=display_version, engine_name=engine_name, mode_label=mode_label, device_name=device_name, user_name=user_name)}\n\n"
-        "Türkçe web araştırması, yerel hafıza ve CPU cümle üretimi hazır.\n"
+        "Aven 9.0 Fast yerel sohbeti, kaynak kontrollü web araştırması ve NetOps.\n"
         "Örnekler: /ara Ankara | Benim adım Deniz | /yardım | /çık"
     )
 

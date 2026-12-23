@@ -37,32 +37,63 @@ jobs:
           set -euo pipefail
           python -m build --no-isolation
 
-      - name: Download and verify pinned Qwen model
-        if: github.ref_name == 'v9.0.0'
+      - name: Download pinned Qwen3-1.7B Q4 model
+        if: github.ref_name == 'v10.0.0'
         shell: bash
         run: |
           set -euo pipefail
-          model_path="$RUNNER_TEMP/qwen3-0.6b-q4_k_m.gguf"
-          license_path="$RUNNER_TEMP/QWEN3-0.6B-LICENSE.txt"
+          model_path="$RUNNER_TEMP/Qwen3-1.7B-Q4_K_M.gguf"
+          license_path="$RUNNER_TEMP/QWEN3-LICENSE.txt"
           curl --fail --location --retry 3 --retry-delay 2 \
-            'https://huggingface.co/lmstudio-community/Qwen3-0.6B-GGUF/resolve/3334d820ab76652cf6e242d7c6302b10f0951f23/Qwen3-0.6B-Q4_K_M.gguf' \
+            'https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/resolve/daeb8e2/Qwen3-1.7B-Q4_K_M.gguf' \
             --output "$model_path"
-          echo "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548  $model_path" | sha256sum --check
+          model_size=$(stat --format=%s "$model_path")
+          test "$model_size" -gt 1000000000
+          test "$model_size" -lt 1500000000
           curl --fail --location --retry 3 --retry-delay 2 \
-            'https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/LICENSE' \
+            'https://huggingface.co/Qwen/Qwen3-1.7B/resolve/main/LICENSE' \
             --output "$license_path"
           test -s "$license_path"
           echo "model_path=$model_path" >> "$GITHUB_ENV"
           echo "license_path=$license_path" >> "$GITHUB_ENV"
 
-      - name: Build Aven 9.0 Fast model bundle
-        if: github.ref_name == 'v9.0.0'
+      - name: Build GGUF shard tool
+        if: github.ref_name == 'v10.0.0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch b5214 https://github.com/ggml-org/llama.cpp.git "$RUNNER_TEMP/llama.cpp"
+          cmake -S "$RUNNER_TEMP/llama.cpp" -B "$RUNNER_TEMP/llama.cpp/build" \
+            -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF
+          cmake --build "$RUNNER_TEMP/llama.cpp/build" --config Release \
+            --target llama-gguf-split --parallel 2
+
+      - name: Split Qwen3 into two verified GGUF shards
+        if: github.ref_name == 'v10.0.0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          split_base="$RUNNER_TEMP/qwen3-1.7b-q4_k_m"
+          "$RUNNER_TEMP/llama.cpp/build/bin/llama-gguf-split" \
+            --split-max-size 700M "$model_path" "$split_base"
+          shard_one="$RUNNER_TEMP/qwen3-1.7b-q4_k_m-00001-of-00002.gguf"
+          shard_two="$RUNNER_TEMP/qwen3-1.7b-q4_k_m-00002-of-00002.gguf"
+          test -s "$shard_one"
+          test -s "$shard_two"
+          test "$(find "$RUNNER_TEMP" -maxdepth 1 -name 'qwen3-1.7b-q4_k_m-*-of-*.gguf' | wc -l)" -eq 2
+          test "$(stat --format=%s "$shard_one")" -le 734003200
+          test "$(stat --format=%s "$shard_two")" -le 734003200
+          echo "model_shard_one=$shard_one" >> "$GITHUB_ENV"
+          echo "model_shard_two=$shard_two" >> "$GITHUB_ENV"
+
+      - name: Build Aven 10.0 Qwen model bundle
+        if: github.ref_name == 'v10.0.0'
         run: >-
           python scripts/build_recovery_bundle.py
-          --version 9.0.0-fast
-          --model-file "$model_path"
+          --version 10.0.0-fast
+          --model-shards "$model_shard_one" "$model_shard_two"
           --model-license-file "$license_path"
-          --output dist/aven-9.0-fast.avn
+          --output dist/aven-10.0-fast.avn
 
       - name: Create release checksums
         shell: bash

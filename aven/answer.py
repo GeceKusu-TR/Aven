@@ -20,7 +20,9 @@ def compose_research_answer(
     *,
     display_question: str | None = None,
 ) -> Answer:
-    sentences = extract_relevant_sentences(document.text, question, limit=3)
+    sentences = extract_relevant_sentences(
+        document.text, question, limit=3, require_match=True
+    )
     if not sentences:
         raise ValueError("Kaynak metni cevap oluşturmak için yetersiz.")
 
@@ -56,6 +58,7 @@ def compose_research_paragraph(
             document.text,
             question,
             limit=2,
+            require_match=True,
         ):
             key = sentence.casefold().strip()
             if not key or key in seen:
@@ -93,7 +96,9 @@ def compose_research_comparison(
 
     sections: list[str] = []
     for index, document in enumerate(documents[: max(1, limit)], start=1):
-        sentences = extract_relevant_sentences(document.text, question, limit=2)
+        sentences = extract_relevant_sentences(
+            document.text, question, limit=2, require_match=True
+        )
         if not sentences:
             continue
         summary = " ".join(sentences)[:900].strip()

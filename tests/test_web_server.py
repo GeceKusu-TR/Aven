@@ -22,6 +22,11 @@ class FakeSource:
         return []
 
 
+class FakeModel:
+    def reply(self, _message, _session):
+        return "Test yanıtı."
+
+
 def run_server(tmp_path, *, netops=None, token=None, update_runner=None):
     web_root = Path(__file__).resolve().parents[1] / "web"
     app = AvenApp(
@@ -30,6 +35,7 @@ def run_server(tmp_path, *, netops=None, token=None, update_runner=None):
         netops_engine=netops,
         update_runner=update_runner,
     )
+    app.dialogue.local_model = FakeModel()
     server = create_server(
         app,
         host="127.0.0.1",
@@ -55,7 +61,7 @@ def test_localhost_dashboard_and_health_endpoint(tmp_path):
         assert "LOCAL OPERATOR" in html
         assert 'id="metric-learning"' in html
         assert health["ok"] is True
-        assert health["version"].startswith("9.")
+        assert health["version"].startswith("10.")
     finally:
         server.shutdown()
         server.server_close()

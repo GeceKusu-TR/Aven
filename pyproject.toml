@@ -4,13 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aven"
-version = "9.0.0"
-description = "A local Turkish assistant with NetOps tools and optional Aven 9.0 Flash chat inference."
+version = "10.0.0"
+description = "A local Turkish assistant with Qwen chat, source-checked web research and NetOps tools."
 requires-python = ">=3.10"
 dependencies = [
     "requests==2.34.2",
     "beautifulsoup4==4.15.0",
-    "rivescript==1.15.0",
 ]
 
 [project.optional-dependencies]
@@ -23,7 +22,7 @@ aven = "aven.__main__:main"
 include = ["aven*", "data*", "web*"]
 
 [tool.setuptools.package-data]
-data = ["*.json", "*.ansi", "*.rive"]
+data = ["*.json", "*.ansi"]
 web = ["*.html", "*.css", "*.js"]
 
 [tool.pytest.ini_options]

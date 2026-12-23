@@ -187,7 +187,7 @@ def test_task_runner_allowlist_pending_approve_reject_and_opener_errors(tmp_path
 
 def test_task_runner_system_status_and_invalid_subcommands(tmp_path):
     runner = TaskRunner(opener=lambda _: None)
-    assert "Aven 9.0 Flash" in runner.propose("sistem durumu")
+    assert "Aven 10.0" in runner.propose("sistem durumu")
     assert "izin verilen görevler" in runner.propose("klasör liste")
     assert "izin verilen görevler" in runner.propose("klasör aç")
 
@@ -330,6 +330,6 @@ def test_system_info_rendering_preserves_turkish_labels_and_rebuild_device():
     assert "Kullanıcı: Deniz" in rebuild
     assert "\x1b[" in rebuild
     assert "\x1b[" in render_system_info(info, color=True)
-    assert render_system_info(info, color=False).startswith("Aven 9.0 Flash")
+    assert render_system_info(info, color=False).startswith("Aven 10.0")
     assert _capability_line(StartupCapability("Wi-Fi", "özel", "x"), True).count("\x1b[") > 0
     assert _turkish_upper("wifi ı") == "WİFİ I"

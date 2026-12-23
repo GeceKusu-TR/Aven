@@ -1,4 +1,4 @@
-"""Local Aven 9.0 integrity state and file-safety labels."""
+"""Local Aven 10.0 integrity state and file-safety labels."""
 
 from __future__ import annotations
 

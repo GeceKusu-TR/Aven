@@ -81,11 +81,52 @@ RESEARCH_MARKERS = (
     "bilgi ver",
     "araştır",
     "kimdir",
+    "ne anlatıyor",
+    "ne anlatmaktadır",
+    "ne anlama geliyor",
+    "biyografi",
+    "hayatı",
     "nerede",
+    "neresi",
     "ne zaman",
     "nasıl çalışır",
     "kaç",
 )
+
+SUBJECT_QUERY_EXCLUSIONS = {
+    "bana",
+    "ben",
+    "benim",
+    "bir",
+    "bugün",
+    "annem",
+    "lütfen",
+    "sana",
+    "seni",
+    "şimdi",
+    "sohbet",
+    "teşekkür",
+}
+CONVERSATIONAL_PHRASES = {
+    "seni seviyorum",
+    "sohbet edelim",
+    "ne yapıyorsun",
+    "iyi geceler",
+    "iyi akşamlar",
+    "günaydın",
+}
+
+
+def _looks_like_subject_query(normalized: str) -> bool:
+    """Recognize short entity-style prompts without treating chat as research."""
+
+    words = normalized.split()
+    if not 2 <= len(words) <= 4 or normalized in CONVERSATIONAL_PHRASES:
+        return False
+    if words[0] in SUBJECT_QUERY_EXCLUSIONS:
+        return False
+    vowels = set("aeıioöuü")
+    return all(len(word) >= 2 and any(char in vowels for char in word) for word in words)
 
 
 def route_message(text: str) -> Route:
@@ -97,6 +138,8 @@ def route_message(text: str) -> Route:
         return Route(RouteKind.CONVERSATION, "wellbeing", normalized)
 
     if normalized in GREETING_PHRASES:
+        return Route(RouteKind.CONVERSATION, "greeting", normalized)
+    if normalized in {"merhaba aven", "selam aven", "hey aven"}:
         return Route(RouteKind.CONVERSATION, "greeting", normalized)
 
     has_greeting = any(phrase in normalized for phrase in GREETING_PHRASES)
@@ -112,8 +155,10 @@ def route_message(text: str) -> Route:
 
     if any(marker in normalized for marker in RESEARCH_MARKERS):
         return Route(RouteKind.RESEARCH, "research", normalized)
+    if normalized.endswith((" mı", " mi", " mu", " mü")):
+        return Route(RouteKind.RESEARCH, "research", normalized)
 
-    if text.rstrip().endswith("?"):
+    if _looks_like_subject_query(normalized):
         return Route(RouteKind.RESEARCH, "research", normalized)
 
     return Route(RouteKind.UNKNOWN, "unknown", normalized)

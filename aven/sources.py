@@ -180,7 +180,7 @@ def _plain_text(value: str) -> str:
 
 
 def extract_relevant_sentences(
-    text: str, query: str, limit: int = 3
+    text: str, query: str, limit: int = 3, *, require_match: bool = False
 ) -> list[str]:
     """Return the highest-scoring source sentences in deterministic order."""
 
@@ -206,6 +206,8 @@ def extract_relevant_sentences(
         scored.append((score, index, sentence))
 
     scored.sort(key=lambda item: (-item[0], item[1]))
+    if require_match and (not scored or scored[0][0] == 0):
+        return []
     return [sentence for _, _, sentence in scored[:limit]]
 
 
@@ -482,7 +484,7 @@ class WebSearchSource:
             try:
                 response = requests.get(
                     final_url,
-                    headers={"User-Agent": "Aven/9.0 (local Turkish research assistant)"},
+                    headers={"User-Agent": "Aven/10.0 (local Turkish research assistant)"},
                     timeout=8,
                     allow_redirects=True,
                 )

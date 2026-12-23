@@ -1,4 +1,4 @@
-"""Terminal application for Aven 9.0 Flash."""
+"""Terminal application for Aven 10.0."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from .profile import (
 )
 from .remote_profile import RemoteProfileState, RemoteProfileStore
 from .reminders import parse_reminder
-from .rebuild_mode import RebuildModeState, RebuildModeStore, file_safety_label
+from .rebuild_mode import RebuildModeStore, file_safety_label
 from .router import RouteKind, route_message
 from .session import SessionState, Turn
 from .settings import SettingsMenu, UpdateFunction
@@ -141,7 +141,6 @@ class AvenApp:
             ),
         )
         self.should_exit = False
-        self._greeting_index = 0
 
     @property
     def engine_name(self) -> str:
@@ -241,22 +240,12 @@ class AvenApp:
         self.session.last_topic = topic
         self.session.last_sources = sources
 
-    def _wellbeing_reply(self) -> str:
-        reply = self.personal.wellbeing(self._greeting_index)
-        self._greeting_index += 1
-        return reply
-
-    def _greeting_reply(self) -> str:
-        reply = self.personal.greeting(self._greeting_index)
-        self._greeting_index += 1
-        return reply
-
     @staticmethod
     def _help_reply() -> str:
         return (
             "Şunları yapabilirim:\n"
-            "- Normal cümleleri bağlantısız, akıcı yerel cevaplara dönüştürebilirim.\n"
-            "- Açıkça istersen /ara <konu> ile internetten araştırıp kaynak gösterebilirim.\n"
+            "- Sohbeti cihazdaki Aven 9.0 Fast motoruyla yanıtlayabilirim.\n"
+            "- Olgusal soruları web kaynaklarında kontrol ederim; kaynak yoksa tahmin etmem.\n"
             "- Sonuçları yerel hafızada saklayabilirim.\n"
             "- 'naber', 'saat kaç?' ve 'çık' gibi temel komutlara cevap verebilirim.\n\n"
             "Kişiselleştirme için komut ezberlemene gerek yok:\n"
@@ -649,13 +638,57 @@ class AvenApp:
         )
         return self.last_local_generation.text
 
+    def _save_user_correction(self, message: str) -> str | None:
+        normalized = normalize_text(message)
+        correction_markers = (" değil", "yanlış", "hatalı", "doğru değil")
+        if not any(marker in normalized for marker in correction_markers):
+            return None
+
+        turns = self.session.recent_turns()
+        if not turns or turns[-1].role != "assistant":
+            return None
+        previous_question = next(
+            (turn.text for turn in reversed(turns[:-1]) if turn.role == "user"),
+            None,
+        )
+        if not previous_question or route_message(previous_question).kind is not RouteKind.RESEARCH:
+            return None
+
+        self.memory.save_note(
+            "Kullanıcı düzeltmesi (doğrulanmamış): "
+            f"önceki konu '{previous_question}' — '{message}'"
+        )
+        return (
+            "Düzeltmeni yerel belleğe doğrulanmamış kullanıcı notu olarak kaydettim. "
+            "Güvenilir kaynakla kontrol etmeden bunu kesin bilgi diye sunmayacağım."
+        )
+
+    def _matching_user_correction(self, query: str) -> str | None:
+        query_terms = {
+            term
+            for term in re.findall(r"[0-9a-zçğıöşü]+", normalize_text(query))
+            if len(term) >= 4
+        }
+        if len(query_terms) < 2:
+            return None
+        for hit in self.memory.search_memory(query, limit=20):
+            if hit.kind != "note" or not hit.text.startswith(
+                "Kullanıcı düzeltmesi (doğrulanmamış):"
+            ):
+                continue
+            note_terms = set(
+                re.findall(r"[0-9a-zçğıöşü]+", normalize_text(hit.text))
+            )
+            if len(query_terms & note_terms) >= 2:
+                return hit.text
+        return None
+
     def _research(
         self,
         query: str,
         *,
         bypass_cache: bool = False,
         include_source_details: bool = True,
-        fallback_to_local: bool = False,
     ) -> str:
         message = query.strip()
         if not message:
@@ -673,7 +706,15 @@ class AvenApp:
             return "Hangi konu için arama yapmamı istersin?"
 
         effective_query = self._contextual_query(message)
-        if not bypass_cache:
+        correction_note = self._matching_user_correction(effective_query)
+        search_query = effective_query
+        if correction_note:
+            correction_detail = correction_note.rsplit("—", 1)[-1].strip(" '\"")
+            if normalize_text(correction_detail).startswith(normalize_text(effective_query)):
+                search_query = correction_detail
+            else:
+                search_query = f"{effective_query} {correction_detail}"
+        if not bypass_cache and not correction_note:
             cached = self.memory.find_cached(
                 effective_query, self.cache_age_seconds
             )
@@ -688,43 +729,46 @@ class AvenApp:
 
         try:
             self._emit_web_status()
-            documents = self.source.search(effective_query)
+            documents = self.source.search(search_query)
         except NetworkError:
-            if fallback_to_local:
-                return self._local_research_fallback(message)
-            return (
+            abstention = (
                 "İnternete ulaşılamadı. Güvenilir kaynak olmadan "
                 "cevap uydurmayacağım."
             )
+            if correction_note:
+                abstention += f"\nYerel kullanıcı notu (doğrulanmamış): {correction_note}"
+            return abstention
 
         if not documents:
-            if fallback_to_local:
-                return self._local_research_fallback(message)
-            return (
-                "Bu konu için güvenilir bir kaynak bulamadım. "
-                "Cevap uydurmayacağım."
+            abstention = (
+                "Bu konuda yeterli kaynak bulamadım; doğrulayamadım. "
+                "Yanlış bilgi vermemek için tahmin etmiyorum."
             )
+            if correction_note:
+                abstention += f"\nYerel kullanıcı notu (doğrulanmamış): {correction_note}"
+            return abstention
 
         try:
             if include_source_details:
                 answer = compose_research_answer(
-                    effective_query,
+                    search_query,
                     documents[0],
                     display_question=message,
                 )
             else:
                 answer = compose_research_paragraph(
-                    effective_query,
+                    search_query,
                     documents,
                     display_question=message,
                 )
         except ValueError:
-            if fallback_to_local:
-                return self._local_research_fallback(message)
-            return (
-                "Kaynakta yeterli bilgi yok. Güvenilir kaynak olmadan "
-                "cevap uydurmayacağım."
+            abstention = (
+                "Kaynaklarda soruyla eşleşen yeterli bilgi bulamadım; "
+                "doğrulayamadım. Tahmin etmiyorum."
             )
+            if correction_note:
+                abstention += f"\nYerel kullanıcı notu (doğrulanmamış): {correction_note}"
+            return abstention
 
         self.memory.save_research(effective_query, answer.text, documents[0])
         topic = self.session.last_topic or message
@@ -1000,46 +1044,29 @@ class AvenApp:
         if custom is not None:
             return custom
 
+        if normalized in {"çık", "exit", "quit", "kapat"}:
+            self.should_exit = True
+            return "Görüşürüz."
+
         route = route_message(message)
-        learned_response = getattr(self.local_generator, "learned_response", None)
-        if learned_response is not None and route.kind in {
-            RouteKind.CONVERSATION,
-            RouteKind.UNKNOWN,
-        }:
-            reply = learned_response(message)
-            if reply:
-                return reply
+        if route.kind in {RouteKind.CONVERSATION, RouteKind.UNKNOWN}:
+            manually_taught = getattr(
+                self.local_generator, "manually_taught_response", None
+            )
+            if manually_taught is not None:
+                reply = manually_taught(message)
+                if reply:
+                    return reply
 
         if route.kind is RouteKind.RESEARCH and self.session.last_sources:
             return self._research(
                 message,
                 include_source_details=False,
-                fallback_to_local=True,
             )
-
-        if route.kind is RouteKind.RESEARCH and not self._has_conversation_context():
-            if route.normalized_text in {
-                "nerede",
-                "neden",
-                "nasıl",
-                "kim",
-                "ne",
-                "hangi",
-            }:
-                return "Hangi konu için konuşmamı istersin?"
 
         dialogue = self.dialogue.reply(message, self.session)
         if dialogue is not None:
             return dialogue
-
-        if normalized in {"çık", "exit", "quit", "kapat"}:
-            self.should_exit = True
-            return "Görüşürüz."
-
-        if route.kind is RouteKind.CONVERSATION:
-            if route.intent == "greeting":
-                return self._greeting_reply()
-            return self._wellbeing_reply()
 
         if route.kind is RouteKind.UTILITY:
             if route.intent == "time":
@@ -1059,7 +1086,6 @@ class AvenApp:
                 return self._research(
                     message,
                     include_source_details=False,
-                    fallback_to_local=True,
                 )
             return self._local_research_fallback(message)
 
@@ -1067,7 +1093,6 @@ class AvenApp:
             return self._research(
                 message,
                 include_source_details=False,
-                fallback_to_local=True,
             )
 
         return self._local_research_fallback(message)
@@ -1085,10 +1110,9 @@ class AvenApp:
         message = decision.sanitized
 
         command = parse_command(message)
-        response = (
-            self._command_reply(command)
-            if command.name
-            else self._natural_reply(message)
+        correction = None if command.name else self._save_user_correction(message)
+        response = self._command_reply(command) if command.name else (
+            correction or self._natural_reply(message)
         )
         if decision.action is ContentAction.MASK:
             response = f"{decision.message}\n{response}"

@@ -103,13 +103,13 @@ def test_installers_offer_termux_api_and_guard_the_final_restart():
         assert "AVEN_NO_RESTART" in script
 
 
-def test_aven_70_installs_termux_api_as_a_required_audio_dependency():
+def test_aven_10_installs_required_android_and_model_runtime_dependencies():
     installer = (ROOT / "install.sh").read_text(encoding="utf-8")
     bootstrap = (ROOT / "quick_install.sh").read_text(encoding="utf-8")
 
-    assert "Aven 9.0 Flash ses" in installer
+    assert "Aven 10.0 ses" in installer
     assert "API_SELECTED=1" in installer
-    assert "Aven 9.0 Flash ses" in bootstrap
+    assert "Aven 10.0 ses" in bootstrap
     assert "api_selected=1" in bootstrap
 
 
@@ -161,12 +161,15 @@ def test_termux_package_build_and_publish_workflow_are_present():
     )
 
     assert manifest["control"]["Package"] == "aven"
+    assert {"llama-cpp", "termux-api"}.issubset(
+        set(manifest["control"]["Depends"])
+    )
     assert "share/aven/requirements-dev.txt" in manifest["data_files"]
     assert "share/aven/data" in manifest["data_files"]
     assert "share/aven/web" in manifest["data_files"]
     assert 'cp -R "$ROOT/data" "$FILES_DIR/data"' in builder
     assert 'cp -R "$ROOT/web" "$FILES_DIR/web"' in builder
-    assert "AVEN_PACKAGE_VERSION: 9.0.0-${{ github.run_number }}" in workflow_text
+    assert "AVEN_PACKAGE_VERSION: 10.0.0-${{ github.run_number }}" in workflow_text
     assert "stable main" in builder
     assert "termux-repo" in workflow
     assert "contents: write" in workflow
@@ -180,21 +183,21 @@ def test_python_install_exposes_aven_command_and_bundles_web_panel():
     assert "[tool.setuptools.packages.find]" in pyproject
     assert 'include = ["aven*", "data*", "web*"]' in pyproject
     assert "[tool.setuptools.package-data]" in pyproject
-    assert 'data = ["*.json", "*.ansi", "*.rive"]' in pyproject
+    assert 'data = ["*.json", "*.ansi"]' in pyproject
     assert 'web = ["*.html", "*.css", "*.js"]' in pyproject
     assert (ROOT / "data" / "__init__.py").exists()
     assert (ROOT / "web" / "__init__.py").exists()
 
 
-def test_fast_model_is_published_inside_the_recovery_bundle():
+def test_recovery_release_publishes_the_qwen_model_bundle():
     workflow = (ROOT / ".github/workflows/release-build.yml").read_text(
         encoding="utf-8"
     )
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-    assert "github.ref_name == 'v9.0.0'" in workflow
-    assert "aven-9.0-fast.avn" in workflow
-    assert "sha256sum --check" in workflow
-    assert "--model-file" in workflow
-    assert "--model-license-file" in workflow
-    assert "Aven 9.0 Fast" in release
+    assert "github.ref_name == 'v10.0.0'" in workflow
+    assert "aven-10.0-fast.avn" in workflow
+    assert "sha256sum" in workflow
+    assert "Download pinned Qwen3-1.7B Q4 model" in workflow
+    assert "--model-shards" in workflow
+    assert "Aven 10.0" in release
     assert "files: dist/*" in release

@@ -155,7 +155,7 @@ class AvenWebServer(ThreadingHTTPServer):
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "AvenLocalhost/9.0"
+    server_version = "AvenLocalhost/10.0"
 
     @property
     def aven_server(self) -> AvenWebServer:

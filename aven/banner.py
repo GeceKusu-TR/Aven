@@ -101,7 +101,7 @@ def render_logo(color: bool | None = None) -> str:
 
 def render_startup_panel(
     *,
-    version: str = "9.0 Flash",
+    version: str = "10.0",
     engine_name: str = "Aven",
     mode_label: str = "VERIFIED MODE",
     device_name: str | None = None,

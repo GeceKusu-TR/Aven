@@ -1,16 +1,16 @@
 {
   "control": {
     "Package": "aven",
-    "Version": "9.0.0-1",
+    "Version": "10.0.0-1",
     "Architecture": "all",
     "Maintainer": "NetoApps <netoapps-tr@users.noreply.github.com>",
     "Section": "misc",
     "Priority": "optional",
-    "Depends": ["python", "termux-api"],
+    "Depends": ["python", "termux-api", "llama-cpp"],
     "Homepage": "https://github.com/GeceKusu-TR/Aven",
     "Description": [
-      "Aven Turkish terminal assistant",
-      " Local dialogue, web research and persistent memory for Termux.",
+      "Aven Turkish local assistant",
+      " Qwen3-1.7B Q4 chat, web research and persistent memory for Termux.",
       " .",
       " Optional web and developer dependencies are selected by the wizard."
     ]

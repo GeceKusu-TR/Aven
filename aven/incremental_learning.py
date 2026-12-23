@@ -45,6 +45,7 @@ class IncrementalLearner:
         self._token_counts: Counter[str] = Counter()
         self._bigram_counts: Counter[tuple[str, str]] = Counter()
         self._examples_by_message: list[tuple[str, str]] = []
+        self._manual_responses: list[tuple[str, str]] = []
         self._examples = 0
         self._lock = threading.RLock()
         self._initialize()
@@ -130,7 +131,19 @@ class IncrementalLearner:
                     """
                     SELECT message, response
                     FROM aven_learning_examples
-                    WHERE source = 'training'
+                    WHERE source IN ('training', 'manual')
+                    ORDER BY id
+                    """
+                )
+                if normalize_text(str(message)) != normalize_text(str(response))
+            ]
+            self._manual_responses = [
+                (str(message), str(response))
+                for message, response in connection.execute(
+                    """
+                    SELECT message, response
+                    FROM aven_learning_examples
+                    WHERE source = 'manual'
                     ORDER BY id
                     """
                 )
@@ -147,7 +160,7 @@ class IncrementalLearner:
         clean_message = str(message).strip()
         clean_response = str(response).strip()
         clean_source = str(source).strip().casefold()
-        if clean_source not in {"conversation", "training"}:
+        if clean_source not in {"conversation", "training", "manual"}:
             clean_source = "conversation"
         if not clean_message or not clean_response:
             return
@@ -205,8 +218,10 @@ class IncrementalLearner:
             self._examples += 1
             self._token_counts.update(token_counts)
             self._bigram_counts.update(bigram_counts)
-            if source == "training" and normalize_text(message) != normalize_text(response):
+            if source in {"training", "manual"} and normalize_text(message) != normalize_text(response):
                 self._examples_by_message.append((message, response))
+            if source == "manual" and normalize_text(message) != normalize_text(response):
+                self._manual_responses.append((message, response))
             return True
 
     def set_max_examples(self, value: int | None) -> None:
@@ -225,7 +240,7 @@ class IncrementalLearner:
 
     def teach(self, message: str, response: str) -> None:
         """Store an explicit corpus pair that may be used as a reply."""
-        self.enqueue(message, response, source="training")
+        self.enqueue(message, response, source="manual")
         self.step()
 
     def pending_count(self) -> int:
@@ -275,6 +290,18 @@ class IncrementalLearner:
                 if best is None or candidate[:2] > best[:2]:
                     best = candidate
         return best[2] if best else None
+
+    def manual_response_for(self, message: str) -> str | None:
+        """Return only an exact reply explicitly taught by this user."""
+        query = normalize_text(message).rstrip("?!.,:;")
+        if not query:
+            return None
+        with self._lock:
+            for learned_message, response in reversed(self._manual_responses):
+                learned = normalize_text(learned_message).rstrip("?!.,:;")
+                if learned == query:
+                    return response
+        return None
 
     def snapshot(self) -> LearningSnapshot:
         with self._lock:

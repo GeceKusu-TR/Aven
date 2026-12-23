@@ -26,8 +26,10 @@ olarak geri döner.
 Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri seçtirir:
 
 - Temel Python motoru (zorunlu)
+- Aven 9.0 Fast yerel sohbet runtime'ı (`llama-cpp`; zorunlu)
 - Web araştırması (`requests` ve `beautifulsoup4`)
-- Termux:API (`termux-api`; Aven 9.0 Flash ses ve telefon özellikleri için zorunlu komut paketi)
+- Termux:API (`termux-api`; Aven 10.0 ses ve telefon özellikleri için zorunlu komut paketi)
+- `llama-cpp` (GGUF yerel sohbet runtime'ı; Termux paket bağımlılığı)
 - Güncelleme desteği (`git`)
 - Geliştirici araçları (`pytest`)
 
@@ -37,7 +39,7 @@ dener. Bunun için `allow-external-apps` ayarını hazırlar. Android cihazda
 açılamaz; bu durumda Aven kurulumun sonunda mevcut oturumda otomatik başlar.
 Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
 
-`Aven 9.0 Flash` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
+`Aven 10.0` kurulumu ve `/güncelle` akışı `termux-api` ile `llama-cpp` paketlerini otomatik kurar. Müzik, ses
 seviyesi, pil ve TTS için Termux:API Android yardımcı uygulamasını da Termux ile
 aynı kaynaktan ayrıca kurup izinlerini vermelisin; Android güvenliği bu APK'nın
 normal bir Termux betiğiyle sessizce yüklenmesine izin vermez. Yardımcı uygulama
@@ -50,7 +52,18 @@ Aven'i daha sonra her yerden şu komutla başlat:
 aven
 ```
 
-## Aven 9.0 Flash: birleşik NetOps ve RiveScript
+## Aven 10.0: Qwen sohbet, web araştırması ve birleşik NetOps
+
+Yerel sohbet motoru Aven 9.0 Fast adını taşır ve Qwen3 1.7B Q4_K_M GGUF'nin iki parçasını kullanır:
+`qwen3-1.7b-q4_k_m-00001-of-00002.gguf` ve
+`qwen3-1.7b-q4_k_m-00002-of-00002.gguf`. Bunlar `~/.aven/models/` içinde olmalı.
+Model yaklaşık 1.2 GB'tır ve Aven 10.0 `.avn` paketine dahil edilir. GGUF'nin
+sohbet şablonunu llama.cpp seçer. Gemma dosyaları otomatik olarak yedek model
+olarak kullanılmaz.
+
+Olgusal sorular Aven'in web araştırması rotasına gider. Cevap, sorguyla eşleşen
+kaynak metni bulununca oluşturulur; internet veya ilgili kaynak yoksa tahmin
+edilmez. Selamlaşma ve açık sohbet mesajları yerel Qwen modeline gider.
 
 Termux'ta NetOps için ayrı sunucu gerekmez. Aven sohbetinin kullandığı aynı
 tanılama motorunu terminalden çalıştır:
@@ -110,7 +123,7 @@ Acil durumda `aven .recovery` yardımını açabilir veya doğrulanmış bir Cor
 paketini yerel kurabilirsin:
 
 ```sh
-aven core install https://github.com/GeceKusu-TR/Aven/releases/download/v9.0.0/aven-9.0-fast.avn
+aven core install https://github.com/GeceKusu-TR/Aven/releases/download/v10.0.0/aven-10.0-fast.avn
 ```
 
 `.avn` arşivi yalnızca izinli Core dosyalarını taşır; SHA-256 kontrolü yapılır,
@@ -127,7 +140,7 @@ değiştirilemez.
 
 ## Verified / Rebuild Mode
 
-Aven 9.0 Flash varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
+Aven 10.0 varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
 açma ve ses kısma tuşlarına birlikte basıldığında onay penceresi açılır. Yan
 tuşlar çalışmazsa Termux'ta `aven rebuild` yazıp Enter/OK ile onaylayabilirsin.
 Onay

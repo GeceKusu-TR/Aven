@@ -30,7 +30,7 @@ def test_local_greeting_does_not_search(tmp_path):
 
     response = app.handle("naber")
 
-    assert "yiyim" in response
+    assert response.strip()
     assert source.calls == []
 
 
@@ -40,7 +40,7 @@ def test_merhaba_is_a_local_greeting(tmp_path):
 
     response = app.handle("merhaba")
 
-    assert "merhaba" in response.lower()
+    assert response.strip()
     assert source.calls == []
 
 
@@ -50,7 +50,7 @@ def test_greeting_with_assistant_name_stays_local(tmp_path):
 
     response = app.handle("merhaba aven")
 
-    assert "merhaba" in response.lower() or "selam" in response.lower()
+    assert response.strip()
     assert source.calls == []
 
 

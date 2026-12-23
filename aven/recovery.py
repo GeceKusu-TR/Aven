@@ -22,19 +22,30 @@ from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SCHEMA_VERSION = 1
-MAX_BUNDLE_BYTES = 700 * 1024 * 1024
+MAX_BUNDLE_BYTES = 1_600 * 1024 * 1024
 MAX_FILE_BYTES = 8 * 1024 * 1024
-MAX_MODEL_BYTES = 650 * 1024 * 1024
+MAX_MODEL_BYTES = 900 * 1024 * 1024
 MAX_FILE_COUNT = 256
+MODEL_BUNDLE_PATHS = (
+    "models/qwen3-1.7b-q4_k_m-00001-of-00002.gguf",
+    "models/qwen3-1.7b-q4_k_m-00002-of-00002.gguf",
+)
 MODEL_BUNDLE_PATH = "models/qwen3-0.6b-q4_k_m.gguf"
-MODEL_LICENSE_BUNDLE_PATH = "models/QWEN3-0.6B-LICENSE.txt"
+MODEL_LICENSE_BUNDLE_PATH = "models/QWEN3-LICENSE.txt"
 MODEL_FILENAME = "qwen3-0.6b-q4_k_m.gguf"
+MODEL_FILENAMES = tuple(PurePosixPath(path).name for path in MODEL_BUNDLE_PATHS)
+MODEL_PATHS = frozenset(
+    (MODEL_BUNDLE_PATH, "models/gemma-3-1b-it-Q4_K_M.gguf", *MODEL_BUNDLE_PATHS)
+)
+OBSOLETE_CORE_FILES = frozenset(
+    {"aven/rivescript_engine.py", "data/aven9_fast.rive"}
+)
 ALLOWED_HOSTS = frozenset(
     {"github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com"}
 )
 DEFAULT_RECOVERY_URL = (
     "https://github.com/GeceKusu-TR/Aven/releases/download/"
-    "v9.0.0/aven-9.0-fast.avn"
+    "v10.0.0/aven-10.0-fast.avn"
 )
 TOP_LEVEL_FILES = frozenset(
     {
@@ -67,7 +78,7 @@ def _safe_path(value: object) -> str:
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
         raise RecoveryError(f"Güvenli olmayan arşiv yolu: {value}")
     clean = path.as_posix()
-    if clean not in {MODEL_BUNDLE_PATH, MODEL_LICENSE_BUNDLE_PATH} and clean not in TOP_LEVEL_FILES and not any(
+    if clean not in {*MODEL_PATHS, MODEL_LICENSE_BUNDLE_PATH} and clean not in TOP_LEVEL_FILES and not any(
         clean.startswith(f"{root}/") for root in ALLOWED_ROOTS
     ):
         raise RecoveryError(f"Core dışında dosya reddedildi: {clean}")
@@ -129,6 +140,7 @@ def create_bundle(
     *,
     version: str | None = None,
     model_file: Path | None = None,
+    model_files: Iterable[Path] | None = None,
     model_license_file: Path | None = None,
 ) -> Path:
     """Create a Core bundle and optionally include the large local model."""
@@ -143,17 +155,29 @@ def create_bundle(
         if size > MAX_FILE_BYTES:
             raise RecoveryError(f"Dosya çok büyük: {relative}")
         files.append((relative, candidate, size, digest))
+    if model_files is not None:
+        model_sources = [Path(item).expanduser() for item in model_files]
+        if len(model_sources) != len(MODEL_BUNDLE_PATHS):
+            raise RecoveryError("Qwen3-1.7B için tam olarak iki GGUF shard gerekir.")
+        for relative, model_source in zip(MODEL_BUNDLE_PATHS, model_sources, strict=True):
+            if model_source.is_symlink() or not model_source.is_file():
+                raise RecoveryError("Aven modeli için GGUF shard bulunamadı veya güvenli değil.")
+            model_path = model_source.resolve()
+            model_size, model_digest = _file_digest(model_path)
+            if not model_size or model_size > MAX_MODEL_BYTES:
+                raise RecoveryError("Model shard boş veya izin verilen boyutu aşıyor.")
+            files.append((relative, model_path, model_size, model_digest))
     if model_file is not None:
         model_source = Path(model_file).expanduser()
         if model_source.is_symlink() or not model_source.is_file():
-            raise RecoveryError("Aven 9.0 Flash model dosyası bulunamadı veya güvenli değil.")
+            raise RecoveryError("Aven 10.0 model dosyası bulunamadı veya güvenli değil.")
         model_path = model_source.resolve()
         model_size, model_digest = _file_digest(model_path)
         if not model_size or model_size > MAX_MODEL_BYTES:
             raise RecoveryError("Model dosyası boş veya izin verilen boyutu aşıyor.")
         files.append((MODEL_BUNDLE_PATH, model_path, model_size, model_digest))
     if model_license_file is not None:
-        if model_file is None:
+        if model_file is None and model_files is None:
             raise RecoveryError("Model lisansı tek başına Core paketine eklenemez.")
         license_source = Path(model_license_file).expanduser()
         if license_source.is_symlink() or not license_source.is_file():
@@ -200,7 +224,7 @@ def create_bundle(
                 info = zipfile.ZipInfo(f"payload/{relative}")
                 info.compress_type = (
                     zipfile.ZIP_STORED
-                    if relative == MODEL_BUNDLE_PATH
+                    if relative in MODEL_PATHS
                     else zipfile.ZIP_DEFLATED
                 )
                 with source.open("rb") as source_stream, archive.open(info, "w") as output_stream:
@@ -232,7 +256,7 @@ def _validate_manifest(raw: object) -> tuple[dict[str, Any], list[dict[str, Any]
         seen.add(relative)
         size = entry.get("size")
         digest = entry.get("sha256")
-        max_size = MAX_MODEL_BYTES if relative == MODEL_BUNDLE_PATH else MAX_FILE_BYTES
+        max_size = MAX_MODEL_BYTES if relative in MODEL_PATHS else MAX_FILE_BYTES
         if not isinstance(size, int) or size < 0 or size > max_size:
             raise RecoveryError(f"Recovery dosya boyutu geçersiz: {relative}")
         if not isinstance(digest, str) or len(digest) != 64 or any(
@@ -243,6 +267,9 @@ def _validate_manifest(raw: object) -> tuple[dict[str, Any], list[dict[str, Any]
         if total > MAX_BUNDLE_BYTES:
             raise RecoveryError("Recovery toplam boyut sınırını aşıyor.")
         checked.append({"path": relative, "size": size, "sha256": digest.lower()})
+    shard_paths = seen.intersection(MODEL_BUNDLE_PATHS)
+    if shard_paths and shard_paths != set(MODEL_BUNDLE_PATHS):
+        raise RecoveryError("Qwen3-1.7B için iki GGUF shard birlikte gerekir.")
     if not isinstance(raw.get("version"), str) or not raw["version"].strip():
         raise RecoveryError("Recovery sürümü eksik.")
     return raw, checked
@@ -293,17 +320,21 @@ def _read_bundle(bundle: Path) -> tuple[dict[str, Any], dict[str, bytes | Path]]
                     raise RecoveryError(f"Recovery dosya boyutu eşleşmiyor: {relative}")
                 digest = hashlib.sha256()
                 total = 0
-                if relative == MODEL_BUNDLE_PATH:
-                    stage_root = Path.home() / ".aven" / "recovery" / "staging"
-                    stage_root.mkdir(parents=True, exist_ok=True)
-                    required_space = entry["size"] + 32 * 1024 * 1024
-                    if shutil.disk_usage(stage_root).free < required_space:
-                        raise RecoveryError(
-                            "Modeli açmak için boş alan yetersiz; .avn paketi değiştirilmedi."
-                        )
-                    stage_dir = Path(tempfile.mkdtemp(prefix="bundle-", dir=stage_root))
-                    payload.stage_dir = stage_dir
-                    staged_file = stage_dir / MODEL_FILENAME
+                if relative in MODEL_PATHS:
+                    if stage_dir is None:
+                        stage_root = Path.home() / ".aven" / "recovery" / "staging"
+                        stage_root.mkdir(parents=True, exist_ok=True)
+                        required_space = sum(
+                            item["size"] for item in expected.values()
+                            if item["path"] in MODEL_PATHS
+                        ) + 32 * 1024 * 1024
+                        if shutil.disk_usage(stage_root).free < required_space:
+                            raise RecoveryError(
+                                "Modeli açmak için boş alan yetersiz; .avn paketi değiştirilmedi."
+                            )
+                        stage_dir = Path(tempfile.mkdtemp(prefix="bundle-", dir=stage_root))
+                        payload.stage_dir = stage_dir
+                    staged_file = stage_dir / PurePosixPath(relative).name
                     with stream, staged_file.open("wb") as output:
                         while chunk := stream.read(1024 * 1024):
                             total += len(chunk)
@@ -457,12 +488,13 @@ def install_bundle(
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
         backup_root = Path(backup_dir).expanduser() if backup_dir else _backup_root()
         backup_root.mkdir(parents=True, exist_ok=True)
-        installed_model = Path.home() / ".aven" / "models" / MODEL_FILENAME
-        incoming_model = payload.get(MODEL_BUNDLE_PATH)
-        if isinstance(incoming_model, Path):
-            required = 32 * 1024 * 1024
-            if installed_model.is_file():
-                required += installed_model.stat().st_size * 2
+        models_dir = Path.home() / ".aven" / "models"
+        installed_model = models_dir / MODEL_FILENAME
+        incoming_models = [payload[path] for path in MODEL_PATHS if isinstance(payload.get(path), Path)]
+        if incoming_models:
+            required = sum(model.stat().st_size for model in incoming_models) + 32 * 1024 * 1024
+            existing_models = [installed_model, *(models_dir / name for name in MODEL_FILENAMES)]
+            required += sum(path.stat().st_size for path in set(existing_models) if path.is_file())
             available = shutil.disk_usage(Path.home() / ".aven").free
             if available < required:
                 raise RecoveryError(
@@ -475,6 +507,11 @@ def install_bundle(
             backup,
             version=f"backup-{timestamp}",
             model_file=installed_model if installed_model.is_file() else None,
+            model_files=(
+                [models_dir / name for name in MODEL_FILENAMES]
+                if all((models_dir / name).is_file() for name in MODEL_FILENAMES)
+                else None
+            ),
         )
 
         transaction_dir = Path(tempfile.mkdtemp(prefix="install-", dir=backup_root))
@@ -493,6 +530,35 @@ def install_bundle(
             else:
                 old_files[relative] = None
 
+        for relative in OBSOLETE_CORE_FILES:
+            destination = root / relative
+            if not destination.is_file():
+                continue
+            _reject_symlink_parents(destination)
+            if destination.is_symlink():
+                raise RecoveryError(f"Eski Core dosyası sembolik bağ olduğu için reddedildi: {relative}")
+            previous = transaction_dir / f"{len(old_files)}.old"
+            shutil.copyfile(destination, previous)
+            destinations[relative] = destination
+            old_files[relative] = previous
+
+        obsolete_model_paths = (
+            [MODEL_BUNDLE_PATH]
+            if set(MODEL_BUNDLE_PATHS).issubset(payload)
+            and MODEL_BUNDLE_PATH not in payload
+            else []
+        )
+        for relative in obsolete_model_paths:
+            destination = _bundle_destination(root, relative)
+            _reject_symlink_parents(destination)
+            if destination.is_symlink():
+                raise RecoveryError("Eski model sembolik bağ olduğu için reddedildi.")
+            if destination.is_file():
+                previous = transaction_dir / f"{len(old_files)}.old"
+                shutil.copyfile(destination, previous)
+                old_files[relative] = previous
+                destinations[relative] = destination
+
         try:
             for index, (relative, data) in enumerate(payload.items()):
                 destination = destinations[relative]
@@ -503,6 +569,14 @@ def install_bundle(
                 else:
                     temporary.write_bytes(data)
                     os.replace(temporary, destination)
+            for relative in OBSOLETE_CORE_FILES:
+                destination = destinations.get(relative)
+                if destination is not None:
+                    destination.unlink(missing_ok=True)
+            for relative in obsolete_model_paths:
+                destination = destinations.get(relative)
+                if destination is not None:
+                    destination.unlink(missing_ok=True)
         except (OSError, ValueError) as exc:
             for relative, previous in old_files.items():
                 destination = destinations[relative]
@@ -530,7 +604,7 @@ def install_bundle(
 
 
 def _bundle_destination(root: Path, relative: str) -> Path:
-    if relative in {MODEL_BUNDLE_PATH, MODEL_LICENSE_BUNDLE_PATH}:
+    if relative in {*MODEL_PATHS, MODEL_LICENSE_BUNDLE_PATH}:
         return Path.home() / ".aven" / "models" / Path(relative).name
     return root / relative
 
@@ -553,7 +627,7 @@ def recovery_help() -> str:
         "",
         f"Güncel GitHub recovery: aven core install {DEFAULT_RECOVERY_URL}",
         "Güncel paketi otomatik kur: aven .recovery --latest",
-        "Yerel paket: aven core install ./aven-9.0-fast.avn",
+        "Yerel paket: aven core install ./aven-10.0-fast.avn",
         "Yedekleri listele: aven core backups",
         "",
         f"Yerel yedek sayısı: {len(backups)}",

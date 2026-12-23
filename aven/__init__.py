@@ -1,3 +1,3 @@
-"""Aven 9.0 Flash: a local assistant with RiveScript and optional chat inference."""
+"""Aven 10.0: local Qwen chat with source-checked web research and NetOps."""
 
-__version__ = "9.0.0"
+__version__ = "10.0.0"
