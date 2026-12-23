@@ -45,10 +45,24 @@ jobs:
             --tag "$RELEASE_TAG" \
             --output "$NOTES_FILE"
 
+      - name: Set release display name
+        id: release-name
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          version="${RELEASE_TAG#v}"
+          if [[ "$version" == "9.0.0" ]]; then
+            echo 'name=Aven 9.0 Fast' >> "$GITHUB_OUTPUT"
+          else
+            echo "name=Aven $version" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish GitHub release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ github.ref_name }}
+          name: ${{ steps.release-name.outputs.name }}
           files: dist/*
           fail_on_unmatched_files: true
           generate_release_notes: true

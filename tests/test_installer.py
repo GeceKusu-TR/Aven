@@ -187,12 +187,14 @@ def test_python_install_exposes_aven_command_and_bundles_web_panel():
 
 
 def test_fast_model_is_published_inside_the_recovery_bundle():
-    workflow = (ROOT / ".github/workflows/publish-aven-fast-bundle.yml").read_text(
+    workflow = (ROOT / ".github/workflows/release-build.yml").read_text(
         encoding="utf-8"
     )
-    assert "workflow_dispatch" in workflow
+    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    assert "github.ref_name == 'v9.0.0'" in workflow
     assert "aven-9.0-fast.avn" in workflow
     assert "sha256sum --check" in workflow
-    assert "Aven Link APK" in workflow
     assert "--model-file" in workflow
     assert "--model-license-file" in workflow
+    assert "Aven 9.0 Fast" in release
+    assert "files: dist/*" in release

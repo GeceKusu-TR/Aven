@@ -34,7 +34,7 @@ ALLOWED_HOSTS = frozenset(
 )
 DEFAULT_RECOVERY_URL = (
     "https://github.com/GeceKusu-TR/Aven/releases/download/"
-    "aven-9.0-fast/aven-9.0-fast.avn"
+    "v9.0.0/aven-9.0-fast.avn"
 )
 TOP_LEVEL_FILES = frozenset(
     {

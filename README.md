@@ -195,10 +195,10 @@ kullanılırken ağırlıkların dışında çalışma belleği de gerekir. Tele
 özellik mobilde kararlı/yayına hazır sayılmaz. Modeli kapatmak için
 `AVEN_FLASH_ENABLED=0` kullanılabilir.
 
-Model içeren `.avn`, `.github/workflows/publish-aven-fast-bundle.yml` üzerinden
-manuel hazırlanır ve tek dosya olarak GitHub Release'e eklenir. Normal APK ve Python
-sürüm paketleri model ağırlığını içermez. Upstream Qwen3-0.6B lisans ve kaynak
-atıfları release notlarında belirtilir.
+Model içeren `.avn`, `v9.0.0` sürüm etiketi yayımlandığında normal GitHub Release
+iş akışında hazırlanır ve tek paket olarak eklenir. Normal APK ve Python sürüm
+paketleri model ağırlığını içermez. Upstream Qwen3-0.6B lisans ve kaynak atıfları
+release notlarında belirtilir.
 
 Bu ilk 9.0 Flash altyapı adımıdır; yeni konuşma niyetleri ve testleri aynı
 `.rive` kural dosyasına eklenerek aşamalı taşınacaktır.
@@ -360,7 +360,7 @@ bir `.avn` yedeğine alınır.
 
 ```sh
 aven .recovery
-aven core install https://github.com/GeceKusu-TR/Aven/releases/download/aven-9.0-fast/aven-9.0-fast.avn
+aven core install https://github.com/GeceKusu-TR/Aven/releases/download/v9.0.0/aven-9.0-fast.avn
 ```
 
 Yalnızca HTTPS GitHub adresleri kabul edilir. Kurulum yereldir, GitHub'a push

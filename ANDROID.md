@@ -110,7 +110,7 @@ Acil durumda `aven .recovery` yardımını açabilir veya doğrulanmış bir Cor
 paketini yerel kurabilirsin:
 
 ```sh
-aven core install https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/aven-7.0.0-recovery.avn
+aven core install https://github.com/GeceKusu-TR/Aven/releases/download/v9.0.0/aven-9.0-fast.avn
 ```
 
 `.avn` arşivi yalnızca izinli Core dosyalarını taşır; SHA-256 kontrolü yapılır,

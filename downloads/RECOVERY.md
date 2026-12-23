@@ -8,7 +8,7 @@ Install on Termux:
 ```sh
 aven .recovery
 aven .recovery --latest
-aven core install https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/aven-7.0.0-recovery.avn
+aven core install https://github.com/GeceKusu-TR/Aven/releases/download/v9.0.0/aven-9.0-fast.avn
 ```
 
 Every archive is checked for an allowlisted path and SHA-256 digest. A local

@@ -20,6 +20,16 @@ Notable user-facing changes are recorded here. Security fixes are listed with af
 - Add regression tests for recovery redirect validation and API response headers/JSON encoding.
 - Label the chat input for assistive technology and mark intentionally background UI refreshes explicitly.
 
+## [9.0.0] - 2026-12-23
+
+### Features
+- Add the optional Qwen3-0.6B Q4_K_M model to the standalone `aven-9.0-fast.avn` Core bundle; the model is not added to the Android APK or Python distributions.
+- Publish the Core bundle, Python distributions, checksums, and build provenance together in the `Aven 9.0 Fast` GitHub release.
+
+### Security
+- Pin the upstream model and license revisions and verify the model SHA-256 before packaging.
+- Keep the upstream model license next to the model in the `.avn` archive.
+
 ## [6.0.0] - 2026-12-11
 
 ### Features
