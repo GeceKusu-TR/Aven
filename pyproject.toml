@@ -5,13 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aven"
 version = "9.0.0"
-description = "A fast local Turkish assistant powered by RiveScript and NetOps tools."
+description = "A local Turkish assistant with NetOps tools and optional Aven 9.0 Flash chat inference."
 requires-python = ">=3.10"
 dependencies = [
     "requests==2.34.2",
     "beautifulsoup4==4.15.0",
     "rivescript==1.15.0",
 ]
+
+[project.optional-dependencies]
+local-model = ["llama-cpp-python==0.3.38"]
 
 [project.scripts]
 aven = "aven.__main__:main"

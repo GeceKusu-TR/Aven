@@ -1,4 +1,4 @@
-"""Small, deterministic RiveScript runtime for Aven 9.0 Fast."""
+"""Small, deterministic RiveScript runtime for Aven 9.0 Flash."""
 
 from __future__ import annotations
 

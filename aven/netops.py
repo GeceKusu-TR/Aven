@@ -210,7 +210,7 @@ class NetOpsEngine:
     @staticmethod
     def help_text() -> str:
         return (
-            "Aven 9.0 Fast NetOps | Yerel ve sınırlı ağ tanılama\n"
+            "Aven 9.0 Flash NetOps | Yerel ve sınırlı ağ tanılama\n"
             "aven net durum                         cihazın ağ özetini göster\n"
             "aven net kontrol <host>                DNS + HTTPS portunu denetle\n"
             "aven net dns <host>                    DNS adreslerini çöz\n"

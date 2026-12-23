@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from .corpus import IntentClassifier, load_corpus
+from .local_model import LocalModelEngine
 from .profile import PersonalResponseEngine
 from .rivescript_engine import RiveScriptFastEngine
 from .router import RouteKind, route_message
@@ -198,10 +199,12 @@ class DialogueEngine:
         self,
         personal: PersonalResponseEngine,
         classifier: IntentClassifier | None = None,
+        local_model: LocalModelEngine | None = None,
     ) -> None:
         self.personal = personal
         self.classifier = classifier or IntentClassifier(load_corpus())
         self.fast_engine = RiveScriptFastEngine()
+        self.local_model = local_model or LocalModelEngine()
 
     @staticmethod
     def _index(session: SessionState) -> int:
@@ -418,6 +421,10 @@ class DialogueEngine:
             return fast_reply
 
         route = route_message(message)
+        if route.kind in {RouteKind.CONVERSATION, RouteKind.UNKNOWN}:
+            model_reply = self.local_model.reply(message, session)
+            if model_reply is not None:
+                return model_reply
         if any(marker in normalized for marker in self.VOICE_PROBLEM_MARKERS):
             return self._pick(
                 (

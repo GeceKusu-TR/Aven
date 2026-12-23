@@ -1,4 +1,4 @@
-<h1 align="center">AVEN <sup>9.0 Fast</sup></h1>
+<h1 align="center">AVEN <sup>9.0 Flash</sup></h1>
 
 <p align="center"><strong>LOCAL-FIRST NETOPS</strong><br>Terminal çekirdeği · Android eşlikçisi · Termux</p>
 
@@ -119,7 +119,7 @@ yerel profili kullanmaya devam eder.
 
 ## Verified ve Rebuild Mode
 
-Aven 9.0 Fast normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
+Aven 9.0 Flash normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
 ses açma ve ses kısma tuşlarına aynı anda veya 1,5 saniye içinde sırayla basınca
 önce açık bir uyarı gösterilir;
 onaydan sonra Core'a `REBUILD MODE` isteği gönderilir ve giriş sesi çalınır.
@@ -166,19 +166,33 @@ girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşi
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
-## 9.0 Fast: RiveScript sohbet motoru
+## 9.0 Flash: hızlı çekirdek ve isteğe bağlı sohbet modeli
 
-Aven'in yerel sohbet katmanı artık UTF-8 RiveScript kurallarını önce çalıştırır.
-Başlangıç kuralları `data/aven9_fast.rive` içindedir; yanıtlar ağ isteği veya
-model ağırlığı olmadan cihazda üretilir. Kural eşleşmezse mevcut konuşma ve
-araştırma yönlendirmesi devralır; NetOps ve cihaz komutları ayrı kalır.
+Aven'in yerel sohbet katmanı önce UTF-8 RiveScript kurallarını çalıştırır. Kural
+eşleşmezse, yalnızca isteğe bağlı model dosyası ve çalışma zamanı mevcutsa yerel
+sohbet modeli devreye girer. Araştırma web rotasında; NetOps ve cihaz komutları
+ayrı, kural tabanlı rotada kalır.
 
 - RiveScript Python makroları kapalıdır; kural dosyaları yerel metin eşleştirme
   ve yanıt şablonları için kullanılır.
 - Oturum adı ve son araştırma konusu yanıta aktarılır.
-- Kuralların yanıt bulamadığı mesajlar eski yerel diyalog/araştırma akışına düşer.
+- Model varsayılan kurulumun parçası değildir; ağırlık dosyası Git'e/APK'ya eklenmez.
+- Model sohbet gerektiğinde yüklenir; 1.024 token bağlam, iki CPU iş parçacığı ve
+  96 token yanıt sınırı kullanır. 60 saniye boşta kalınca kapatılır.
+- Android/Linux'ta kullanılabilir bellek 1 GiB altındaysa model yüklenmez; Aven'in
+  mevcut hafif yanıtı kullanılır. Bu bir RAM garantisi değildir.
+- Kaynak model Qwen3-0.6B'dir. Uygulama adı Aven 9.0 Flash olsa da model kaynağı
+  ve lisans bilgisi korunur.
 
-Bu ilk 9.0 Fast altyapı adımıdır; yeni konuşma niyetleri ve testleri aynı
+Model desteği isteğe bağlıdır. Python çalışma zamanına `llama-cpp-python==0.3.38`
+eklenmeli ve Qwen3-0.6B Q4_K_M GGUF dosyası
+`~/.aven/models/qwen3-0.6b-q4_k_m.gguf` konumuna indirilmelidir. Model yaklaşık
+484 MB'tır; kullanılırken ağırlıkların dışında çalışma belleği de gerekir. Telefon
+üzerindeki Termux derlemesi ve bellek/sıcaklık davranışı ayrıca doğrulanmadan bu
+özellik mobilde kararlı/yayına hazır sayılmaz. Modeli kapatmak için
+`AVEN_FLASH_ENABLED=0` kullanılabilir.
+
+Bu ilk 9.0 Flash altyapı adımıdır; yeni konuşma niyetleri ve testleri aynı
 `.rive` kural dosyasına eklenerek aşamalı taşınacaktır.
 
 Eski yerel diyalog fallback'ı ile RiveScript'i aynı 18 mesajlık çevrimdışı
@@ -189,7 +203,7 @@ latans ve yerel yanıt kapsamı ayrı raporlanır.
 
 ## NetOps ve cihaz özellikleri
 
-Aven 9.0 Fast; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
+Aven 9.0 Flash; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
 ve terminal-localhost ortak oturumuyla çalışır. Harici LLM, ücretli API, root veya
 Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek için
 `/ayarlar` menüsündeki `Localhost erişimini aç/kapat` seçeneğini kullanabilirsin.
@@ -217,7 +231,7 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven 9.0 Fast, yerel eğitim aracını RiveScript yanıt kurallarından ayrı tutar.
+Aven 9.0 Flash, yerel eğitim aracını RiveScript yanıt kurallarından ayrı tutar.
 Eğitim kayıtları mevcut kişiselleştirme katmanını besler; kendi başına RiveScript
 kuralı veya dil modeli ağırlığı üretmez:
 
@@ -312,7 +326,7 @@ Termux'ta sohbet ve NetOps aynı kurulumda bulunur. `aven net` ile komut yardım
 çalıştırabilirsin; sohbet içinde `/net ...` karşılıkları vardır. Kontroller hedef
 başına sınırlıdır, geniş tarama veya keyfi kabuk komutu çalıştırmaz.
 
-`Aven 9.0 Fast` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
+`Aven 9.0 Flash` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
 ses seviyesi ve TTS için Termux:API Android yardımcı uygulamasının da Termux ile
 aynı kaynaktan ayrıca kurulması ve izinlerinin verilmesi gerekir; Android bunu
 normal bir Termux betiğinin sessizce kurmasına izin vermez.

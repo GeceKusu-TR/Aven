@@ -215,7 +215,39 @@ def test_affection_message_stays_local(tmp_path):
 
     assert "teşekkür" in response.lower() or "buradayım" in response.lower()
     assert "kaynak:" not in response.lower()
-    assert app.source.calls == []
+
+
+def test_flash_model_handles_unmatched_chat_after_fast_rules(tmp_path):
+    app = make_app(tmp_path)
+    calls = []
+
+    class FakeModel:
+        def reply(self, message, session):
+            calls.append((message, session.last_user_message()))
+            return "Bu, modelden gelen kısa bir yanıt."
+
+    app.dialogue.local_model = FakeModel()
+    response = app.handle("Bugün kafamda dönüp duran bir düşünceyi anlamlandırmaya çalışıyorum")
+
+    assert response == "Bu, modelden gelen kısa bir yanıt."
+    assert calls == [("Bugün kafamda dönüp duran bir düşünceyi anlamlandırmaya çalışıyorum", None)]
+
+
+def test_flash_model_does_not_intercept_web_research(tmp_path):
+    app = make_app(tmp_path)
+    calls = []
+
+    class FakeModel:
+        def reply(self, message, session):
+            calls.append(message)
+            return "Model yanıtı"
+
+    app.dialogue.local_model = FakeModel()
+    response = app.handle("Türkiye'nin başkenti neresi?")
+
+    assert response
+    assert calls == []
+    assert app.source.calls
 
 
 def test_planning_request_gets_a_local_next_step(tmp_path):

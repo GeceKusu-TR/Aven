@@ -113,7 +113,7 @@ def build_banner(
     user_name: str | None = None,
 ) -> str:
     display_version = (
-        "9.0 Fast"
+        "9.0 Flash"
         if __version__.startswith("9.0.")
         else ".".join(__version__.split(".")[:2])
     )

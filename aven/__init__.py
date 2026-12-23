@@ -1,3 +1,3 @@
-"""Aven 9.0 Fast: a RiveScript-powered local assistant with NetOps tools."""
+"""Aven 9.0 Flash: a local assistant with RiveScript and optional chat inference."""
 
 __version__ = "9.0.0"

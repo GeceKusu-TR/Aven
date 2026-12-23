@@ -27,7 +27,7 @@ Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri
 
 - Temel Python motoru (zorunlu)
 - Web araştırması (`requests` ve `beautifulsoup4`)
-- Termux:API (`termux-api`; Aven 9.0 Fast ses ve telefon özellikleri için zorunlu komut paketi)
+- Termux:API (`termux-api`; Aven 9.0 Flash ses ve telefon özellikleri için zorunlu komut paketi)
 - Güncelleme desteği (`git`)
 - Geliştirici araçları (`pytest`)
 
@@ -37,7 +37,7 @@ dener. Bunun için `allow-external-apps` ayarını hazırlar. Android cihazda
 açılamaz; bu durumda Aven kurulumun sonunda mevcut oturumda otomatik başlar.
 Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
 
-`Aven 9.0 Fast` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
+`Aven 9.0 Flash` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
 seviyesi, pil ve TTS için Termux:API Android yardımcı uygulamasını da Termux ile
 aynı kaynaktan ayrıca kurup izinlerini vermelisin; Android güvenliği bu APK'nın
 normal bir Termux betiğiyle sessizce yüklenmesine izin vermez. Yardımcı uygulama
@@ -50,7 +50,7 @@ Aven'i daha sonra her yerden şu komutla başlat:
 aven
 ```
 
-## Aven 9.0 Fast: birleşik NetOps ve RiveScript
+## Aven 9.0 Flash: birleşik NetOps ve RiveScript
 
 Termux'ta NetOps için ayrı sunucu gerekmez. Aven sohbetinin kullandığı aynı
 tanılama motorunu terminalden çalıştır:
@@ -127,7 +127,7 @@ değiştirilemez.
 
 ## Verified / Rebuild Mode
 
-Aven 9.0 Fast varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
+Aven 9.0 Flash varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
 açma ve ses kısma tuşlarına birlikte basıldığında onay penceresi açılır. Yan
 tuşlar çalışmazsa Termux'ta `aven rebuild` yazıp Enter/OK ile onaylayabilirsin.
 Onay
