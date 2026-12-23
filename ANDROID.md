@@ -27,7 +27,7 @@ Sihirbaz `NetoApps Aven Sihirbazı` başlığını gösterir ve şu bileşenleri
 
 - Temel Python motoru (zorunlu)
 - Web araştırması (`requests` ve `beautifulsoup4`)
-- Termux:API (`termux-api`; Aven 8.0 ses ve telefon özellikleri için zorunlu komut paketi)
+- Termux:API (`termux-api`; Aven 9.0 Flash ses ve telefon özellikleri için zorunlu komut paketi)
 - Güncelleme desteği (`git`)
 - Geliştirici araçları (`pytest`)
 
@@ -37,7 +37,7 @@ dener. Bunun için `allow-external-apps` ayarını hazırlar. Android cihazda
 açılamaz; bu durumda Aven kurulumun sonunda mevcut oturumda otomatik başlar.
 Her iki durumda da paket ve Python bağımlılığı kurulumu tekrar edilmez.
 
-`Aven 8.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
+`Aven 9.0 Flash` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Müzik, ses
 seviyesi, pil ve TTS için Termux:API Android yardımcı uygulamasını da Termux ile
 aynı kaynaktan ayrıca kurup izinlerini vermelisin; Android güvenliği bu APK'nın
 normal bir Termux betiğiyle sessizce yüklenmesine izin vermez. Yardımcı uygulama
@@ -50,7 +50,7 @@ Aven'i daha sonra her yerden şu komutla başlat:
 aven
 ```
 
-## Aven 8.0: birleşik NetOps
+## Aven 9.0 Flash: birleşik NetOps ve RiveScript
 
 Termux'ta NetOps için ayrı sunucu gerekmez. Aven sohbetinin kullandığı aynı
 tanılama motorunu terminalden çalıştır:
@@ -110,7 +110,7 @@ Acil durumda `aven .recovery` yardımını açabilir veya doğrulanmış bir Cor
 paketini yerel kurabilirsin:
 
 ```sh
-aven core install https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/aven-7.0.0-recovery.avn
+aven core install https://github.com/GeceKusu-TR/Aven/releases/download/v9.0.0/aven-9.0-fast.avn
 ```
 
 `.avn` arşivi yalnızca izinli Core dosyalarını taşır; SHA-256 kontrolü yapılır,
@@ -127,7 +127,7 @@ değiştirilemez.
 
 ## Verified / Rebuild Mode
 
-Aven 8.0 varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
+Aven 9.0 Flash varsayılan olarak `VERIFIED MODE` ile çalışır. Aven Link açıkken ses
 açma ve ses kısma tuşlarına birlikte basıldığında onay penceresi açılır. Yan
 tuşlar çalışmazsa Termux'ta `aven rebuild` yazıp Enter/OK ile onaylayabilirsin.
 Onay

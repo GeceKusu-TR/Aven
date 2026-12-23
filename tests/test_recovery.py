@@ -56,6 +56,84 @@ def test_recovery_bundle_validates_hashes_and_installs_with_backup(tmp_path):
     assert "Önceki Core yedeği" in message
 
 
+def test_model_bundle_installs_model_without_loading_it_as_bytes(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    make_core(source, "9.0.0")
+    make_core(target, "8.0.0")
+    model = tmp_path / "qwen.gguf"
+    model.write_bytes(b"small model fixture")
+    license_file = tmp_path / "LICENSE"
+    license_file.write_text("Apache License fixture\n", encoding="utf-8")
+    bundle = tmp_path / "aven-9.0-fast.avn"
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setattr(recovery.Path, "home", lambda: home)
+    monkeypatch.setattr(recovery, "MAX_MODEL_BYTES", 128)
+
+    create_bundle(
+        source,
+        bundle,
+        version="9.0.0-fast",
+        model_file=model,
+        model_license_file=license_file,
+    )
+    with zipfile.ZipFile(bundle) as archive:
+        assert archive.getinfo(f"payload/{recovery.MODEL_BUNDLE_PATH}").compress_type == zipfile.ZIP_STORED
+    manifest, payload = _read_bundle(bundle)
+    assert isinstance(payload[recovery.MODEL_BUNDLE_PATH], Path)
+    assert manifest["version"] == "9.0.0-fast"
+    assert payload.stage_dir is not None
+    recovery.shutil.rmtree(payload.stage_dir)
+    payload.stage_dir = None
+
+    message = install_bundle(bundle, target_root=target, backup_dir=tmp_path / "backups")
+
+    installed_model = home / ".aven" / "models" / recovery.MODEL_FILENAME
+    assert installed_model.read_bytes() == model.read_bytes()
+    assert (
+        home / ".aven" / "models" / Path(recovery.MODEL_LICENSE_BUNDLE_PATH).name
+    ).read_text(encoding="utf-8") == "Apache License fixture\n"
+    assert "Aven Core 9.0.0-fast kuruldu" in message
+
+
+def test_recovery_model_payload_is_the_only_extra_allowed_path():
+    recovery._safe_path(recovery.MODEL_BUNDLE_PATH)
+    with pytest.raises(RecoveryError, match="Core dışında"):
+        recovery._safe_path("models/other.gguf")
+
+
+def test_model_bundle_refuses_to_start_when_disk_space_is_low(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    make_core(source, "9.0.0")
+    make_core(target, "8.0.0")
+    model = tmp_path / "qwen.gguf"
+    model.write_bytes(b"fixture")
+    bundle = tmp_path / "aven-9.0-fast.avn"
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setattr(recovery.Path, "home", lambda: home)
+    create_bundle(source, bundle, model_file=model)
+    monkeypatch.setattr(recovery.shutil, "disk_usage", lambda _path: type("Usage", (), {"free": 1})())
+
+    with pytest.raises(RecoveryError, match="boş alan yetersiz"):
+        install_bundle(bundle, target_root=target, backup_dir=tmp_path / "backups")
+
+    assert '__version__ = "8.0.0"' in (target / "aven" / "__init__.py").read_text(encoding="utf-8")
+
+
+def test_recovery_model_manifest_uses_its_separate_size_limit(monkeypatch):
+    monkeypatch.setattr(recovery, "MAX_MODEL_BYTES", 16)
+    manifest = _manifest([_entry(recovery.MODEL_BUNDLE_PATH, b"0123456789abcdef")])
+    _, entries = recovery._validate_manifest(manifest)
+    assert entries[0]["size"] == 16
+
+    too_large = _manifest([_entry(recovery.MODEL_BUNDLE_PATH, b"x" * 17)])
+    with pytest.raises(RecoveryError, match="boyutu geçersiz"):
+        recovery._validate_manifest(too_large)
+
+
 def test_recovery_rejects_manifest_path_traversal(tmp_path):
     bundle = tmp_path / "bad.avn"
     manifest = {

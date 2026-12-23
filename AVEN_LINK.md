@@ -118,7 +118,7 @@ portu kullaniyorsa o servisi kapatip komutu yeniden calistir.
 
 ### Verified / Rebuild Mode
 
-Aven 8.0 varsayilan olarak `VERIFIED MODE` ile baslar. Aven Link acikken ses
+Aven 9.0 Flash varsayilan olarak `VERIFIED MODE` ile baslar. Aven Link acikken ses
 acma ve ses kisma tuslarina ayni anda veya 1,5 saniye icinde sirayla basildiginda
 acik bir uyari gosterilir. Uygulama ekranda acik olmalidir; Android arka planda
 kapali uygulamaya donanim tusu olayi gondermez.
@@ -137,7 +137,7 @@ Core bozulursa Termux'ta `aven .recovery` yardimini acip onceki veya GitHub'daki
 `.avn` paketini kurabilirsin:
 
 ```sh
-aven core install ./aven-7.0.0-recovery.avn
+aven core install ./aven-9.0-fast.avn
 ```
 
 Recovery paketi ZIP gibi dogrulanir, SHA-256 ozeti eslesmezse kurulmaz ve eski

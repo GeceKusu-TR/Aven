@@ -1,9 +1,9 @@
-<h1 align="center">AVEN <sup>8.0</sup></h1>
+<h1 align="center">AVEN <sup>9.0 Flash</sup></h1>
 
 <p align="center"><strong>LOCAL-FIRST NETOPS</strong><br>Terminal çekirdeği · Android eşlikçisi · Termux</p>
 
 <p align="center">
-  <img alt="Kaynak sürümü 8.0.0" src="https://img.shields.io/badge/source-8.0.0-087f8c?style=flat-square">
+  <img alt="Kaynak sürümü 9.0.0" src="https://img.shields.io/badge/source-9.0.0-087f8c?style=flat-square">
   <a href="https://github.com/GeceKusu-TR/Aven/releases"><img alt="Son GitHub yayını" src="https://img.shields.io/github/v/release/GeceKusu-TR/Aven?display_name=tag&amp;style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/blob/main/LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/github/license/GeceKusu-TR/Aven?style=flat-square"></a>
   <a href="https://github.com/GeceKusu-TR/Aven/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/GeceKusu-TR/Aven?style=flat-square"></a>
@@ -119,7 +119,7 @@ yerel profili kullanmaya devam eder.
 
 ## Verified ve Rebuild Mode
 
-Aven 8.0 normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
+Aven 9.0 Flash normalde `VERIFIED MODE` ile açılır. Android Aven Link uygulamasında
 ses açma ve ses kısma tuşlarına aynı anda veya 1,5 saniye içinde sırayla basınca
 önce açık bir uyarı gösterilir;
 onaydan sonra Core'a `REBUILD MODE` isteği gönderilir ve giriş sesi çalınır.
@@ -166,9 +166,52 @@ girdi-cevap çifti olarak kaydeder. Sonraki mesajda kelimeler yeterince eşleşi
 Bu, model ağırlığı eğitimi değil, sunucusuz ve cihazdan cihaza otomatik yayılmayan
 kademeli yerel kişiselleştirmedir.
 
-## 8.0 Gerçek özellikler
+## 9.0 Flash: hızlı çekirdek ve isteğe bağlı sohbet modeli
 
-Aven 8.0; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
+Aven'in yerel sohbet katmanı önce UTF-8 RiveScript kurallarını çalıştırır. Kural
+eşleşmezse, yalnızca isteğe bağlı model dosyası ve çalışma zamanı mevcutsa yerel
+sohbet modeli devreye girer. Araştırma web rotasında; NetOps ve cihaz komutları
+ayrı, kural tabanlı rotada kalır.
+
+- RiveScript Python makroları kapalıdır; kural dosyaları yerel metin eşleştirme
+  ve yanıt şablonları için kullanılır.
+- Oturum adı ve son araştırma konusu yanıta aktarılır.
+- Model varsayılan kurulumun parçası değildir; ağırlık dosyası Git'e veya Aven Link APK'sına eklenmez.
+- Model sohbet gerektiğinde yüklenir; 1.024 token bağlam, iki CPU iş parçacığı ve
+  96 token yanıt sınırı kullanır. 60 saniye boşta kalınca kapatılır.
+- Android/Linux'ta kullanılabilir bellek 1 GiB altındaysa model yüklenmez; Aven'in
+  mevcut hafif yanıtı kullanılır. Bu bir RAM garantisi değildir.
+- Kaynak model Qwen3-0.6B'dir. Uygulama adı Aven 9.0 Flash olsa da model kaynağı
+  ve lisans bilgisi korunur.
+
+Qwen3-0.6B Q4_K_M GGUF, model içeren tek parça `aven-9.0-fast.avn` Core paketine
+konur ve kurulumda `~/.aven/models/qwen3-0.6b-q4_k_m.gguf` konumuna çıkarılır.
+Yaklaşık 484 MB model Aven Link APK'sına veya normal Python dağıtımına girmez.
+`.avn` arşivi büyük dosyayı belleğe almadan doğrular ve yazar; model SHA-256 bilgisi
+manifestte tutulur. Python çalışma zamanı `llama-cpp-python==0.3.38` ayrıca
+kurulmalıdır; modelin bulunması tek başına inference çalışma zamanını kurmaz. Model
+kullanılırken ağırlıkların dışında çalışma belleği de gerekir. Telefon
+üzerindeki Termux derlemesi ve bellek/sıcaklık davranışı ayrıca doğrulanmadan bu
+özellik mobilde kararlı/yayına hazır sayılmaz. Modeli kapatmak için
+`AVEN_FLASH_ENABLED=0` kullanılabilir.
+
+Model içeren `.avn`, `v9.0.0` sürüm etiketi yayımlandığında normal GitHub Release
+iş akışında hazırlanır ve tek paket olarak eklenir. Normal APK ve Python sürüm
+paketleri model ağırlığını içermez. Upstream Qwen3-0.6B lisans ve kaynak atıfları
+release notlarında belirtilir.
+
+Bu ilk 9.0 Flash altyapı adımıdır; yeni konuşma niyetleri ve testleri aynı
+`.rive` kural dosyasına eklenerek aşamalı taşınacaktır.
+
+Eski yerel diyalog fallback'ı ile RiveScript'i aynı 18 mesajlık çevrimdışı
+senaryoda karşılaştırmak için `python scripts/compare_dialogue_engines.py`
+çalıştır. Varsayılan 3 tur sonucu `reports/aven-9-fast-comparison.json`
+dosyasına yazar. Anahtar ifade kontrolü cevap kalitesinin nesnel puanı değildir;
+latans ve yerel yanıt kapsamı ayrı raporlanır.
+
+## NetOps ve cihaz özellikleri
+
+Aven 9.0 Flash; çekirdeği NetOps'tan ayırmadan cihaz profili, güvenli modül sözleşmesi
 ve terminal-localhost ortak oturumuyla çalışır. Harici LLM, ücretli API, root veya
 Magisk gerekmez. Cihaz profilini görmek ve localhost erişimini değiştirmek için
 `/ayarlar` menüsündeki `Localhost erişimini aç/kapat` seçeneğini kullanabilirsin.
@@ -196,7 +239,9 @@ arka planda ne çalıştığı saklanmaz.
 
 ## Yerel eğitim modu
 
-Aven 8.0, 4200 Türkçe konuşma kaydını cihazda düşük CPU bütçesiyle işler:
+Aven 9.0 Flash, yerel eğitim aracını RiveScript yanıt kurallarından ayrı tutar.
+Eğitim kayıtları mevcut kişiselleştirme katmanını besler; kendi başına RiveScript
+kuralı veya dil modeli ağırlığı üretmez:
 
 ```sh
 aven train
@@ -289,7 +334,7 @@ Termux'ta sohbet ve NetOps aynı kurulumda bulunur. `aven net` ile komut yardım
 çalıştırabilirsin; sohbet içinde `/net ...` karşılıkları vardır. Kontroller hedef
 başına sınırlıdır, geniş tarama veya keyfi kabuk komutu çalıştırmaz.
 
-`Aven 8.0` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
+`Aven 9.0 Flash` kurulumu ve `/güncelle` akışı `termux-api` komut paketini otomatik kurar. Pil, müzik,
 ses seviyesi ve TTS için Termux:API Android yardımcı uygulamasının da Termux ile
 aynı kaynaktan ayrıca kurulması ve izinlerinin verilmesi gerekir; Android bunu
 normal bir Termux betiğinin sessizce kurmasına izin vermez.
@@ -315,7 +360,7 @@ bir `.avn` yedeğine alınır.
 
 ```sh
 aven .recovery
-aven core install https://raw.githubusercontent.com/GeceKusu-TR/Aven/main/downloads/aven-7.0.0-recovery.avn
+aven core install https://github.com/GeceKusu-TR/Aven/releases/download/v9.0.0/aven-9.0-fast.avn
 ```
 
 Yalnızca HTTPS GitHub adresleri kabul edilir. Kurulum yereldir, GitHub'a push

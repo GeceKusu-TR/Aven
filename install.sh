@@ -192,7 +192,7 @@ else
         if ask_yes_no "Web araştırması (requests + BeautifulSoup)" "y"; then WEB_SELECTED=1; else WEB_SELECTED=0; fi
         if ask_yes_no "Güncelleme desteği (Git)" "y"; then GIT_SELECTED=1; else GIT_SELECTED=0; fi
         API_SELECTED=1
-        say "Aven 8.0 ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
+        say "Aven 9.0 Flash ses ve cihaz özellikleri için Termux:API zorunlu bileşen olarak kurulacak."
         if ask_yes_no "Geliştirici araçları (pytest)" "n"; then DEV_SELECTED=1; else DEV_SELECTED=0; fi
     fi
 fi

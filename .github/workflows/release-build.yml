@@ -9,7 +9,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     permissions:
       contents: read
       id-token: write
@@ -36,7 +36,39 @@ jobs:
         run: |
           set -euo pipefail
           python -m build --no-isolation
-          mapfile -t subjects < <(find dist -maxdepth 1 -type f \( -name '*.whl' -o -name '*.tar.gz' \) -print | sort)
+
+      - name: Download and verify pinned Qwen model
+        if: github.ref_name == 'v9.0.0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          model_path="$RUNNER_TEMP/qwen3-0.6b-q4_k_m.gguf"
+          license_path="$RUNNER_TEMP/QWEN3-0.6B-LICENSE.txt"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://huggingface.co/lmstudio-community/Qwen3-0.6B-GGUF/resolve/3334d820ab76652cf6e242d7c6302b10f0951f23/Qwen3-0.6B-Q4_K_M.gguf' \
+            --output "$model_path"
+          echo "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548  $model_path" | sha256sum --check
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/LICENSE' \
+            --output "$license_path"
+          test -s "$license_path"
+          echo "model_path=$model_path" >> "$GITHUB_ENV"
+          echo "license_path=$license_path" >> "$GITHUB_ENV"
+
+      - name: Build Aven 9.0 Fast model bundle
+        if: github.ref_name == 'v9.0.0'
+        run: >-
+          python scripts/build_recovery_bundle.py
+          --version 9.0.0-fast
+          --model-file "$model_path"
+          --model-license-file "$license_path"
+          --output dist/aven-9.0-fast.avn
+
+      - name: Create release checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t subjects < <(find dist -maxdepth 1 -type f ! -name SHA256SUMS -print | sort)
           test "${#subjects[@]}" -gt 0
           sha256sum "${subjects[@]}" > dist/SHA256SUMS
 

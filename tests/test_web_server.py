@@ -55,7 +55,7 @@ def test_localhost_dashboard_and_health_endpoint(tmp_path):
         assert "LOCAL OPERATOR" in html
         assert 'id="metric-learning"' in html
         assert health["ok"] is True
-        assert health["version"].startswith("8.")
+        assert health["version"].startswith("9.")
     finally:
         server.shutdown()
         server.server_close()

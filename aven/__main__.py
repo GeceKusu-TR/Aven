@@ -112,7 +112,11 @@ def build_banner(
     device_name: str | None = None,
     user_name: str | None = None,
 ) -> str:
-    display_version = ".".join(__version__.split(".")[:2])
+    display_version = (
+        "9.0 Flash"
+        if __version__.startswith("9.0.")
+        else ".".join(__version__.split(".")[:2])
+    )
     return (
         f"{render_startup_panel(version=display_version, engine_name=engine_name, mode_label=mode_label, device_name=device_name, user_name=user_name)}\n\n"
         "Türkçe web araştırması, yerel hafıza ve CPU cümle üretimi hazır.\n"
