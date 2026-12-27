@@ -1,5 +1,7 @@
 from types import SimpleNamespace
 
+import pytest
+
 from aven.local_model import LocalModelEngine
 
 
@@ -13,13 +15,14 @@ class FakeSession:
 
 
 class FakeModel:
-    def __init__(self):
+    def __init__(self, content="Kısa Türkçe yanıt."):
+        self.content = content
         self.calls = []
         self.closed = False
 
     def create_chat_completion(self, **kwargs):
         self.calls.append(kwargs)
-        return {"choices": [{"message": {"content": "Kısa Türkçe yanıt."}}]}
+        return {"choices": [{"message": {"content": self.content}}]}
 
     def close(self):
         self.closed = True
@@ -96,3 +99,119 @@ def test_local_model_falls_back_if_runtime_is_missing(tmp_path):
     )
 
     assert engine.reply("Merhaba", FakeSession()) is None
+
+
+class FakeTimer:
+    def __init__(self, interval, function):
+        self.interval = interval
+        self.function = function
+        self.daemon = False
+        self.started = False
+        self.cancelled = False
+
+    def start(self):
+        self.started = True
+
+    def cancel(self):
+        self.cancelled = True
+
+    def fire(self):
+        self.function()
+
+
+@pytest.mark.parametrize("content", [" \t\n ", None])
+def test_local_model_unloads_after_first_empty_completion(tmp_path, monkeypatch, content):
+    model_path = tmp_path / "model.gguf"
+    model_path.write_bytes(b"fixture")
+    models = []
+    timers = []
+
+    def factory(**kwargs):
+        model = FakeModel(content)
+        models.append(model)
+        return model
+
+    def timer_factory(interval, function):
+        timer = FakeTimer(interval, function)
+        timers.append(timer)
+        return timer
+
+    monkeypatch.setattr("aven.local_model.threading.Timer", timer_factory)
+    engine = LocalModelEngine(
+        model_path=model_path,
+        enabled=True,
+        model_factory=factory,
+        available_memory_mb=lambda: 2_000,
+        idle_unload_seconds=7,
+    )
+    try:
+        assert engine.reply("İlk soru", FakeSession()) is None
+        assert len(models) == 1
+        assert len(timers) == 1
+        assert timers[0].started and timers[0].daemon
+        assert timers[0].interval == 7
+        assert not models[0].closed
+        timers[0].fire()
+        assert models[0].closed
+        assert engine.reply("İkinci soru", FakeSession()) is None
+        assert len(models) == 2
+        assert len(timers) == 2
+    finally:
+        engine.close()
+    assert models[-1].closed
+    assert timers[-1].cancelled
+
+
+def test_local_model_empty_reply_refreshes_existing_idle_timer(tmp_path, monkeypatch):
+    model_path = tmp_path / "model.gguf"
+    model_path.write_bytes(b"fixture")
+    model = FakeModel()
+    timers = []
+
+    def timer_factory(interval, function):
+        timer = FakeTimer(interval, function)
+        timers.append(timer)
+        return timer
+
+    monkeypatch.setattr("aven.local_model.threading.Timer", timer_factory)
+    engine = LocalModelEngine(
+        model_path=model_path,
+        enabled=True,
+        model_factory=lambda **kwargs: model,
+        available_memory_mb=lambda: 2_000,
+        idle_unload_seconds=7,
+    )
+    try:
+        assert engine.reply("İlk soru", FakeSession()) == "Kısa Türkçe yanıt."
+        model.content = " "
+        assert engine.reply("İkinci soru", FakeSession()) is None
+        assert len(timers) == 2
+        assert timers[0].cancelled
+        timers[0].fire()  # A cancelled callback racing with rescheduling is harmless.
+        assert not model.closed
+        timers[1].fire()
+        assert model.closed
+    finally:
+        engine.close()
+
+
+def test_local_model_empty_reply_respects_disabled_idle_unload(tmp_path, monkeypatch):
+    model_path = tmp_path / "model.gguf"
+    model_path.write_bytes(b"fixture")
+    model = FakeModel(" ")
+    timers = []
+    monkeypatch.setattr("aven.local_model.threading.Timer", lambda *args: timers.append(args))
+    engine = LocalModelEngine(
+        model_path=model_path,
+        enabled=True,
+        model_factory=lambda **kwargs: model,
+        available_memory_mb=lambda: 2_000,
+        idle_unload_seconds=0,
+    )
+    try:
+        assert engine.reply("İlk soru", FakeSession()) is None
+        assert timers == []
+        assert not model.closed
+    finally:
+        engine.close()
+    assert model.closed
