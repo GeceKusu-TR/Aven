@@ -195,10 +195,10 @@ class LocalModelEngine:
                     repeat_penalty=1.1,
                 )
                 content = result["choices"][0]["message"]["content"]
-                reply = " ".join(str(content).split()).strip()
+                self._schedule_unload()
+                reply = " ".join(content.split()).strip() if isinstance(content, str) else ""
                 if not reply:
                     return None
-                self._schedule_unload()
                 return reply[:MAX_REPLY_CHARS]
             except (
                 KeyError,
