@@ -124,7 +124,19 @@ input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px r
 .chat-message.user { background: #1b2024; }
 .chat-message span { color: var(--accent); font: 10px var(--mono); letter-spacing: .06em; }
 .chat-message p { margin: 5px 0 0; white-space: pre-wrap; }
-.chat-form { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.chat-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.chat-form textarea { min-height: 42px; max-height: 132px; resize: none; line-height: 1.45; }
+.chat-form button:disabled { cursor: wait; opacity: .55; }
+.chat-suggestions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.chat-suggestions button { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 12px; cursor: pointer; }
+.chat-suggestions button:hover { border-color: var(--accent); color: var(--text); }
+.chat-status { margin-top: 8px; color: var(--faint); font: 10px var(--mono); }
+.chat-status.busy { color: var(--accent-strong); }
+.typing-message p { display: flex; gap: 4px; align-items: center; height: 18px; }
+.typing-message i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: aven-pulse 1.1s infinite ease-in-out; }
+.typing-message i:nth-child(2) { animation-delay: .15s; }
+.typing-message i:nth-child(3) { animation-delay: .3s; }
+@keyframes aven-pulse { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
 .panel-note { margin-bottom: 14px; color: var(--muted); }
 .plugin-list { display: grid; gap: 0; border: 1px solid var(--line-soft); }
 .plugin-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); }
