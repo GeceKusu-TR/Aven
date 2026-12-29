@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "rules": [
+    {"input": "help", "command": "/help"},
+    {"input": "yardım", "command": "/help"},
+    {"input": "komutlar", "command": "/help"},
+    {"input": "komut listesi", "command": "/help"},
+    {"input": "status", "command": "/status"},
+    {"input": "durum", "command": "/status"},
+    {"input": "durum göster", "command": "/status"},
+    {"input": "sistem durumu", "command": "/status"},
+    {"input": "new", "command": "/new"},
+    {"input": "yeni", "command": "/new"},
+    {"input": "yeni oturum", "command": "/new"},
+    {"input": "alias listesi", "command": "/alias"}
+  ]
+}
