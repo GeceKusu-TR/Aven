@@ -185,5 +185,60 @@ fn cli_version() {
     assert!(result.status.success());
     assert!(result.stderr.is_empty());
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
-    assert_eq!(value, json!({"name":"Aven S","version":"11.5.0"}));
+    assert_eq!(value, json!({"name":"Aven S","version":"11.5.1"}));
+}
+
+#[test]
+fn cli_check_read_only() {
+    let t = Temp::new();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_aven"))
+        .arg("--state-dir").arg(&t.0).arg("--check").output().unwrap();
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(value["action"], "ready");
+    assert_eq!(value["payload"]["version"], "11.5.1");
+    assert_eq!(value["payload"]["rules"], 16);
+    assert_eq!(value["payload"]["next"], "/help");
+    assert!(!t.0.exists());
+}
+#[test]
+fn cli_ready_before_routing() {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    let t = Temp::new();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_aven"))
+        .arg("--state-dir").arg(&t.0).arg("--ready")
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+    child.stdin.take().unwrap().write_all("sürüm\n".as_bytes()).unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success());
+    let text = String::from_utf8(output.stdout).unwrap();
+    let values: Vec<serde_json::Value> = text.lines().map(|x| serde_json::from_str(x).unwrap()).collect();
+    assert_eq!(values.len(), 2);
+    assert_eq!(values[0]["action"], "ready");
+    assert_eq!(values[1]["action"], "status");
+    assert_eq!(values[1]["payload"]["version"], "11.5.1");
+    assert_eq!(values[1]["payload"]["requests"], 1);
+}
+#[test]
+fn cli_invalid_rules_no_ready() {
+    let t = Temp::new();
+    fs::create_dir_all(&t.0).unwrap();
+    let rules = t.0.join("rules.json");
+    fs::write(&rules, "{}").unwrap();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_aven"))
+        .arg("--state-dir").arg(&t.0).arg("--rules").arg(rules).arg("--check").output().unwrap();
+    assert!(!output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(value["payload"]["code"], "ERR_RULE_SCHEMA");
+    assert!(!t.0.join("state.json").exists());
+}
+#[test]
+fn new_turkish_rules() {
+    let t = Temp::new();
+    let mut r = t.router();
+    assert_eq!(r.route("SÜRÜM").action, "status");
+    assert_eq!(r.route("versiyon").action, "status");
+    assert_eq!(r.route("komutları göster").action, "help");
+    assert_eq!(r.route("oturum aç").action, "new");
 }

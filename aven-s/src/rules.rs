@@ -33,6 +33,7 @@ impl Rules {
         }
         Ok(Self(map))
     }
+    pub fn len(&self) -> usize { self.0.len() }
     pub fn lookup(&self, input: &str) -> Option<&str> {
         self.0.get(&normalize(input)).map(String::as_str)
     }
