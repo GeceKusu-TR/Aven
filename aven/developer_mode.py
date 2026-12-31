@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
+import shutil
 
 
 MAX_FILE_BYTES = 64 * 1024
@@ -97,6 +98,12 @@ class DeveloperWorkspace:
         manifest_path = project.path / "project.json"
         main_path = project.path / "main.py"
         readme_path = project.path / "README.md"
+        engine_source = Path(__file__).with_name("avenius.py")
+        engine_copy = project.path / "avenius_engine.py"
+        helper_path = project.path / "avenius.py"
+        knowledge_path = project.path / "knowledge_base.json"
+        requirements_path = project.path / "requirements-avenius.txt"
+        guide_path = project.path / "AVENIUS.md"
         if not manifest_path.exists():
             manifest_path.write_text(
                 json.dumps(
@@ -105,6 +112,7 @@ class DeveloperWorkspace:
                         "version": "0.1.0",
                         "entry": "main.py",
                         "mode": "rebuild-local",
+                        "assistant_engine": "avenius",
                     },
                     ensure_ascii=False,
                     indent=2,
@@ -124,6 +132,46 @@ class DeveloperWorkspace:
         if not readme_path.exists():
             readme_path.write_text(
                 f"# {project.name}\n\nAven Rebuild yerel proje alanı.\n",
+                encoding="utf-8",
+            )
+        if engine_source.is_file() and not engine_copy.exists():
+            shutil.copyfile(engine_source, engine_copy)
+        if not helper_path.exists():
+            helper_path.write_text(
+                "from pathlib import Path\n\n"
+                "from avenius_engine import AveniusEngine\n\n"
+                "ROOT = Path(__file__).resolve().parent\n\n"
+                "def create_engine(threshold: float = 0.75) -> AveniusEngine:\n"
+                "    return AveniusEngine(\n"
+                '        model_dir=ROOT / "avenium-onnx",\n'
+                '        knowledge_path=ROOT / "knowledge_base.json",\n'
+                '        database_path=ROOT / ".avenius" / "vectors.sqlite3",\n'
+                "        threshold=threshold,\n"
+                "    )\n",
+                encoding="utf-8",
+            )
+        if not knowledge_path.exists():
+            knowledge_path.write_text("[]\n", encoding="utf-8")
+        if not requirements_path.exists():
+            requirements_path.write_text(
+                "numpy>=1.24,<3\nonnxruntime>=1.19,<2\ntokenizers>=0.20,<1\n",
+                encoding="utf-8",
+            )
+        if not guide_path.exists():
+            guide_path.write_text(
+                "# Avenius\n\n"
+                "Bu projeye yerel anlamsal arama motoru Avenius eklendi.\n"
+                "Avenius metin üretmez; `knowledge_base.json` içindeki onaylı\n"
+                "yanıtlardan en yakınını bulur ve güven eşiğinin altında\n"
+                "yanıt vermekten kaçınır.\n\n"
+                "1. `requirements-avenius.txt` paketlerini kur.\n"
+                "2. Eğitilmiş `avenium-onnx` model klasörünü bu proje köküne koy.\n"
+                "3. `knowledge_base.json` dosyasına `id`, `text` ve `answer`\n"
+                "   alanları olan kayıtlar ekle.\n"
+                "4. Python'da `from avenius import create_engine` ile motoru\n"
+                "   oluşturup `engine.search(" + '"sorgu"' + ")` çağır.\n\n"
+                "Model ağırlıkları projeye otomatik kopyalanmaz. Eğitim ve model\n"
+                "dağıtım adımları için Avenius proje yönergesini kullan.\n",
                 encoding="utf-8",
             )
         return f"Proje hazır: {project.path}"
